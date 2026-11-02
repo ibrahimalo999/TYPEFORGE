@@ -12,9 +12,9 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
   async function generate(options={}){return page.evaluate(o=>{
    manualState.letters=new Set(o.letters||'abcçdefgğhıijklmnoöprsştuüvyzqwx');manualState.lenMin=o.min||3;manualState.lenMax=o.max||7;manualState.numbers=!!o.numbers;manualState.symbols=o.symbols||[];manualState.caseMode=o.caseMode||'lower';
    cfg.weights=o.weights||{};cfg.mode=o.mode||'time';cfg.wordVal=o.count||60;cfg.timeVal=30;
-   startNewTest();
+   const started=performance.now();startNewTest();const durationMs=performance.now()-started;
    const rows={};for(const el of document.querySelectorAll('#word-wrap .word'))(rows[el.offsetTop]||=[]).push(state.words[+el.dataset.wi]);
-   return {words:state.words,rows:Object.values(rows),blocked:!!state.trainingBlocked,message:document.getElementById('trainingStatus').textContent,ends:state.trainingEnds};
+   return {durationMs,words:state.words,rows:Object.values(rows),blocked:!!state.trainingBlocked,message:document.getElementById('trainingStatus').textContent,ends:state.trainingEnds};
   },options);}
   function valid(r,weights={},letters='abcçdefgğhıijklmnoöprsştuüvyzqwx',min=3,max=7){
    assert.equal(r.blocked,false,r.message);assert(r.rows.length>0);
@@ -23,6 +23,7 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
    for(const w of r.words){const chars=lower(w).match(/[a-zçğıöşü]/g)||[];assert(chars.length>=min&&chars.length<=max);assert(chars.every(c=>letters.includes(c)));}
    for(const row of r.rows)for(const [c,n] of Object.entries(weights))assert([...lower(row.join(' '))].filter(x=>x===c).length>=n,'Row misses '+c+'×'+n);
   }
+  await test('Default short-session generation completes within three seconds',async()=>{const r=await generate({mode:'words',count:10,letters:'abcçdefgğhıijklmnoöprsştuüvyz'});valid(r,{},'abcçdefgğhıijklmnoöprsştuüvyz');assert(r.durationMs<3000,'Generation took '+r.durationMs+' ms');console.log('Short-session generation: '+Math.round(r.durationMs)+' ms');});
   await test('All 32 letters covered in first 40 words; y×7 on every actual row; ten distinct sessions',async()=>{
    const texts=[];for(let i=0;i<10;i++){const r=await generate({weights:{y:7}});valid(r,{y:7});texts.push(r.words);}
    for(let i=0;i<texts.length;i++)for(let j=i+1;j<texts.length;j++)assert(texts[i].filter((w,k)=>w!==texts[j][k]).length/texts[i].length>=.3);

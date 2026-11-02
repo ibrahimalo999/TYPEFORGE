@@ -1,7 +1,8 @@
 {
-  "executedAt": "2026-11-02T15:45:43.287Z",
-  "passed": 12,
+  "executedAt": "2026-11-02T15:51:24.165Z",
+  "passed": 13,
   "checks": [
+    "Default short-session generation completes within three seconds",
     "All 32 letters covered in first 40 words; y×7 on every actual row; ten distinct sessions",
     "Dense v×10/o×10/p×10 accepted, with full coverage and ten distinct sessions",
     "Slash×7 and digit 3×4 respected on every row",

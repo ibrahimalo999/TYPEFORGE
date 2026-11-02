@@ -3,6 +3,7 @@ const trainingBatches=new Map(), trainingDictionaries=new Map();
 function trainingShuffle(values){
   const a=[...values];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;
 }
+function trainingSample(values,n){const out=[];for(let i=0;i<Math.min(n,values.length);i++)out.push(values[Math.floor(Math.random()*values.length)]);return out;}
 function trainingSignature(){
   const el=document.getElementById('word-wrap'),s=getComputedStyle(el);
   return [el.clientWidth,s.font,s.letterSpacing,s.lineHeight].join('|');
@@ -25,6 +26,7 @@ function trainingContext(count,cover){
     const extra=LANG==='tr'?TF_STORY_PACK.flatMap(e=>aiCustomText(e.text).toLocaleLowerCase('tr-TR').match(/[a-zçğıöşü]+/g)||[]):[];
     trainingDictionaries.set(LANG,[...new Set([...DICTIONARY,...extra])]);
   }
+  if(base.size===1&&m.lenMin===m.lenMax&&!m.numbers&&!m.symbols.length)throw Error('Bu seçim yalnızca tek bir kelime biçimi üretiyor; 10 farklı çalışma için harf veya uzunluk aralığı ekle.');
   const pool=trainingDictionaries.get(LANG).filter(w=>w.length>=m.lenMin&&w.length<=m.lenMax&&[...w].every(c=>base.has(c)));
   const wrap=document.getElementById('word-wrap'),style=getComputedStyle(wrap),probe=document.createElement('span');
   probe.className='word';probe.setAttribute('aria-hidden','true');
@@ -37,7 +39,7 @@ function trainingContext(count,cover){
       widths.set(w,probe.getBoundingClientRect().width+parseFloat(getComputedStyle(probe).marginRight));
     }return widths.get(w);
   };
-  return {m,base,weights,pool,width:wrap.clientWidth-2,measure,dispose:()=>probe.remove(),cover,count};
+  return {m,base,weights,pool,candidateIndex:new Map(),frequencies:new Map(),width:wrap.clientWidth-2,measure,dispose:()=>probe.remove(),cover,count};
 }
 function trainingRow(ctx,n,coverage,rowIndex,attempt){
   const {m,base,weights,pool,measure,width}=ctx,need={};
@@ -52,19 +54,25 @@ function trainingRow(ctx,n,coverage,rowIndex,attempt){
   };
   const fits=words=>words.reduce((sum,w)=>sum+measure(w),0)<=width;
   // Prefer independently meaningful words, including the existing story vocabulary.
-  for(let pass=0;pass<4;pass++){
+  for(let pass=0;pass<(attempt<10||pool.length>=10?4:0);pass++){
     const missing={...need},words=[];
     const softMax=pass===3?m.lenMin:Math.max(m.lenMin,m.lenMax-pass);
-    const short=pool.filter(w=>w.length<=softMax);
+    if(!ctx.candidateIndex.has(softMax)){
+      const subset=pool.filter(w=>w.length<=softMax),byChar={};
+      for(const w of subset){for(const c of new Set(w))(byChar[c]||=[]).push(w);
+        if(!ctx.frequencies.has(w)){const counts={};for(const c of w)counts[c]=(counts[c]||0)+1;ctx.frequencies.set(w,counts);}}
+      ctx.candidateIndex.set(softMax,{subset,byChar});
+    }
+    const {subset:short,byChar}=ctx.candidateIndex.get(softMax);
     if(!short.length)continue;
     for(let i=0;i<n;i++){
       const pending=Object.keys(missing).filter(c=>missing[c]>0);
       let chosen;
       if(!pending.length)chosen=pick(short);
       else{
-        const candidates=trainingShuffle(short).slice(0,100);
-        for(const c of pending)candidates.push(...trainingShuffle(short.filter(w=>w.includes(c))).slice(0,16));
-        const scored=candidates.map(w=>({w,s:pending.reduce((v,c)=>v+Math.min(missing[c],countOf(w,c)),0)/Math.pow(w.length+.5,.7)})).sort((a,b)=>b.s-a.s);
+        const candidates=trainingSample(short,60);
+        for(const c of pending)candidates.push(...trainingSample(byChar[c]||[],8));
+        const scored=candidates.map(w=>({w,s:pending.reduce((v,c)=>v+Math.min(missing[c],ctx.frequencies.get(w)[c]||0),0)/Math.pow(w.length+.5,.7)})).sort((a,b)=>b.s-a.s);
         if(!scored.length)break;
         const top=scored.filter(x=>x.s>=scored[0].s*.93).slice(0,5);chosen=pick(top).w;
       }
@@ -80,7 +88,7 @@ function trainingRow(ctx,n,coverage,rowIndex,attempt){
   const length=Math.max(chars.length,n*m.lenMin);
   while(chars.length<length)chars.push(pick([...base]));
   // Add a little variation only when it fits the selected length range.
-  const extra=Math.min(n*m.lenMax-chars.length,Math.floor(Math.random()*(n+1)));
+  const extra=Math.min(n*m.lenMax-chars.length,Math.floor(Math.random()*((n===1?m.lenMax-m.lenMin:n)+1)));
   for(let i=0;i<extra;i++)chars.push(pick([...base]));
   const shuffled=trainingShuffle(chars),words=[];
   for(let i=0;i<n;i++){
