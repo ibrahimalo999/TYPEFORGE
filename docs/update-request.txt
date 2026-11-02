@@ -1,0 +1,275 @@
+Bu metin, TypeForge uygulamasının geliştirme geçmişini, mevcut durumunu ve onaylanmış yeni güncellemenin kapsamını aktarıyor.
+
+Kullanıcı başlangıç dosyası olarak 336 hikâyeli son tamamlanan HTML sürümünü sağlayacak. Önce bu dosya incelenmeli. Aşağıdaki geçmiş, kullanıcı tarafından aktarılan sürüm listelerine ve önceki çalışma notlarına dayanır; doğrulanmış bir Git değişiklik geçmişi değildir. Uygulamanın gerçekten ne yaptığı konusunda yüklenen dosya ve çalıştırılan testler esas alınmalıdır.
+
+TypeForge’un temel amacı, kullanıcının eğlenerek klavyede yazma hızını ve doğruluğunu geliştirmesidir. Sürükleyici metinler, hedefli karakter çalışmaları ve anlaşılır gelişim göstergeleri bu amaca hizmet etmelidir. Özellik sayısını artırmak uğruna yazma deneyimi karmaşıklaştırılmamalıdır.
+
+Uygulama indirilebilen, tarayıcıda açılabilen bir HTML dosyası olarak kullanılmaktadır. Son ürün de kullanıcının hemen indirip açabileceği şekilde teslim edilmelidir. Geliştirme sırasında yardımcı kaynak dosyaları kullanılabilir; teslim edilen uygulamanın çalışması bu kaynak klasörlerinin kullanıcı tarafından kurulmasını gerektirmemelidir.
+
+Yeni tasarım PC ve fiziksel klavye kullanımı için hazırlanacaktır.
+
+Kullanıcının sayımına göre uygulama Claude ile 16 + 8, bu sohbetle 4 olmak üzere toplam 28 geliştirme sürümünden geçmiştir.
+Bilinen 28 güncelleme
+1. İlk uygulama oluşturuldu.
+   Başlangıç sürümü geçmiş kaydında typing-practice.html / TypeForge.tr olarak anılıyor. Temel klavye çalışması ve yazma testi deneyiminin başlangıcıdır.
+2. Gelişmiş TypeForge.html üzerinde WPM ve vurgu düzeltmeleri yapıldı.
+   Yazma hızı ölçümü ve seçilen karakterlerin metinde daha fazla bulunmasını sağlayan vurgu davranışı üzerinde çalışıldı. O dönemdeki uygulamanın bütün ayrıntıları mevcut dosyadan doğrulanmalıdır.
+3. Vurgu sistemi güçlendirildi.
+   Vurgulanan karakterlerin metinde daha belirgin biçimde görünmesi hedeflendi. Ancak bu eski yaklaşım, kullanıcının sonradan istediği “gerçek görüntülenen satır başına en az N tekrar” garantisiyle aynı şey değildir.
+4. Nadir harflerde vurgu düzeltmesi yapıldı.
+   Kullanıcının geçmiş listesinde özellikle q ve z belirtiliyor. Az geçen karakterlerde vurgu davranışının yetersiz kalması ele alındı.
+5. Boşluk tuşu davranışına ilişkin ilk düzeltme denemesi yapıldı.
+   Kelime ilerleme ve boşluk işleme davranışı üzerinde çalışıldı.
+6. Boşluk tuşu için ikinci düzeltme denemesi yapıldı.
+   İlk denemeden kalan sorunlar ele alındı.
+7. Boşluk tuşu için “kalıcı çözüm” olarak adlandırılan üçüncü düzeltme yapıldı.
+   Bu, geçmişte kullanılan sürüm açıklamasıdır. Yeni geliştirmede boşluk davranışının doğru çalıştığı yine test edilmelidir.
+8. Geçmiş sayfası eklendi.
+   Önceki yazma çalışmalarının sonuçlarını görüntüleme imkânı geldi.
+9. Geçmiş grafikleri ve ayrıntı sayfası geliştirildi.
+   Grafikler ikiye ayrıldı ve geçmişteki bir çalışmayı daha ayrıntılı inceleme ekranı eklendi.
+10. İlk üç saniyede WPM gösterimini gizleme ve görsel iyileştirmeler yapıldı.
+    Testin çok başında oluşan yanıltıcı hız sıçramalarını daha az görünür kılmak ve arayüzü iyileştirmek hedeflendi.
+11. Sekme davranışı, dışa/içe aktarma ve geri dönüş işlemleri üzerinde çalışıldı.
+    Kullanıcının listesinde “otomatik sekme kaldırma, dışa/içe aktarma, geri tuşu ve hatalı arka plan efekti” şeklinde geçiyor. “Otomatik sekme” ifadesinin tam davranışı dosyadan doğrulanmalıdır. Arka plan efektinin bu aşamada sorunlu olduğu özellikle not edilmişti.
+12. Vurgu motoru yeniden yazıldı ve arka plan sistemi düzenlendi.
+    SVG duvar kâğıtları da bu aşamada eklendi.
+13. Yükleme ve katmanlama hataları düzeltildi.
+    Geçmişte z-index sorunu ve mobil ayarlarla ilgili düzeltmeler belirtiliyor. Bunlar tarihsel çalışmalardır; yeni geliştirme hedefi PC’dir.
+14. Türkçe/İngilizce dil seçimi eklendi.
+    Kullanıcı bunu büyük bir güncelleme olarak tanımlıyor. Klavye ve dil davranışları yeni yapıda korunmalıdır.
+15. Ayarlar kalıcı hâle getirildi.
+    localStorage kullanılarak ayarların sayfa kapatılıp açıldığında korunması sağlandı.
+16. Üç katmanlı hafıza/yedekleme yaklaşımı getirildi.
+    Kullanıcının geçmiş kaydında “bulut + otomatik yedek + elle yedek” olarak adlandırılıyor. Buradaki “bulut” özelliğinin gerçekten neye karşılık geldiği koddan doğrulanmalıdır; çalışan bir sunucu senkronizasyonu varmış gibi varsayılmamalıdır.
+17. Özel harflerde kapsama garantisinin ilk sürümü eklendi.
+    Seçilen harflerin oturumda en az bir kez geçmesi hedeflendi. Nadir harflerin metnin başına konması gibi yöntemler kullanıldı. Kullanıcının daha sonra eleştirdiği, hikâyeden bağımsız ilk birkaç kelime yaklaşımı bu dönemdeki çözümlerle ilişkilidir.
+18. Gemini bağlantısı ve arka planda metin kütüphanesi oluşturma eklendi.
+    Ayarlara API adresi, API anahtarı ve model alanları geldi. Yeterince geniş harf seçimlerinde anlamlı Türkçe metin kullanılmaya başlandı. Gemini çalışmadığında gömülü yedek metinlere dönülmesi ve API anahtarının yedeklere alınmaması hedeflendi.
+19. Türkçe klavye ve harf seçimi düzeltildi.
+    Gerçek Türkçe Q klavye düzeni, “Sadece Türkçe harfler” düğmesi ve varsayılan 29 Türkçe harf seçimi getirildi. Başta alakasız kelimeler çıkmasını azaltmak için ilk cümlelerde harf kapsamı sağlayan metinler üzerinde çalışıldı.
+20. Ek kelime ve noktalama yaklaşımı değiştirildi; ilk hikâye türleri geldi.
+    Bağımsız ek kelimelerin yalnızca q, w veya x gibi durumlarda kullanılması hedeflendi. Noktalamanın rastgele serpiştirilmesi yerine metnin kendi imlasından gelmesi amaçlandı. İlk türler dram ve romantik idi.
+21. Tür seçici genişletildi ve Gemini tekrarları ele alındı.
+    Geçmiş listesinde 22 türlük bir seçici, henüz hazır olmayan türlerde “yakında” gösterimi ve modelin örnek cümleleri aynen kopyalamasıyla ilgili düzeltmeler bulunuyor. Son hedef ve mevcut çalışma kapsamı 24 türdür.
+22. Kütüphane doldurma ve tür erişimi hataları düzeltildi.
+    Felsefe türünün açılmaması, kütüphanenin belirli bir metin sayısında takılması ve üretimin türlere dengeli dağılmaması ele alındı. Türlerin sırayla doldurulması ve hazırlık durumunun gösterilmesi üzerinde çalışıldı.
+23. Dört tür için yeni içerikler eklendi.
+    Macera, aksiyon, bilim kurgu ve fantastik türlerine altışar özgün metin yazıldığı belirtiliyor. Bu metinlerde Türkçe harf kapsamı ve noktalama gözetildi; ayar açıklamaları da güncellendi.
+24. Claude tarafındaki büyük hikâye ve deneyim güncellemesi yapıldı.
+    Kaydet/Kaydedildi durumu, hikâye akışı, kaldığın yerden devam, günlük hedef ve seri rozeti, özel harflerde zayıf harf antrenörü, yeni temalar, ortam ışığı, geçişler, ses paketleri ve rekor kutlaması bu pakette anılıyor.
+    Geçmiş kaydında “1000 metinlik kütüphane, tür başına 33” gibi ifadeler de bulunuyor. Bunlar dosyada gerçekten kaç özgün metin bulunduğunun kanıtı sayılmamalıdır. Kütüphane kapasitesi, üretim hedefi ve gömülü metin sayısı ayrı ayrı incelenmelidir.
+25. Bu sohbetin ilk kapsama ve metin üretimi düzeltme paketi yapıldı.
+    Özel harflerde seçili karakterlerin, Türkçe seçiliyken q/w/x dahil, kapsanması istendi. Normal modlarda harf kapsamı zorunluluğu kaldırılarak daha kaliteli hikâyeler hedeflendi. Noktalama, vurgu ve çeşitli küçük hatalar ele alındı. Kullanıcının sözünü ettiği “12 hata”nın eksiksiz tek tek listesi mevcut notlarda bulunmuyor; yeni ayrıntılar uydurulmamalıdır.
+26. Ayarları kaydetme göstergesi ve WPM/doğruluk davranışları düzeltildi.
+    Kaydedilmemiş değişiklikte Kaydet düğmesinin soluklaşması, kaydedilince doygun hâle dönmesi istendi. Özellikle metindeki ç yerine c yazıldığında bunun doğru kabul edilmemesi gibi ölçüm sorunları üzerinde çalışıldı.
+27. Kaydet düğmesinin kaydırma davranışı kullanıcının son isteğine göre değiştirildi.
+    İlk ifadelerde “sabit” sözcüğü yanlış anlaşılmıştı. Kullanıcının kesin istediği davranış şudur: Düğme normal belge akışında duracak; ayarlar aşağı kaydırılınca üstte kalıp görünümden çıkacak. Ekranın üstüne veya altına yapışan bir düğme istenmiyor.
+28. 336 hikâyelik paket tamamlandı.
+    Son tamamlanan çalışma notlarına göre 24 tür × 10 normal hikâye = 240, ayrıca 24 tür × 4 özel harf hikâyesi = 96 olmak üzere toplam 336 hikâye hazırlandı. Yeniden geliştirmenin başlangıcı bu sürümdür. Kullanıcı bu dosyanın kendisinde olduğunu doğruladı.
+Bu 28 maddeden sonra konuşulan büyük güncelleme tamamlanmadı. Yeni sohbet, aşağıda anlatılan iki ayrı bölümü 336 sürümünde zaten bulunuyormuş gibi kabul etmemelidir.
+Sürüm adlandırması için konuşulan yaklaşım
+Sürüm numarası, yapılan her değişikliği tek bir sayıya eklemek yerine ana sürüm.özellik.düzeltme şeklinde düzenlenecek.
+- Ana sürüm: Uygulamanın kullanım biçimini belirgin şekilde değiştiren büyük dönem.
+- Özellik sürümü: Yeni işlev veya önemli içerik paketi.
+- Düzeltme sürümü: Mevcut davranışın hata düzeltmeleri.
+Bu alanlar bağımsız tam sayılardır; örneğin 3.9.0 sonrasında 3.10.0 gelebilir.
+
+Geçmiş için önerilen sınıflandırma şöyledir:
+Sürüm ailesi	Karşılığı
+1.x	İlk yazma uygulaması, vurgu, boşluk davranışı ve geçmiş ekranları
+2.x	Dil desteği, kalıcı ayarlar, yedekleme, Gemini ve türlerin gelişmesi
+3.0.0	Claude tarafındaki büyük hikâye/deneyim paketi
+3.0.1–3.0.3	Bu sohbetteki kapsama, ölçüm ve Kaydet davranışı düzeltmeleri
+3.1.0	336 hikâyelik paket
+4.0.0	Yeni Hikâye/Harf Antrenmanı ayrımı tamamlandığında kullanılabilecek sürüm
+
+
+Bu, konuşmada önerilmiş bir numaralandırmadır; mevcut HTML’ye uygulanmış olduğu doğrulanmış değildir.
+
+Son tamamlanan sürüm için önerilen gösterim “TypeForge 3.1.0 · Yapı 28” idi. Ana ekranda marka olarak TypeForge, ayarlar veya hakkında bölümünde sürüm bilgisi kullanılabilir.
+
+Yeni çalışmanın ara teslimleri örneğin TypeForge-4.0.0-dev-01.html, TypeForge-4.0.0-dev-02.html şeklinde adlandırılabilir. Tamamlanmamış bir çalışma, kararlı ve bitmiş 4.0.0 sürümü olarak sunulmamalıdır.
+Yaşanan bulut sorunu ve yarım kalan çalışma
+Önceki Codex görevinde yeni mimari ve hikâyeler üzerinde uzun süre çalışıldı. Ardından çalışma ortamına erişim kesildi.
+
+Arayüzde:
+Taslak kullanılamıyor. Bu taslak kilitli ve yayımlama işlemi hâlâ devam ediyor olabilir.
+
+uyarısı ve “Yayımlanamadı” durumu görüldü.
+
+Araçlarda ise şu tür hatalar alındı:
+exec-server connection attempt failed:
+environment unavailable:
+timed out recovering environment readiness from ERS
+Bazen ortam “running” görünürken bağlantı “offline” görünüyordu. Dosya okuma ve komut çalıştırma denemeleri başarısız oldu. Yeşil Cloud işareti veya “running” etiketi, gerçek dosya erişiminin çalıştığını kanıtlamadı.
+
+Kullanıcı başlangıçta bilgisayarını kapatmasının buna neden olup olmadığını sordu. Bunun neden olduğuna dair kanıt bulunmadı. Sorunun kesin kök nedeni bilinmiyor. Dosyaların silindiği de doğrulanmış değil.
+
+Destekle yazışıldı, teknik bilgiler ve hata görüntüleri paylaşıldı. Chrome üzerinden hata yeniden oluşturularak arındırılmış HAR dosyası hazırlandı. Dosyaların korunarak kurtarılması talep edildi. Bu aktarım notu hazırlanırken kurtarma başarısı doğrulanmış değildi.
+
+Önceki çalışma notlarında şu dosya ve klasörler bulunuyordu:
+/workspace/outputs/TypeForge-336-hikaye.html
+/workspace/typeforge-dual/
+/workspace/outputs/TypeForge-iki-dunya.html
+Bunlar eski çalışma ortamının yollarıdır. Yeni görevde aynı dosyaların bulunacağı varsayılmamalıdır.
+
+Yarım kalan çalışmada iki bölümlü giriş, satırları ölçen antrenman üreticisi, karakter istatistikleri ve hikâye uyarlama sistemi üzerinde kod yazılmıştı. Yeni içerik çalışması ilk 18 türe kadar ilerlemişti; son kayıtların tamamı tekrar doğrulanamadı. Spor, masal/fabl, haber, psikolojik, distopya ve şehir efsanesi tarafında tamamlanacak işler vardı.
+
+Bu çalışmaların tamamlanmış ve teslim edilmiş olduğu söylenmemelidir. Eski kaynaklar kurtarılamadığı sürece yeni geliştirme, kullanıcının sağladığı 336 hikâyeli dosyadan ilerleyecektir.
+Onaylanan yeni güncelleme
+1. İki ayrı kullanım bölümü oluşturulacak.
+
+Giriş ekranında profesyonel, dikkat çekici ve birbirinden belirgin biçimde ayrılan iki seçenek olacak:
+- Hikâye: Anlamlı ve sürükleyici metinlerle yazma pratiği.
+- Harf Antrenmanı: Seçilen karakterler ve zayıf noktalar için hedefli çalışma.
+Mevcut zaman, kelime ve benzeri çalışma seçenekleri yeni yapıya uygun biçimde korunacak. Kullanıcı hangi bölümde olduğunu kolayca anlayacak.
+
+2. Harf Antrenmanı hikâye üretmeyecek.
+
+Mevcut özel harf modundaki karakter seçimi, kelime uzunluğu, vurgu ve ilgili kontroller bu bölüme taşınacak.
+
+Metin bir olay anlatmayacak. Yeterli harf seçildiğinde kelimeler kendi başlarına anlamlı olacak; fakat yan yana geldiklerinde hikâye oluşturmaları gerekmeyecek.
+
+Dar harf seçimlerinde hece veya yapay kelimeler üretilebilir. 13 ve üzeri harf seçiminde gerçek kelimelere öncelik verilecek. Yalnızca ünsüzlerden oluşan bir seçim gibi gerçek kelime üretmenin mümkün olmadığı durumlarda bu sınırlama açıkça belirtilecek.
+
+Hikâye türü seçimi bu bölümde devre dışı olacak.
+
+3. İlk 40 kelimede seçili harflerin tamamı kapsanacak.
+
+Türkçe seçiliyken q, w veya x seçilmiş olması kapsama dışında bırakılma gerekçesi değildir.
+
+Seçili harflerin tamamı ilk 40 kelime dolmadan bulunmalı. Oturum daha kısa ise kapsama oturum bitmeden sağlanmalı. Seçilmemiş harfler eklenerek şart sağlanmış gibi yapılmamalı.
+
+Hikâye bölümünde bu harf kapsamı zorunluluğu bulunmayacak.
+
+4. Vurgu gerçek görüntülenen satıra göre hesaplanacak.
+
+Kullanıcı y × 7 seçerse ekranda görünen her antrenman satırında en az 7 y bulunmalı. Aynı yaklaşım vurguya alınan noktalama, sembol ve rakamlar için de geçerli.
+
+“Yaklaşık bir satır” varsayımı veya yalnızca toplam metindeki karakter oranı yeterli değildir. Yazı boyutu, kullanılabilir genişlik ve gerçek satır yerleşimi hesaba katılmalı; sonuç doğrulanmalıdır.
+
+Örneğin bütün harflerle birlikte v × 10, o × 10, p × 10 seçildiğinde yoğun olduğu için otomatik ret verilmemeli. Şu koşullar birlikte sağlanmaya çalışılmalı:
+- Satır başına tekrar hedefleri.
+- İlk 40 kelimede harf kapsamı.
+- Kelime uzunluğu ayarları.
+- Aynı ayarlarda en az 10 büyük ölçüde farklı çalışma üretilebilmesi.
+Uygun sonuç üretilemiyorsa eksik hedefli bir metin başarılı gösterilmemeli. Açık bir açıklama ve vurgu azaltma önerisi sunulmalı. Örneğin:
+Bu seçimlerle satır hedeflerini, harf kapsamını ve yeterli metin çeşitliliğini birlikte sağlayamıyoruz. Lütfen bazı vurgu sayılarını azaltıp yeniden deneyin.
+
+Kullanıcının yoğun / × 7 gibi seçimlerinde doğallığın azalması kabul ediliyor. Harf Antrenmanı’nda öncelik hedef karakter çalışmasıdır.
+
+5. En çok zorlanılan 5 karakter gösterilecek.
+
+Hesaplama yalnızca Harf Antrenmanı sonuçlarından yapılacak. Harfler dışında noktalama, rakam ve semboller de değerlendirilecek.
+
+Gösterim hem oranı hem örnek sayısını anlaşılır biçimde verebilir:
+ç — %25 hata · 20 karşılaşmada 5 yanlış
+
+Çok az veriyle yanıltıcı sonuç çıkarılmamalı; gerekirse “az veri” gösterilmeli. Kullanıcının yanlışı silip düzeltmesi, ilk hatayı geçmişten yok etmemeli.
+
+Bu karakterleri seçip yeni bir çalışma başlatmayı kolaylaştıran bir işlem bulunmalı.
+
+6. Hikâye bölümünde karakter seçenekleri anlamlı bağlamda kullanılacak.
+
+Mevcut 24 tür korunacak. Önceki çalışmada kullanılan türler:
+
+Dram, romantik, macera, aksiyon, bilim kurgu, fantastik, gerilim, hafif korku, polisiye/gizem, komedi, tarih, doğa ve bilim, teknoloji, günlük/mektup, felsefe, motivasyon, seyahat, yemek tarifi, spor, masal/fabl, haber, psikolojik, distopya ve şehir efsanesi.
+
+Dosyadaki gerçek tür anahtarları ve adları incelenerek eşleştirilmeli.
+
+Noktalama ve özel semboller için seçim paneli bulunacak. Kullanıcının seçtikleri yazılacak hikâye metninde bulunmalı; seçmedikleri kullanılmamalı. Bu kapsamın ilk 40 kelimede veya her satırda sağlanması gerekmiyor.
+
+İşaretler rastgele karakter yığını olarak eklenmemeli. Tarih, kayıt, mesaj, oran, fiyat veya uygun başka bir bağlam içinde kullanılmalı.
+
+Tarihî bir anlatıda @ gibi bir karakter gerekiyorsa günümüzdeki araştırma veya arşiv çerçevesi gibi anlamlı bir çözüm kullanılabilir. Hikâyenin türü ve olay örgüsü korunmalı.
+
+7. Rakamlar için üç durum bulunacak.
+- Rakamlar kapalı.
+- Genel olarak rakam kullan.
+- Belirli rakamları seç.
+Genel kullanımda uygun sayı ifadeleri dönüştürülebilir: “beş adım” → “5 adım”.
+
+Bu dönüşüm bağlamı anlamadan uygulanmamalı. Örneğin “yüzü güldü” ifadesindeki yüz, 100 yapılmamalı.
+
+Kullanıcı yalnızca 3, 4, 7, 9 seçerse yazılacak hikâye metninde başka rakam bulunmamalı ve seçilen rakamların tamamı kullanılmalı. Hikâyenin yaş, tarih veya miktar bilgileri anlamsızlaştırılmamalı; gerekirse doğal bir kayıt numarası gibi bağlam kullanılmalı.
+
+Bu sınırlama yazma metnine aittir; arayüzdeki sayaç ve istatistik rakamlarına değil.
+
+8. Noktalamanın yerleşiminde dil kuralları gözetilecek.
+
+Nokta ve virgülden önce boşluk olmayacak. Ardından yeni kelime geliyorsa uygun boşluk bırakılacak. Kesme işareti, parantezler, tırnaklar, tarihler ve sayı içindeki işaretler kendi kurallarıyla ele alınmalı.
+
+Kullanıcının son onaylanan planında TDK esas alınmıştır. Noktalamanın kapatıldığı bir çalışma, doğal olarak tam imlalı metnin bazı işaretlerini kaldıran bir alıştırmadır; bu durum tam imlalı gösterimmiş gibi sunulmamalıdır.
+
+Yoğun vurgu nedeniyle doğal kullanımın bozulmasına izin verilen bölüm Harf Antrenmanıdır. Hikâyelerde doğallık özellikle korunmalıdır.
+
+9. Hikâye kütüphanesi genişletilecek.
+
+Son onaylanan başlangıç hedefi:
+- Mevcut 336 hikâyeyi korumak.
+- Her türe 10 yeni standart hikâye eklemek: 240.
+- Her türe, işaret ve rakam seçimlerine uyarlanabilen 10 ayrı olay örgülü hikâye eklemek: 240.
+Böylece başlangıç hedefi 816 kaynak hikâyedir.
+
+Aynı hikâyenin yalnızca rakamları veya birkaç karakteri değiştirilmiş hâlleri ayrı özgün hikâyeler diye sayılmamalı.
+
+Kullanıcı daha önce 1000–2000 hikâye gerekebileceğini söylemişti. Son onaylanan plan, 816 kaynak hikâye ve uygun uyarlama sistemiyle başlamaktır. Asıl kabul ölçütü, uygulamada sunulan ayar birleşimlerinde seçilen türde en az 10 farklı hikâye bulunmasıdır. Bu koşul sağlanmadan yalnızca sayıya ulaşıldığı için iş tamamlanmış sayılmamalıdır.
+
+Eski özel harf hikâyeleri kaynak içerik olarak korunabilir; yeni Harf Antrenmanı’nın üretim mantığı bunlara dayanmayacak.
+
+Yeni hikâyeler Türkçe hazırlanacak. Mevcut İngilizce klavye ve harf antrenmanı desteği korunacak. Temel kütüphane için ücretli API gerekmeyecek.
+
+10. Önceki özellikler ve doğruluk düzeltmeleri korunacak.
+
+Özellikle şu davranışlar doğrulanmalı:
+- Kaydet düğmesi normal kaydırma akışında kalmalı.
+- Kaydedilmemiş değişiklikte soluk, kaydedilince doygun görünmeli.
+- c/ç, i/ı, o/ö, u/ü, g/ğ, s/ş gibi farklı karakterler doğru yazılmış sayılmamalı.
+- Silme, düzeltme ve boşluk işlemleri WPM’yi yapay biçimde artırmamalı.
+- Geçmiş, grafikler, ayarlar ve yedekleme çalışmalı.
+- Tekrar oynatma, günlük hedef veya benzeri ilerlemeleri uygunsuz biçimde iki kez kazandırmamalı.
+- “Yeni metin” ile “hikâyede kaldığın yerden devam” davranışları birbirine karışmamalı.
+- API anahtarları yedek veya dışa aktarma dosyalarına istemeden eklenmemeli.
+Çalışma ve teslim düzeni: yaklaşık 15 dakikalık bölümler
+Bu kapsam kullanıcı tarafından onaylandı. Ancak çalışma tek uzun turda bitirilmeyecek.
+1. Önce başlangıç dosyasını doğrula.
+   Dosyayı aç, gerçekten hangi sürüm olduğunu, hikâye sayısını ve temel çalışma davranışlarını kontrol et. Önceden yazılmış notları yeni test sonucu gibi sunma.
+2. İlk değişiklikten önce başlangıç yedeği oluştur.
+   Kullanıcının verdiği HTML’yi koru. İlk yedek yalnızca bulutta duran bir kopya olarak bırakılmamalı; kullanıcıya indirilebilir biçimde verilmelidir.
+3. Çalışmayı yaklaşık 15 dakikalık bölümlere ayır.
+   İlk bölümde bütün uygulamayı yeniden yazmaya çalışma. Mantıklı sıra; başlangıç kontrolü, iki bölümlü giriş, antrenman üreticisi, vurgu/kapsama, zayıf karakterler, hikâye seçenekleri, içerik paketleri ve bütünleştirme olabilir.
+4. Her bölüm sonunda bir teslim paketi ver.
+   Pakette son açılabilir HTML, güncel kaynaklar ve ilerleme notları bulunmalı. Bitmemiş kaynak değişiklikleri de yedeklenmeli; yalnızca son derlenmiş HTML’yi vermek yeterli değildir.
+5. İlerleme notlarını açık yaz.
+   Tamamlananlar, yapılan testler, bilinen sorunlar, henüz test edilmeyenler ve bir sonraki adım kaydedilmeli. Sonraki çalışma yalnızca sohbet hafızasına bağımlı kalmamalı.
+6. Paketi teslim edince dur.
+   Kullanıcı “devam” demeden sonraki bölüme geçme. Bu duraklama özellikle istenmiştir.
+7. Yedeğin gerçekten ortam dışında bulunduğunu ayırt et.
+   Buluttaki başka bir klasöre kopyalamak veya yalnızca yerel Git commit’i oluşturmak, bulut erişimi kaybına karşı yeterli değildir. Kullanıcının indirdiği kopya ve başarıyla uzak depoya gönderildiği doğrulanan kopya ayrı güvence sağlar. Yapılmamış bir GitHub aktarımı yapılmış gibi bildirilmemelidir.
+8. Bulut hatası tekrar ederse açıkça söyle.
+   Dosyalara erişilemiyorsa kod yazılıyormuş veya indirilebilir paket hazırlanmış gibi davranma. Son yedekten sonra yapılan çalışmanın kaybolma riski tamamen sıfırlanamaz.
+Kullanıcının kullanım süresi ve bütçesi sınırlıdır. Gereksiz uzun beklemeler, aynı başarısız işlemi sebepsiz tekrarlamalar ve sonuç vermeyen onay döngüleri azaltılmalıdır. Buna karşılık doğrulanmamış özellikler çalışıyor diye sunulmamalıdır.
+
+Yeni görevde ilk yapılacak iş: Eklenen 336 hikâyeli HTML’yi ve çalışma ortamını doğrulamak, değişiklik öncesi indirilebilir yedeği hazırlamak ve ardından ilk küçük geliştirme bölümünü uygulamaktır. Mevcut kilitli eski ortam, dosya kurtarma ihtimali nedeniyle korunmalıdır.
+
+
+14:28
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Yayımlanamadıİncele
