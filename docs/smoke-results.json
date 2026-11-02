@@ -1,0 +1,19 @@
+{
+  "executedAt": "2026-11-02T15:26:05.160Z",
+  "browser": "Chromium",
+  "passed": 12,
+  "checks": [
+    "336 original source stories and 24 genres preserved",
+    "Home blocks accidental typing and supports keyboard selection",
+    "All 24 genres remain available with ten normal stories each",
+    "Training uses words, hides genres and keeps time/word/zen modes",
+    "Character selection and word length respected without emphasis",
+    "Turkish mismatches stay errors after correction; WPM counts retained text",
+    "Results, history, replay and training progress isolation",
+    "Settings save state and normal scrolling behaviour",
+    "Backups exclude API keys and round-trip with section settings",
+    "Legacy custom-mode backup migrates without losing history",
+    "English training and reload retain settings",
+    "No browser JavaScript errors"
+  ]
+}
