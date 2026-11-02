@@ -1,0 +1,18 @@
+{
+  "executedAt": "2026-11-02T15:45:43.287Z",
+  "passed": 12,
+  "checks": [
+    "All 32 letters covered in first 40 words; y×7 on every actual row; ten distinct sessions",
+    "Dense v×10/o×10/p×10 accepted, with full coverage and ten distinct sessions",
+    "Slash×7 and digit 3×4 respected on every row",
+    "Short session covers selected alphabet before its last word",
+    "Impossible short session is blocked without timer or typing",
+    "Unselected weighted letters and disabled digits are rejected",
+    "Insufficient diversity is explicitly rejected",
+    "Consonant-only training is labelled synthetic and stays within selected letters",
+    "Width change that breaks targets blocks typing and can be restarted",
+    "Font change is measured again before typing",
+    "Growing unlimited buffer preserves measured rows and past text",
+    "No browser JavaScript errors"
+  ]
+}

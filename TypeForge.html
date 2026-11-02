@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TypeForge 4.0.0-dev.01 — Hikâye ve Harf Antrenmanı</title>
+<title>TypeForge 4.0.0-dev.02 — Hikâye ve Harf Antrenmanı</title>
 <style>
 :root{
   --bg:#323437; --sub:#646669; --sub-alt:#2c2e31; --text:#d1d0c5;
@@ -278,6 +278,8 @@ select.cfg-btn{background:var(--sub-alt);color:var(--text);max-width:100%;}
 
 /* 4.0 preview: two practice spaces, no external assets. */
 [hidden]{display:none!important;}
+.training-status{font-size:12px;line-height:1.65;color:var(--main);max-width:900px;margin:10px auto;}
+.training-status.error{color:var(--error);padding:12px;border:1px solid currentColor;border-radius:8px;}
 button:focus-visible,a:focus-visible{outline:2px solid var(--main);outline-offset:5px;}
 #appWorkspace{display:flex;flex:1;flex-direction:column;min-height:0;}
 .welcome{overflow:auto;min-height:100%;padding:clamp(28px,5vw,76px);background:radial-gradient(ellipse at 85% 5%,color-mix(in srgb,var(--main) 9%,transparent),transparent 52%),var(--bg);}
@@ -346,7 +348,7 @@ body.workspace-training{overflow-y:auto;}
 
 <section id="welcome" class="welcome" aria-labelledby="welcomeTitle">
   <div class="welcome-inner">
-    <header class="welcome-brand"><div class="logo">Type<span>Forge</span></div><span class="preview-tag">4.0.0-dev.01 · ÖN SÜRÜM</span></header>
+    <header class="welcome-brand"><div class="logo">Type<span>Forge</span></div><span class="preview-tag">4.0.0-dev.02 · ÖN SÜRÜM</span></header>
     <div class="welcome-eyebrow">Her tuşta biraz daha iyi.</div>
     <h1 id="welcomeTitle">Bugün nasıl<br>çalışmak istersin?</h1>
     <p class="welcome-intro">Bir hikâyenin akışına katıl ya da odağını seçtiğin harflere ver. Kendi ritminde yaz, hızını ve doğruluğunu geliştir.</p>
@@ -464,7 +466,7 @@ body.workspace-training{overflow-y:auto;}
   <div class="set-row" style="flex-direction:column;align-items:stretch;gap:4px;">Model<input class="ai-in" id="aiModel" type="text" spellcheck="false" autocomplete="off"></div>
   <div class="set-row">Metin kütüphanesi <button class="cfg-btn" id="aiTestBtn">API ile ekle</button></div>
   <div id="aiStatus" style="font-size:11px; min-height:14px; color:var(--main);"></div>
-  <div style="font-size:11px; color:var(--sub); line-height:1.5; margin-top:4px;">Türkçe özel harflerde uygun 24+ harf seçiliyken hikâye kullanılır. Seçili harfler (q, w, x dahil) başlangıç alıştırmasıyla eksiksiz kapsanır. Anahtar yalnızca bu tarayıcıda durur; yedeğe, hesaba ve dışa aktarmaya girmez. Uygulama kendiliğinden API isteği göndermez. Yalnızca “API ile ekle” düğmesi sağlayıcına istek gönderir. Özel harflere uygun hikâye bulunamazsa seçili harflerle kelime alıştırması hazırlanır.</div>
+  <div style="font-size:11px; color:var(--sub); line-height:1.5; margin-top:4px;">Harf Antrenmanı hikâye üretmez; seçili harfler (q, w, x dahil) ilk 40 kelimede kapsanır. Satır hedefleri ekrandaki gerçek yerleşimde doğrulanır. Anahtar yalnızca bu tarayıcıda durur; yedeğe, hesaba ve dışa aktarmaya girmez. Uygulama kendiliğinden API isteği göndermez. Yalnızca “API ile ekle” düğmesi sağlayıcına istek gönderir. Dar veya yoğun seçimlerde yapay kelime kullanımı ayrıca belirtilir.</div>
   <h3>Hafıza</h3>
   <div class="set-row">Hesap hafızası <span id="cloudState" style="color:var(--sub)">kapalı</span></div>
   <div class="set-row" id="autoBackupRow">Otomatik yedek
@@ -535,6 +537,7 @@ body.workspace-training{overflow-y:auto;}
   <div class="story-cap" id="storyCap"></div>
   <div id="word-wrap" tabindex="0" aria-label="Yazma alanı"></div>
   <div id="coverageStatus" class="coverage-status" hidden></div>
+  <div id="trainingStatus" class="training-status" role="status" aria-live="polite" hidden></div>
   <div class="hint">restart: <kbd>tab</kbd> &nbsp; bitir: <kbd>esc</kbd></div>
   <div class="keymap show" id="keymap"></div>
 </div>
@@ -570,7 +573,7 @@ body.workspace-training{overflow-y:auto;}
     </div>
     <div id="mkLengthHint" class="practice-note"></div>
     <div class="cp-row" style="align-items:flex-start;">
-      <label>Harf/sembol vurgulama<br><span style="color:#54565a;font-size:11px;">Ön sürüm: yaklaşık yoğunluk xN<br>Kesin satır hedefi henüz hazır değil</span></label>
+      <label>Harf/sembol vurgulama<br><span style="color:#54565a;font-size:11px;">xN = her gerçek satırda en az N<br>Harf, seçili sembol veya etkin rakam</span></label>
       <div style="flex:1;">
         <div id="weightList"></div>
         <div style="display:flex; gap:6px; margin-top:4px;">
@@ -672,7 +675,7 @@ const WORDS_RARE = ("quick quiet quite quiz quote queen quest quality quarter sq
  "keep key kind king kick kite knee knife knock knot know kitchen kernel").split(' ');
 const DICTIONARY_EN = [...new Set(ALLW_EN.concat(WORDS3, WORDS_RARE))];
 DICTIONARY = DICTIONARY_EN;
-const SYMBOLS_LIST = ['"',"'",';',':',',','.','/','-','_','(',')','[',']','!','?'];
+const SYMBOLS_LIST = ['"',"'",';',':',',','.','/','-','_','(',')','[',']','!','?','@','#','$','%','^','&','*','+','=','{','}','|','\\','<','>','~','`','€','£','₺'];
 const SHIFTMAP = {'!':'1','@':'2','#':'3','$':'4','%':'5','^':'6','&':'7','*':'8','(':'9',')':'0','_':'-','+':'=','{':'[','}':']','|':'\\',':':';','"':"'",'<':',','>':'.','?':'/','~':'`'};
 const THEMES = [
  {name:'ribbon', bg:'#323437', sub:'#646669', subalt:'#2c2e31', text:'#d1d0c5', main:'#e2b714', err:'#ca4754'},
@@ -795,13 +798,13 @@ function textMetrics(){
 }
 function updateCoverage(){
   const el=document.getElementById('coverageStatus'); if(!el) return;
-  el.hidden=!isTraining(); if(el.hidden) return;
+  el.hidden=!isTraining()||!!state.trainingBlocked; if(el.hidden) return;
   const required=state.coverageLetters||[];
-  const text=lowerWord(state.words.join(' '));
+  const text=lowerWord(state.words.slice(0,40).join(' '));
   const present=required.filter(c=>text.includes(c)).length;
   const typed=new Set();
   state.typedWords.concat([state.currentInput]).forEach((w,i)=>{for(let j=0;j<w.length;j++) if(w[j]===state.words[i]?.[j]) typed.add(charLower(w[j]));});
-  el.textContent='Kapsama: metinde '+present+'/'+required.length+' harf · doğru yazdığın '+required.filter(c=>typed.has(c)).length+'/'+required.length;
+  el.textContent='İlk 40 kelimede kapsama: '+present+'/'+required.length+' harf · doğru yazdığın '+required.filter(c=>typed.has(c)).length+'/'+required.length;
 }
 
 
@@ -1110,12 +1113,8 @@ function applyPracticeWeights(list,base,lenMin,lenMax,story){
   };
   for(const w of list){block.push(w);size+=w.length+1;if(size>=lineChars)flush();}flush();return out;
 }
-function genCustomWords(count,first){
-  if(first){aiSQ.active=false;state.customStory=false;}
-  const m=state.exerciseManual||exportManual();
-  const words = buildCustomWordList({letters:m.letters,symbols:m.symbols,numbersOn:m.numbers,caseMode:m.caseMode,lenMin:m.lenMin,lenMax:m.lenMax,cover:!!first,contentMode:'words'},count);
-  return limitedWords() ? words.slice(0,count) : words;
-}
+function genCustomWords(count,first){ return generateTraining(count,first); }
+
 function genWords(count, first){
   return isTraining() ? genCustomWords(count, first) : genStandardWords(count, first);
 }
@@ -1576,6 +1575,178 @@ function aiPickGenre(g){
   aiShowStatus(); setInterval(aiTick, 20000); setInterval(aiShowStatus, 5000); setTimeout(aiTick, 4000);
 })();
 
+// BEGIN TRAINING ENGINE
+// Measured training rows. This source is embedded into the standalone HTML.
+const trainingBatches=new Map(), trainingDictionaries=new Map();
+function trainingShuffle(values){
+  const a=[...values];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;
+}
+function trainingSignature(){
+  const el=document.getElementById('word-wrap'),s=getComputedStyle(el);
+  return [el.clientWidth,s.font,s.letterSpacing,s.lineHeight].join('|');
+}
+function trainingError(message){
+  clearInterval(state.timerInterval);state.trainingBlocked=true;state.status='blocked';
+  const el=document.getElementById('trainingStatus');el.hidden=false;el.className='training-status error';el.textContent=message;
+  document.getElementById('coverageStatus').hidden=true;
+}
+function trainingContext(count,cover){
+  const m=state.exerciseManual||exportManual(),base=new Set((m.letters.length?m.letters:[...ALPHA_SET]).map(charLower));
+  const weights=state.exerciseWeights||cfg.weights;
+  for(const [ch,n] of Object.entries(weights)){
+    if(!Number.isInteger(n)||n<1||n>10)throw Error('Vurgu sayısı 1 ile 10 arasında olmalı.');
+    if(LETTER_RE.test(ch)?!base.has(charLower(ch)):/[0-9]/.test(ch)?!m.numbers:!m.symbols.includes(ch))
+      throw Error('Vurguladığın “'+ch+'” karakterini önce harf, rakam veya sembol seçiminde etkinleştir.');
+  }
+  if(cover && Math.min(40,count)*m.lenMax<base.size)throw Error('Bu kadar kısa çalışmada seçilen harflerin tamamı kelime uzunluğu sınırına sığmıyor. Kelime sayısını veya uzunluğunu artır.');
+  if(!trainingDictionaries.has(LANG)){
+    const extra=LANG==='tr'?TF_STORY_PACK.flatMap(e=>aiCustomText(e.text).toLocaleLowerCase('tr-TR').match(/[a-zçğıöşü]+/g)||[]):[];
+    trainingDictionaries.set(LANG,[...new Set([...DICTIONARY,...extra])]);
+  }
+  const pool=trainingDictionaries.get(LANG).filter(w=>w.length>=m.lenMin&&w.length<=m.lenMax&&[...w].every(c=>base.has(c)));
+  const wrap=document.getElementById('word-wrap'),style=getComputedStyle(wrap),probe=document.createElement('span');
+  probe.className='word';probe.setAttribute('aria-hidden','true');
+  Object.assign(probe.style,{position:'fixed',left:'-10000px',top:'0',visibility:'hidden',font:style.font,letterSpacing:style.letterSpacing,lineHeight:style.lineHeight,whiteSpace:'nowrap'});
+  document.body.appendChild(probe);
+  const widths=new Map();
+  const measure=w=>{
+    if(!widths.has(w)){
+      probe.replaceChildren(...[...w].map(ch=>{const el=document.createElement('span');el.className='letter';el.textContent=ch;return el;}));
+      widths.set(w,probe.getBoundingClientRect().width+parseFloat(getComputedStyle(probe).marginRight));
+    }return widths.get(w);
+  };
+  return {m,base,weights,pool,width:wrap.clientWidth-2,measure,dispose:()=>probe.remove(),cover,count};
+}
+function trainingRow(ctx,n,coverage,rowIndex,attempt){
+  const {m,base,weights,pool,measure,width}=ctx,need={};
+  for(const [c,v] of Object.entries(weights))if(LETTER_RE.test(c))need[charLower(c)]=v;
+  coverage.forEach(c=>need[c]=Math.max(1,need[c]||0));
+  const decorate=raw=>{
+    const words=raw.map(w=>m.caseMode==='upper'?wordUpper(w):m.caseMode==='mixed'&&Math.random()<.3?capFirst(w):w);
+    for(const [ch,num] of Object.entries(weights))if(!LETTER_RE.test(ch))for(let i=0;i<num;i++)words[(i+rowIndex)%n]+=ch;
+    const optional=m.symbols.filter(c=>!weights[c]);if(optional.length)words[rowIndex%n]+=optional[rowIndex%optional.length];
+    if(m.numbers&&!Object.keys(weights).some(c=>/^[0-9]$/.test(c))&&rowIndex%3===0)words[rowIndex%n]+=String(Math.floor(Math.random()*90)+10);
+    return words;
+  };
+  const fits=words=>words.reduce((sum,w)=>sum+measure(w),0)<=width;
+  // Prefer independently meaningful words, including the existing story vocabulary.
+  for(let pass=0;pass<4;pass++){
+    const missing={...need},words=[];
+    const softMax=pass===3?m.lenMin:Math.max(m.lenMin,m.lenMax-pass);
+    const short=pool.filter(w=>w.length<=softMax);
+    if(!short.length)continue;
+    for(let i=0;i<n;i++){
+      const pending=Object.keys(missing).filter(c=>missing[c]>0);
+      let chosen;
+      if(!pending.length)chosen=pick(short);
+      else{
+        const candidates=trainingShuffle(short).slice(0,100);
+        for(const c of pending)candidates.push(...trainingShuffle(short.filter(w=>w.includes(c))).slice(0,16));
+        const scored=candidates.map(w=>({w,s:pending.reduce((v,c)=>v+Math.min(missing[c],countOf(w,c)),0)/Math.pow(w.length+.5,.7)})).sort((a,b)=>b.s-a.s);
+        if(!scored.length)break;
+        const top=scored.filter(x=>x.s>=scored[0].s*.93).slice(0,5);chosen=pick(top).w;
+      }
+      words.push(chosen);for(const c of Object.keys(missing))missing[c]-=countOf(chosen,c);
+    }
+    if(words.length===n&&Object.values(missing).every(v=>v<=0)){
+      const final=decorate(words);if(fits(final))return {words:final,synthetic:false};
+    }
+  }
+  // Dense emphasis or scarce alphabets may require transparent synthetic practice.
+  const chars=Object.entries(need).flatMap(([c,num])=>Array(num).fill(c));
+  if(chars.length>n*m.lenMax)return null;
+  const length=Math.max(chars.length,n*m.lenMin);
+  while(chars.length<length)chars.push(pick([...base]));
+  // Add a little variation only when it fits the selected length range.
+  const extra=Math.min(n*m.lenMax-chars.length,Math.floor(Math.random()*(n+1)));
+  for(let i=0;i<extra;i++)chars.push(pick([...base]));
+  const shuffled=trainingShuffle(chars),words=[];
+  for(let i=0;i<n;i++){
+    const remain=n-i-1,lo=Math.max(m.lenMin,shuffled.length-remain*m.lenMax),hi=Math.min(m.lenMax,shuffled.length-remain*m.lenMin);
+    const len=lo+Math.floor(Math.random()*(hi-lo+1));words.push(shuffled.splice(0,len).join(''));
+  }
+  const final=decorate(words);return fits(final)?{words:final,synthetic:true}:null;
+}
+function trainingPlan(ctx,attempt){
+  const {count,cover,base,m,measure,width}=ctx;
+  const chunks=cover&&count>40?[40,count-40]:[count];
+  let missing=cover?trainingShuffle(base):[],words=[],ends=[],synthetic=false,rowIndex=0;
+  const average=Math.floor((m.lenMin+m.lenMax)/2);
+  const preferred=Math.max(1,Math.floor(width/measure('a'.repeat(average))));
+  for(let chunkIndex=0;chunkIndex<chunks.length;chunkIndex++){
+    const size=chunks[chunkIndex],target=Math.max(1,preferred+(attempt%5)-2),rows=Math.ceil(size/target);
+    let left=size;
+    for(let r=0;r<rows;r++){
+      const n=Math.ceil(left/(rows-r));
+      const quota=chunkIndex===0?Math.ceil(missing.length*n/left):0;
+      const assigned=missing.slice(0,quota);
+      const row=trainingRow(ctx,n,assigned,rowIndex++,attempt);
+      if(!row)return null;
+      const text=lowerWord(row.words.join(''));
+      missing=missing.filter(c=>!text.includes(c));
+      words.push(...row.words);ends.push(words.length);synthetic ||= row.synthetic;left-=n;
+    }
+    if(chunkIndex===0&&missing.length)return null;
+  }
+  return {words,ends,synthetic};
+}
+function generateTraining(count,first){
+  if(document.getElementById('word-wrap').clientWidth<20)return [];
+  const ctx=trainingContext(count,!!first);
+  try{
+    const key=JSON.stringify([LANG,ctx.m,ctx.weights,trainingSignature(),count,!!first]);
+    let batch=trainingBatches.get(key);
+    if(!batch || !batch.remaining.length){
+      const plans=[];
+      for(let attempt=0;attempt<70&&plans.length<10;attempt++){
+        const plan=trainingPlan(ctx,attempt);if(!plan)continue;
+        if(plans.some(p=>p.words.filter((w,i)=>w!==plan.words[i]).length/count<.3))continue;
+        plans.push(plan);
+      }
+      if(plans.length<10)throw Error('Bu seçimlerle satır hedeflerini, harf kapsamını ve en az 10 farklı çalışmayı birlikte sağlayamıyoruz. Vurgu sayılarını azaltabilir, kelime uzunluğu aralığını veya çalışma alanını genişletebilirsin.');
+      batch={remaining:trainingShuffle(plans)};
+      if(trainingBatches.size>=6)trainingBatches.delete(trainingBatches.keys().next().value);
+      trainingBatches.set(key,batch);
+    }
+    const plan=batch.remaining.pop(),offset=first?0:state.words.length;
+    state.trainingEnds=(first?[]:(state.trainingEnds||[])).concat(plan.ends.map(n=>n+offset));
+    state.trainingSynthetic=!!state.trainingSynthetic||plan.synthetic;
+    state.trainingSignature=trainingSignature();state.trainingGenerated=true;
+    state.trainingBlocked=false;state.customStory=false;aiSQ.active=false;
+    return plan.words;
+  }finally{ctx.dispose();}
+}
+function validateTrainingLayout(){
+  if(!isTraining()||!state.trainingGenerated||!state.words.length||document.getElementById('appWorkspace').hidden)return true;
+  const wrap=document.getElementById('word-wrap'),bounds=wrap.getBoundingClientRect(),rows=new Map();
+  for(const el of wrap.querySelectorAll('.word')){
+    const rect=el.getBoundingClientRect(),top=Math.round(el.offsetTop*2)/2;
+    const letters=[...el.querySelectorAll('.letter:not(.extra)')];
+    if(rect.right>bounds.right+1 || letters.some(l=>l.getBoundingClientRect().right>rect.right+1))return false;
+    if(!rows.has(top))rows.set(top,[]);rows.get(top).push(state.words[+el.dataset.wi]);
+  }
+  if(rows.size!==(state.trainingEnds||[]).length)return false;
+  for(const row of rows.values())for(const [c,n] of Object.entries(state.exerciseWeights||{}))if(countOf(lowerWord(row.join(' ')),charLower(c))<n)return false;
+  const prefix=lowerWord(state.words.slice(0,40).join(' '));
+  if(state.coverageLetters.some(c=>!prefix.includes(c)))return false;
+  state.trainingVerifiedRows=rows.size;return true;
+}
+function showTrainingStatus(){
+  const el=document.getElementById('trainingStatus');
+  if(state.trainingBlocked){el.hidden=false;return;}
+  el.hidden=!isTraining()||!state.trainingGenerated;if(el.hidden)return;
+  el.className='training-status';
+  el.textContent=state.trainingVerifiedRows+' gerçek satır doğrulandı · ilk '+Math.min(40,state.words.length)+' kelimede harf kapsamı tamam.'+(state.trainingSynthetic?' Seçimin nedeniyle bazı kelimeler hece/yapay alıştırmadır.':' Gerçek kelime alıştırması.');
+}
+function checkTrainingResize(){
+  if(!isTraining()||!state.trainingGenerated||state.trainingBlocked||state.status==='finished'||document.getElementById('appWorkspace').hidden)return;
+  if(trainingSignature()===state.trainingSignature)return;
+  if(validateTrainingLayout()){state.trainingSignature=trainingSignature();showTrainingStatus();}
+  else trainingError('Yazı veya alan ölçüsü değişti; bu çalışma durduruldu. Satır hedeflerini yeniden ölçmek için Başlat düğmesine bas.');
+}
+
+// END TRAINING ENGINE
+
 // ---------- rendering ----------
 const wordWrap = document.getElementById('word-wrap');
 const stage = document.getElementById('stage');
@@ -1590,12 +1761,17 @@ function renderWords(){
       wd.appendChild(ls);
     }
     wordWrap.appendChild(wd);
+    if(isTraining() && state.trainingEnds?.includes(wi+1) && wi<state.words.length-1){const br=document.createElement('br');br.className='training-break';wordWrap.appendChild(br);}
   });
   caretEl = document.createElement('div');
   caretEl.className = 'caret style-'+cfg.caretStyle + (cfg.smoothCaret?' smooth':'');
   wordWrap.style.position='relative';
   wordWrap.appendChild(caretEl);
-  updateVisual();
+  if(isTraining()&&state.trainingGenerated){
+    wordWrap.querySelectorAll('.word').forEach(el=>el.style.width=el.getBoundingClientRect().width+'px');
+    if(!validateTrainingLayout())trainingError('Bu yerleşimde satır hedefleri veya harf kapsamı sağlanamadı. Vurguyu azaltıp yeniden başlat.');
+  }
+  updateVisual();showTrainingStatus();
 }
 
 function updateVisual(){
@@ -1779,6 +1955,7 @@ function updateLive(){
 }
 
 function handleChar(ch){
+  checkTrainingResize();if(state.trainingBlocked)return;
   if(state.status==='finished') return;
   startTimerIfNeeded();
   const word = state.words[state.currentIndex];
@@ -1824,6 +2001,7 @@ function appendCharToCurrentWord(ch){
   extendBufferIfNeeded();
 }
 function handleBackspace(){
+  checkTrainingResize();if(state.trainingBlocked)return;
   if(state.status==='finished') return;
   if(state.currentInput.length===0) return;
   const i=state.currentInput.length-1;
@@ -1840,6 +2018,7 @@ function commitWord(separator=false){
   updateCoverage();
 }
 function handleSpace(){
+  checkTrainingResize();if(state.trainingBlocked)return;
   if(state.status==='finished') return;
   startTimerIfNeeded();
   const word = state.words[state.currentIndex];
@@ -1862,7 +2041,8 @@ function handleSpace(){
 function limitedWords(){ return cfg.mode==='quote' || (cfg.mode==='words' && cfg.wordVal>0); }
 function extendBufferIfNeeded(){
   if(!limitedWords() && state.currentIndex > state.words.length-15){
-    state.words = state.words.concat(genWords(40));
+    try{state.words = state.words.concat(genWords(40));}
+    catch(error){trainingError(error.message);return;}
     renderWords_appendOnly();
   }
 }
@@ -1875,7 +2055,7 @@ function renderWords_appendOnly(){
 }
 
 function finishTest(){
-  if(state.status==='finished') return;
+  if(state.status==='finished'||state.trainingBlocked) return;
   state.status='finished';
   clearInterval(state.timerInterval);
   const elapsed = Math.max(0.3,(Date.now()-state.startTime)/1000);
@@ -1891,7 +2071,7 @@ function finishTest(){
 
   if(!state.replay) aiStoryCommit(state.currentIndex);
   lastTestReplay={replay:true,words:state.words.slice(),cfg:JSON.parse(JSON.stringify(cfg)),manual:exportManual(),lang:LANG,
-    story:JSON.parse(JSON.stringify(aiSQ)),stream:JSON.parse(JSON.stringify(aiStream)),trainer:JSON.parse(JSON.stringify(aiTrainer)),trainerQ:JSON.parse(JSON.stringify(aiTrainerQ)),coverage:state.coverageLetters.slice()};
+    story:JSON.parse(JSON.stringify(aiSQ)),stream:JSON.parse(JSON.stringify(aiStream)),trainer:JSON.parse(JSON.stringify(aiTrainer)),trainerQ:JSON.parse(JSON.stringify(aiTrainerQ)),coverage:state.coverageLetters.slice(),training:{trainingGenerated:state.trainingGenerated,trainingEnds:state.trainingEnds?.slice(),trainingSignature:state.trainingSignature,trainingSynthetic:state.trainingSynthetic,exerciseWeights:JSON.parse(JSON.stringify(state.exerciseWeights||{}))}};
   showResults({wpm, rawWpm, acc, consistency, elapsed, correctChars, incorrectChars, extraChars, missedChars});
   addHistoryEntry({
     wpm, rawWpm, acc, consistency, elapsed,
@@ -2258,6 +2438,8 @@ function startNewTest(replay){
   resetState(); lastSampleT=0;
   state.replay=!!replay;
   state.exerciseManual=exportManual();
+  state.exerciseWeights=JSON.parse(JSON.stringify(cfg.weights));
+  document.getElementById('trainingStatus').hidden=true;
   state.coverageLetters=isTraining() ? (manualState.letters.size?[...manualState.letters]:[...ALPHA_SET]):[];
   document.getElementById('customPanel').classList.toggle('show',isTraining());
   syncManualUI();
@@ -2280,7 +2462,9 @@ function startNewTest(replay){
   if(cfg.mode==='words') count = cfg.wordVal;
   // sonlu kelime modunda tam seçilen kadar kelime üret (eskiden en az 60 üretiliyordu)
   if(replay){state.words=replay.words.slice();aiSQ=JSON.parse(JSON.stringify(replay.story));aiStream=JSON.parse(JSON.stringify(replay.stream));aiTrainerQ=JSON.parse(JSON.stringify(replay.trainerQ));state.coverageLetters=replay.coverage.slice();}
-  else state.words = genWords(cfg.mode==='words' && cfg.wordVal>0 ? cfg.wordVal : Math.max(count,60), true);
+  else {try{state.words = genWords(cfg.mode==='words' && cfg.wordVal>0 ? cfg.wordVal : Math.max(count,60), true);}
+    catch(error){state.words=[];trainingError(error.message);}}
+  if(replay&&isTraining()&&replay.training){Object.assign(state,replay.training);state.trainingBlocked=false;}
   updateCoverage();
   renderWords();
   try{ aiUpdateCaption(); }catch(e){}
@@ -3051,7 +3235,7 @@ function syncSectionUI(){
   document.body.classList.toggle('workspace-training',training && !document.getElementById('appWorkspace').hidden);
   document.getElementById('sectionBadge').textContent=training?'Harf Antrenmanı':'Hikâye';
   document.getElementById('sectionNote').textContent=training
-    ? 'Kelime alıştırması · Kesin satır vurgusu ve gelişmiş karakter analizi sonraki pakette.'
+    ? 'Seçili karakterler · Ölçülen satır hedefleri · İlk 40 kelimede harf kapsamı'
     : LANG==='en' ? 'İngilizce kelime pratiği. Hikâyeler için Ayarlar bölümünden Türkçe seç.' : '';
   aiRefreshGenreUI();
 }
@@ -3077,6 +3261,11 @@ document.getElementById('enterStory').addEventListener('click',()=>enterSection(
 document.getElementById('enterTraining').addEventListener('click',()=>enterSection('training'));
 document.getElementById('homeBtn').addEventListener('click',openHome);
 document.getElementById('homeRestore').addEventListener('click',startRestore);
+
+// Layout changes invalidate guarantees before further typing is accepted.
+new ResizeObserver(checkTrainingResize).observe(document.getElementById('word-wrap'));
+new MutationObserver(checkTrainingResize).observe(document.getElementById('word-wrap'),{attributes:true,attributeFilter:['style','class']});
+if(document.fonts)document.fonts.addEventListener('loadingdone',checkTrainingResize);
 
 // boot
 buildKeymap();
