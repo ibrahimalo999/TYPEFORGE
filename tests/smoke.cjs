@@ -64,6 +64,7 @@ async function check(name, fn){await fn();results.push(name);console.log('PASS '
    assert(words.every(w=>/^[aeiklmnrst]{3,5}$/.test(w)));
   });
   await check('Turkish mismatches stay errors after correction; WPM counts retained text',async()=>{
+   await page.evaluate(()=>enterSection('story'));
    for(const [expected,wrong] of [['ç','c'],['ı','i'],['ö','o'],['ü','u'],['ğ','g'],['ş','s']]){
     await page.evaluate(ch=>{cfg.mode='zen';startNewTest();state.words=[ch+'a'];renderWords();},expected);
     await page.locator('#word-wrap').focus();await page.keyboard.press(wrong);
@@ -74,7 +75,7 @@ async function check(name, fn){await fn();results.push(name);console.log('PASS '
    }
   });
   await check('Results, history, replay and training progress isolation',async()=>{
-   await page.evaluate(()=>{cfg.mode='words';cfg.wordVal=10;startNewTest();state.words=['a'];renderWords();});
+   await page.evaluate(()=>{manualState.letters=new Set('a');manualState.lenMin=1;manualState.lenMax=12;enterSection('training');cfg.mode='words';cfg.wordVal=10;startNewTest();state.words=['a'];state.trainingEnds=[1];renderWords();});
    const progress=await page.evaluate(()=>JSON.stringify(aiProgExport()));
    await page.locator('#word-wrap').focus();await page.keyboard.press('a');
    assert.equal(await page.locator('#results').isVisible(),true);
