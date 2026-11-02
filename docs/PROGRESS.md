@@ -1,45 +1,40 @@
-# İlk ara teslim — 4.0.0-dev.01
+# İkinci ara teslim — 4.0.0-dev.02
 
-## Esas alınan dosya
+## Kaynak ve korunmuş içerik
 
-Kullanıcı, ilk dosyanın yerine sonradan gönderdiği `TypeForge-336-hikaye.html` dosyasının kullanılmasını istedi. Bu son talimat önceki dosya tercihinin yerini alır.
+Başlangıç, kullanıcının son gönderdiği `originals/TypeForge-336-hikaye.html` dosyasıdır. SHA256: `9f60766ea04cc70128f1da4011580767c714c52b8acd0b8cf9c9b29f521f2ec2`. 24 tür, 240 normal + 96 özel harf = 336 kaynak hikâye birebir korunmuştur. İlk bölümün raporu `PROGRESS-dev01.md` içindedir.
 
-- SHA256: `9f60766ea04cc70128f1da4011580767c714c52b8acd0b8cf9c9b29f521f2ec2`
-- Tarayıcıda doğrulanan sayım: 24 tür × (10 normal + 4 özel harf) = 336 kaynak metin.
-- İlk yüklenen eski sürüm: 60 gömülü metin; yalnızca yedek olarak saklandı.
-- Geçmiş sürüm anlatımı test kanıtı olarak kullanılmadı. Yeni başlangıç dosyasının sayımı `baseline-inventory.json` içindedir.
+## Bu bölümde tamamlananlar
 
-## Tamamlananlar
+- Antrenman için yeni kelime üreticisi: seçili alfabe dışından harf eklenmez; q/w/x Türkçe seçimlerde de kapsanır. Kelime uzunluğu harfler üzerinden uygulanır. Harfler ilk 40 kelimede, daha kısa kelime oturumlarında tüm oturum içinde kapsanır.
+- Gerçek kelimelere öncelik verilir. Türkçe kelime havuzu mevcut hikâyelerdeki sözcüklerle genişletilir. Dar/ünsüz veya yoğun seçimlerde hece/yapay kelime kullanımı açıkça belirtilir.
+- Kelimeler tarayıcı DOM'unda mevcut yazı stiliyle ölçülür. Sığan satırlar oluşturulur; ekrana yerleştikten sonra `offsetTop` ve sınır kutuları üzerinden satırlar tekrar sayılır. Her gerçek satır için harf, rakam ve seçili sembol hedefleri doğrulanır. Eski yaklaşık satır motoru yeni antrenman akışında kullanılmaz.
+- Son satır dahil tüm satırlarda hedef aranır. Süresiz çalışmada yeni eklenen satırlar da ölçülür; eski metin korunur.
+- Bir ayar birleşimi için on farklı plan hazırlanır. Kabul edilen planların kelime konumlarının en az %30'u birbirinden farklıdır. Yeterli çeşitlilik veya kapsam sağlanamıyorsa eksik metin başlatılmaz; açıklama gösterilir. Bu oran edebî özgünlük ölçümü değil, antrenman çeşitliliği kontrolüdür.
+- Vurgulanmış fakat seçilmemiş harf/sembol ya da kapalı rakam için kullanıcıya açık seçim hatası verilir.
+- Yazı/alan değişiminde hedefler tekrar doğrulanır. Mevcut yerleşim geçerli kalıyorsa devam edilir; bozuluyorsa çalışma durdurulur, Başlat ile yeniden ölçülür. Bu durumda yarım oturum otomatik sonuçlandırılmaz; ekranda durdurulduğu belirtilir.
+- Yeni semboller seçim paneline eklendi. Antrenman tekrarı, satır sonlarını ve hedef ayarlarını da saklar.
 
-- Klavyeyle erişilebilir, iki kartlı giriş ekranı; bölüm seçimine geri dönüş.
-- Hikâye / Harf Antrenmanı bilgisi test süresi türünden ayrıldı. İki bölümde de zaman, kelime ve zen modları kullanılabilir.
-- Antrenman, mevcut kelime üreticisini kullanır; hikâye seçimi gizlidir ve tür değiştirme işlevi de bu bölümde kapalıdır.
-- Bölüm bilgisi ayarlara, yedeklere ve yeni geçmiş kayıtlarına eklendi. Eski `custom` kayıtları içe aktarımda ve açılışta dönüştürülür.
-- Giriş ekranında klavye kullanımı arkadaki testi başlatmaz. Bölümden çıkarken başlayan çalışma sonuçlandırılır.
-- 336 kaynak metin ve kimlikleri birebir korundu.
-- Eski zayıf harf hesaplamasının geçmiş filtresi yalnızca antrenman kayıtlarını kapsayacak şekilde sınırlandı; kapsamlı yeni analiz henüz tamamlanmadı.
+## Doğrulama
 
-## Gerçekleşen doğrulama
+`tests/smoke.cjs`: 12 regresyon kontrolü geçti. `tests/training.cjs`: 13 kontrol geçti. Son koşuların zamanları ve kontrol adları JSON raporlarında saklandı. Chromium, yerel HTTP ve sistem tarayıcısı kullanıldı.
 
-Chromium üzerinde `tests/smoke.cjs`: 12 kontrol geçti. Son çalıştırmanın saati ve kontrol adları `smoke-results.json` içindedir.
+Yeni kontroller: 32 harfin ilk 40 kelimede kapsanması; y×7 ve yoğun v×10/o×10/p×10 ayarlarında her gerçek satırın hedefi sağlaması ve on farklı oturum; /×7 ile 3×4; kısa oturumda kapsama; olanaksız kısa oturumda klavye ve zamanlayıcının engellenmesi; seçili olmayan hedeflerin reddi; tek biçimli metinde çeşitlilik reddi; yalnızca ünsüz seçimleri; pencere/yazı boyutu değişiminde denetim; süresiz tampon genişlemesi; çalışma hatası olmaması.
 
-Kontroller: kaynak hikâyelerin birebir korunması; giriş ve klavye erişimi; 24 türün kullanılabilirliği; iki bölümde modlar; vurgusuz seçili alfabe ve kelime uzunluğu; c/ç, i/ı, o/ö, u/ü, g/ğ, s/ş ayrımları; silip düzeltince ilk hatanın kalması; WPM'nin tutulan doğru karakterlerden hesaplanması; sonuç/geçmiş/tekrar; antrenmanın hikâye ilerlemesini artırmaması; Kaydet durumunun ve normal kaydırmanın korunması; API anahtarının yedeğe girmemesi; yedek geri yükleme; eski özel harf modu göçü; İngilizce antrenman ve yeniden yüklemede ayarların korunması; JavaScript çalışma hatası olmaması.
+İlk regresyon koşusunda kısa oturum üretimi 6 saniyelik tarayıcı eylem sınırına takıldı. Aday kelime indeksleme ve örnekleme optimize edildi. Son bağımsız ölçümde 29 harfli 10 kelimelik çalışma 170 ms'de üretildi; üç saniye sınırı testte geçti. Farklı cihaz ve seçimlerde süre değişebilir. Önceki hata çözüldükten sonra iki test takımı da tekrar geçti.
 
-Başlangıç denetimindeki `file://` engeli tarayıcı politikasıydı; doğrulama yerel HTTP üzerinden yapıldı. Unicode tuş testi Playwright'ın tanımadığı karakterler için DOM klavye olayına çevrildi. Bunlar çözülmüş test koşulu sorunlarıdır.
+## Kalan kapsam
 
-## Henüz tamamlanmayanlar / bilinen sınırlar
+- Harf, noktalama, rakam ve semboller için yeni en-zayıf-5 analizi ve bu karakterlerle doğrudan çalışma başlatma: sonraki bölüm. Eski düğme henüz devre dışı.
+- Hikâye bölümünde seçili noktalama/sembollerin doğal bağlamda kapsanması ve üç durumlu rakam seçimi henüz yapılmadı.
+- 480 yeni hikâye eklenmedi. Toplam hâlâ 336; hedef 816 kaynak hikâye.
+- Hikâyede Yeni metin / kaldığın yerden devam ayrımı ve hikâye tekrarı/günlük hedef senaryolarının kapsamlı doğrulaması bekliyor.
+- Gerçek Gemini çağrısı, hesap bulutu, kullanıcının dosya sistemi yedeği, diğer tarayıcılar ve doğrudan file:// açılışı bu ortamda test edilmedi.
+- Sabit süreli oturumda garanti, verilen metnin ilk 40 kelimesine aittir; kullanıcının bu kelimelerin hepsini süre dolmadan yazacağı garanti edilemez.
+- Tüm olası ayar kombinasyonları tüketilerek test edilmedi. Üretici bulamadığı birleşimleri dürüstçe reddeder; “matematiksel olarak imkânsız” diye genellemez.
 
-- Gerçek görüntülenen satır başına kesin vurgu garantisi henüz yok. Mevcut yaklaşık üretici ön sürüm olarak etiketlendi.
-- İlk 40 kelime / çok kısa oturum / yoğun vurgu / 10 farklı üretim birleşimleri henüz tümüyle doğrulanmadı. Eski kapsama yaklaşımı hâlâ kullanılıyor.
-- Tüm sembol/rakamları içeren yeni en-zayıf-5 analizi ve çalışma başlatma işlemi tamamlanmadı. Eski zayıf-harf antrenörünün yeni kelime üreticisiyle kapsamlı entegrasyonu sonraki bölümde yapılacak; henüz bağlı olmayan düğme bu ön sürümde açıkça devre dışıdır.
-- Hikâyeler için seçili işaret garantisi ve üç durumlu rakam ayarı henüz yok.
-- 480 yeni hikâye eklenmedi; mevcut toplam 336'dır, 816 değildir.
-- Hikâyede “yeni metin” / “kaldığın yer” ayrımının tüm senaryoları ve hikâye tekrarlarında günlük hedef davranışının kapsamlı regresyonları sonraki bölümlerde doğrulanacak.
-- Gerçek Gemini çağrısı, hesap bulutu, kullanıcının tarayıcısındaki otomatik dosya yedeği ve doğrudan `file://` açılışı test edilmedi. Bunlar çalışmış gibi sunulmaz.
-- İngilizce seçili Hikâye bölümünde önceki kelime pratiği davranışı korunur ve Türkçe kütüphane açıklaması gösterilir; yeni hikâyeler Türkçe olacaktır.
+## Sonraki adım ve çalışma düzeni
 
-## Sonraki bölüm
+Kullanıcı “devam” dediğinde karakter istatistiklerini yalnızca antrenman sonuçları üzerinden kur. İlk yanlış silmeyle kaybolmasın; noktalama/rakam/semboller dahil olsun; az veri işaretlensin; seçerek yeni çalışma başlatılabilsin. Ardından hikâye seçenekleri ve içerik paketleri.
 
-Önce antrenman üreticisini seçili karakterler, ilk 40 kelime, kelime uzunluğu ve gerçek tarayıcı satır ölçümleri üzerinden yeniden kur. Yoğun hedeflerde başarı/başarısızlık açık olsun; eksik hedefi başarılı göstermesin. Ardından karakter analizi, hikâye seçenekleri ve içerik paketlerine geç.
-
-Kullanıcının belgeyle belirlediği düzene göre her ara teslim sonunda dur; “devam” gelmeden sonraki bölüme geçme. Çalışma sırasında en geç yaklaşık 15 dakikada commit/push yap; kaynak ve bitmemiş değişiklikleri de yedekle. Hiçbir kimlik bilgisi commit veya teslim paketine eklenmemeli.
+Yaklaşık her 15 dakikalık aktif çalışmada commit/push yap ve uzak SHA'yı doğrula. Her bölüm sonunda tek HTML, tüm kaynaklar, test raporları ve ilerleme notlarını içeren ZIP teslim et; “devam” gelmeden yeni bölüme geçme. Kullanıcı açıkça istemedikçe yeni worktree oluşturma.

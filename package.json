@@ -1,7 +1,12 @@
 {
   "name": "typeforge",
-  "version": "4.0.0-dev.1",
+  "version": "4.0.0-dev.2",
   "private": true,
-  "scripts": {"test": "node tests/smoke.cjs"},
-  "devDependencies": {"playwright": "1.62.1"}
+  "scripts": {
+    "build:training": "node scripts/embed-training.cjs",
+    "test": "node tests/smoke.cjs && node tests/training.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
 }

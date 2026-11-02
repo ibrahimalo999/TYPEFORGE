@@ -76,6 +76,7 @@ async function check(name, fn){await fn();results.push(name);console.log('PASS '
   });
   await check('Results, history, replay and training progress isolation',async()=>{
    await page.evaluate(()=>{manualState.letters=new Set('a');manualState.lenMin=1;manualState.lenMax=12;enterSection('training');cfg.mode='words';cfg.wordVal=10;startNewTest();state.words=['a'];state.trainingEnds=[1];renderWords();});
+   assert.equal(await page.evaluate(()=>!!state.trainingBlocked),false,await page.locator('#trainingStatus').textContent());
    const progress=await page.evaluate(()=>JSON.stringify(aiProgExport()));
    await page.locator('#word-wrap').focus();await page.keyboard.press('a');
    assert.equal(await page.locator('#results').isVisible(),true);
