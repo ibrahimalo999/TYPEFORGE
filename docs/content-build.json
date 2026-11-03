@@ -1,0 +1,106 @@
+{
+  "builtAt": "2026-11-03T10:38:51.653Z",
+  "complete": false,
+  "newSources": 180,
+  "newStandard": 90,
+  "newAdaptive": 90,
+  "perGenre": {
+    "dram": {
+      "standard": 10,
+      "adaptive": 10
+    },
+    "romantik": {
+      "standard": 10,
+      "adaptive": 10
+    },
+    "macera": {
+      "standard": 10,
+      "adaptive": 10
+    },
+    "aksiyon": {
+      "standard": 10,
+      "adaptive": 10
+    },
+    "bilim kurgu": {
+      "standard": 10,
+      "adaptive": 10
+    },
+    "fantastik": {
+      "standard": 10,
+      "adaptive": 10
+    },
+    "gerilim": {
+      "standard": 10,
+      "adaptive": 10
+    },
+    "hafif korku": {
+      "standard": 10,
+      "adaptive": 10
+    },
+    "polisiye/gizem": {
+      "standard": 10,
+      "adaptive": 10
+    },
+    "komedi": {
+      "standard": 0,
+      "adaptive": 0
+    },
+    "tarih": {
+      "standard": 0,
+      "adaptive": 0
+    },
+    "doğa ve bilim": {
+      "standard": 0,
+      "adaptive": 0
+    },
+    "teknoloji": {
+      "standard": 0,
+      "adaptive": 0
+    },
+    "günlük/mektup": {
+      "standard": 0,
+      "adaptive": 0
+    },
+    "felsefe": {
+      "standard": 0,
+      "adaptive": 0
+    },
+    "motivasyon": {
+      "standard": 0,
+      "adaptive": 0
+    },
+    "seyahat": {
+      "standard": 0,
+      "adaptive": 0
+    },
+    "yemek tarifi": {
+      "standard": 0,
+      "adaptive": 0
+    },
+    "spor": {
+      "standard": 0,
+      "adaptive": 0
+    },
+    "masal/fabl": {
+      "standard": 0,
+      "adaptive": 0
+    },
+    "haber": {
+      "standard": 0,
+      "adaptive": 0
+    },
+    "psikolojik": {
+      "standard": 0,
+      "adaptive": 0
+    },
+    "distopya": {
+      "standard": 0,
+      "adaptive": 0
+    },
+    "şehir efsanesi": {
+      "standard": 0,
+      "adaptive": 0
+    }
+  },
+  "minimumWords": 39
+}
