@@ -1,0 +1,27 @@
+{
+  "release": "4.0.0-dev.04",
+  "sourceHtml": "TypeForge.html",
+  "sha256": "dbca01a20f95ce3919d15114ee39cd293b61db7be2b47d0761b6a91bc75861e9",
+  "originalStories": 336,
+  "checksPassed": 53,
+  "testReports": {
+    "smoke": {
+      "passed": 12,
+      "executedAt": "2026-11-03T04:51:45.147Z"
+    },
+    "training": {
+      "passed": 13,
+      "executedAt": "2026-11-03T04:51:52.473Z"
+    },
+    "refinement": {
+      "passed": 14,
+      "executedAt": "2026-11-03T04:52:01.841Z"
+    },
+    "story-options": {
+      "passed": 14,
+      "executedAt": "2026-11-03T04:52:09.232Z"
+    }
+  },
+  "verifiedRemoteBase": "a9aefbee97e55f6d32d3c0d11b9d72e687e4ce0f",
+  "notes": "Story controls completed; 480 new source stories remain. See docs/PROGRESS.md."
+}

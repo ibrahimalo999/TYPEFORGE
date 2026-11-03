@@ -1,38 +1,37 @@
-# Üçüncü ara teslim — 4.0.0-dev.03
+# Dördüncü ara teslim — 4.0.0-dev.04
 
-3 Kasım 2026. Kaynak: kullanıcının son gönderdiği `originals/TypeForge-336-hikaye.html`. SHA256: `9f60766ea04cc70128f1da4011580767c714c52b8acd0b8cf9c9b29f521f2ec2`. 24 türde 240 normal + 96 özel = 336 kaynak hikâye birebir korunuyor. Önceki raporlar `PROGRESS-dev01.md` ve `PROGRESS-dev02.md` içinde.
+3 Kasım 2026. Bu bölüm Hikâye seçeneklerini tamamlar; içerik genişletme bölümü değildir. Kullanıcının son mesajındaki “Temel noktalamalar / Manuel seçim ve özel semboller” isteği esas alındı. Yeni yüklenen eski proje özeti `historical-summary-upload.md` olarak korundu. Özetteki eski faz ve sayı bilgileri, son onaylanan 336 → 816 planını veya tamamlanmış antrenman bölümünü geriye çevirmek için kullanılmadı.
 
-## Bu bölümde tamamlananlar
+## Tamamlananlar
 
-- Harf Antrenmanı’ndaki tek seçenekli “Metin biçimi: Kelime alıştırması” kaldırıldı. Bu bölüme başka metin biçimi eklenmedi.
-- Alttaki “rakam ekle” düğmesi 0–9 seçim panelini açıyor. Her rakam ayrı seçilip kaldırılabiliyor. Üretimde yalnızca seçili rakamlar bulunuyor; seçilenlerin tamamı kullanılıyor.
-- Üstte, zor modun yanındaki rakam düğmesi genel rastgele modu açıp kapatıyor. Rastgele mod ve belirli rakam seçimi birbirinin yerine geçiyor; üst düğme rastgele moda geçerken özel seçimi temizliyor. Tüm rakamların her çalışmada kullanılması zorunlu değil; miktar değişebiliyor.
-- Rakamlar kelimeye yapıştırılmıyor, ayrı sayı ifadeleri olarak sunuluyor. Kelime sayısı modunda her ayrı sayı ifadesi bir konum sayılıyor. Harf uzunluğu sınırı sayı ifadelerine uygulanmıyor. Seçilmeyen rakama vurgu verilirse seçim hatası gösteriliyor.
-- Vurgu olmayan çalışmalarda önce gerçek kelimelerden kapsama kümesi kuruluyor. q/w/x için quiz, web, wifi, fax, max, wax, mix gibi tanınan kelimeler eklendi; bunlar kapsama veya açık vurgu gerektiğinde seçiliyor. Varsayılan uzunlukta tüm 32 harfle on oturumda yalnızca gerçek kelimeler ve oturum başına iki veya üç q/w/x içeren kelime doğrulandı.
-- Vurgulu çalışmada gerçek kelimeler korunuyor; eksik hedefler için bütün satırı değiştirmek yerine az sayıda yapay kelimeyle tamamlama yapılıyor. En az 13 harfli seçimlerde satır başına en fazla iki, çalışma başına en fazla `max(2, ceil(konum sayısı × 0.10))` yapay kelime kabul ediliyor. Örneğin 60 konumda üst sınır altıdır. Bu sınırlar altında hedefler ve on farklı plan sağlanamıyorsa çalışma açıklamayla engelleniyor.
-- Çok dar/ünsüz alfabelerde gerçek kelime olanağı kısıtlı olduğundan yapay kelime oranı daha yüksek olabilir. Kullanılan yapay kelime sayısı ekranda belirtiliyor. Harf kapsamı ilk 40 konumda, vurgu her ölçülen gerçek satırda korunuyor.
-- “En çok zorlandığın 5 karakter” alanı eklendi. Harfler, noktalama, rakamlar ve seçilebilir semboller kapsanıyor. Yalnızca son 40 Harf Antrenmanı sonucunun mevcut dildeki yeni karşılaşma verileri kullanılıyor; Hikâye sonuçları dahil edilmiyor.
-- Karşılaşma, yazılan hedef karakter konumudur. Aynı konumdaki tekrar denemeler karşılaşmayı artırmıyor; ilk yanlış silip düzeltmeyle kaybolmuyor. Bir konum en fazla bir yanlış sayılıyor. Zor modda art arda reddedilen girişler de aynı kurala uyuyor. Eski ham tuş/yanlış sayımları ve WPM hesapları ayrıca korunuyor.
-- Analizde en az 10 karşılaşmalı karakterler önce sıralanıyor; kalan yerler daha az verili karakterlerle doldurulabiliyor ve “az veri” yazıyor. Hata oranı, karşılaşma ve yanlış sayısı birlikte gösteriliyor. Kullanıcı karakterleri seçip bunlara satır başına iki tekrar hedefiyle antrenman başlatabiliyor.
-- Eski sonuçlar gerçek karşılaşma sayısı içermediğinden yeni analize dönüştürülmedi; geçmişte korunuyor. Yeni rakam ayarları ve karakter istatistikleri yedeğe dahil; eski açık/kapalı rakam ayarı taşınabiliyor.
+- Hikâye bölümündeki noktalama düğmesi bir seçim paneli açıyor: **Temel noktalamalar** ve **Manuel seçim**. “Noktalama kullan” kapatıldığında noktalamasız alıştırma sunuluyor. Temel mod metinde gereken mevcut nesir noktalamalarını koruyor; her hikâyeye bütün işaretleri zorla eklemiyor.
+- Manuel seçimde noktalama ve özel semboller ayrı gruplar halinde sunuluyor. Yalnızca seçilen işaretler kullanılıyor; seçilenlerin tamamı uyarlanmış tam hikâyede bulunuyor. Parantez türleri çift halinde seçiliyor. Seçimler Uygula ile etkinleşiyor; Vazgeç mevcut metni ve tercihleri koruyor.
+- Metinde olmayan özel işaretler için anlatının sonuna anlamlı bir arşiv çerçevesi ekleniyor: iletişim adresi, dosya yolu, katalog etiketi, alan adı, para birimi veya kayıt numarası gibi bağlamlar. Örneğin tarihî anlatı günümüzde arşive alınan bir belge olarak çerçevelenebiliyor. Ana olay örgüsü korunuyor; bu ekler yeni bağımsız hikâye sayılmıyor. Uyarlama yapıldığı başlıkta belirtiliyor.
+- Rakam düğmesinde **Rakamlar kapalı / Genel kullanım / Belirli rakamları seç** seçenekleri var. 0–9 tek tek seçiliyor. Seçili rakamların tamamı kullanılıyor; seçilmemiş rakam yazma metnine sızmıyor. Uygun miktar bulunmadığında bir kayıt numarası kullanılıyor.
+- Genel kullanım yalnızca açık sayı + birim kalıplarını dönüştürüyor. “Beş adım” → “5 adım”; “yüzü güldü”, “altı çizili” ve “yirmi beş” gibi bileşik sayının bir parçası körlemesine değiştirilmiyor. Bu, tüm Türkçe sayıları çözümleyen bir dil modeli değildir; tanınmayan miktar ifadeleri korunur.
+- Kaynak yaş, tarih ve miktarlarının sayısal değeri seçime uydurmak için değiştirilmez. İzin verilmeyen rakamlar gerektiğinde yazıyla gösterilir. Test edilen örnekte 29 yaş, 24.11.2026 tarihi ve 12,5 metre değeri korunur. Nokta/virgül boşluğu, kesme, parantez, adres ve ondalık ifadeler ayrı ele alınır.
+- Seçenekler uygulanınca mevcut hikâye yeni seçimlerle baştan açılır; bu davranış panelde açıkça yazıyor. **Yeni metin** ve **Kaldığım yerden devam** ayrı düğmelerdir. Hikâye bölümünde Tab ve üstteki yenileme düğmesi yeni metin açar. Antrenmanda yeniden başlatma davranışı korunur.
+- Devam konumu kaynak kelime sırasına ve kullanılan seçeneklere bağlandı. Aynı seçeneklerle kalan hikâye sürdürülür. Metne sonradan eklenen arşiv notunun konumu da saklanır. Tamamlanan aynı kaynak hikâye aynı gün ikinci kez günlük hedefe yazılmaz; tekrar antrenmanı ilerleme kazandırmaz.
+- Yeni tercihler, tamamlanma kayıtları ve devam bilgisi JSON yedeğine dahil. Önceki noktalama/rakam açık-kapalı ayarları taşınır. Antrenmanın özel rakam ve sembol seçimleri bağımsız kalır. İngilizce mevcut kelime pratiği olarak korunur.
+- Kullanıcıya teslim edilen uygulama yine tek HTML’dir. Bakımı kolaylaştırmak için `src/story-options.js` kaynağı eklenmiştir; mevcut gömme betiği her iki motoru HTML’ye yerleştirir.
 
 ## Doğrulama
 
-Chromium ve yerel HTTP ile 39 kontrol: `tests/smoke.cjs` 12, `tests/training.cjs` 13, `tests/refinements.cjs` 14. Son koşular JSON raporlarında, görseller `docs/screenshots/` içinde.
+Chromium ve yerel HTTP üzerinde **53 kontrol**: 12 temel regresyon, 13 antrenman motoru, 14 önceki iyileştirme, 14 yeni hikâye kontrolü. Raporlar `smoke-results.json`, `training-results.json`, `refinement-results.json`, `story-options-results.json` içindedir.
 
-Kontroller; 336 hikâyenin birebir korunması, mevcut bölüm/geçmiş/ayar/tekrar/yedek akışları, gerçek satır hedefleri, yoğun v×10/o×10/p×10 için çeşitlilik ve yapay kelime sınırı, /×7 ve 3×4, genişletilen süresiz tampon, pencere/yazı boyutu değişimi, seçili rakamlar, bağımsız sayı ifadeleri, genel rastgele mod, tüm 32 harfte gerçek kelimeler, üç harf sınırında q için sınırlı yapay tamamlama, yeni istatistiklerin düzeltme/zor mod davranışı, Hikâye verisinin dışlanması, 40 sonuç sınırı ve hedefli çalışmayı içeriyor.
+Hikâye kontrolü; iki noktalama seçeneğini, iptal/uygulama davranışını, özel sembolleri, parantez çiftlerini, rakam kiplerini, kaynak sayıları korumayı, 24 türde 240 normal hikâyenin tüm işaretler ve 3/4/7/9 ile uyarlanmasını, her işaretin tek başına seçimini, boşluk kurallarını, devam/yeni metin ayrımını, günlük ilerlemenin iki kez sayılmamasını, yedek/yeniden yükleme ve İngilizce/antrenman ayrımını kapsar. 336 orijinal kaynak hikâye önceki sürümle birebir karşılaştırılır.
 
-Önceki testler, yoğun vurgu çeşitliliğinde rastlantısal başarısızlık ve dar alfabede çeşitlilik sorunu yakaladı; kelime adayları, satır içi sıralama ve plan araması düzeltildi. Analiz testi, çelişen eski ayar alanlarının Hikâye kaydını yanlışlıkla dahil edebildiğini yakaladı; açık bölüm bilgisine öncelik verildi. Görsel kontrolde eski kalan harf sayacı düzeltildi. Son kontroller bu düzeltmelerden sonra tamamlandı.
+İlk panel testinde kapalı durumdayken Temel seçeneğinin görsel olarak seçili olması etkinleştirmeyi engelledi; kapalı durumda iki radyo seçeneği de boş bırakılarak düzeltildi. Eski bağımsız rakam dönüştürücü yeni hikâye akışından kaldırıldı; aksi halde seçilmeyen rakam ekleyebilirdi. Görseller `docs/screenshots/story-punctuation-dev04.png` ve `story-digits-dev04.png` içinde.
 
-## Kalan kapsam ve sınırlar
+## Sınırlar ve kalan kapsam
 
-- Hikâye bölümünde sembol/noktalama seçeneklerinin doğal bağlamda kapsanması ve üç durumlu rakam seçimi henüz yapılmadı. Bu paketteki yeni rakam paneli Harf Antrenmanı içindir.
-- 480 yeni hikâye eklenmedi; toplam 336, hedef 816. Hikâyede Yeni metin / kaldığın yerden devam ayrımı ve günlük hedef/tekrar senaryolarının kapsamlı doğrulaması bekliyor.
-- Gerçek Gemini çağrısı, hesap bulutu, dosya sistemi otomatik yedeği, diğer tarayıcılar ve doğrudan file:// açılışı bu ortamda test edilmedi. Tarayıcı politikası nedeniyle testler aynı tek HTML üzerinden yerel HTTP kullanıyor.
-- Tüm olası seçimler tüketilerek sınanmadı. Dar alan, kısa kelime sınırı ve yoğun vurgu bir arada olduğunda üretici açıkça reddedebilir. Bu, matematiksel imkânsızlık iddiası değildir.
-- Sabit sürede kapsama garantisi verilen metne aittir; kullanıcının süre dolmadan tüm karakterlere ulaşacağı garanti edilmez.
-- Yeni HTML dosyasında eski geçmiş görünmezse eski sürümden JSON yedeği alıp yeni sürüme yükleyin; tarayıcı yerel dosyaların depolamasını ayrı tutabilir.
+- Toplam kaynak hikâye sayısı hâlâ **336**: 240 normal + 96 eski özel harf hikâyesi. Her türe 10 yeni standart ve 10 ayrı uyarlanabilir olay örgüsü, toplam 480 yeni hikâye henüz eklenmedi. Hedef 816.
+- Mevcut 24 türün her birinde 10 normal kaynak hikâye bu uyarlama sistemiyle kullanılabiliyor. Bütün işaret alt kümeleri ve bütün olası rakam alt kümeleri tüketilerek test edilmedi; tüm işaretler, işaretlerin tekli/çiftli seçimleri ve temsilî rakam kümeleri kontrol edildi.
+- Seçilenlerin bulunması tam hikâye için geçerli; ilk 40 kelime veya her satır için değil. Kısa/süreli çalışmada kullanıcı işaretlerin bulunduğu bölüme ulaşmayabilir. Arşiv notları türün asıl olay örgüsüne ek bir çerçevedir; tüm kombinasyonların edebî doğallığı otomatik testle kanıtlanmış değildir.
+- Noktalaması kapalı veya kısıtlı alıştırma, tam imlalı metinmiş gibi sunulmaz. Temel mod kaynak nesir noktalamasını korur; evrensel bir TDK dilbilgisi denetleyicisi eklenmedi.
+- Rakam dönüştürme kontrollü kalıplarla sınırlı. Her olası sayısal gösterim, büyük sayı, yabancı biçim ve dışarıdan gelen serbest metin için dilsel doğruluk garantisi yoktur. API tarafından eklenen içerikler ayrıca editoryal denetim gerektirir.
+- Gerçek Gemini çağrısı, hesap bulutu, otomatik dosya yedeği, diğer tarayıcılar ve doğrudan file:// açılışı bu ortamda test edilmedi. Aynı tek HTML, yerel HTTP ile sınandı.
 
 ## Sonraki bölüm
 
-Kullanıcı “devam” dediğinde Hikâye bölümünün doğal sembol/rakam seçeneklerine geç; ardından içerik paketleri. Mevcut checkout’u kullan; kullanıcı istemedikçe yeni worktree oluşturma. Aktif çalışmada yaklaşık her 15 dakikada commit/push yapıp uzak SHA’yı doğrula. Her bölüm sonunda açılabilir tek HTML, tüm kaynaklar, orijinaller, test raporları ve ilerleme notlarından oluşan ZIP teslim et; sonraki bölüm için “devam” bekle.
+Kullanıcı “devam” dediğinde yeni içerik paketlerine başla: her tür için 10 yeni standart ve 10 ayrı uyarlanabilir hikâye. Aynı hikâyenin işaret/rakam değişikliklerini yeni kaynak olarak sayma. Tüm kaynakları ve test raporlarını her teslim ZIP’ine koy; yaklaşık her 15 dakikalık aktif çalışmada commit/push yapıp uzak SHA’yı doğrula. Bölüm sonunda teslim edip “devam” bekle. Mevcut checkout’u kullan; istenmeden yeni worktree oluşturma.

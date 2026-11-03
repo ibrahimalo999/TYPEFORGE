@@ -1,10 +1,12 @@
-# TypeForge 4.0.0-dev.03
+# TypeForge 4.0.0-dev.04
 
-Tek dosyalık yazma pratiği uygulaması. `TypeForge.html` dosyasını indirip tarayıcıda açın. Uygulamanın kullanımı için Node.js, API anahtarı veya kaynak klasörü kurulumu gerekmez. Bu sürüm, iki bölümlü mimariye geçişin üçüncü ara teslimidir; tamamlanmış 4.0.0 değildir.
+Tek dosyalık yazma pratiği uygulaması. `TypeForge.html` dosyasını indirip tarayıcıda açın. Uygulamanın kullanımı için Node.js, API anahtarı veya kaynak klasörü kurulumu gerekmez. Bu sürüm, iki bölümlü mimariye geçişin dördüncü ara teslimidir; tamamlanmış 4.0.0 değildir.
 
 ## Bu paket
 
 - Hikâye ve Harf Antrenmanı için ayrı giriş kartları ve bölüm göstergesi.
+- Hikâyede Temel noktalamalar / Manuel seçim; özel semboller ve kapalı/genel/seçili rakam kullanımı.
+- Hikâyede Yeni metin ve Kaldığım yerden devam düğmeleri; aynı hikâyeyi aynı gün tekrar tamamlamak hedefi iki kez artırmaz.
 - Her iki bölümde zaman, kelime ve zen seçenekleri.
 - Antrenmanda hikâye üretimi kapalı; tür seçimi yalnızca Hikâye bölümünde görünür.
 - İlk 40 kelimede seçili harf kapsamı, gerçek görüntülenen satır başına vurgu ve on farklı çalışma üretimi doğrulanır.
@@ -34,9 +36,9 @@ node tests/inventory.cjs originals/TypeForge-336-hikaye.html docs/baseline-inven
 
 Testler geçici yerel HTTP sunucusunu kendileri açıp kapatır. Yönetilen tarayıcı `file://` adreslerini engellediği için otomatik kontroller aynı HTML üzerinde yerel HTTP ile yapıldı; doğrudan dosya açılışı bu ortamda test edilmedi. Uygulamadaki CSS ve JavaScript dosyanın içine gömülüdür.
 
-Test raporları: `docs/smoke-results.json` ve `docs/training-results.json` ve `docs/refinement-results.json`. Ekran görüntüleri: `docs/screenshots/`.
+Test raporları: `docs/smoke-results.json` ve `docs/training-results.json` ve `docs/refinement-results.json` ve `docs/story-options-results.json`. Ekran görüntüleri: `docs/screenshots/`.
 
-Yeni motorun kaynağı `src/training-engine.js` içindedir. Kaynak değişince `npm run build:training` çalıştırılarak kod tek HTML içine gömülür; kullanıcıya ayrıca JavaScript dosyası verilmesi gerekmez.
+Antrenman motoru `src/training-engine.js`, hikâye seçenekleri `src/story-options.js` içindedir. Kaynak değişince `npm run build:training` çalıştırılarak kod tek HTML içine gömülür; kullanıcıya ayrıca JavaScript dosyası verilmesi gerekmez.
 
 ## Çalışmaya devam ederken
 
