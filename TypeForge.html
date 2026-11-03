@@ -104,6 +104,7 @@ body{display:flex; flex-direction:column; background:transparent;}
 #weakList{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:200px;}
 #weakList .chip{white-space:normal;text-align:left;}
 .weak-row .practice-note{flex-basis:100%;}
+#weakBtn:not(:disabled){color:var(--main);border:1px solid var(--main);border-radius:6px;padding:7px 10px;}
 #weakBtn.on{color:var(--main); border-bottom:1px solid var(--main);}
 #weakBtn:disabled{opacity:.4; cursor:not-allowed;}
 .cfg-input-num{width:46px; background:var(--bg); border:1px solid #3d3f42; color:var(--text); border-radius:5px; padding:3px 5px; font-family:inherit; font-size:12px;}
@@ -790,6 +791,7 @@ function syncManualUI(){
   document.querySelector('[data-numbers]').classList.toggle('on',isTraining()?manualState.numberMode==='random':cfg.numbers);
   document.querySelector('[data-punct]').classList.toggle('on',isTraining()?manualState.symbols.length>0:cfg.punctuation);
   document.getElementById('mkAllToggle').textContent=manualState.letters.size===document.querySelectorAll('.mk-key').length?'tümünü kaldır':'tümünü seç';
+  updateMkInfo();
 }
 let lastTestReplay=null;
 function textMetrics(){
@@ -1373,14 +1375,13 @@ function aiDailyAdd(k){
   const P = aiProg(), t = aiDayKey(new Date()), before = P.days[t]||0; P.days[t] = before+k; aiSaveProg(); aiRefreshStreak();
   if(before<P.goal && P.days[t]>=P.goal) aiCelebrate();
 }
-// ===================== ZAYIF HARF ANTRENÖRÜ (yalnızca özel harfler sekmesi) =====================
-// Son 40 oyunun harf bazlı hatalarından en zayıf 5 harfi bulur. Antrenör açıkken oyun, bu harfleri en yoğun
-// içeren özel hikâyelere öncelik verir; alfabe, tür ve kapsama kuralları korunur.
+// Character analysis uses distinct target positions in the last 40 training results.
+// Old attempt totals are retained in history but are not treated as encounter counts.
 let aiTrainer = {on:false, letters:[]}, aiTrainerQ = {w:[], last:null};
 let weakSelection=new Set(), weakSignature='';
 function aiWeakLetters(){
   const stats={};
-  loadHistory().filter(h=>h.section==='training'||h.settings?.section==='training'||h.settings?.mode==='custom').slice(-40).forEach(h=>{
+  loadHistory().filter(h=>h.section?h.section==='training':h.settings?.section?h.settings.section==='training':h.settings?.mode==='custom').slice(-40).forEach(h=>{
     if(h.characterStatsVersion!==1||h.language!==LANG)return;
     for(const [ch,v] of Object.entries(h.characterStats||{})){
       const c=charLower(ch);if(!LETTER_RE.test(c)&&!SYMBOLS_LIST.includes(c)&&!/^\d$/.test(c))continue;

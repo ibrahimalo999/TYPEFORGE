@@ -1,0 +1,20 @@
+{
+  "executedAt": "2026-11-03T04:32:34.537Z",
+  "passed": 14,
+  "checks": [
+    "Redundant format selector removed; digits open as ten accessible individual choices",
+    "Specific digits appear separately from words; unselected digits never appear",
+    "Top random toggle replaces specific selection and varies number quantity; off removes numbers",
+    "All 32 letters use dictionary words, with only a few recognizable q/w/x words",
+    "When q has no real word of the chosen length, only a few synthetic words repair coverage",
+    "Digit emphasis requires the specific digit to be selected, and satisfies every real row",
+    "Number preferences survive backup/reload and legacy number preference migrates",
+    "Correcting or repeatedly mistyping a position retains one error and one encounter",
+    "Hard-mode rejected attempts do not inflate encounter or error counts",
+    "Weak-character ranking ignores stories/legacy attempts, distinguishes Turkish letters, labels low data",
+    "Analysis window includes only the last forty training results",
+    "Chosen weak letters, punctuation, symbols and digits launch a validated targeted exercise",
+    "Character statistics round-trip in backup and invalid counts are rejected",
+    "No browser JavaScript errors"
+  ]
+}
