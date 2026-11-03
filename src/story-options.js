@@ -138,7 +138,6 @@ function openStoryOptions(kind){
 }
 function renderStoryOptions(){
   const o=storyPanelDraft;if(!o)return;
-  document.getElementById('storyPunctEnabled').checked=o.punctuation!=='off';
   document.querySelectorAll('[name="storyPunctuation"]').forEach(b=>b.checked=b.value===o.punctuation);
   document.getElementById('storySymbolFields').hidden=o.punctuation!=='manual';
   document.querySelectorAll('[data-story-symbol]').forEach(b=>{const on=[...b.dataset.storySymbol].every(c=>o.symbols.includes(c));b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
@@ -154,8 +153,7 @@ function initStoryOptions(){
     document.getElementById([...chars].every(c=>STORY_BASIC.includes(c))||chars==='/'?'storyBasicChips':'storySpecialChips').appendChild(b);
   }
   for(const d of '0123456789'){const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.storyDigit=d;b.textContent=d;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{const s=new Set(storyPanelDraft.digits);if(s.has(d))s.delete(d);else s.add(d);storyPanelDraft.digits=[...s];renderStoryOptions();});document.getElementById('storyDigitChips').appendChild(b);}
-  document.getElementById('storyPunctEnabled').addEventListener('change',e=>{storyPanelDraft.punctuation=e.target.checked?'basic':'off';renderStoryOptions();});
-  document.querySelectorAll('[name="storyPunctuation"]').forEach(b=>b.addEventListener('change',()=>{storyPanelDraft.punctuation=b.value;renderStoryOptions();}));
+  document.querySelectorAll('[name="storyPunctuation"]').forEach(b=>b.addEventListener('click',()=>{storyPanelDraft.punctuation=storyPanelDraft.punctuation===b.value?'off':b.value;renderStoryOptions();}));
   document.querySelectorAll('[name="storyNumbers"]').forEach(b=>b.addEventListener('change',()=>{storyPanelDraft.numbers=b.value;renderStoryOptions();}));
   document.getElementById('storyOptionsCancel').addEventListener('click',closeStoryOptions);
   document.getElementById('storyOptionsApply').addEventListener('click',()=>{

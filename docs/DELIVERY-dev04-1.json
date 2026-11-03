@@ -1,0 +1,11 @@
+{
+  "release": "4.0.0-dev.04.1",
+  "sourceHtml": "TypeForge.html",
+  "sha256": "f12385a2e280f23cfe03f73ccb4075115a7088aa07c2464a7c3823b1a33ccd29",
+  "originalStories": 336,
+  "checksPassedThisPatch": 14,
+  "testReport": "docs/story-options-results.json",
+  "executedAt": "2026-11-03T05:36:57.310Z",
+  "verifiedRemoteBase": "5e105d078a5a2d95c90222d79abbbbb2adb1bc00",
+  "notes": "Removed redundant punctuation checkbox; reselecting the active option switches punctuation off. Other three suites last passed on dev.04."
+}

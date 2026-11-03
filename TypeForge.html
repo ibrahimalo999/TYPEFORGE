@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TypeForge 4.0.0-dev.04 — Hikâye ve Harf Antrenmanı</title>
+<title>TypeForge 4.0.0-dev.04.1 — Hikâye ve Harf Antrenmanı</title>
 <style>
 :root{
   --bg:#323437; --sub:#646669; --sub-alt:#2c2e31; --text:#d1d0c5;
@@ -326,7 +326,7 @@ body.workspace-training{overflow-y:auto;}
 .story-options{max-width:850px;margin:12px auto;padding:20px;background:var(--sub-alt);border:1px solid var(--sub);border-radius:12px;color:var(--text);}
 .story-options [hidden],.story-options[hidden],.story-actions[hidden]{display:none!important;}
 .story-choice{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0;}
-.story-choice label,.story-enable{display:flex;align-items:center;gap:6px;cursor:pointer;}
+.story-choice label{display:flex;align-items:center;gap:6px;cursor:pointer;}
 .story-options input{accent-color:var(--main);}
 .story-options p{margin:10px 0;}
 .story-option-actions{display:flex;justify-content:flex-end;gap:10px;align-items:center;}
@@ -362,7 +362,7 @@ body.workspace-training{overflow-y:auto;}
 
 <section id="welcome" class="welcome" aria-labelledby="welcomeTitle">
   <div class="welcome-inner">
-    <header class="welcome-brand"><div class="logo">Type<span>Forge</span></div><span class="preview-tag">4.0.0-dev.04 · ÖN SÜRÜM</span></header>
+    <header class="welcome-brand"><div class="logo">Type<span>Forge</span></div><span class="preview-tag">4.0.0-dev.04.1 · ÖN SÜRÜM</span></header>
     <div class="welcome-eyebrow">Her tuşta biraz daha iyi.</div>
     <h1 id="welcomeTitle">Bugün nasıl<br>çalışmak istersin?</h1>
     <p class="welcome-intro">Bir hikâyenin akışına katıl ya da odağını seçtiğin harflere ver. Kendi ritminde yaz, hızını ve doğruluğunu geliştir.</p>
@@ -433,9 +433,9 @@ body.workspace-training{overflow-y:auto;}
 </div>
 <section id="storyOptionsPanel" class="story-options" aria-label="Hikâye karakter seçenekleri" hidden>
   <div id="storyPunctuationFields">
-    <label class="story-enable"><input type="checkbox" id="storyPunctEnabled"> Noktalama kullan</label>
     <div class="story-choice"><label><input type="radio" name="storyPunctuation" value="basic"> Temel noktalamalar</label><label><input type="radio" name="storyPunctuation" value="manual"> Manuel seçim</label></div>
     <p class="practice-note">Temel kullanım, metnin gerektirdiği noktalamayı korur. Manuel kullanımda yalnızca seçtiğin işaretler bulunur.</p>
+    <p class="practice-note">Noktalamayı kapatmak için seçili seçeneğe tekrar tıkla.</p>
     <div id="storySymbolFields" hidden><p>Noktalama işaretleri</p><div id="storyBasicChips" class="chip-row"></div><p>Özel semboller</p><div id="storySpecialChips" class="chip-row"></div><p class="practice-note">Parantezler çift seçilir. İşaretler hikâyede veya anlatıya eklenen arşiv notunda anlamlı bir bağlamda kullanılır.</p></div>
   </div>
   <div id="storyNumberFields" hidden>
@@ -2008,7 +2008,6 @@ function openStoryOptions(kind){
 }
 function renderStoryOptions(){
   const o=storyPanelDraft;if(!o)return;
-  document.getElementById('storyPunctEnabled').checked=o.punctuation!=='off';
   document.querySelectorAll('[name="storyPunctuation"]').forEach(b=>b.checked=b.value===o.punctuation);
   document.getElementById('storySymbolFields').hidden=o.punctuation!=='manual';
   document.querySelectorAll('[data-story-symbol]').forEach(b=>{const on=[...b.dataset.storySymbol].every(c=>o.symbols.includes(c));b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
@@ -2024,8 +2023,7 @@ function initStoryOptions(){
     document.getElementById([...chars].every(c=>STORY_BASIC.includes(c))||chars==='/'?'storyBasicChips':'storySpecialChips').appendChild(b);
   }
   for(const d of '0123456789'){const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.storyDigit=d;b.textContent=d;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{const s=new Set(storyPanelDraft.digits);if(s.has(d))s.delete(d);else s.add(d);storyPanelDraft.digits=[...s];renderStoryOptions();});document.getElementById('storyDigitChips').appendChild(b);}
-  document.getElementById('storyPunctEnabled').addEventListener('change',e=>{storyPanelDraft.punctuation=e.target.checked?'basic':'off';renderStoryOptions();});
-  document.querySelectorAll('[name="storyPunctuation"]').forEach(b=>b.addEventListener('change',()=>{storyPanelDraft.punctuation=b.value;renderStoryOptions();}));
+  document.querySelectorAll('[name="storyPunctuation"]').forEach(b=>b.addEventListener('click',()=>{storyPanelDraft.punctuation=storyPanelDraft.punctuation===b.value?'off':b.value;renderStoryOptions();}));
   document.querySelectorAll('[name="storyNumbers"]').forEach(b=>b.addEventListener('change',()=>{storyPanelDraft.numbers=b.value;renderStoryOptions();}));
   document.getElementById('storyOptionsCancel').addEventListener('click',closeStoryOptions);
   document.getElementById('storyOptionsApply').addEventListener('click',()=>{
