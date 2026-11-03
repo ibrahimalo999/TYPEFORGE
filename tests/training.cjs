@@ -10,7 +10,7 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:'+server.address().port);await page.locator('[data-lang="tr"]').click();await page.locator('#langGate').waitFor({state:'hidden'});await page.locator('#enterTraining').click();
   async function generate(options={}){return page.evaluate(o=>{
-   manualState.letters=new Set(o.letters||'abcçdefgğhıijklmnoöprsştuüvyzqwx');manualState.lenMin=o.min||3;manualState.lenMax=o.max||7;manualState.numbers=!!o.numbers;manualState.symbols=o.symbols||[];manualState.caseMode=o.caseMode||'lower';
+   manualState.letters=new Set(o.letters||'abcçdefgğhıijklmnoöprsştuüvyzqwx');manualState.lenMin=o.min||3;manualState.lenMax=o.max||7;manualState.numbers=!!o.numbers;manualState.numberMode=o.numbers?'random':'off';manualState.digits=[];manualState.symbols=o.symbols||[];manualState.caseMode=o.caseMode||'lower';
    cfg.weights=o.weights||{};cfg.mode=o.mode||'time';cfg.wordVal=o.count||60;cfg.timeVal=30;
    const started=performance.now();startNewTest();const durationMs=performance.now()-started;
    const rows={};for(const el of document.querySelectorAll('#word-wrap .word'))(rows[el.offsetTop]||=[]).push(state.words[+el.dataset.wi]);
@@ -20,7 +20,7 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
    assert.equal(r.blocked,false,r.message);assert(r.rows.length>0);
    const lower=s=>s.toLocaleLowerCase('tr-TR');
    const prefix=lower(r.words.slice(0,40).join(' '));for(const c of letters)assert(prefix.includes(c),'Missing '+c);
-   for(const w of r.words){const chars=lower(w).match(/[a-zçğıöşü]/g)||[];assert(chars.length>=min&&chars.length<=max);assert(chars.every(c=>letters.includes(c)));}
+   for(const w of r.words){const chars=lower(w).match(/[a-zçğıöşü]/g)||[];assert(chars.length===0?/^[0-9]+$/.test(w):chars.length>=min&&chars.length<=max);assert(chars.every(c=>letters.includes(c)));}
    for(const row of r.rows)for(const [c,n] of Object.entries(weights))assert([...lower(row.join(' '))].filter(x=>x===c).length>=n,'Row misses '+c+'×'+n);
   }
   await test('Default short-session generation completes within three seconds',async()=>{const r=await generate({mode:'words',count:10,letters:'abcçdefgğhıijklmnoöprsştuüvyz'});valid(r,{},'abcçdefgğhıijklmnoöprsştuüvyz');assert(r.durationMs<3000,'Generation took '+r.durationMs+' ms');console.log('Short-session generation: '+Math.round(r.durationMs)+' ms');});
@@ -59,7 +59,7 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
    assert.equal(result.blocked,false);assert(result.valid);assert.deepEqual(result.after.slice(0,result.before.length),result.before);assert(result.after.length>result.before.length);
   });
   await test('No browser JavaScript errors',async()=>assert.deepEqual(errors,[]));
-  await page.screenshot({path:'docs/screenshots/training-dev02.png',fullPage:true,animations:'disabled'});
+  await page.screenshot({path:'docs/screenshots/training-dev03.png',fullPage:true,animations:'disabled'});
   fs.writeFileSync('docs/training-results.json',JSON.stringify({executedAt:new Date().toISOString(),passed:checks.length,checks},null,2)+'\n');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

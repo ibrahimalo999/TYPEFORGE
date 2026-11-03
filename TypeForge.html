@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TypeForge 4.0.0-dev.02 — Hikâye ve Harf Antrenmanı</title>
+<title>TypeForge 4.0.0-dev.03 — Hikâye ve Harf Antrenmanı</title>
 <style>
 :root{
   --bg:#323437; --sub:#646669; --sub-alt:#2c2e31; --text:#d1d0c5;
@@ -101,6 +101,9 @@ body{display:flex; flex-direction:column; background:transparent;}
 .weak-list{flex:1; color:var(--text); font-size:12.5px; min-width:120px;}
 .weak-list b{color:var(--main); font-size:14px;}
 .weak-list i{font-style:normal; color:var(--sub); font-size:11px; margin-right:8px;}
+#weakList{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:200px;}
+#weakList .chip{white-space:normal;text-align:left;}
+.weak-row .practice-note{flex-basis:100%;}
 #weakBtn.on{color:var(--main); border-bottom:1px solid var(--main);}
 #weakBtn:disabled{opacity:.4; cursor:not-allowed;}
 .cfg-input-num{width:46px; background:var(--bg); border:1px solid #3d3f42; color:var(--text); border-radius:5px; padding:3px 5px; font-family:inherit; font-size:12px;}
@@ -348,7 +351,7 @@ body.workspace-training{overflow-y:auto;}
 
 <section id="welcome" class="welcome" aria-labelledby="welcomeTitle">
   <div class="welcome-inner">
-    <header class="welcome-brand"><div class="logo">Type<span>Forge</span></div><span class="preview-tag">4.0.0-dev.02 · ÖN SÜRÜM</span></header>
+    <header class="welcome-brand"><div class="logo">Type<span>Forge</span></div><span class="preview-tag">4.0.0-dev.03 · ÖN SÜRÜM</span></header>
     <div class="welcome-eyebrow">Her tuşta biraz daha iyi.</div>
     <h1 id="welcomeTitle">Bugün nasıl<br>çalışmak istersin?</h1>
     <p class="welcome-intro">Bir hikâyenin akışına katıl ya da odağını seçtiğin harflere ver. Kendi ritminde yaz, hızını ve doğruluğunu geliştir.</p>
@@ -550,9 +553,10 @@ body.workspace-training{overflow-y:auto;}
     <div class="cp-row" style="margin-top:14px;">
       <button class="chip" id="mkAllToggle">tümünü seç</button>
       <button class="chip" id="mkTrOnly" style="display:none;">sadece Türkçe harfler</button>
-      <button class="chip" id="mkNumbers">🔢 rakam ekle</button>
+      <button class="chip" id="mkNumbers" aria-expanded="false" aria-controls="mkDigitPanel">🔢 rakam ekle ▾</button>
       <button class="chip" id="mkSymbolsToggle">＃ özel semboller ▾</button>
     </div>
+    <div id="mkDigitPanel" hidden><div class="chip-row" id="mkDigitChips" style="margin-top:8px;"></div><p class="practice-note" id="mkDigitHint">Yalnızca seçtiğin rakamlar kullanılır. Üstteki rakam düğmesi rastgele modu açar.</p></div>
     <div class="chip-row" id="mkSymbolChips" style="display:none; margin-top:8px;"></div>
     <div class="cp-row" style="margin-top:10px;">
       <label>Harf durumu</label>
@@ -562,9 +566,6 @@ body.workspace-training{overflow-y:auto;}
         <button class="cfg-btn" data-case="upper">büyük</button>
         <button class="cfg-btn" data-case="mixed">karışık</button>
       </div>
-    </div>
-    <div class="cp-row">
-      <label>Metin biçimi</label><select id="mkContent" class="cfg-btn"><option value="words">Kelime alıştırması</option></select>
     </div>
     <div class="cp-row">
       <label>Kelime uzunluğu</label>
@@ -585,9 +586,9 @@ body.workspace-training{overflow-y:auto;}
     </div>
     <div class="cp-row" id="mkModeInfo"><span style="color:#54565a;font-size:12px;">0 harf seçili — anlamlı kelime modu için birden fazla harf (özellikle sesli harf) seç</span></div>
     <div class="cp-row weak-row" id="weakRow">
-      <label>Zayıf harfler</label>
+      <label>En çok zorlandığın 5 karakter</label>
       <span id="weakList" class="weak-list">—</span>
-      <button class="cfg-btn" id="weakBtn">zayıf harflerimi çalıştır</button>
+      <button class="cfg-btn" id="weakBtn">seçili karakterleri çalış</button><span class="practice-note">Son 40 antrenman · 10’dan az karşılaşma: az veri. Düzeltmek, ilk yanlışı silmez.</span>
     </div>
     <div class="cp-row" style="justify-content:flex-end;">
       <button id="mkStart" class="start-btn">▶ Başlat</button>
@@ -761,28 +762,32 @@ function loadCfg(){
     Object.keys(saved).forEach(k=>{ if(k in cfg) cfg[k] = saved[k]; });
   }catch(e){}
 }
-let manualState = { letters:new Set(), numbers:false, symbols:[], caseMode:'natural', lenMin:3, lenMax:7, contentMode:'auto' };
-function exportManual(){ return {...manualState, letters:[...manualState.letters], symbols:manualState.symbols.slice()}; }
+let manualState = { letters:new Set(), numbers:false, numberMode:'off', digits:[], symbols:[], caseMode:'natural', lenMin:3, lenMax:7, contentMode:'auto' };
+function exportManual(){ return {...manualState, letters:[...manualState.letters], symbols:manualState.symbols.slice(), digits:manualState.digits.slice()}; }
 function importManual(m){
   if(!m || typeof m!=='object') return;
   manualState = {letters:new Set((m.letters||[]).filter(c=>typeof c==='string' && /^[a-zçğıöşü]$/.test(c))),
     symbols:(m.symbols||[]).filter(c=>SYMBOLS_LIST.includes(c)), numbers:!!m.numbers,
+    numberMode:['off','random','selected'].includes(m.numberMode)?m.numberMode:(m.numbers?'random':'off'),
+    digits:[...new Set((m.digits||[]).filter(c=>typeof c==='string'&&/^[0-9]$/.test(c)))],
     caseMode:['natural','lower','upper','mixed'].includes(m.caseMode)?m.caseMode:'natural',
     lenMin:Math.max(1,Math.min(12,Number(m.lenMin)||3)),lenMax:Math.max(1,Math.min(12,Number(m.lenMax)||7)),
     contentMode:m.contentMode==='words'?'words':'auto'};
+  if(manualState.numberMode==='selected'&&!manualState.digits.length)manualState.numberMode='off';
+  manualState.numbers=manualState.numberMode!=='off';
   manualState.lenMax=Math.max(manualState.lenMin,manualState.lenMax);
 }
 function saveManual(){ saveCfg(); syncManualUI(); }
 function syncManualUI(){
   buildManualKeyboard();
   document.querySelectorAll('[data-case]').forEach(b=>b.classList.toggle('on',b.dataset.case===manualState.caseMode));
-  document.getElementById('mkNumbers').classList.toggle('on',manualState.numbers);
+  document.getElementById('mkNumbers').classList.toggle('on',manualState.numberMode==='selected');
+  document.querySelectorAll('#mkDigitChips .chip').forEach(b=>{const on=manualState.numberMode==='selected'&&manualState.digits.includes(b.textContent);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  document.getElementById('mkDigitHint').textContent=manualState.numberMode==='random'?'Rastgele rakamlar açık. Buradan rakam seçersen yalnızca seçtiklerin kullanılır.':'Yalnızca seçtiğin rakamlar kullanılır. Üstteki rakam düğmesi rastgele modu açar.';
   document.querySelectorAll('#mkSymbolChips .chip').forEach(b=>b.classList.toggle('on',manualState.symbols.includes(b.textContent)));
   for(const part of ['Min','Max']){document.getElementById('mkLen'+part).value=manualState['len'+part];document.getElementById('mkLen'+part+'V').textContent=manualState['len'+part];}
-  const content=document.getElementById('mkContent'); if(content) content.value='words';
-  const auto=false;
-  document.getElementById('mkLengthHint').textContent=auto?'Hikâyede özgün kelimeler korunur. Uzunluk sınırı için kelime alıştırmasını seç.':'Uzunluk sınırı harfleri sayar; eklenen noktalama işaretlerini saymaz.';
-  document.querySelector('[data-numbers]').classList.toggle('on',isTraining()?manualState.numbers:cfg.numbers);
+  document.getElementById('mkLengthHint').textContent='Uzunluk sınırı harfleri sayar; noktalama işaretleri ve ayrı sayı ifadeleri bu sınıra dahil değildir.';
+  document.querySelector('[data-numbers]').classList.toggle('on',isTraining()?manualState.numberMode==='random':cfg.numbers);
   document.querySelector('[data-punct]').classList.toggle('on',isTraining()?manualState.symbols.length>0:cfg.punctuation);
   document.getElementById('mkAllToggle').textContent=manualState.letters.size===document.querySelectorAll('.mk-key').length?'tümünü kaldır':'tümünü seç';
 }
@@ -812,7 +817,7 @@ let state = {};
 function resetState(){
   state = { words:[], typedWords:[], currentInput:'', currentIndex:0, status:'waiting',
     startTime:0, timerInterval:null, zenTimerInterval:null, timeLeft:cfg.timeVal,
-    correctKS:0, totalKS:0, netCorrect:0, separators:[], replay:false, coverageLetters:[], wpmSamples:[], lastSampleCorrect:0, letterStats:{}, hardModeActive:cfg.hardMode };
+    correctKS:0, totalKS:0, netCorrect:0, separators:[], replay:false, coverageLetters:[], wpmSamples:[], lastSampleCorrect:0, letterStats:{}, characterStats:{}, characterSeen:{}, hardModeActive:cfg.hardMode };
 }
 
 // ---------- audio ----------
@@ -1372,13 +1377,18 @@ function aiDailyAdd(k){
 // Son 40 oyunun harf bazlı hatalarından en zayıf 5 harfi bulur. Antrenör açıkken oyun, bu harfleri en yoğun
 // içeren özel hikâyelere öncelik verir; alfabe, tür ve kapsama kuralları korunur.
 let aiTrainer = {on:false, letters:[]}, aiTrainerQ = {w:[], last:null};
+let weakSelection=new Set(), weakSignature='';
 function aiWeakLetters(){
-  const st = {};
-  loadHistory().filter(h=>h.section==='training' || h.settings?.section==='training' || h.settings?.mode==='custom').slice(-40).forEach(h=>{ const ls = h.letterStats||{};
-    Object.keys(ls).forEach(ch=>{ const c = charLower(ch); if(!ALPHA_SET_TR.has(c)) return; const o = ls[ch]||{}, e = st[c] || (st[c] = {ok:0, err:0});
-      e.ok += o.correct||0; e.err += (o.incorrect||0)+(o.missed||0); }); });
-  return Object.keys(st).map(c=>({c, err:st[c].err, n:st[c].ok+st[c].err, rate:st[c].err/Math.max(1, st[c].ok+st[c].err)}))
-    .filter(x=>x.n>=15 && x.err>=2).sort((a,b)=>b.rate-a.rate || b.err-a.err).slice(0,5);
+  const stats={};
+  loadHistory().filter(h=>h.section==='training'||h.settings?.section==='training'||h.settings?.mode==='custom').slice(-40).forEach(h=>{
+    if(h.characterStatsVersion!==1||h.language!==LANG)return;
+    for(const [ch,v] of Object.entries(h.characterStats||{})){
+      const c=charLower(ch);if(!LETTER_RE.test(c)&&!SYMBOLS_LIST.includes(c)&&!/^\d$/.test(c))continue;
+      const t=stats[c]||(stats[c]={n:0,err:0});t.n+=v.encounters||0;t.err+=v.errors||0;
+    }
+  });
+  return Object.entries(stats).map(([c,v])=>({c,...v,rate:v.err/Math.max(1,v.n)})).filter(x=>x.err>0)
+    .sort((a,b)=>(b.n>=10)-(a.n>=10)||b.rate-a.rate||b.err-a.err||a.c.localeCompare(b.c)).slice(0,5);
 }
 function aiTrainerPick(letters){
   const m=state.exerciseManual||exportManual(),base=new Set(m.letters.length?m.letters:[...ALPHA_SET_TR]);
@@ -1396,18 +1406,30 @@ function aiTrainerTake(n, first, keep){
   return aiTrainerQ.w.length>=n ? aiTrainerQ.w.splice(0,n) : null;
 }
 function aiRefreshWeak(){
-  const row = document.getElementById('weakRow'), list = document.getElementById('weakList'), btn = document.getElementById('weakBtn'); if(!row || !list || !btn) return;
-  row.style.display = LANG==='tr' ? '' : 'none';
-  const w = aiWeakLetters();
-  list.innerHTML = w.length ? w.map(x=>'<b>'+x.c+'</b> <i>%'+Math.round(x.rate*100)+'</i>').join(' ') : '<i>henüz yeterli veri yok, birkaç oyun oyna</i>';
-  // The legacy story trainer is not connected to the new word-only space yet.
-  btn.disabled = true; btn.classList.remove('on');
-  btn.textContent = 'Gelişmiş analiz sonraki pakette';
+  const list=document.getElementById('weakList'),btn=document.getElementById('weakBtn');if(!list||!btn)return;
+  const weak=aiWeakLetters(),signature=JSON.stringify([LANG,weak]);
+  if(signature!==weakSignature){
+    const old=[...list.querySelectorAll('[data-weak]')].map(b=>b.dataset.weak);
+    weakSelection=new Set(weak.filter(x=>!old.includes(x.c)||weakSelection.has(x.c)).map(x=>x.c));
+    weakSignature=signature;list.replaceChildren();
+    if(!weak.length)list.textContent='Henüz yanlış karakter verisi yok. Bu sürümde tamamladığın antrenmanlar burada görünür.';
+    for(const x of weak){
+      const b=document.createElement('button');b.className='chip';b.dataset.weak=x.c;
+      b.textContent=x.c+' · %'+Math.round(x.rate*100)+' hata · '+x.n+' karşılaşmada '+x.err+' yanlış'+(x.n<10?' · az veri':'');
+      b.addEventListener('click',()=>{if(weakSelection.has(x.c))weakSelection.delete(x.c);else weakSelection.add(x.c);aiRefreshWeak();});list.appendChild(b);
+    }
+  }
+  list.querySelectorAll('[data-weak]').forEach(b=>{const on=weakSelection.has(b.dataset.weak);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  btn.disabled=!weakSelection.size;btn.textContent='seçili karakterleri çalış';
 }
 function aiToggleTrainer(){
-  if(aiTrainer.on) aiTrainer.on = false;
-  else { const w = aiWeakLetters(); if(!w.length) return false; aiTrainer = {on:true, letters:w.map(x=>x.c)}; }
-  aiRefreshWeak(); try{ startNewTest(); }catch(e){} return true;
+  const selected=aiWeakLetters().map(x=>x.c).filter(c=>weakSelection.has(c));if(!selected.length)return false;
+  manualState.letters=new Set([...ALPHA_SET,...selected.filter(c=>LETTER_RE.test(c))]);
+  manualState.symbols=selected.filter(c=>SYMBOLS_LIST.includes(c));
+  manualState.digits=selected.filter(c=>/^\d$/.test(c));manualState.numberMode=manualState.digits.length?'selected':'off';manualState.numbers=!!manualState.digits.length;
+  manualState.lenMin=3;manualState.lenMax=7;manualState.caseMode='lower';
+  cfg.weights=Object.fromEntries(selected.map(c=>[c,2]));cfg.mode='time';cfg.timeVal=30;
+  saveManual();renderWeights();enterSection('training');return true;
 }
 function popWord(i){                 // doğru yazılan kelime küçük bir "pop" yapar
   if(i<0 || state.typedWords[i]!==state.words[i]) return;
@@ -1591,18 +1613,20 @@ function trainingError(message){
   const el=document.getElementById('trainingStatus');el.hidden=false;el.className='training-status error';el.textContent=message;
   document.getElementById('coverageStatus').hidden=true;
 }
+const TRAINING_MODERN_WORDS=['quiz','web','wifi','fax','max','wax','wiki','show','mix','box','fix','pixel','matrix','linux'];
+function trainingDigits(m){return m.numberMode==='selected'?(m.digits||[]):m.numberMode==='random'||(m.numberMode===undefined&&m.numbers)?[...'0123456789']:[];}
 function trainingContext(count,cover){
   const m=state.exerciseManual||exportManual(),base=new Set((m.letters.length?m.letters:[...ALPHA_SET]).map(charLower));
   const weights=state.exerciseWeights||cfg.weights;
   for(const [ch,n] of Object.entries(weights)){
     if(!Number.isInteger(n)||n<1||n>10)throw Error('Vurgu sayısı 1 ile 10 arasında olmalı.');
-    if(LETTER_RE.test(ch)?!base.has(charLower(ch)):/[0-9]/.test(ch)?!m.numbers:!m.symbols.includes(ch))
+    if(LETTER_RE.test(ch)?!base.has(charLower(ch)):/[0-9]/.test(ch)?!trainingDigits(m).includes(ch):!m.symbols.includes(ch))
       throw Error('Vurguladığın “'+ch+'” karakterini önce harf, rakam veya sembol seçiminde etkinleştir.');
   }
   if(cover && Math.min(40,count)*m.lenMax<base.size)throw Error('Bu kadar kısa çalışmada seçilen harflerin tamamı kelime uzunluğu sınırına sığmıyor. Kelime sayısını veya uzunluğunu artır.');
   if(!trainingDictionaries.has(LANG)){
-    const extra=LANG==='tr'?TF_STORY_PACK.flatMap(e=>aiCustomText(e.text).toLocaleLowerCase('tr-TR').match(/[a-zçğıöşü]+/g)||[]):[];
-    trainingDictionaries.set(LANG,[...new Set([...DICTIONARY,...extra])]);
+    const extra=LANG==='tr'?TF_STORY_PACK.flatMap(e=>aiCustomText(e.text).toLocaleLowerCase('tr-TR').replace(/([a-zçğıöşü]+)[’'][a-zçğıöşü]+/g,'$1').match(/[a-zçğıöşü]+/g)||[]):[];
+    trainingDictionaries.set(LANG,[...new Set([...DICTIONARY,...extra,...(LANG==='tr'?[...TRAINING_MODERN_WORDS,'vav','velev','vaveyla','pipo','pop','popo','papağan']:[])])]);
   }
   if(base.size===1&&m.lenMin===m.lenMax&&!m.numbers&&!m.symbols.length)throw Error('Bu seçim yalnızca tek bir kelime biçimi üretiyor; 10 farklı çalışma için harf veya uzunluk aralığı ekle.');
   const pool=trainingDictionaries.get(LANG).filter(w=>w.length>=m.lenMin&&w.length<=m.lenMax&&[...w].every(c=>base.has(c)));
@@ -1623,15 +1647,26 @@ function trainingRow(ctx,n,coverage,rowIndex,attempt){
   const {m,base,weights,pool,measure,width}=ctx,need={};
   for(const [c,v] of Object.entries(weights))if(LETTER_RE.test(c))need[charLower(c)]=v;
   coverage.forEach(c=>need[c]=Math.max(1,need[c]||0));
+  // Digits are independent tokens, never suffixes glued onto a word.
+  const allowed=trainingDigits(m),digitChars=[];
+  for(const [c,v] of Object.entries(weights))if(/^[0-9]$/.test(c))digitChars.push(...Array(v).fill(c));
+  if(rowIndex===0&&m.numberMode==='selected')for(const c of allowed)if(!digitChars.includes(c))digitChars.push(c);
+  if(allowed.length&&!digitChars.length&&(rowIndex===0||Math.random()<.35)){
+    for(let i=0,len=1+Math.floor(Math.random()*3);i<len;i++)digitChars.push(pick(allowed));
+  }
+  const numbers=[],shuffledDigits=trainingShuffle(digitChars);
+  while(shuffledDigits.length)numbers.push(shuffledDigits.splice(0,3).join(''));
+  const lexicalCount=n-numbers.length;if(lexicalCount<1)return null;
   const decorate=raw=>{
-    const words=raw.map(w=>m.caseMode==='upper'?wordUpper(w):m.caseMode==='mixed'&&Math.random()<.3?capFirst(w):w);
-    for(const [ch,num] of Object.entries(weights))if(!LETTER_RE.test(ch))for(let i=0;i<num;i++)words[(i+rowIndex)%n]+=ch;
-    const optional=m.symbols.filter(c=>!weights[c]);if(optional.length)words[rowIndex%n]+=optional[rowIndex%optional.length];
-    if(m.numbers&&!Object.keys(weights).some(c=>/^[0-9]$/.test(c))&&rowIndex%3===0)words[rowIndex%n]+=String(Math.floor(Math.random()*90)+10);
+    const words=trainingShuffle(raw).map(w=>m.caseMode==='upper'?wordUpper(w):m.caseMode==='mixed'&&Math.random()<.3?capFirst(w):w);
+    for(const [ch,num] of Object.entries(weights))if(!LETTER_RE.test(ch)&&!/^\d$/.test(ch))for(let i=0;i<num;i++)words[(i+rowIndex)%words.length]+=ch;
+    const optional=m.symbols.filter(c=>!weights[c]);if(optional.length)words[rowIndex%words.length]+=optional[rowIndex%optional.length];
+    for(const number of numbers)words.splice(Math.floor(Math.random()*(words.length+1)),0,number);
     return words;
   };
   const fits=words=>words.reduce((sum,w)=>sum+measure(w),0)<=width;
-  // Prefer independently meaningful words, including the existing story vocabulary.
+  const candidates=[];
+  // q/w/x vocabulary is chosen for coverage or explicit emphasis, not as filler.
   for(let pass=0;pass<(attempt<10||pool.length>=10?4:0);pass++){
     const missing={...need},words=[];
     const softMax=pass===3?m.lenMin:Math.max(m.lenMin,m.lenMax-pass);
@@ -1639,50 +1674,94 @@ function trainingRow(ctx,n,coverage,rowIndex,attempt){
       const subset=pool.filter(w=>w.length<=softMax),byChar={};
       for(const w of subset){for(const c of new Set(w))(byChar[c]||=[]).push(w);
         if(!ctx.frequencies.has(w)){const counts={};for(const c of w)counts[c]=(counts[c]||0)+1;ctx.frequencies.set(w,counts);}}
-      ctx.candidateIndex.set(softMax,{subset,byChar});
+      const elite={};for(const [c,ws] of Object.entries(byChar))elite[c]=ws.slice().sort((a,b)=>ctx.frequencies.get(b)[c]/Math.pow(b.length+.5,.7)-ctx.frequencies.get(a)[c]/Math.pow(a.length+.5,.7)).slice(0,4);
+      ctx.candidateIndex.set(softMax,{subset,byChar,elite,filler:subset.filter(w=>LANG!=='tr'||!/[qwx]/.test(w))});
     }
-    const {subset:short,byChar}=ctx.candidateIndex.get(softMax);
+    const {subset:short,byChar,elite,filler}=ctx.candidateIndex.get(softMax);
     if(!short.length)continue;
-    for(let i=0;i<n;i++){
+    for(let i=0;i<lexicalCount;i++){
       const pending=Object.keys(missing).filter(c=>missing[c]>0);
       let chosen;
-      if(!pending.length)chosen=pick(short);
+      if(!pending.length)chosen=pick(filler.length?filler:short);
       else{
-        const candidates=trainingSample(short,60);
-        for(const c of pending)candidates.push(...trainingSample(byChar[c]||[],8));
-        const scored=candidates.map(w=>({w,s:pending.reduce((v,c)=>v+Math.min(missing[c],ctx.frequencies.get(w)[c]||0),0)/Math.pow(w.length+.5,.7)})).sort((a,b)=>b.s-a.s);
+        const options=trainingSample(short,60);
+        for(const c of pending)options.push(...(elite[c]||[]),...trainingSample(byChar[c]||[],8));
+        const scored=options.filter(w=>LANG!=='tr'||!/[qwx]/.test(w)||[...w].some(c=>/[qwx]/.test(c)&&missing[c]>0)).map(w=>({w,s:pending.reduce((v,c)=>v+Math.min(missing[c],ctx.frequencies.get(w)[c]||0),0)/Math.pow(w.length+.5,.7)})).sort((a,b)=>b.s-a.s);
         if(!scored.length)break;
         const top=scored.filter(x=>x.s>=scored[0].s*.93).slice(0,5);chosen=pick(top).w;
       }
       words.push(chosen);for(const c of Object.keys(missing))missing[c]-=countOf(chosen,c);
     }
-    if(words.length===n&&Object.values(missing).every(v=>v<=0)){
-      const final=decorate(words);if(fits(final))return {words:final,synthetic:false};
+    if(words.length===lexicalCount){
+      candidates.push(words);
+      if(Object.values(missing).every(v=>v<=0)){const final=decorate(words);if(fits(final))return {words:final,syntheticCount:0};}
     }
   }
-  // Dense emphasis or scarce alphabets may require transparent synthetic practice.
-  const chars=Object.entries(need).flatMap(([c,num])=>Array(num).fill(c));
-  if(chars.length>n*m.lenMax)return null;
-  const length=Math.max(chars.length,n*m.lenMin);
-  while(chars.length<length)chars.push(pick([...base]));
-  // Add a little variation only when it fits the selected length range.
-  const extra=Math.min(n*m.lenMax-chars.length,Math.floor(Math.random()*((n===1?m.lenMax-m.lenMin:n)+1)));
-  for(let i=0;i<extra;i++)chars.push(pick([...base]));
-  const shuffled=trainingShuffle(chars),words=[];
-  for(let i=0;i<n;i++){
-    const remain=n-i-1,lo=Math.max(m.lenMin,shuffled.length-remain*m.lenMax),hi=Math.min(m.lenMax,shuffled.length-remain*m.lenMin);
-    const len=lo+Math.floor(Math.random()*(hi-lo+1));words.push(shuffled.splice(0,len).join(''));
+  // Retain the real words already selected; repair only the missing coverage.
+  const maxSynthetic=base.size>=13?Math.min(2,lexicalCount):lexicalCount;
+  if(!candidates.length)candidates.push([]);
+  for(let k=1;k<=maxSynthetic;k++)for(const original of candidates){
+    if(original.length<lexicalCount-k)continue;
+    const kept=original.slice(0,lexicalCount-k),remaining={...need};
+    for(const word of kept)for(const c of Object.keys(remaining))remaining[c]-=countOf(word,c);
+    const chars=Object.entries(remaining).flatMap(([c,v])=>Array(Math.max(0,v)).fill(c));
+    if(chars.length>k*m.lenMax)continue;
+    const filler=[...base].filter(c=>!/[qwx]/.test(c)),alphabet=filler.length?filler:[...base];
+    while(chars.length<k*m.lenMin)chars.push(pick(alphabet));
+    const extra=Math.min(k*m.lenMax-chars.length,Math.floor(Math.random()*(k+1)));
+    for(let i=0;i<extra;i++)chars.push(pick(alphabet));
+    const shuffled=trainingShuffle(chars),synthetic=[];
+    for(let i=0;i<k;i++){
+      const left=k-i-1,lo=Math.max(m.lenMin,shuffled.length-left*m.lenMax),hi=Math.min(m.lenMax,shuffled.length-left*m.lenMin);
+      const len=lo+Math.floor(Math.random()*(hi-lo+1));synthetic.push(shuffled.splice(0,len).join(''));
+    }
+    const final=decorate(kept.concat(synthetic));if(fits(final))return {words:final,syntheticCount:k};
   }
-  const final=decorate(words);return fits(final)?{words:final,synthetic:true}:null;
+  return null;
+}
+// Without row emphasis, select a real-word coverage set first, then measure it.
+function trainingNaturalPlan(ctx){
+  const {m,pool,base,count,cover,measure,width}=ctx;
+  if(Object.keys(ctx.weights).length||!pool.length)return null;
+  const allowed=trainingDigits(m),digits=[];
+  if(m.numberMode==='selected')digits.push(...trainingShuffle(allowed));
+  else if(allowed.length){for(let i=0,n=1+Math.floor(Math.random()*Math.min(10,Math.max(1,count/4)));i<n;i++)digits.push(pick(allowed));}
+  const numbers=[];while(digits.length)numbers.push(digits.splice(0,1+Math.floor(Math.random()*3)).join(''));
+  const budget=count-numbers.length;if(budget<1)return null;
+  const missing=new Set(cover?base:[]),prefix=[],common=pool.filter(w=>LANG!=='tr'||!/[qwx]/.test(w));
+  while(missing.size&&prefix.length<Math.min(40,budget)){
+    const scored=pool.filter(w=>LANG!=='tr'||!/[qwx]/.test(w)||[...w].some(c=>/[qwx]/.test(c)&&missing.has(c))).map(w=>({w,s:[...new Set(w)].filter(c=>missing.has(c)).length})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+    if(!scored.length)return null;
+    const best=scored.filter(x=>x.s===scored[0].s),word=pick(best).w;prefix.push(word);for(const c of word)missing.delete(c);
+  }
+  if(missing.size)return null;
+  const words=prefix.slice();
+  while(words.length<budget)words.push(pick(common.length?common:pool));
+  // Coverage is kept in the first forty tokens even when numbers are inserted.
+  words.splice(Math.max(prefix.length,Math.min(40-numbers.length,words.length)),0,...numbers);
+  const first=trainingShuffle(words.slice(0,40)),rest=trainingShuffle(words.slice(40));
+  const final=first.concat(rest).map((w,i)=>{
+    if(/^\d+$/.test(w))return w;
+    let word=m.caseMode==='upper'?wordUpper(w):m.caseMode==='mixed'&&Math.random()<.3?capFirst(w):w;
+    if(m.symbols.length&&i%4===0)word+=m.symbols[Math.floor(i/4)%m.symbols.length];return word;
+  });
+  if(cover&&[...base].some(c=>!lowerWord(final.slice(0,40).join('')).includes(c)))return null;
+  const ends=[];let used=0;
+  for(let i=0;i<final.length;i++){
+    const size=measure(final[i]);if(size>width)return null;
+    if(used+size>width){ends.push(i);used=0;}used+=size;
+  }
+  ends.push(final.length);return {words:final,ends,synthetic:false,syntheticCount:0};
 }
 function trainingPlan(ctx,attempt){
+  const natural=attempt<10||ctx.pool.length>=10?trainingNaturalPlan(ctx):null;if(natural)return natural;
   const {count,cover,base,m,measure,width}=ctx;
   const chunks=cover&&count>40?[40,count-40]:[count];
-  let missing=cover?trainingShuffle(base):[],words=[],ends=[],synthetic=false,rowIndex=0;
+  let missing=cover?trainingShuffle(base):[],words=[],ends=[],syntheticCount=0,rowIndex=0;
   const average=Math.floor((m.lenMin+m.lenMax)/2);
   const preferred=Math.max(1,Math.floor(width/measure('a'.repeat(average))));
   for(let chunkIndex=0;chunkIndex<chunks.length;chunkIndex++){
-    const size=chunks[chunkIndex],target=Math.max(1,preferred+(attempt%5)-2),rows=Math.ceil(size/target);
+    const size=chunks[chunkIndex],target=Math.max(1,preferred+(attempt%11)-2),rows=Math.ceil(size/target);
     let left=size;
     for(let r=0;r<rows;r++){
       const n=Math.ceil(left/(rows-r));
@@ -1692,11 +1771,12 @@ function trainingPlan(ctx,attempt){
       if(!row)return null;
       const text=lowerWord(row.words.join(''));
       missing=missing.filter(c=>!text.includes(c));
-      words.push(...row.words);ends.push(words.length);synthetic ||= row.synthetic;left-=n;
+      words.push(...row.words);ends.push(words.length);syntheticCount+=row.syntheticCount;left-=n;
     }
     if(chunkIndex===0&&missing.length)return null;
   }
-  return {words,ends,synthetic};
+  if(base.size>=13&&syntheticCount>Math.max(2,Math.ceil(count*.1)))return null;
+  return {words,ends,synthetic:syntheticCount>0,syntheticCount};
 }
 function generateTraining(count,first){
   if(document.getElementById('word-wrap').clientWidth<20)return [];
@@ -1706,7 +1786,7 @@ function generateTraining(count,first){
     let batch=trainingBatches.get(key);
     if(!batch || !batch.remaining.length){
       const plans=[];
-      for(let attempt=0;attempt<70&&plans.length<10;attempt++){
+      for(let attempt=0;attempt<140&&plans.length<10;attempt++){
         const plan=trainingPlan(ctx,attempt);if(!plan)continue;
         if(plans.some(p=>p.words.filter((w,i)=>w!==plan.words[i]).length/count<.3))continue;
         plans.push(plan);
@@ -1719,6 +1799,7 @@ function generateTraining(count,first){
     const plan=batch.remaining.pop(),offset=first?0:state.words.length;
     state.trainingEnds=(first?[]:(state.trainingEnds||[])).concat(plan.ends.map(n=>n+offset));
     state.trainingSynthetic=!!state.trainingSynthetic||plan.synthetic;
+    state.trainingSyntheticCount=(first?0:(state.trainingSyntheticCount||0))+plan.syntheticCount;
     state.trainingSignature=trainingSignature();state.trainingGenerated=true;
     state.trainingBlocked=false;state.customStory=false;aiSQ.active=false;
     return plan.words;
@@ -1744,7 +1825,7 @@ function showTrainingStatus(){
   if(state.trainingBlocked){el.hidden=false;return;}
   el.hidden=!isTraining()||!state.trainingGenerated;if(el.hidden)return;
   el.className='training-status';
-  el.textContent=state.trainingVerifiedRows+' gerçek satır doğrulandı · ilk '+Math.min(40,state.words.length)+' kelimede harf kapsamı tamam.'+(state.trainingSynthetic?' Seçimin nedeniyle bazı kelimeler hece/yapay alıştırmadır.':' Gerçek kelime alıştırması.');
+  el.textContent=state.trainingVerifiedRows+' gerçek satır doğrulandı · ilk '+Math.min(40,state.words.length)+' kelimede harf kapsamı tamam.'+(state.trainingSynthetic?' Kapsama için '+(state.trainingSyntheticCount||'bazı')+' yapay kelime kullanıldı.':' Gerçek kelime alıştırması.');
 }
 function checkTrainingResize(){
   if(!isTraining()||!state.trainingGenerated||state.trainingBlocked||state.status==='finished'||document.getElementById('appWorkspace').hidden)return;
@@ -1901,6 +1982,12 @@ function flashKey(ch){
 
 // ---------- letter stats ----------
 function trackKeystroke(expected, actual){
+  if(expected!==undefined&&!/\s/.test(expected)){
+    const position=state.currentIndex+':'+state.currentInput.length;
+    const entry=state.characterStats[expected]||(state.characterStats[expected]={encounters:0,errors:0});
+    if(!state.characterSeen[position]){state.characterSeen[position]={error:false};entry.encounters++;}
+    if(expected!==actual&&!state.characterSeen[position].error){state.characterSeen[position].error=true;entry.errors++;}
+  }
   const key = expected===undefined ? actual : expected;
   if(!state.letterStats[key]) state.letterStats[key]={correct:0, incorrect:0, missed:0};
   state.totalKS++;
@@ -2079,11 +2166,12 @@ function finishTest(){
 
   if(!state.replay) aiStoryCommit(state.currentIndex);
   lastTestReplay={replay:true,words:state.words.slice(),cfg:JSON.parse(JSON.stringify(cfg)),manual:exportManual(),lang:LANG,
-    story:JSON.parse(JSON.stringify(aiSQ)),stream:JSON.parse(JSON.stringify(aiStream)),trainer:JSON.parse(JSON.stringify(aiTrainer)),trainerQ:JSON.parse(JSON.stringify(aiTrainerQ)),coverage:state.coverageLetters.slice(),training:{trainingGenerated:state.trainingGenerated,trainingEnds:state.trainingEnds?.slice(),trainingSignature:state.trainingSignature,trainingSynthetic:state.trainingSynthetic,exerciseWeights:JSON.parse(JSON.stringify(state.exerciseWeights||{}))}};
+    story:JSON.parse(JSON.stringify(aiSQ)),stream:JSON.parse(JSON.stringify(aiStream)),trainer:JSON.parse(JSON.stringify(aiTrainer)),trainerQ:JSON.parse(JSON.stringify(aiTrainerQ)),coverage:state.coverageLetters.slice(),training:{trainingGenerated:state.trainingGenerated,trainingEnds:state.trainingEnds?.slice(),trainingSignature:state.trainingSignature,trainingSynthetic:state.trainingSynthetic,trainingSyntheticCount:state.trainingSyntheticCount,exerciseWeights:JSON.parse(JSON.stringify(state.exerciseWeights||{}))}};
   showResults({wpm, rawWpm, acc, consistency, elapsed, correctChars, incorrectChars, extraChars, missedChars});
   addHistoryEntry({
     wpm, rawWpm, acc, consistency, elapsed,
     correctChars, incorrectChars, extraChars, missedChars,
+    characterStats: JSON.parse(JSON.stringify(state.characterStats)),
     letterStats: JSON.parse(JSON.stringify(state.letterStats)),
     wpmSamples: state.wpmSamples.slice()
   });
@@ -2183,6 +2271,7 @@ function addHistoryEntry(r){
     mode: modeLabel(),
     correctChars: r.correctChars, incorrectChars: r.incorrectChars,
     extraChars: r.extraChars, missedChars: r.missedChars,
+    characterStatsVersion:1, characterStats:r.characterStats||{},
     letterStats: r.letterStats||{}, wpmSamples: r.wpmSamples||[]
   });
   if(arr.length>300) arr.splice(0, arr.length-300); // keep it from growing forever
@@ -2582,7 +2671,7 @@ document.querySelector('[data-punct]').addEventListener('click',function(){
   if(isTraining()){manualState.symbols=manualState.symbols.length?[]:['.',',',';',':'];saveManual();}else{cfg.punctuation=!cfg.punctuation;this.classList.toggle('on',cfg.punctuation);saveCfg();} startNewTest();
 });
 document.querySelector('[data-numbers]').addEventListener('click',function(){
-  if(isTraining()){manualState.numbers=!manualState.numbers;saveManual();}else{cfg.numbers=!cfg.numbers;this.classList.toggle('on',cfg.numbers);saveCfg();} startNewTest();
+  if(isTraining()){manualState.numberMode=manualState.numberMode==='random'?'off':'random';manualState.numbers=manualState.numberMode!=='off';manualState.digits=[];saveManual();}else{cfg.numbers=!cfg.numbers;this.classList.toggle('on',cfg.numbers);saveCfg();} startNewTest();
 });
 document.querySelector('[data-hardmode]').addEventListener('click',function(){
   cfg.hardMode=!cfg.hardMode; this.classList.toggle('on',cfg.hardMode); saveCfg(); startNewTest();
@@ -2639,8 +2728,16 @@ function setLetterSelection(set){
 }
 document.getElementById('mkTrOnly').addEventListener('click', ()=>setLetterSelection(ALPHA_SET_TR));
 document.getElementById('mkNumbers').addEventListener('click', function(){
-  manualState.numbers=!manualState.numbers; this.classList.toggle('on',manualState.numbers); saveManual();
+  const panel=document.getElementById('mkDigitPanel');panel.hidden=!panel.hidden;this.setAttribute('aria-expanded',String(!panel.hidden));
 });
+for(const digit of '0123456789'){
+  const b=document.createElement('button');b.className='chip';b.textContent=digit;b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',()=>{
+    const selected=new Set(manualState.numberMode==='selected'?manualState.digits:[]);
+    if(selected.has(digit))selected.delete(digit);else selected.add(digit);
+    manualState.digits=[...selected];manualState.numberMode=selected.size?'selected':'off';manualState.numbers=!!selected.size;saveManual();
+  });document.getElementById('mkDigitChips').appendChild(b);
+}
 document.getElementById('mkSymbolsToggle').addEventListener('click', function(){
   const row=document.getElementById('mkSymbolChips');
   row.style.display = row.style.display==='none' ? 'flex' : 'none';
@@ -2668,7 +2765,6 @@ document.getElementById('mkLenMax').addEventListener('input',e=>{
   if(manualState.lenMax<manualState.lenMin){ manualState.lenMin=manualState.lenMax; document.getElementById('mkLenMin').value=manualState.lenMin; document.getElementById('mkLenMinV').textContent=manualState.lenMin; }
   saveManual();
 });
-document.getElementById('mkContent').addEventListener('change',e=>{manualState.contentMode=e.target.value;saveManual();});
 document.getElementById('mkStart').addEventListener('click', ()=>{
   cfg.section='training'; saveCfg();
   document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('on'));
@@ -3005,6 +3101,7 @@ function validateHistory(rows){
     if(!x || typeof x.id!=='string' || typeof x.date!=='string' || !Number.isFinite(Date.parse(x.date)) ||
       !Number.isFinite(x.wpm) || x.wpm<0 || !Number.isFinite(x.acc) || x.acc<0 || x.acc>100 ||
       (x.mode!==undefined && typeof x.mode!=='string'))throw new Error('Geçmiş kaydı geçersiz.');
+    if(x.characterStats){if(typeof x.characterStats!=='object'||Array.isArray(x.characterStats))throw new Error('Karakter istatistiği geçersiz.');for(const [ch,v] of Object.entries(x.characterStats))if([...ch].length!==1||!v||!Number.isInteger(v.encounters)||!Number.isInteger(v.errors)||v.encounters<0||v.errors<0||v.errors>v.encounters)throw new Error('Karakter istatistiği geçersiz.');}
     if(x.letterStats){for(const [ch,v] of Object.entries(x.letterStats)){if([...ch].length!==1 || !v || ['correct','incorrect','missed'].some(k=>v[k]!==undefined && (!Number.isFinite(v[k])||v[k]<0)))throw new Error('Harf istatistiği geçersiz.');}}
   }
   return rows;
@@ -3025,7 +3122,7 @@ function validateSnapshot(input){
   if(c.genre!==undefined && !['karışık','rastgele',...AI_GENRES].includes(c.genre))throw new Error('Tür geçersiz.');
   if(s.bgDim!=null && (!Number.isFinite(+s.bgDim)||+s.bgDim<10||+s.bgDim>95))throw new Error('Karartma geçersiz.');
   validateHistory(s.history);
-  if(s.manual){const m=s.manual;if(!Array.isArray(m.letters)||!Array.isArray(m.symbols)||m.letters.some(c=>typeof c!=='string'||!(/^[a-zçğıöşü]$/).test(c))||m.symbols.some(c=>!SYMBOLS_LIST.includes(c))||!Number.isInteger(m.lenMin)||!Number.isInteger(m.lenMax)||m.lenMin<1||m.lenMax>12||m.lenMin>m.lenMax)throw new Error('Özel harf ayarları geçersiz.');}
+  if(s.manual){const m=s.manual;if(m.numberMode!==undefined&&!['off','random','selected'].includes(m.numberMode))throw new Error('Rakam modu geçersiz.');if(m.digits!==undefined&&(!Array.isArray(m.digits)||m.digits.some(c=>typeof c!=='string'||!/^[0-9]$/.test(c))))throw new Error('Rakam seçimi geçersiz.');if(!Array.isArray(m.letters)||!Array.isArray(m.symbols)||m.letters.some(c=>typeof c!=='string'||!(/^[a-zçğıöşü]$/).test(c))||m.symbols.some(c=>!SYMBOLS_LIST.includes(c))||!Number.isInteger(m.lenMin)||!Number.isInteger(m.lenMax)||m.lenMin<1||m.lenMax>12||m.lenMin>m.lenMax)throw new Error('Özel harf ayarları geçersiz.');}
   if(s.library!==undefined){if(!Array.isArray(s.library)||s.library.length>AI_LIB_MAX)throw new Error('Kütüphane geçersiz.');s.library=s.library.map(e=>{if(!e||typeof e.t!=='string'||!e.t.trim()||e.t.length>20000||!['karışık',...AI_GENRES].includes(e.g||'karışık'))throw new Error('Hikâye geçersiz.');const clean={t:e.t,l:aiLetters(e.t),g:e.g||'karışık',k:e.k==='h'?'h':'k',u:Number(e.u)||0,c:Number(e.c)||0};if(typeof e.s==='string'&&Number.isInteger(e.p)&&Number.isInteger(e.n)&&e.p>0&&e.p<=e.n){clean.s=e.s;clean.p=e.p;clean.n=e.n;}return clean;});}
   if(s.backgrounds){for(const value of Object.values(s.backgrounds))if(value!==null&&(typeof value!=='string'||!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(value)))throw new Error('Arka plan geçersiz.');}
   if(s.story){const q=s.story;if(!q.cursor||!q.days||typeof q.cursor!=='object'||typeof q.days!=='object'||!Number.isInteger(q.goal)||q.goal<1||q.goal>1000)throw new Error('Hikâye ilerlemesi geçersiz.');for(const cur of Object.values(q.cursor))if(!cur||typeof cur.id!=='string'||!Number.isInteger(cur.pos)||cur.pos<0)throw new Error('Hikâye konumu geçersiz.');for(const [d,n] of Object.entries(q.days))if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(n)||n<0)throw new Error('Günlük hedef geçersiz.');}
