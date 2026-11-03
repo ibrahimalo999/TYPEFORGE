@@ -1,9 +1,9 @@
 {
-  "builtAt": "2026-11-03T10:38:51.653Z",
+  "builtAt": "2026-11-03T10:53:31.823Z",
   "complete": false,
-  "newSources": 180,
-  "newStandard": 90,
-  "newAdaptive": 90,
+  "newSources": 320,
+  "newStandard": 160,
+  "newAdaptive": 160,
   "perGenre": {
     "dram": {
       "standard": 10,
@@ -42,32 +42,32 @@
       "adaptive": 10
     },
     "komedi": {
-      "standard": 0,
-      "adaptive": 0
+      "standard": 10,
+      "adaptive": 10
     },
     "tarih": {
-      "standard": 0,
-      "adaptive": 0
+      "standard": 10,
+      "adaptive": 10
     },
     "doğa ve bilim": {
-      "standard": 0,
-      "adaptive": 0
+      "standard": 10,
+      "adaptive": 10
     },
     "teknoloji": {
-      "standard": 0,
-      "adaptive": 0
+      "standard": 10,
+      "adaptive": 10
     },
     "günlük/mektup": {
-      "standard": 0,
-      "adaptive": 0
+      "standard": 10,
+      "adaptive": 10
     },
     "felsefe": {
-      "standard": 0,
-      "adaptive": 0
+      "standard": 10,
+      "adaptive": 10
     },
     "motivasyon": {
-      "standard": 0,
-      "adaptive": 0
+      "standard": 10,
+      "adaptive": 10
     },
     "seyahat": {
       "standard": 0,
