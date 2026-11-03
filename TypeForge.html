@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TypeForge 4.0.0-dev.03 — Hikâye ve Harf Antrenmanı</title>
+<title>TypeForge 4.0.0-dev.04 — Hikâye ve Harf Antrenmanı</title>
 <style>
 :root{
   --bg:#323437; --sub:#646669; --sub-alt:#2c2e31; --text:#d1d0c5;
@@ -322,6 +322,16 @@ body.workspace-training{overflow-y:auto;}
 @media(max-width:760px){.space-grid{grid-template-columns:1fr;}.space-card{min-height:260px;}.welcome-brand{margin-bottom:32px;}.workspace-nav{gap:8px;}.section-badge{padding-left:8px;}.workspace-nav .logo{font-size:16px;}}
 @media(prefers-reduced-motion:reduce){.space-card{transition:none;}.space-card:hover{transform:none;}}
 
+.story-actions{display:flex;gap:8px;justify-content:center;margin:12px auto;}
+.story-options{max-width:850px;margin:12px auto;padding:20px;background:var(--sub-alt);border:1px solid var(--sub);border-radius:12px;color:var(--text);}
+.story-options [hidden],.story-options[hidden],.story-actions[hidden]{display:none!important;}
+.story-choice{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0;}
+.story-choice label,.story-enable{display:flex;align-items:center;gap:6px;cursor:pointer;}
+.story-options input{accent-color:var(--main);}
+.story-options p{margin:10px 0;}
+.story-option-actions{display:flex;justify-content:flex-end;gap:10px;align-items:center;}
+#storyOptionError{color:var(--error);}
+@media(max-width:900px){.story-options{margin:12px;}}
 </style>
 </head>
 <body>
@@ -352,7 +362,7 @@ body.workspace-training{overflow-y:auto;}
 
 <section id="welcome" class="welcome" aria-labelledby="welcomeTitle">
   <div class="welcome-inner">
-    <header class="welcome-brand"><div class="logo">Type<span>Forge</span></div><span class="preview-tag">4.0.0-dev.03 · ÖN SÜRÜM</span></header>
+    <header class="welcome-brand"><div class="logo">Type<span>Forge</span></div><span class="preview-tag">4.0.0-dev.04 · ÖN SÜRÜM</span></header>
     <div class="welcome-eyebrow">Her tuşta biraz daha iyi.</div>
     <h1 id="welcomeTitle">Bugün nasıl<br>çalışmak istersin?</h1>
     <p class="welcome-intro">Bir hikâyenin akışına katıl ya da odağını seçtiğin harflere ver. Kendi ritminde yaz, hızını ve doğruluğunu geliştir.</p>
@@ -418,6 +428,25 @@ body.workspace-training{overflow-y:auto;}
   <div class="genre-pop" id="genrePop"></div>
 </div>
 
+<div id="storyActions" class="story-actions" hidden>
+  <button class="chip" id="storyNew">Yeni metin</button><button class="chip" id="storyResume">Kaldığım yerden devam</button>
+</div>
+<section id="storyOptionsPanel" class="story-options" aria-label="Hikâye karakter seçenekleri" hidden>
+  <div id="storyPunctuationFields">
+    <label class="story-enable"><input type="checkbox" id="storyPunctEnabled"> Noktalama kullan</label>
+    <div class="story-choice"><label><input type="radio" name="storyPunctuation" value="basic"> Temel noktalamalar</label><label><input type="radio" name="storyPunctuation" value="manual"> Manuel seçim</label></div>
+    <p class="practice-note">Temel kullanım, metnin gerektirdiği noktalamayı korur. Manuel kullanımda yalnızca seçtiğin işaretler bulunur.</p>
+    <div id="storySymbolFields" hidden><p>Noktalama işaretleri</p><div id="storyBasicChips" class="chip-row"></div><p>Özel semboller</p><div id="storySpecialChips" class="chip-row"></div><p class="practice-note">Parantezler çift seçilir. İşaretler hikâyede veya anlatıya eklenen arşiv notunda anlamlı bir bağlamda kullanılır.</p></div>
+  </div>
+  <div id="storyNumberFields" hidden>
+    <div class="story-choice"><label><input type="radio" name="storyNumbers" value="off"> Rakamlar kapalı</label><label><input type="radio" name="storyNumbers" value="random"> Genel kullanım</label><label><input type="radio" name="storyNumbers" value="selected"> Belirli rakamları seç</label></div>
+    <div id="storyDigitChips" class="chip-row" hidden></div>
+    <p class="practice-note">Seçili rakamların tamamı kullanılır; başka rakam eklenmez. Yaş ve tarihler değiştirilmez; gerekirse bir kayıt numarası kullanılır.</p>
+  </div>
+  <p class="practice-note">Uygula, mevcut hikâyeyi bu seçimlerle baştan açar. Kısa veya süreli çalışmada tüm hikâyeye ulaşamayabilirsin.</p>
+  <p id="storyOptionError" role="status"></p>
+  <div class="story-option-actions"><button class="chip" id="storyOptionsCancel">Vazgeç</button><button class="start-btn" id="storyOptionsApply">Uygula</button></div>
+</section>
 <div class="overlay" id="overlay"></div>
 <div class="settings-panel" id="settingsPanel">
   <div class="set-head"><b>Ayarlar</b><button type="button" class="save-badge" id="saveBadge" title="Ayarları kaydet">Kaydedildi ✓</button><span id="settingsSaveStatus" role="status" aria-live="polite">Ayarlar kaydedildi.</span></div>
@@ -700,6 +729,7 @@ const THEMES = [
 let cfg = {
   section:'story', mode:'time', timeVal:30, wordVal:0,
   punctuation:false, numbers:false, hardMode:false,
+  storyPunctuation:'off', storySymbols:[], storyNumberMode:'off', storyDigits:[],
   weights:{},
   caretStyle:'line', smoothCaret:true, soundClick:false, soundError:false, volume:0.5,
   liveWpm:true, liveAcc:false, showKeymap:true, blindMode:false,
@@ -707,6 +737,7 @@ let cfg = {
 };
 const CFG_KEY = 'tf_cfg';
 const CFG_KEYS = ['section','mode','timeVal','wordVal','punctuation','numbers','hardMode','weights',
+  'storyPunctuation','storySymbols','storyNumberMode','storyDigits',
   'caretStyle','smoothCaret','soundClick','soundError','volume',
   'liveWpm','liveAcc','showKeymap','blindMode','theme','genre','soundPack'];
 function isTraining(){ return cfg.section==='training'; }
@@ -761,6 +792,7 @@ function loadCfg(){
     if(!raw) return;
     const saved = JSON.parse(raw);
     Object.keys(saved).forEach(k=>{ if(k in cfg) cfg[k] = saved[k]; });
+    migrateStoryOptions(saved);
   }catch(e){}
 }
 let manualState = { letters:new Set(), numbers:false, numberMode:'off', digits:[], symbols:[], caseMode:'natural', lenMin:3, lenMax:7, contentMode:'auto' };
@@ -788,8 +820,8 @@ function syncManualUI(){
   document.querySelectorAll('#mkSymbolChips .chip').forEach(b=>b.classList.toggle('on',manualState.symbols.includes(b.textContent)));
   for(const part of ['Min','Max']){document.getElementById('mkLen'+part).value=manualState['len'+part];document.getElementById('mkLen'+part+'V').textContent=manualState['len'+part];}
   document.getElementById('mkLengthHint').textContent='Uzunluk sınırı harfleri sayar; noktalama işaretleri ve ayrı sayı ifadeleri bu sınıra dahil değildir.';
-  document.querySelector('[data-numbers]').classList.toggle('on',isTraining()?manualState.numberMode==='random':cfg.numbers);
-  document.querySelector('[data-punct]').classList.toggle('on',isTraining()?manualState.symbols.length>0:cfg.punctuation);
+  document.querySelector('[data-numbers]').classList.toggle('on',isTraining()?manualState.numberMode==='random':LANG==='tr'?cfg.storyNumberMode!=='off':cfg.numbers);
+  document.querySelector('[data-punct]').classList.toggle('on',isTraining()?manualState.symbols.length>0:LANG==='tr'?cfg.storyPunctuation!=='off':cfg.punctuation);
   document.getElementById('mkAllToggle').textContent=manualState.letters.size===document.querySelectorAll('.mk-key').length?'tümünü kaldır':'tümünü seç';
   updateMkInfo();
 }
@@ -981,12 +1013,13 @@ function applyLineWeights(list, makeLetterWord, nLock){
 
 function genStandardWords(count, first){
   if(first) aiSQ.active = false;
-  if(LANG==='tr' && cfg.genre!=='rastgele'){          // Türkçede varsayılan: seçili türden hikâye (kapsama yok)
+  if(LANG==='tr'){          // Türkçede varsayılan: seçili türden hikâye (kapsama yok)
     const sw = aiStoryTake(count, first);
     if(sw){
       aiSQ.active = true;
-      return cfg.numbers ? sw.map(practiceNumberWord) : sw;
+      return sw;
     }
+    throw Error('Bu uzunlukta hikâye hazırlanamadı. Kelime sayısını azaltıp yeniden dene.');
   }
   const plainPunct = ['.',',','!','?',';',':'].filter(p=>!(p in cfg.weights));
   const list=[];
@@ -1271,15 +1304,7 @@ function aiStories(genre){
   const g=(!genre || genre==='karışık')?null:genre;
   return AI_NORMAL.concat(aiLib().filter(x=>x.k==='h')).filter(x=>!g || x.g===g);
 }
-function practiceNumberWord(w){
-  const nums={iki:'2',üç:'3',dört:'4',beş:'5',altı:'6',yedi:'7',sekiz:'8',dokuz:'9',on:'10',yirmi:'20',otuz:'30'};
-  return w.replace(/^[a-zçğıöşü]+/i,m=>nums[lowerWord(m)]||m);
-}
-function aiStoryRender(e, punct){    // → {w: yazılacak kelimeler, tok: her kelimenin kaynak sırası, total}
-  const src = (punct && e.k!=='h') ? aiCapitalize(e.t) : e.t, toks = src.split(' '), w = [], tok = [];
-  toks.forEach((t,i)=>{ (punct ? t : aiStrip(lowerWord(t), [])).split(' ').forEach(p=>{ if(p){ w.push(p); tok.push(i); } }); });
-  return {w, tok, total: toks.length};
-}
+function aiStoryRender(e){return storyRender(e);}
 let aiProgCache = null;
 function aiProg(){
   if(!aiProgCache){ let o = {}; try{ o = JSON.parse(localStorage.getItem('tf_story')||'{}')||{}; }catch(e){}
@@ -1290,7 +1315,7 @@ function aiSaveProg(){ try{ localStorage.setItem('tf_story', JSON.stringify(aiPr
 function aiProgExport(){ const P = aiProg(); return {cursor:P.cursor, done:P.done, days:P.days, goal:P.goal}; }
 function aiProgImport(o){
   if(!o || typeof o!=='object') return; const P = aiProg();
-  Object.assign(P.cursor, o.cursor||{}); Object.keys(o.days||{}).forEach(d=>{ P.days[d] = Math.max(P.days[d]||0, o.days[d]||0); });
+  Object.assign(P.cursor, o.cursor||{});Object.assign(P.done,o.done||{}); Object.keys(o.days||{}).forEach(d=>{ P.days[d] = Math.max(P.days[d]||0, o.days[d]||0); });
   if(o.goal) P.goal = o.goal; aiSaveProg(); aiRefreshStreak();
 }
 let aiSQ = {w:[], segs:[], pushed:0, genre:'karışık', lastEntry:null, active:false};
@@ -1298,7 +1323,7 @@ function aiStoryPush(e, from){
   const r = aiStoryRender(e, !!cfg.punctuation); let k = 0; from = from||0;
   while(k<r.tok.length && r.tok[k]<from) k++;
   const w = r.w.slice(k), tok = r.tok.slice(k); if(!w.length) return false;
-  aiSQ.segs.push({id:aiId(e), q:aiSQ.pushed, len:w.length, tok, total:r.total, e, resumed:from>0});
+  aiSQ.segs.push({id:aiId(e), q:aiSQ.pushed, len:w.length, tok, total:r.total, e, resumed:from>0, adapted:r.adapted, profile:r.profile});
   aiSQ.w.push(...w); aiSQ.pushed += w.length; aiSQ.lastEntry = e; aiMarkUsed(e); return true;
 }
 function aiStoryNextEntry(genre, prev){
@@ -1309,13 +1334,18 @@ function aiStoryNextEntry(genre, prev){
   return (cand.length ? cand : pool).slice().sort((a,b)=>(a.u||0)-(b.u||0) || Math.random()-0.5)[0];
 }
 function aiStoryStart(genre){
+  const previous=storyAnchorEntry||aiSQ.lastEntry;
+  const action=storyStartAction;storyStartAction='resume';
   aiSQ = {w:[], segs:[], pushed:0, genre, lastEntry:null, active:false};
-  const cur = aiProg().cursor[genre]; let prev = null;
-  if(cur){
-    prev = aiStories(genre).find(x=>aiId(x)===cur.id) || null;
-    if(prev){ const r = aiStoryRender(prev, !!cfg.punctuation); if(cur.pos < r.total-3 && aiStoryPush(prev, cur.pos)) return; }
+  const cur=aiProg().cursor[genre];let prev=null;
+  if(action==='restart'&&previous&&(!genre||genre==='karışık'||previous.g===genre)){aiStoryPush(previous,0);return;}
+  if(action==='resume'&&cur){
+    prev=aiStories(genre).find(x=>aiId(x)===cur.id)||null;
+    const compatible=cur.profile===storyProfile()||(!cur.profile&&cfg.storyPunctuation!=='manual'&&cfg.storyNumberMode!=='selected');
+    if(prev&&compatible){const r=aiStoryRender(prev);if(cur.pos<r.total&&aiStoryPush(prev,cur.pos))return;}
   }
-  const nx = aiStoryNextEntry(genre, prev); if(nx) aiStoryPush(nx, 0);
+  if(action==='new')aiSQ.lastEntry=previous||null;
+  const nx=aiStoryNextEntry(genre,prev);if(nx)aiStoryPush(nx,0);
 }
 function aiStoryTake(n, first){
   const genre = cfg.genre==='rastgele' ? 'karışık' : (cfg.genre||'karışık');
@@ -1329,8 +1359,8 @@ function aiStoryCommit(typed){
   for(const sg of aiSQ.segs){
     const stop=Math.min(typed,sg.q+sg.len); let valid=sg.q;
     while(valid<stop && state.typedWords[valid]===state.words[valid]) valid++;
-    if(valid===sg.q+sg.len){done++;cur={id:sg.id,pos:sg.total};}
-    else {if(valid>=sg.q) cur={id:sg.id,pos:sg.tok[Math.min(sg.len-1,Math.max(0,valid-sg.q))]};break;}
+    if(valid===sg.q+sg.len){const key=aiDayKey(new Date())+'|'+sg.id;if(!P.done[key]){done++;P.done[key]=1;}cur={id:sg.id,pos:sg.total,profile:sg.profile};}
+    else {if(valid>=sg.q) cur={id:sg.id,pos:sg.tok[Math.min(sg.len-1,Math.max(0,valid-sg.q))],profile:sg.profile};break;}
   }
   if(cur) P.cursor[aiSQ.genre]=cur;
   aiSaveProg(); if(done) aiDailyAdd(done);
@@ -1341,7 +1371,7 @@ function aiUpdateCaption(){
   if(isTraining() && !aiTrainer.on){el.textContent=(state.customStory?'hikâye + harf ısınması':'kelime alıştırması')+' · seçilen harf kapsamı aşağıda gösterilir';el.classList.add('show');return;}
   if(aiTrainer.on && isTraining()){ el.innerHTML = 'antrenör · zayıf harfler: <b>'+aiTrainer.letters.join(' ')+'</b>'; el.classList.add('show'); return; }
   if(aiSQ.active && LANG==='tr' && !isTraining() && sg){
-    const e=sg.e;el.textContent=(state.replay?'tekrar antrenmanı · ':'hikâye · ')+(e.g||'karışık')+(e.title?' · '+e.title:'')+(e.n>1?' · bölüm '+e.p+'/'+e.n:'')+(sg.resumed?' · kaldığın yerden devam':'');
+    const e=sg.e;el.textContent=(state.replay?'tekrar antrenmanı · ':'hikâye · ')+(e.g||'karışık')+(e.title?' · '+e.title:'')+(e.n>1?' · bölüm '+e.p+'/'+e.n:'')+(sg.resumed?' · kaldığın yerden devam':'')+(sg.adapted?' · arşiv notuyla uyarlanmış':'')+' · '+storyOptionSummary();
     el.classList.add('show');
   } else { el.textContent = ''; el.classList.remove('show'); }
 }
@@ -1836,6 +1866,193 @@ function checkTrainingResize(){
 }
 
 // END TRAINING ENGINE
+
+// BEGIN STORY OPTIONS
+// Story options are separate from training. Adaptations do not add source stories.
+const STORY_BASIC=['.',',',';',':','!','?',"'",'"','(',')','-'];
+const STORY_PAIRS=[['(',')'],['[',']'],['{','}'],['<','>']];
+const STORY_NUMBER_WORDS={sıfır:'0',bir:'1',iki:'2',üç:'3',dört:'4',beş:'5',altı:'6',yedi:'7',sekiz:'8',dokuz:'9',on:'10',yirmi:'20',otuz:'30',kırk:'40',elli:'50',altmış:'60',yetmiş:'70',seksen:'80',doksan:'90',yüz:'100',bin:'1000'};
+const STORY_UNITS=new Set(['adım','saat','dakika','gün','hafta','ay','yıl','metre','kilometre','lira','kuruş','sayfa','bilet','kişi','sandalye','kutu','şişe','dilim','gram','bardak','yaşında']);
+let storyPanelDraft=null,storyStartAction='resume',storyAnchorEntry=null;
+function migrateStoryOptions(raw){
+  if(!Object.hasOwn(raw,'storyPunctuation'))cfg.storyPunctuation=raw.punctuation?'basic':'off';
+  if(!Object.hasOwn(raw,'storyNumberMode'))cfg.storyNumberMode=raw.numbers?'random':'off';
+  if(!Array.isArray(cfg.storySymbols))cfg.storySymbols=[];
+  if(!Array.isArray(cfg.storyDigits))cfg.storyDigits=[];
+}
+function storyOptions(){return {punctuation:cfg.storyPunctuation,symbols:[...cfg.storySymbols],numbers:cfg.storyNumberMode,digits:[...cfg.storyDigits]};}
+function storyProfile(){const o=storyOptions();return JSON.stringify([o.punctuation,o.symbols.slice().sort(),o.numbers,o.digits.slice().sort()]);}
+function storyAllowed(o){return new Set(o.punctuation==='basic'?STORY_BASIC:o.punctuation==='manual'?o.symbols:[]);}
+function storyNumberText(value){
+  const ones=['sıfır','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'],tens=['','on','yirmi','otuz','kırk','elli','altmış','yetmiş','seksen','doksan'];
+  if(value.length>6||/^0\d/.test(value))return [...value].map(d=>ones[+d]).join(' ');
+  const n=Number(value);if(!n)return ones[0];
+  if(n>=1000){const k=Math.floor(n/1000);return (k===1?'bin':storyNumberText(String(k))+' bin')+(n%1000?' '+storyNumberText(String(n%1000)):'');}
+  const words=[];if(n>=100)words.push((Math.floor(n/100)===1?'':ones[Math.floor(n/100)]+' ')+'yüz');
+  if(Math.floor(n%100/10))words.push(tens[Math.floor(n%100/10)]);if(n%10)words.push(ones[n%10]);return words.join(' ');
+}
+function storyNormalize(text){
+  return String(text).replace(/[“”«»]/g,'"').replace(/[‘’´]/g,"'").replace(/[–—]/g,'-').replace(/…/g,'...').replace(/\s+/g,' ').trim();
+}
+function storyProject(text,o){
+  const allowed=storyAllowed(o);
+  let out=[...storyNormalize(text)].map(c=>/[\p{L}\p{N}\s]/u.test(c)||allowed.has(c)?c:/'/.test(c)?'':['-','/','\\','_','|'].includes(c)?' ':'').join('');
+  if(o.punctuation==='off')out=lowerWord(out);
+  return out.replace(/\s+/g,' ').trim();
+}
+function storyCleanSpacing(text){
+  // Preserve punctuation inside addresses and decimal/date expressions.
+  const protectedText=[];
+  let out=text.replace(/[\p{L}\d_]+@[\p{L}\d_-]+(?:\.[\p{L}]+)*|\d+(?:[.,:/-]\d+)+/gu,x=>{protectedText.push(x);return '\uE000'+(protectedText.length-1)+'\uE001';});
+  out=out.replace(/\s+([.,;:!?])/g,'$1').replace(/([.,;:!?])(?=\p{L})/gu,'$1 ').replace(/([([{<])\s+/g,'$1').replace(/\s+([)\]}>])/g,'$1');
+  return out.replace(/\uE000(\d+)\uE001/g,(_,i)=>protectedText[+i]).replace(/\s+/g,' ').trim();
+}
+function storySymbolNotes(allowed){
+  return [
+    ['.', 'Belge aslıyla karşılaştırıldı.'],
+    [',', 'Belgeler, fotoğraflar ve tanıklıklar aynı dosyada toplandı.'],
+    [';', 'Notlar eksikti; yine de olayın sırası anlaşılıyordu.'],
+    [':', 'Son satırda bir uyarı vardı: Asıl nüshayı koruyun.'],
+    ['!', 'Asıl nüshayı sakın kaybetmeyin!'],
+    ['?', 'Bu tanıklık neden yıllarca saklanmıştı?'],
+    ["'", "İstanbul'daki arşivde aynı kaydın bir kopyası bulundu."],
+    ['"', 'Görevli "Bu nüshayı koruyun" diye not düştü.'],
+    ['-', 'Türkçe-İngilizce dizin sayesinde kaydın çevirisi de bulundu.'],
+    ['/', 'Belge arşiv/öyküler yolunda saklanıyordu.'],
+    ['(', 'Asıl belge (ilk nüsha) ayrı bir zarfa kondu.'],
+    ['[', 'Katalogdaki [asıl] etiketi belgenin özgün olduğunu gösteriyordu.'],
+    ['{', 'Dizin şablonunda {başlık} alanına anlatının adı yazıldı.'],
+    ['<', 'Sayfanın <başlık> etiketi anlatının adını taşıyordu.'],
+    ['@', 'Arşiv görevlisinin iletişim adresi '+(allowed.has('.')?'arsiv@kent.org':'arsiv@kent')+' olarak kayıtlıydı.'],
+    ['#', 'Katalogdaki #tanıklık etiketi bu kaydı benzer belgelerle birleştiriyordu.'],
+    ['$', 'Bağış çizelgesinde $ simgesi dolar hesabını gösteriyordu.'],
+    ['%', 'Çizelgenin % sütununda koruma çalışmasının tamamlanma oranı tutuluyordu.'],
+    ['^', 'Sayısal çözümleme notunda a^b ifadesinin üs alma anlamına geldiği açıklanmıştı.'],
+    ['&', 'Işık & İz adlı yayınevi belgenin bir kopyasını istedi.'],
+    ['*', 'Katalogdaki önemli bir açıklamanın yanına * konmuştu.'],
+    ['+', 'Arşiv programındaki + düğmesi yeni belge eklemek içindi.'],
+    ['=', 'Kayıt formundaki durum=korundu alanı işlemin tamamlandığını gösteriyordu.'],
+    ['_', 'Belgenin dosya adı eski_iz olarak kaydedilmişti.'],
+    ['\\', 'Yerel bilgisayarda kayıtlar\\iz yolu bu belgeye ayrılmıştı.'],
+    ['|', 'Arama sisteminde kent|kıyı ifadesi iki başlıktan birini içeren kayıtları buluyordu.'],
+    ['~', 'Çizelgede ~ simgesiyle işaretlenen değerlerin yaklaşık olduğu açıklanıyordu.'],
+    ['`', 'Arşiv yazılımının yardımında `başlık` biçiminin bir alan adını belirttiği yazıyordu.'],
+    ['€', 'Koruma fonunun € simgesi taşıyan hesabı avro üzerinden tutuluyordu.'],
+    ['£', 'Fon çizelgesinde £ simgesi sterlin hesabının başında yer alıyordu.'],
+    ['₺', 'Yerli bağışlar ₺ simgesi taşıyan hesapta toplanıyordu.']
+  ];
+}
+function storyRender(e){
+  const o=storyOptions(),allowed=storyAllowed(o),digits=new Set(o.numbers==='selected'?o.digits:o.numbers==='random'?[...'0123456789']:[]);
+  const src=storyNormalize(o.punctuation!=='off'&&e.k!=='h'?aiCapitalize(e.t):e.t),source=src.split(' '),w=[],tok=[];
+  const bare=s=>lowerWord(s||'').replace(/[^a-zçğıöşü]/g,'');
+  source.forEach((word,index)=>{
+    const numeric=STORY_NUMBER_WORDS[bare(word)],previous=STORY_NUMBER_WORDS[bare(source[index-1])];
+    if(o.numbers==='random'&&numeric&&previous===undefined&&STORY_UNITS.has(bare(source[index+1])))word=word.replace(/[a-zçğıöşü]+/i,numeric);
+    const date=word.match(/^(\d{1,2})([.\/-])(\d{1,2})\2(\d{4})([.,;!?]?)$/);
+    if(date&&+date[3]>=1&&+date[3]<=12&&+date[1]>=1&&+date[1]<=31&&(!allowed.has(date[2])||[...date[1]+date[3]+date[4]].some(c=>!digits.has(c)))){
+      const months=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+      word=storyNumberText(String(+date[1]))+' '+months[+date[3]-1]+' '+storyNumberText(date[4])+date[5];
+    }
+    word=word.replace(/(\d+)([,./:-])(\d+)/g,(whole,a,separator,b)=>{
+      if(allowed.has(separator)&&[...a+b].every(c=>digits.has(c)))return whole;
+      const join=separator===','||separator==='.'?'virgül':separator==='-'?'ile':separator===':'&&bare(source[index-1])==='saat'?'':'bölü';
+      return storyNumberText(a)+' '+join+' '+storyNumberText(b);
+    });
+    word=word.replace(/\d+/g,n=>[...n].every(c=>digits.has(c))?n:storyNumberText(n));
+    const projected=storyProject(storyCleanSpacing(word),o);if(projected)for(const part of projected.split(' ')){w.push(part);tok.push(index);}
+  });
+  let rendered=w.join(' '),notes=[];
+  if(o.punctuation==='manual')for(const [mark,sentence] of storySymbolNotes(allowed))if(allowed.has(mark)&&!rendered.includes(mark)){
+    notes.push(sentence);rendered+=' '+storyProject(sentence,o);
+  }
+  if(o.numbers==='selected'&&o.digits.some(d=>!rendered.includes(d)))notes.push('Kataloğa bu anlatı için '+o.digits.slice().sort().join('')+' kayıt numarası verildi.');
+  if(o.numbers==='random'&&!/\d/.test(rendered)){
+    let hash=0;for(const c of aiId(e))hash=(hash*31+c.charCodeAt(0))>>>0;
+    notes.push('Kataloğa bu anlatı için '+(11+hash%89)+' kayıt numarası verildi.');
+  }
+  if(notes.length){
+    const kind=e.g==='tarih'?'tarihî anlatı':e.g==='yemek tarifi'?'tarif':e.g==='masal/fabl'?'masal':'anlatı';
+    const extra=storyProject(storyCleanSpacing('Bu '+kind+' günümüzde bir arşiv kaydına dönüştürüldü. '+notes.join(' ')),o).split(' ');
+    extra.forEach((word,i)=>{w.push(word);tok.push(source.length+i);});
+  }
+  // Each source token retains its original position, even after number expansion.
+  const final=[],mapped=[];
+  for(let i=0;i<w.length;i++){
+    if(final.length&&/^[.,;:!?]+$/.test(w[i]))final[final.length-1]+=w[i];
+    else if(final.length&&/^[([{<]$/.test(final.at(-1)))final[final.length-1]+=w[i];
+    else if(final.length&&/^[)\]}>]$/.test(w[i]))final[final.length-1]+=w[i];
+    else {final.push(w[i]);mapped.push(tok[i]);}
+  }
+  const result={w:final,tok:mapped,total:Math.max(source.length,...mapped.map(n=>n+1)),adapted:notes.length>0,profile:storyProfile()};
+  const visible=final.join(' ');
+  if([...visible].some(c=>!/[\p{L}\p{N}\s]/u.test(c)&&!allowed.has(c)))throw Error('Hikâyedeki işaretler seçiminle eşleşmedi.');
+  if(o.punctuation==='manual'&&o.symbols.some(c=>!visible.includes(c)))throw Error('Seçili işaretlerin tamamı hikâyeye yerleştirilemedi.');
+  if([...visible].some(c=>/\d/.test(c)&&!digits.has(c))||(o.numbers==='selected'&&o.digits.some(d=>!visible.includes(d))))throw Error('Hikâyedeki rakamlar seçiminle eşleşmedi.');
+  return result;
+}
+function storyOptionSummary(){
+  const o=storyOptions();return o.punctuation==='off'?'Noktalamasız alıştırma':o.punctuation==='basic'?'Temel noktalama':'Seçili işaretlerle alıştırma';
+}
+function closeStoryOptions(){
+  document.getElementById('storyOptionsPanel').hidden=true;document.querySelector('[data-punct]').setAttribute('aria-expanded','false');document.querySelector('[data-numbers]').setAttribute('aria-expanded','false');storyPanelDraft=null;
+}
+function openStoryOptions(kind){
+  const panel=document.getElementById('storyOptionsPanel');
+  if(!panel.hidden&&panel.dataset.kind===kind){closeStoryOptions();return;}
+  storyPanelDraft=storyOptions();panel.dataset.kind=kind;panel.hidden=false;
+  document.getElementById('storyPunctuationFields').hidden=kind!=='punctuation';document.getElementById('storyNumberFields').hidden=kind!=='numbers';
+  document.getElementById('storyOptionError').textContent='';
+  document.querySelector('[data-punct]').setAttribute('aria-expanded',String(kind==='punctuation'));document.querySelector('[data-numbers]').setAttribute('aria-expanded',String(kind==='numbers'));
+  renderStoryOptions();document.getElementById(kind==='punctuation'?'storyPunctuationFields':'storyNumberFields').querySelector('input,button').focus();
+}
+function renderStoryOptions(){
+  const o=storyPanelDraft;if(!o)return;
+  document.getElementById('storyPunctEnabled').checked=o.punctuation!=='off';
+  document.querySelectorAll('[name="storyPunctuation"]').forEach(b=>b.checked=b.value===o.punctuation);
+  document.getElementById('storySymbolFields').hidden=o.punctuation!=='manual';
+  document.querySelectorAll('[data-story-symbol]').forEach(b=>{const on=[...b.dataset.storySymbol].every(c=>o.symbols.includes(c));b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  document.querySelectorAll('[name="storyNumbers"]').forEach(b=>b.checked=b.value===o.numbers);
+  document.getElementById('storyDigitChips').hidden=o.numbers!=='selected';
+  document.querySelectorAll('[data-story-digit]').forEach(b=>{const on=o.digits.includes(b.dataset.storyDigit);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+}
+function initStoryOptions(){
+  const pairChars=new Set(STORY_PAIRS.flat());
+  const choices=SYMBOLS_LIST.filter(c=>!pairChars.has(c)).concat(STORY_PAIRS.map(p=>p.join('')));
+  for(const chars of choices){const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.storySymbol=chars;b.textContent=chars;b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',()=>{const selected=new Set(storyPanelDraft.symbols),remove=[...chars].every(c=>selected.has(c));for(const c of chars)if(remove)selected.delete(c);else selected.add(c);storyPanelDraft.symbols=[...selected];renderStoryOptions();});
+    document.getElementById([...chars].every(c=>STORY_BASIC.includes(c))||chars==='/'?'storyBasicChips':'storySpecialChips').appendChild(b);
+  }
+  for(const d of '0123456789'){const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.storyDigit=d;b.textContent=d;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{const s=new Set(storyPanelDraft.digits);if(s.has(d))s.delete(d);else s.add(d);storyPanelDraft.digits=[...s];renderStoryOptions();});document.getElementById('storyDigitChips').appendChild(b);}
+  document.getElementById('storyPunctEnabled').addEventListener('change',e=>{storyPanelDraft.punctuation=e.target.checked?'basic':'off';renderStoryOptions();});
+  document.querySelectorAll('[name="storyPunctuation"]').forEach(b=>b.addEventListener('change',()=>{storyPanelDraft.punctuation=b.value;renderStoryOptions();}));
+  document.querySelectorAll('[name="storyNumbers"]').forEach(b=>b.addEventListener('change',()=>{storyPanelDraft.numbers=b.value;renderStoryOptions();}));
+  document.getElementById('storyOptionsCancel').addEventListener('click',closeStoryOptions);
+  document.getElementById('storyOptionsApply').addEventListener('click',()=>{
+    const o=storyPanelDraft;
+    if((o.punctuation==='manual'&&!o.symbols.length)||(o.numbers==='selected'&&!o.digits.length)){document.getElementById('storyOptionError').textContent='Manuel kullanım için en az bir işaret veya rakam seç.';return;}
+    if(state.status==='running')finishTest();
+    cfg.storyPunctuation=o.punctuation;cfg.storySymbols=o.symbols.slice();cfg.storyNumberMode=o.numbers;cfg.storyDigits=o.digits.slice();cfg.punctuation=o.punctuation!=='off';cfg.numbers=o.numbers!=='off';
+    closeStoryOptions();saveCfg();syncUIFromCfg();storyStartAction='restart';startNewTest();
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('storyOptionsPanel').hidden){closeStoryOptions();e.preventDefault();e.stopImmediatePropagation();}},true);
+  document.getElementById('storyNew').addEventListener('click',()=>newTextAction());
+  document.getElementById('storyResume').addEventListener('click',()=>{if(state.status==='running')finishTest();storyStartAction='resume';startNewTest();});
+}
+function newTextAction(){
+  if(!isTraining()&&LANG==='tr'){if(state.status==='running')finishTest();storyStartAction='new';}startNewTest();
+}
+function validateStorySettings(c){
+  if(c.storyPunctuation!==undefined&&!['off','basic','manual'].includes(c.storyPunctuation))throw Error('Hikâye noktalama modu geçersiz.');
+  if(c.storyNumberMode!==undefined&&!['off','random','selected'].includes(c.storyNumberMode))throw Error('Hikâye rakam modu geçersiz.');
+  if(c.storySymbols!==undefined&&(!Array.isArray(c.storySymbols)||c.storySymbols.some(x=>!SYMBOLS_LIST.includes(x))))throw Error('Hikâye işaret seçimi geçersiz.');
+  for(const [a,b] of STORY_PAIRS)if(c.storySymbols&&c.storySymbols.includes(a)!==c.storySymbols.includes(b))throw Error('Parantezleri çift olarak seç.');
+  if(c.storyPunctuation==='manual'&&(!Array.isArray(c.storySymbols)||!c.storySymbols.length))throw Error('En az bir hikâye işareti seç.');
+  if(c.storyNumberMode==='selected'&&(!Array.isArray(c.storyDigits)||!c.storyDigits.length))throw Error('En az bir hikâye rakamı seç.');
+  if(c.storyDigits!==undefined&&(!Array.isArray(c.storyDigits)||c.storyDigits.some(x=>typeof x!=='string'||!/^\d$/.test(x))))throw Error('Hikâye rakam seçimi geçersiz.');
+}
+
+// END STORY OPTIONS
 
 // ---------- rendering ----------
 const wordWrap = document.getElementById('word-wrap');
@@ -2529,6 +2746,7 @@ function drawHistoryDetailBreakdown(letterStats){
 
 // ---------- test lifecycle ----------
 function startNewTest(replay){
+  if(!isTraining()&&LANG==='tr')storyAnchorEntry=aiSQ.segs.find(s=>state.currentIndex>=s.q&&state.currentIndex<s.q+s.len)?.e||aiSQ.lastEntry;
   if(!replay || replay.replay!==true) replay=null;
   clearInterval(state.timerInterval);
   if(replay){ applyLanguage(replay.lang,true); Object.assign(cfg,JSON.parse(JSON.stringify(replay.cfg))); importManual(replay.manual); aiTrainer=JSON.parse(JSON.stringify(replay.trainer)); syncUIFromCfg(); }
@@ -2603,7 +2821,7 @@ document.addEventListener('keydown', e=>{
     }
     return;
   }
-  if(e.key==='Tab'){ e.preventDefault(); startNewTest(); return; }
+  if(e.key==='Tab'){ e.preventDefault(); newTextAction(); return; }
   if(state.status==='finished') return;
   if(e.key==='Escape'){ if(state.status==='running' && state.startTime) finishTest(); return; }
   if(e.key===' '){ e.preventDefault(); handleSpace(); return; }
@@ -2669,10 +2887,10 @@ document.getElementById('customVal').addEventListener('change', e=>{
   startNewTest();
 });
 document.querySelector('[data-punct]').addEventListener('click',function(){
-  if(isTraining()){manualState.symbols=manualState.symbols.length?[]:['.',',',';',':'];saveManual();}else{cfg.punctuation=!cfg.punctuation;this.classList.toggle('on',cfg.punctuation);saveCfg();} startNewTest();
+  if(isTraining()){manualState.symbols=manualState.symbols.length?[]:['.',',',';',':'];saveManual();}else if(LANG==='tr'){openStoryOptions('punctuation');return;}else{cfg.punctuation=!cfg.punctuation;this.classList.toggle('on',cfg.punctuation);saveCfg();} startNewTest();
 });
 document.querySelector('[data-numbers]').addEventListener('click',function(){
-  if(isTraining()){manualState.numberMode=manualState.numberMode==='random'?'off':'random';manualState.numbers=manualState.numberMode!=='off';manualState.digits=[];saveManual();}else{cfg.numbers=!cfg.numbers;this.classList.toggle('on',cfg.numbers);saveCfg();} startNewTest();
+  if(isTraining()){manualState.numberMode=manualState.numberMode==='random'?'off':'random';manualState.numbers=manualState.numberMode!=='off';manualState.digits=[];saveManual();}else if(LANG==='tr'){openStoryOptions('numbers');return;}else{cfg.numbers=!cfg.numbers;this.classList.toggle('on',cfg.numbers);saveCfg();} startNewTest();
 });
 document.querySelector('[data-hardmode]').addEventListener('click',function(){
   cfg.hardMode=!cfg.hardMode; this.classList.toggle('on',cfg.hardMode); saveCfg(); startNewTest();
@@ -2832,8 +3050,8 @@ document.getElementById('histImportFile').addEventListener('change', e=>{
 });
 document.getElementById('histDetailCloseBtn').addEventListener('click', closeHistoryDetail);
 document.getElementById('histDetailBackBtn').addEventListener('click', backToHistoryList);
-document.getElementById('restartBtn').addEventListener('click',startNewTest);
-document.getElementById('nextTest').addEventListener('click',startNewTest);
+document.getElementById('restartBtn').addEventListener('click',newTextAction);
+document.getElementById('nextTest').addEventListener('click',newTextAction);
 document.getElementById('redoTest').addEventListener('click',()=>startNewTest(lastTestReplay));
 
 document.querySelectorAll('[data-caret]').forEach(b=>b.addEventListener('click',function(){
@@ -3111,6 +3329,7 @@ function validateSnapshot(input){
   if(Array.isArray(input)){validateHistory(input);return {history:input};}
   if(!input || typeof input!=='object' || input.app!=='TypeForge' || ![2,3].includes(input.v) || !input.cfg || !Array.isArray(input.history))throw new Error('TypeForge yedek dosyası değil.');
   const s=JSON.parse(JSON.stringify(input)),c=s.cfg;
+  validateStorySettings(c);
   if(!['en','tr'].includes(s.lang))throw new Error('Dil bilgisi geçersiz.');
   if(c.section!==undefined && !['story','training'].includes(c.section))throw new Error('Bölüm geçersiz.');
   if(c.mode!==undefined && !['time','words','custom','zen'].includes(c.mode))throw new Error('Test modu geçersiz.');
@@ -3126,7 +3345,7 @@ function validateSnapshot(input){
   if(s.manual){const m=s.manual;if(m.numberMode!==undefined&&!['off','random','selected'].includes(m.numberMode))throw new Error('Rakam modu geçersiz.');if(m.digits!==undefined&&(!Array.isArray(m.digits)||m.digits.some(c=>typeof c!=='string'||!/^[0-9]$/.test(c))))throw new Error('Rakam seçimi geçersiz.');if(!Array.isArray(m.letters)||!Array.isArray(m.symbols)||m.letters.some(c=>typeof c!=='string'||!(/^[a-zçğıöşü]$/).test(c))||m.symbols.some(c=>!SYMBOLS_LIST.includes(c))||!Number.isInteger(m.lenMin)||!Number.isInteger(m.lenMax)||m.lenMin<1||m.lenMax>12||m.lenMin>m.lenMax)throw new Error('Özel harf ayarları geçersiz.');}
   if(s.library!==undefined){if(!Array.isArray(s.library)||s.library.length>AI_LIB_MAX)throw new Error('Kütüphane geçersiz.');s.library=s.library.map(e=>{if(!e||typeof e.t!=='string'||!e.t.trim()||e.t.length>20000||!['karışık',...AI_GENRES].includes(e.g||'karışık'))throw new Error('Hikâye geçersiz.');const clean={t:e.t,l:aiLetters(e.t),g:e.g||'karışık',k:e.k==='h'?'h':'k',u:Number(e.u)||0,c:Number(e.c)||0};if(typeof e.s==='string'&&Number.isInteger(e.p)&&Number.isInteger(e.n)&&e.p>0&&e.p<=e.n){clean.s=e.s;clean.p=e.p;clean.n=e.n;}return clean;});}
   if(s.backgrounds){for(const value of Object.values(s.backgrounds))if(value!==null&&(typeof value!=='string'||!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(value)))throw new Error('Arka plan geçersiz.');}
-  if(s.story){const q=s.story;if(!q.cursor||!q.days||typeof q.cursor!=='object'||typeof q.days!=='object'||!Number.isInteger(q.goal)||q.goal<1||q.goal>1000)throw new Error('Hikâye ilerlemesi geçersiz.');for(const cur of Object.values(q.cursor))if(!cur||typeof cur.id!=='string'||!Number.isInteger(cur.pos)||cur.pos<0)throw new Error('Hikâye konumu geçersiz.');for(const [d,n] of Object.entries(q.days))if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(n)||n<0)throw new Error('Günlük hedef geçersiz.');}
+  if(s.story){const q=s.story;if(q.done!==undefined&&(!q.done||typeof q.done!=='object'||Array.isArray(q.done)||Object.values(q.done).some(v=>v!==1)))throw new Error('Tamamlanan hikâye kaydı geçersiz.');if(!q.cursor||!q.days||typeof q.cursor!=='object'||typeof q.days!=='object'||!Number.isInteger(q.goal)||q.goal<1||q.goal>1000)throw new Error('Hikâye ilerlemesi geçersiz.');for(const cur of Object.values(q.cursor))if(!cur||typeof cur.id!=='string'||!Number.isInteger(cur.pos)||cur.pos<0)throw new Error('Hikâye konumu geçersiz.');for(const [d,n] of Object.entries(q.days))if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(n)||n<0)throw new Error('Günlük hedef geçersiz.');}
   return s;
 }
 function mergeHistory(a,b){
@@ -3142,7 +3361,7 @@ function applySnapshot(input){
   restoringSnapshot=true;
   try{
     if(s.lang) applyLanguage(s.lang,true);
-    if(s.cfg) CFG_KEYS.forEach(k=>{if(k in s.cfg)cfg[k]=s.cfg[k];});
+    if(s.cfg){CFG_KEYS.forEach(k=>{if(k in s.cfg)cfg[k]=s.cfg[k];});migrateStoryOptions(s.cfg);}
     if(s.cfg && !s.cfg.section)cfg.section=s.cfg.mode==='custom'?'training':'story';
     if(cfg.mode==='custom'){cfg.section='training';cfg.mode='time';}
     if(s.manual)importManual(s.manual);
@@ -3328,6 +3547,7 @@ function syncUIFromCfg(){
 
   renderWeights(); syncManualUI();
 }
+initStoryOptions();
 loadCfg();
 if(cfg.mode==='custom'){cfg.section='training';cfg.mode='time';}
 if(!['story','training'].includes(cfg.section))cfg.section='story';
@@ -3338,6 +3558,9 @@ syncUIFromCfg();
 // Space selection is independent of the time / word / zen exercise mode.
 function syncSectionUI(){
   const training=isTraining();
+  document.getElementById('storyActions').hidden=training||LANG!=='tr';
+  if(training||LANG!=='tr')closeStoryOptions();
+  document.getElementById('restartBtn').title=training?'Yeniden başlat (Tab)':'Yeni metin (Tab)';
   document.body.classList.toggle('workspace-training',training && !document.getElementById('appWorkspace').hidden);
   document.getElementById('sectionBadge').textContent=training?'Harf Antrenmanı':'Hikâye';
   document.getElementById('sectionNote').textContent=training
