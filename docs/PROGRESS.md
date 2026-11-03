@@ -1,10 +1,10 @@
-# Dördüncü ara teslim — 4.0.0-dev.04
+# Dördüncü ara teslim düzeltmesi — 4.0.0-dev.04.1
 
 3 Kasım 2026. Bu bölüm Hikâye seçeneklerini tamamlar; içerik genişletme bölümü değildir. Kullanıcının son mesajındaki “Temel noktalamalar / Manuel seçim ve özel semboller” isteği esas alındı. Yeni yüklenen eski proje özeti `historical-summary-upload.md` olarak korundu. Özetteki eski faz ve sayı bilgileri, son onaylanan 336 → 816 planını veya tamamlanmış antrenman bölümünü geriye çevirmek için kullanılmadı.
 
 ## Tamamlananlar
 
-- Hikâye bölümündeki noktalama düğmesi bir seçim paneli açıyor: **Temel noktalamalar** ve **Manuel seçim**. “Noktalama kullan” kapatıldığında noktalamasız alıştırma sunuluyor. Temel mod metinde gereken mevcut nesir noktalamalarını koruyor; her hikâyeye bütün işaretleri zorla eklemiyor.
+- Hikâye bölümündeki noktalama düğmesi bir seçim paneli açıyor: **Temel noktalamalar** ve **Manuel seçim**. Fazladan “Noktalama kullan” kutusu kaldırıldı. Noktalamayı kapatmak için seçili Temel veya Manuel seçeneğe tekrar tıklanır; Uygula ile seçim kaydedilir. Temel mod metinde gereken mevcut nesir noktalamalarını koruyor; her hikâyeye bütün işaretleri zorla eklemiyor.
 - Manuel seçimde noktalama ve özel semboller ayrı gruplar halinde sunuluyor. Yalnızca seçilen işaretler kullanılıyor; seçilenlerin tamamı uyarlanmış tam hikâyede bulunuyor. Parantez türleri çift halinde seçiliyor. Seçimler Uygula ile etkinleşiyor; Vazgeç mevcut metni ve tercihleri koruyor.
 - Metinde olmayan özel işaretler için anlatının sonuna anlamlı bir arşiv çerçevesi ekleniyor: iletişim adresi, dosya yolu, katalog etiketi, alan adı, para birimi veya kayıt numarası gibi bağlamlar. Örneğin tarihî anlatı günümüzde arşive alınan bir belge olarak çerçevelenebiliyor. Ana olay örgüsü korunuyor; bu ekler yeni bağımsız hikâye sayılmıyor. Uyarlama yapıldığı başlıkta belirtiliyor.
 - Rakam düğmesinde **Rakamlar kapalı / Genel kullanım / Belirli rakamları seç** seçenekleri var. 0–9 tek tek seçiliyor. Seçili rakamların tamamı kullanılıyor; seçilmemiş rakam yazma metnine sızmıyor. Uygun miktar bulunmadığında bir kayıt numarası kullanılıyor.
@@ -16,6 +16,8 @@
 - Kullanıcıya teslim edilen uygulama yine tek HTML’dir. Bakımı kolaylaştırmak için `src/story-options.js` kaynağı eklenmiştir; mevcut gömme betiği her iki motoru HTML’ye yerleştirir.
 
 ## Doğrulama
+
+Dev.04.1 küçük arayüz düzeltmesi için 14 Hikâye kontrolü tekrar geçti. Mevcut kontrole seçili seçeneğe yeniden tıklayıp kapatma ve klavyedeki boşluk tuşuyla yeniden açma eklendi. Aşağıdaki 53 kontrolün tamamı dev.04 tesliminde çalıştırılmıştı; bu küçük düzeltmede diğer üç test takımı yeniden çalıştırılmadı.
 
 Chromium ve yerel HTTP üzerinde **53 kontrol**: 12 temel regresyon, 13 antrenman motoru, 14 önceki iyileştirme, 14 yeni hikâye kontrolü. Raporlar `smoke-results.json`, `training-results.json`, `refinement-results.json`, `story-options-results.json` içindedir.
 

@@ -1,11 +1,11 @@
-# TypeForge 4.0.0-dev.04
+# TypeForge 4.0.0-dev.04.1
 
 Tek dosyalık yazma pratiği uygulaması. `TypeForge.html` dosyasını indirip tarayıcıda açın. Uygulamanın kullanımı için Node.js, API anahtarı veya kaynak klasörü kurulumu gerekmez. Bu sürüm, iki bölümlü mimariye geçişin dördüncü ara teslimidir; tamamlanmış 4.0.0 değildir.
 
 ## Bu paket
 
 - Hikâye ve Harf Antrenmanı için ayrı giriş kartları ve bölüm göstergesi.
-- Hikâyede Temel noktalamalar / Manuel seçim; özel semboller ve kapalı/genel/seçili rakam kullanımı.
+- Hikâyede yalnızca Temel noktalamalar / Manuel seçim; seçili seçeneğe yeniden tıklayarak kapatma; özel semboller ve kapalı/genel/seçili rakam kullanımı.
 - Hikâyede Yeni metin ve Kaldığım yerden devam düğmeleri; aynı hikâyeyi aynı gün tekrar tamamlamak hedefi iki kez artırmaz.
 - Her iki bölümde zaman, kelime ve zen seçenekleri.
 - Antrenmanda hikâye üretimi kapalı; tür seçimi yalnızca Hikâye bölümünde görünür.

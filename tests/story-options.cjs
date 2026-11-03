@@ -17,6 +17,11 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
    await page.locator('[data-punct]').click();await page.locator('[name="storyPunctuation"][value="basic"]').check();await page.locator('#storyOptionsApply').click();
    assert.equal(await page.evaluate(()=>cfg.storyPunctuation),'basic');assert.match(await page.locator('#storyCap').textContent(),/Temel noktalama/);
    const r=await page.evaluate(()=>storyRender({id:'simple',g:'dram',k:'h',t:'Ali geldi. Ayşe bekledi.'}));assert.equal(r.w.join(' '),'Ali geldi. Ayşe bekledi.');assert(!r.adapted);
+   await page.locator('[data-punct]').click();await page.locator('[name="storyPunctuation"][value="basic"]').click();
+   assert.equal(await page.locator('[name="storyPunctuation"]:checked').count(),0);await page.locator('#storyOptionsApply').click();
+   assert.equal(await page.evaluate(()=>cfg.storyPunctuation),'off');assert(!/[.,;:!?]/.test(await page.evaluate(()=>state.words.join(' '))));
+   await page.locator('[data-punct]').click();await page.locator('[name="storyPunctuation"][value="basic"]').focus();await page.keyboard.press('Space');await page.locator('#storyOptionsApply').click();
+   assert.equal(await page.evaluate(()=>cfg.storyPunctuation),'basic');
   });
   await test('Manual mode selects punctuation and paired brackets plus special symbols, with no unselected marks',async()=>{
    await page.locator('[data-punct]').click();await page.locator('[name="storyPunctuation"][value="manual"]').check();

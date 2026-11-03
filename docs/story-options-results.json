@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-11-03T04:52:09.232Z",
+  "executedAt": "2026-11-03T05:36:57.310Z",
   "passed": 14,
   "checks": [
     "Punctuation button opens basic/manual choices; cancel leaves preferences and exercise unchanged",

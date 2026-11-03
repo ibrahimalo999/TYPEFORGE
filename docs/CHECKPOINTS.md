@@ -10,4 +10,6 @@
 
 - `a9aefbe`: dev.03 tamamlanmış paket GitHub’a gönderildi; uzak SHA `a9aefbee97e55f6d32d3c0d11b9d72e687e4ce0f` ile doğrulandı.
 
+- `5e105d0`: dev.04 Hikâye seçenekleri ve paket gönderildi; uzak SHA `5e105d078a5a2d95c90222d79abbbbb2adb1bc00` ile doğrulandı.
+
 Bu kayıtlar başarılı uzak gönderimlerden sonra yazıldı. Yerel dosyalar, tek başlarına uzak yedek olarak kabul edilmedi.
