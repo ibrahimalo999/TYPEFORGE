@@ -14,7 +14,7 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
    cfg.weights=o.weights||{};cfg.mode=o.mode||'time';cfg.wordVal=o.count||60;cfg.timeVal=30;
    const started=performance.now();startNewTest();const durationMs=performance.now()-started;
    const rows={};for(const el of document.querySelectorAll('#word-wrap .word'))(rows[el.offsetTop]||=[]).push(state.words[+el.dataset.wi]);
-   return {durationMs,words:state.words,rows:Object.values(rows),blocked:!!state.trainingBlocked,message:document.getElementById('trainingStatus').textContent,ends:state.trainingEnds};
+   return {durationMs,syntheticCount:state.trainingSyntheticCount,words:state.words,rows:Object.values(rows),blocked:!!state.trainingBlocked,message:document.getElementById('trainingStatus').textContent,ends:state.trainingEnds};
   },options);}
   function valid(r,weights={},letters='abcçdefgğhıijklmnoöprsştuüvyzqwx',min=3,max=7){
    assert.equal(r.blocked,false,r.message);assert(r.rows.length>0);
@@ -29,7 +29,7 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
    for(let i=0;i<texts.length;i++)for(let j=i+1;j<texts.length;j++)assert(texts[i].filter((w,k)=>w!==texts[j][k]).length/texts[i].length>=.3);
   });
   await test('Dense v×10/o×10/p×10 accepted, with full coverage and ten distinct sessions',async()=>{
-   const texts=new Set();for(let i=0;i<10;i++){const r=await generate({weights:{v:10,o:10,p:10}});valid(r,{v:10,o:10,p:10});texts.add(r.words.join(' '));}assert.equal(texts.size,10);
+   const texts=new Set();for(let i=0;i<10;i++){const r=await generate({weights:{v:10,o:10,p:10}});valid(r,{v:10,o:10,p:10});assert(r.syntheticCount<=Math.max(2,Math.ceil(r.words.length*.1)));texts.add(r.words.join(' '));}assert.equal(texts.size,10);
   });
   await test('Slash×7 and digit 3×4 respected on every row',async()=>{const r=await generate({weights:{'/':7,'3':4},symbols:['/'],numbers:true});valid(r,{'/':7,'3':4});});
   await test('Short session covers selected alphabet before its last word',async()=>{const r=await generate({mode:'words',count:10,letters:'aeiklmnrst'});valid(r,{},'aeiklmnrst');assert.equal(r.words.length,10);});

@@ -5,4 +5,7 @@
 - `210653b`: dev.01 tamamlanmış ara paket gönderildi.
 - `6e96064`: dev.02 ölçüm motoru ve ilk 12 antrenman kontrolü gönderildi; kısa oturum üretiminin optimizasyonu henüz sürüyordu. Sonraki değişiklikte sorun çözüldü ve 12 regresyon + 13 antrenman kontrolü geçti.
 
+- `3e6f00c`: dev.02 tamamlanmış paket gönderildi ve uzak SHA doğrulandı.
+- `9a21706`: kullanım limiti kesintisi sonrasında dev.03 kaynakları ve yeni testler ara kayıt olarak gönderildi; uzak SHA `9a21706b610ca69fc17e4582fede6fd4de1ace7c` ile doğrulandı.
+
 Bu kayıtlar başarılı uzak gönderimlerden sonra yazıldı. Yerel dosyalar, tek başlarına uzak yedek olarak kabul edilmedi.

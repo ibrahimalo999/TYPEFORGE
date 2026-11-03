@@ -1,0 +1,23 @@
+{
+  "release": "4.0.0-dev.03",
+  "sourceHtml": "TypeForge.html",
+  "sha256": "f682e9603b9b768076e09e668fafce0151ebd394f24a117c7912043ebb354166",
+  "originalStories": 336,
+  "checksPassed": 39,
+  "testReports": {
+    "smoke": {
+      "passed": 12,
+      "executedAt": "2026-11-03T04:32:24.661Z"
+    },
+    "training": {
+      "passed": 13,
+      "executedAt": "2026-11-03T04:30:57.505Z"
+    },
+    "refinement": {
+      "passed": 14,
+      "executedAt": "2026-11-03T04:32:34.537Z"
+    }
+  },
+  "verifiedRemoteCheckpoint": "9a21706b610ca69fc17e4582fede6fd4de1ace7c",
+  "notes": "See docs/PROGRESS.md for completed work and remaining scope."
+}

@@ -1,40 +1,38 @@
-# İkinci ara teslim — 4.0.0-dev.02
+# Üçüncü ara teslim — 4.0.0-dev.03
 
-## Kaynak ve korunmuş içerik
-
-Başlangıç, kullanıcının son gönderdiği `originals/TypeForge-336-hikaye.html` dosyasıdır. SHA256: `9f60766ea04cc70128f1da4011580767c714c52b8acd0b8cf9c9b29f521f2ec2`. 24 tür, 240 normal + 96 özel harf = 336 kaynak hikâye birebir korunmuştur. İlk bölümün raporu `PROGRESS-dev01.md` içindedir.
+3 Kasım 2026. Kaynak: kullanıcının son gönderdiği `originals/TypeForge-336-hikaye.html`. SHA256: `9f60766ea04cc70128f1da4011580767c714c52b8acd0b8cf9c9b29f521f2ec2`. 24 türde 240 normal + 96 özel = 336 kaynak hikâye birebir korunuyor. Önceki raporlar `PROGRESS-dev01.md` ve `PROGRESS-dev02.md` içinde.
 
 ## Bu bölümde tamamlananlar
 
-- Antrenman için yeni kelime üreticisi: seçili alfabe dışından harf eklenmez; q/w/x Türkçe seçimlerde de kapsanır. Kelime uzunluğu harfler üzerinden uygulanır. Harfler ilk 40 kelimede, daha kısa kelime oturumlarında tüm oturum içinde kapsanır.
-- Gerçek kelimelere öncelik verilir. Türkçe kelime havuzu mevcut hikâyelerdeki sözcüklerle genişletilir. Dar/ünsüz veya yoğun seçimlerde hece/yapay kelime kullanımı açıkça belirtilir.
-- Kelimeler tarayıcı DOM'unda mevcut yazı stiliyle ölçülür. Sığan satırlar oluşturulur; ekrana yerleştikten sonra `offsetTop` ve sınır kutuları üzerinden satırlar tekrar sayılır. Her gerçek satır için harf, rakam ve seçili sembol hedefleri doğrulanır. Eski yaklaşık satır motoru yeni antrenman akışında kullanılmaz.
-- Son satır dahil tüm satırlarda hedef aranır. Süresiz çalışmada yeni eklenen satırlar da ölçülür; eski metin korunur.
-- Bir ayar birleşimi için on farklı plan hazırlanır. Kabul edilen planların kelime konumlarının en az %30'u birbirinden farklıdır. Yeterli çeşitlilik veya kapsam sağlanamıyorsa eksik metin başlatılmaz; açıklama gösterilir. Bu oran edebî özgünlük ölçümü değil, antrenman çeşitliliği kontrolüdür.
-- Vurgulanmış fakat seçilmemiş harf/sembol ya da kapalı rakam için kullanıcıya açık seçim hatası verilir.
-- Yazı/alan değişiminde hedefler tekrar doğrulanır. Mevcut yerleşim geçerli kalıyorsa devam edilir; bozuluyorsa çalışma durdurulur, Başlat ile yeniden ölçülür. Bu durumda yarım oturum otomatik sonuçlandırılmaz; ekranda durdurulduğu belirtilir.
-- Yeni semboller seçim paneline eklendi. Antrenman tekrarı, satır sonlarını ve hedef ayarlarını da saklar.
+- Harf Antrenmanı’ndaki tek seçenekli “Metin biçimi: Kelime alıştırması” kaldırıldı. Bu bölüme başka metin biçimi eklenmedi.
+- Alttaki “rakam ekle” düğmesi 0–9 seçim panelini açıyor. Her rakam ayrı seçilip kaldırılabiliyor. Üretimde yalnızca seçili rakamlar bulunuyor; seçilenlerin tamamı kullanılıyor.
+- Üstte, zor modun yanındaki rakam düğmesi genel rastgele modu açıp kapatıyor. Rastgele mod ve belirli rakam seçimi birbirinin yerine geçiyor; üst düğme rastgele moda geçerken özel seçimi temizliyor. Tüm rakamların her çalışmada kullanılması zorunlu değil; miktar değişebiliyor.
+- Rakamlar kelimeye yapıştırılmıyor, ayrı sayı ifadeleri olarak sunuluyor. Kelime sayısı modunda her ayrı sayı ifadesi bir konum sayılıyor. Harf uzunluğu sınırı sayı ifadelerine uygulanmıyor. Seçilmeyen rakama vurgu verilirse seçim hatası gösteriliyor.
+- Vurgu olmayan çalışmalarda önce gerçek kelimelerden kapsama kümesi kuruluyor. q/w/x için quiz, web, wifi, fax, max, wax, mix gibi tanınan kelimeler eklendi; bunlar kapsama veya açık vurgu gerektiğinde seçiliyor. Varsayılan uzunlukta tüm 32 harfle on oturumda yalnızca gerçek kelimeler ve oturum başına iki veya üç q/w/x içeren kelime doğrulandı.
+- Vurgulu çalışmada gerçek kelimeler korunuyor; eksik hedefler için bütün satırı değiştirmek yerine az sayıda yapay kelimeyle tamamlama yapılıyor. En az 13 harfli seçimlerde satır başına en fazla iki, çalışma başına en fazla `max(2, ceil(konum sayısı × 0.10))` yapay kelime kabul ediliyor. Örneğin 60 konumda üst sınır altıdır. Bu sınırlar altında hedefler ve on farklı plan sağlanamıyorsa çalışma açıklamayla engelleniyor.
+- Çok dar/ünsüz alfabelerde gerçek kelime olanağı kısıtlı olduğundan yapay kelime oranı daha yüksek olabilir. Kullanılan yapay kelime sayısı ekranda belirtiliyor. Harf kapsamı ilk 40 konumda, vurgu her ölçülen gerçek satırda korunuyor.
+- “En çok zorlandığın 5 karakter” alanı eklendi. Harfler, noktalama, rakamlar ve seçilebilir semboller kapsanıyor. Yalnızca son 40 Harf Antrenmanı sonucunun mevcut dildeki yeni karşılaşma verileri kullanılıyor; Hikâye sonuçları dahil edilmiyor.
+- Karşılaşma, yazılan hedef karakter konumudur. Aynı konumdaki tekrar denemeler karşılaşmayı artırmıyor; ilk yanlış silip düzeltmeyle kaybolmuyor. Bir konum en fazla bir yanlış sayılıyor. Zor modda art arda reddedilen girişler de aynı kurala uyuyor. Eski ham tuş/yanlış sayımları ve WPM hesapları ayrıca korunuyor.
+- Analizde en az 10 karşılaşmalı karakterler önce sıralanıyor; kalan yerler daha az verili karakterlerle doldurulabiliyor ve “az veri” yazıyor. Hata oranı, karşılaşma ve yanlış sayısı birlikte gösteriliyor. Kullanıcı karakterleri seçip bunlara satır başına iki tekrar hedefiyle antrenman başlatabiliyor.
+- Eski sonuçlar gerçek karşılaşma sayısı içermediğinden yeni analize dönüştürülmedi; geçmişte korunuyor. Yeni rakam ayarları ve karakter istatistikleri yedeğe dahil; eski açık/kapalı rakam ayarı taşınabiliyor.
 
 ## Doğrulama
 
-`tests/smoke.cjs`: 12 regresyon kontrolü geçti. `tests/training.cjs`: 13 kontrol geçti. Son koşuların zamanları ve kontrol adları JSON raporlarında saklandı. Chromium, yerel HTTP ve sistem tarayıcısı kullanıldı.
+Chromium ve yerel HTTP ile 39 kontrol: `tests/smoke.cjs` 12, `tests/training.cjs` 13, `tests/refinements.cjs` 14. Son koşular JSON raporlarında, görseller `docs/screenshots/` içinde.
 
-Yeni kontroller: 32 harfin ilk 40 kelimede kapsanması; y×7 ve yoğun v×10/o×10/p×10 ayarlarında her gerçek satırın hedefi sağlaması ve on farklı oturum; /×7 ile 3×4; kısa oturumda kapsama; olanaksız kısa oturumda klavye ve zamanlayıcının engellenmesi; seçili olmayan hedeflerin reddi; tek biçimli metinde çeşitlilik reddi; yalnızca ünsüz seçimleri; pencere/yazı boyutu değişiminde denetim; süresiz tampon genişlemesi; çalışma hatası olmaması.
+Kontroller; 336 hikâyenin birebir korunması, mevcut bölüm/geçmiş/ayar/tekrar/yedek akışları, gerçek satır hedefleri, yoğun v×10/o×10/p×10 için çeşitlilik ve yapay kelime sınırı, /×7 ve 3×4, genişletilen süresiz tampon, pencere/yazı boyutu değişimi, seçili rakamlar, bağımsız sayı ifadeleri, genel rastgele mod, tüm 32 harfte gerçek kelimeler, üç harf sınırında q için sınırlı yapay tamamlama, yeni istatistiklerin düzeltme/zor mod davranışı, Hikâye verisinin dışlanması, 40 sonuç sınırı ve hedefli çalışmayı içeriyor.
 
-İlk regresyon koşusunda kısa oturum üretimi 6 saniyelik tarayıcı eylem sınırına takıldı. Aday kelime indeksleme ve örnekleme optimize edildi. Son bağımsız ölçümde 29 harfli 10 kelimelik çalışma 170 ms'de üretildi; üç saniye sınırı testte geçti. Farklı cihaz ve seçimlerde süre değişebilir. Önceki hata çözüldükten sonra iki test takımı da tekrar geçti.
+Önceki testler, yoğun vurgu çeşitliliğinde rastlantısal başarısızlık ve dar alfabede çeşitlilik sorunu yakaladı; kelime adayları, satır içi sıralama ve plan araması düzeltildi. Analiz testi, çelişen eski ayar alanlarının Hikâye kaydını yanlışlıkla dahil edebildiğini yakaladı; açık bölüm bilgisine öncelik verildi. Görsel kontrolde eski kalan harf sayacı düzeltildi. Son kontroller bu düzeltmelerden sonra tamamlandı.
 
-## Kalan kapsam
+## Kalan kapsam ve sınırlar
 
-- Harf, noktalama, rakam ve semboller için yeni en-zayıf-5 analizi ve bu karakterlerle doğrudan çalışma başlatma: sonraki bölüm. Eski düğme henüz devre dışı.
-- Hikâye bölümünde seçili noktalama/sembollerin doğal bağlamda kapsanması ve üç durumlu rakam seçimi henüz yapılmadı.
-- 480 yeni hikâye eklenmedi. Toplam hâlâ 336; hedef 816 kaynak hikâye.
-- Hikâyede Yeni metin / kaldığın yerden devam ayrımı ve hikâye tekrarı/günlük hedef senaryolarının kapsamlı doğrulaması bekliyor.
-- Gerçek Gemini çağrısı, hesap bulutu, kullanıcının dosya sistemi yedeği, diğer tarayıcılar ve doğrudan file:// açılışı bu ortamda test edilmedi.
-- Sabit süreli oturumda garanti, verilen metnin ilk 40 kelimesine aittir; kullanıcının bu kelimelerin hepsini süre dolmadan yazacağı garanti edilemez.
-- Tüm olası ayar kombinasyonları tüketilerek test edilmedi. Üretici bulamadığı birleşimleri dürüstçe reddeder; “matematiksel olarak imkânsız” diye genellemez.
+- Hikâye bölümünde sembol/noktalama seçeneklerinin doğal bağlamda kapsanması ve üç durumlu rakam seçimi henüz yapılmadı. Bu paketteki yeni rakam paneli Harf Antrenmanı içindir.
+- 480 yeni hikâye eklenmedi; toplam 336, hedef 816. Hikâyede Yeni metin / kaldığın yerden devam ayrımı ve günlük hedef/tekrar senaryolarının kapsamlı doğrulaması bekliyor.
+- Gerçek Gemini çağrısı, hesap bulutu, dosya sistemi otomatik yedeği, diğer tarayıcılar ve doğrudan file:// açılışı bu ortamda test edilmedi. Tarayıcı politikası nedeniyle testler aynı tek HTML üzerinden yerel HTTP kullanıyor.
+- Tüm olası seçimler tüketilerek sınanmadı. Dar alan, kısa kelime sınırı ve yoğun vurgu bir arada olduğunda üretici açıkça reddedebilir. Bu, matematiksel imkânsızlık iddiası değildir.
+- Sabit sürede kapsama garantisi verilen metne aittir; kullanıcının süre dolmadan tüm karakterlere ulaşacağı garanti edilmez.
+- Yeni HTML dosyasında eski geçmiş görünmezse eski sürümden JSON yedeği alıp yeni sürüme yükleyin; tarayıcı yerel dosyaların depolamasını ayrı tutabilir.
 
-## Sonraki adım ve çalışma düzeni
+## Sonraki bölüm
 
-Kullanıcı “devam” dediğinde karakter istatistiklerini yalnızca antrenman sonuçları üzerinden kur. İlk yanlış silmeyle kaybolmasın; noktalama/rakam/semboller dahil olsun; az veri işaretlensin; seçerek yeni çalışma başlatılabilsin. Ardından hikâye seçenekleri ve içerik paketleri.
-
-Yaklaşık her 15 dakikalık aktif çalışmada commit/push yap ve uzak SHA'yı doğrula. Her bölüm sonunda tek HTML, tüm kaynaklar, test raporları ve ilerleme notlarını içeren ZIP teslim et; “devam” gelmeden yeni bölüme geçme. Kullanıcı açıkça istemedikçe yeni worktree oluşturma.
+Kullanıcı “devam” dediğinde Hikâye bölümünün doğal sembol/rakam seçeneklerine geç; ardından içerik paketleri. Mevcut checkout’u kullan; kullanıcı istemedikçe yeni worktree oluşturma. Aktif çalışmada yaklaşık her 15 dakikada commit/push yapıp uzak SHA’yı doğrula. Her bölüm sonunda açılabilir tek HTML, tüm kaynaklar, orijinaller, test raporları ve ilerleme notlarından oluşan ZIP teslim et; sonraki bölüm için “devam” bekle.
