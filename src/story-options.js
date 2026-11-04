@@ -184,7 +184,7 @@ function storyRender(e){
     else {final.push(w[i]);mapped.push(tok[i]);}
   }
   const displayed=storyApplyCase(final,o.caseMode,aiId(e));
-  const result={w:displayed,tok:mapped,total:Math.max(mappedTotal,...mapped.map(n=>n+1)),adapted:notes.length>0,profile:storyProfile()};
+  const result={w:displayed,text:exerciseText(displayed),tok:mapped,total:Math.max(mappedTotal,...mapped.map(n=>n+1)),adapted:notes.length>0,profile:storyProfile()};
   const visible=displayed.join(' ');
   if([...visible].some(c=>!/[\p{L}\p{N}\s]/u.test(c)&&!allowed.has(c)))throw Error('Hikâyedeki işaretler seçiminle eşleşmedi.');
   if(o.punctuation==='manual'&&o.symbols.some(c=>!visible.includes(c)))throw Error('Seçili işaretlerin tamamı hikâyeye yerleştirilemedi.');
