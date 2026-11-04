@@ -5,4 +5,10 @@ for(const [label,source] of [['TRAINING ENGINE','src/training-engine.js'],['STOR
  if(html.includes(start))html=html.slice(0,html.indexOf(start))+code+html.slice(html.indexOf(end)+end.length);
  else html=html.replace('// ---------- rendering ----------',code+'\n\n// ---------- rendering ----------');
 }
+const start='// BEGIN STORY LIBRARY',end='// END STORY LIBRARY';
+const library=JSON.parse(fs.readFileSync('src/story-library.json','utf8'));
+if(library.length!==480)throw Error('Complete 480-story expansion required');
+const code=start+'\nconst TF_STORY_EXPANSION = '+JSON.stringify(library).replace(/</g,'\\u003c')+';\n'+end;
+if(html.includes(start))html=html.slice(0,html.indexOf(start))+code+html.slice(html.indexOf(end)+end.length);
+else html=html.replace('const aiPackEntry =',code+'\nconst aiPackEntry =');
 fs.writeFileSync(file,html);
