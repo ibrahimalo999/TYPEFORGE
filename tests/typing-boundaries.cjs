@@ -4,16 +4,16 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});try{
  const page=await browser.newPage({viewport:{width:1366,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:'+server.address().port);await page.locator('[data-lang="tr"]').click();await page.locator('#langGate').waitFor({state:'hidden'});await page.locator('#enterTraining').click();
- async function fixture(words,section='story',lang='tr',hard=false){await page.evaluate(o=>{clearInterval(state.timerInterval);applyLanguage(o.lang,true);cfg.section=o.section;cfg.mode='words';cfg.wordVal=o.words.length;cfg.hardMode=o.hard;resetState();state.words=o.words;aiSQ.active=false;syncSectionUI();renderWords();highlightNextKey();}, {words,section,lang,hard});}
+ async function fixture(words,section='story',lang='tr',hard=false){await page.evaluate(o=>{clearInterval(state.timerInterval);applyLanguage(o.lang,true);cfg.section=o.section;cfg.mode='words';cfg.wordVal=o.words.length;cfg.hardMode=o.hard;resetState();state.words=o.words;aiSQ.active=false;stage.style.display='flex';document.getElementById('results').classList.remove('show');wordWrap.scrollTop=0;syncSectionUI();renderWords();highlightNextKey();}, {words,section,lang,hard});}
  await test('Wrong separator letters have room on Turkish and English training rows without overlap or reflow',async()=>{
   for(const lang of ['tr','en']){
    const r=await page.evaluate(lang=>{applyLanguage(lang,true);cfg.weights={};cfg.mode='time';cfg.timeVal=0;cfg.hardMode=false;manualState.letters=new Set();manualState.symbols=[];manualState.numberMode='off';manualState.numbers=false;manualState.digits=[];manualState.lenMin=3;manualState.lenMax=7;enterSection('training');
     if(state.trainingBlocked)throw Error(document.getElementById('trainingStatus').textContent);
-    const tops=()=>[...wordWrap.querySelectorAll('.word')].map(e=>e.offsetTop),before=tops(),n=state.trainingEnds[0],gaps=[];
-    for(let i=0;i<n;i++){for(const ch of state.words[i])handleChar(ch);handleChar('W');const wd=wordWrap.querySelectorAll('.word')[i],extra=wd.querySelector('.extra'),next=wordWrap.querySelectorAll('.word')[i+1];if(!extra)throw Error('Missing visible error');if(next&&next.offsetTop===wd.offsetTop)gaps.push(next.getBoundingClientRect().left-extra.getBoundingClientRect().right);}
-    return {before,after:tops(),gaps,errors:state.letterStats.W.incorrect,expected:n,valid:validateTrainingLayout(),blocked:!!state.trainingBlocked};
+    const tops=()=>[...wordWrap.querySelectorAll('.word')].map(e=>e.offsetTop),before=tops(),n=state.trainingEnds[0],collisions=[];
+    for(let i=0;i<n;i++){for(const ch of state.words[i])handleChar(ch);handleChar('W');const wd=wordWrap.querySelectorAll('.word')[i],extra=wd.querySelector('.extra'),next=wordWrap.querySelectorAll('.word')[i+1];if(!extra)throw Error('Missing visible error');const box=extra.getBoundingClientRect();if(parseFloat(getComputedStyle(extra).fontSize)<18)throw Error('Error label too small');for(const target of wordWrap.querySelectorAll('.letter:not(.extra)')){const r=target.getBoundingClientRect();if(box.left<r.right&&box.right>r.left&&box.top<r.bottom&&box.bottom>r.top)collisions.push({word:i,target:target.textContent});}}
+    return {before,after:tops(),collisions,errors:state.letterStats.W.incorrect,expected:n,valid:validateTrainingLayout(),blocked:!!state.trainingBlocked};
    },lang);
-   assert.deepEqual(r.after,r.before);assert(r.gaps.length>0&&r.gaps.every(g=>g>=5),JSON.stringify(r.gaps));assert.equal(r.errors,r.expected);assert(r.valid&&!r.blocked);
+   assert.deepEqual(r.after,r.before);assert.deepEqual(r.collisions,[]);assert.equal(r.errors,r.expected);assert(r.valid&&!r.blocked);
    await page.screenshot({path:'docs/screenshots/training-spacing-'+lang+'-4.1.1.png',fullPage:true,animations:'disabled'});
   }
  });
@@ -27,10 +27,10 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
   for(const lang of ['tr','en'])for(const section of ['story','training']){
    await fixture(words,section,lang);
    const gaps=await page.evaluate(()=>[...wordWrap.querySelectorAll('.word')].slice(0,-1).map((e,i)=>wordWrap.querySelectorAll('.word')[i+1].getBoundingClientRect().left-e.getBoundingClientRect().right));
-   assert(Math.abs(gaps[0])<.1&&Math.abs(gaps[1])<.1);assert(gaps.slice(2).every(g=>g>0));
+   assert(Math.abs(gaps[0])<.1&&Math.abs(gaps[1])<.1);assert(gaps.slice(2).every(g=>g>0),JSON.stringify({section,lang,gaps}));
    for(let i=0;i<words.length;i++){
     await page.evaluate(w=>{for(const c of w)handleChar(c);},words[i]);
-    if(i<2){assert.equal(await page.evaluate(()=>state.currentIndex),i+1);assert.notEqual(await page.locator('.key.next').getAttribute('data-key'),'space');}
+    if(i<2){assert.equal(await page.locator('#word-wrap .word').nth(i).evaluate(e=>getComputedStyle(e).animationName),'none');assert.equal(await page.evaluate(()=>state.currentIndex),i+1);assert.notEqual(await page.locator('.key.next').getAttribute('data-key'),'space');}
     else if(i<words.length-1){assert.equal(await page.evaluate(()=>state.currentIndex),i);assert.equal(await page.locator('.key.next').getAttribute('data-key'),'space');await page.evaluate(()=>handleSpace());}
    }
    const r=await page.evaluate(()=>({text:exerciseText(state.words),separators:state.separators,metrics:textMetrics(),net:state.netCorrect,ks:state.correctKS,status:state.status}));

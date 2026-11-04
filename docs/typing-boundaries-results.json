@@ -1,0 +1,14 @@
+{
+  "executedAt": "2026-11-04T14:44:30.198Z",
+  "passed": 8,
+  "checks": [
+    "Wrong separator letters have room on Turkish and English training rows without overlap or reflow",
+    "Story progress is hidden and cleared in training, including refresh and language switches",
+    "Only comma and period omit the displayed and typed separator in both sections and languages",
+    "Backspace crosses automatic comma/period boundaries without inflating retained-character WPM",
+    "Unnecessary space after a comma is an error; hard mode still rejects a wrong punctuation key",
+    "Rendered story text joins sentence punctuation while preserving decimal values and addresses",
+    "Actual generated punctuation rows retain coverage and per-row emphasis with the new spacing",
+    "No browser JavaScript errors"
+  ]
+}

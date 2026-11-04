@@ -1,6 +1,12 @@
-# TypeForge 4.1.0
+# TypeForge 4.1.1
 
 Tek dosyalık yazma pratiği uygulaması. `TypeForge.html` dosyasını indirip tarayıcıda açın. Kullanım için Node.js, API anahtarı veya kaynak klasörlerinin kurulumu gerekmez.
+
+## 4.1.1 yazma görünümü ve boşluklar
+
+- Türkçe ve İngilizce Harf Antrenmanı'nda boşluk yerine yazılan yanlış harf, ilgili boşluğun üstünde kırmızı bir kutuda görünür. Hedef kelimelerle üst üste binmez; ölçülen satırların kelime dağılımı değişmez.
+- Hikâye günlük hedefi/seri rozeti yalnız Hikâye bölümünde görünür; antrenmanda kaldırılmıştır.
+- İki bölümde de yalnız **nokta ve virgülden sonra boşluk yoktur**: `geldi,gördü.Sonra gitti!`. Bu sınırlarda boşluk tuşuna basmadan sonraki kelimeye geçilir. Diğer noktalama sınırlarının boşluğu korunur; sayı ve adres içindeki işaretler ayrılmaz. Geri silme, otomatik geçilen nokta/virgül sınırından önceye dönebilir.
 
 ## 4.1.0 harf biçimi
 
@@ -35,7 +41,7 @@ node tests/inventory.cjs TypeForge.html docs/final-inventory.json
 python3 scripts/release.py
 ```
 
-70 kontrol altı test takımında çalışır. Raporlar `docs/*results.json`, ekran görüntüleri `docs/screenshots/` içindedir. Testler yerel HTTP sunucularını kendileri açıp kapatır. Yönetilen tarayıcı `file://` erişimini engellediğinden aynı tek HTML yerel HTTP üzerinden sınanmıştır. Gerçek hesap bulutu/Gemini bağlantısı ve otomatik dosya yedeği bu ortamda uçtan uca doğrulanmamıştır.
+78 kontrol yedi test takımında çalışır. Raporlar `docs/*results.json`, ekran görüntüleri `docs/screenshots/` içindedir. Testler yerel HTTP sunucularını kendileri açıp kapatır. Yönetilen tarayıcı `file://` erişimini engellediğinden aynı tek HTML yerel HTTP üzerinden sınanmıştır. Gerçek hesap bulutu/Gemini bağlantısı ve otomatik dosya yedeği bu ortamda uçtan uca doğrulanmamıştır.
 
 `src/training-engine.js`, `src/story-options.js` ve `content/genres/` kaynakları `npm run build` ile tek HTML içine gömülür. Hikâye metinlerini JSON veya HTML yerine tür dosyalarında düzenleyin. `scripts/release.py`, HTML ile kaynak ZIP'ini `/workspace/outputs/` altına, ZIP'in GitHub kopyasını `releases/` altına yazar ve içerik bütünlüğünü doğrular.
 
