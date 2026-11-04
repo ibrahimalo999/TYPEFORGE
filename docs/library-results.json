@@ -1,0 +1,24 @@
+{
+  "executedAt": "2026-11-04T04:48:20.928Z",
+  "passed": 10,
+  "counts": {
+    "poolModes": 216,
+    "fullAdaptive": 240,
+    "singleSymbols": 7440,
+    "combinations": 4890,
+    "digitSets": 3423
+  },
+  "checks": [
+    "816 distinct sources, original 336 unchanged, 24 genres with ten new standard and ten adaptive stories",
+    "Offline app uses twenty standard or ten adaptive sources per genre for every option mode",
+    "All 240 adaptive plots retain their ending and insert selected details inside the story",
+    "Every single punctuation or paired-bracket choice works in all 240 adaptive stories",
+    "Symbol pairs and mixed subsets preserve exclusions across document contexts and genres",
+    "All 1023 nonempty digit subsets render with complete and exclusive digits; all plots cover each single digit",
+    "The option dialog switches standard/adaptive pools and updates the visible genre count",
+    "Adaptive continuation resumes within inserted details and does not award a story twice",
+    "All ten dedicated plots can be selected without an external service",
+    "Single HTML embeds sources, works with external requests blocked and has no browser errors"
+  ],
+  "externalRequestsBlocked": 0
+}

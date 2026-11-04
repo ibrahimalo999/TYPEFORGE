@@ -29,7 +29,7 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
    await page.locator('#storyOptionsApply').click();const r=await page.evaluate(()=>{const s=aiSQ.segs[0];return {full:storyRender(s.e).w.join(' '),symbols:cfg.storySymbols,blocked:state.trainingBlocked};});
    assert(!r.blocked);assert.deepEqual(new Set(r.symbols),new Set(['@','/','(',')','.']));
    for(const c of r.symbols)assert(r.full.includes(c));for(const c of r.full)if(!/[\p{L}\p{N}\s]/u.test(c))assert(r.symbols.includes(c),'Unexpected '+c);
-   assert.match(r.full,/arsiv@kent\.org/);assert.match(r.full,/arşiv\/öyküler/);assert.match(r.full,/\(ilk nüsha\)/);
+   assert.match(r.full,/bilgi@example\.org/);assert.match(r.full,/dosyalar\/ekler/);assert.match(r.full,/\(asıl kopya\)/);assert.equal(await page.evaluate(()=>aiSQ.segs[0].e.scope),'adaptive');
    await page.locator('[data-punct]').click();await page.screenshot({path:'docs/screenshots/story-punctuation-dev04.png',fullPage:true,animations:'disabled'});await page.locator('#storyOptionsCancel').click();
   });
   await test('Story digits offer off/general/selected; selected 3,4,7,9 are complete and exclusive in typing buffer',async()=>{
@@ -48,7 +48,7 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
    assert.match(r.selected,/yirmi dokuz yaşındaki/);assert.match(r.selected,/yirmi dört Kasım iki bin yirmi altı/);assert.match(r.selected,/on iki virgül beş metre/);assert((r.selected.match(/\d/g)||[]).every(d=>'3479'.includes(d)));
    assert(!/\d/.test(r.off));assert.match(r.off,/yirmi dört kasım iki bin yirmi altı/);
   });
-  await test('All 240 normal stories across 24 genres adapt to every symbol and selected digits without changing source content',async()=>{
+  await test('All 240 dedicated stories across 24 genres adapt to every symbol and selected digits without changing source content',async()=>{
    const result=await page.evaluate(()=>{const before=JSON.stringify(TF_STORY_PACK);cfg.storyPunctuation='manual';cfg.storySymbols=SYMBOLS_LIST.slice();cfg.storyNumberMode='selected';cfg.storyDigits=['3','4','7','9'];let checked=0;
     for(const genre of AI_GENRES){const pool=aiStories(genre);if(pool.length<10)throw Error('Insufficient '+genre);for(const e of pool){const r=storyRender(e),text=r.w.join(' ');if(SYMBOLS_LIST.some(c=>!text.includes(c)))throw Error('Missing symbol in '+e.id);if((text.match(/\d/g)||[]).some(c=>!'3479'.includes(c)))throw Error('Forbidden digit');if(r.tok.length!==r.w.length||r.tok.some((n,i)=>i&&n<r.tok[i-1]))throw Error('Invalid source positions');checked++;}}
     return {checked,preserved:before===JSON.stringify(TF_STORY_PACK)};});assert.equal(result.checked,240);assert(result.preserved);
@@ -61,7 +61,7 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
    const text=await page.evaluate(()=>{cfg.storyPunctuation='basic';cfg.storyNumberMode='random';return storyRender({id:'spacing',k:'h',t:'Ali , geldi.Ayşe ( ilk nüsha ) dedi. İstanbul\'da 12,5 metre ölçüldü.'}).w.join(' ');});
    assert.match(text,/Ali, geldi\. Ayşe \(ilk nüsha\)/);assert.match(text,/İstanbul'da 12,5 metre/);assert(!/\s[.,;]/.test(text));
   });
-  await test('Continue resumes a saved story; New text chooses another; changing options starts the same story again',async()=>{
+  await test('Continue resumes a saved story; New text chooses another; changing basic punctuation starts the same story again',async()=>{
    await page.evaluate(()=>{cfg.storyPunctuation='off';cfg.storyNumberMode='off';cfg.genre='dram';storyStartAction='new';startNewTest();state.typedWords=state.words.slice(0,7);state.currentIndex=7;aiStoryCommit(7);});
    const before=await page.evaluate(()=>({id:aiSQ.segs[0].id,cursor:aiProg().cursor.dram.pos}));await page.locator('#storyResume').click();
    assert.deepEqual(await page.evaluate(()=>({id:aiSQ.segs[0].id,pos:aiSQ.segs[0].tok[0],resumed:aiSQ.segs[0].resumed})),{id:before.id,pos:before.cursor,resumed:true});

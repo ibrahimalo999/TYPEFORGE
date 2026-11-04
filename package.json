@@ -1,10 +1,12 @@
 {
   "name": "typeforge",
-  "version": "4.0.0-dev.4.1",
+  "version": "4.0.0",
   "private": true,
   "scripts": {
     "build:training": "node scripts/embed-training.cjs",
-    "test": "node tests/smoke.cjs && node tests/training.cjs && node tests/refinements.cjs && node tests/story-options.cjs"
+    "test": "node tests/smoke.cjs && node tests/training.cjs && node tests/refinements.cjs && node tests/story-options.cjs && node tests/library.cjs",
+    "build": "node scripts/build-library.cjs && node scripts/embed-training.cjs",
+    "audit:content": "python3 scripts/audit-content.py"
   },
   "devDependencies": {
     "playwright": "1.62.1"
