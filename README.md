@@ -1,6 +1,10 @@
-# TypeForge 4.0.0
+# TypeForge 4.1.0
 
 Tek dosyalık yazma pratiği uygulaması. `TypeForge.html` dosyasını indirip tarayıcıda açın. Kullanım için Node.js, API anahtarı veya kaynak klasörlerinin kurulumu gerekmez.
+
+## 4.1.0 harf biçimi
+
+Hikâye düğmelerinin yanında **Harf biçimi** seçimi bulunur: **küçük harf** (varsayılan), **normal** (kaynağın cümle başlarını ve özel adlarını korur), **karışık** (daha fazla büyük harf). Noktalama seçimi harf biçimini değiştirmez. Seçim kaydedilir ve JSON yedeğine alınır. Karışık metnin harf düzeni devam/tekrar sırasında değişmez.
 
 ## Tamamlanan güncelleme
 
@@ -31,7 +35,7 @@ node tests/inventory.cjs TypeForge.html docs/final-inventory.json
 python3 scripts/release.py
 ```
 
-63 kontrol beş test takımında çalışır. Raporlar `docs/*results.json`, ekran görüntüleri `docs/screenshots/` içindedir. Testler yerel HTTP sunucularını kendileri açıp kapatır. Yönetilen tarayıcı `file://` erişimini engellediğinden aynı tek HTML yerel HTTP üzerinden sınanmıştır. Gerçek hesap bulutu/Gemini bağlantısı ve otomatik dosya yedeği bu ortamda uçtan uca doğrulanmamıştır.
+70 kontrol altı test takımında çalışır. Raporlar `docs/*results.json`, ekran görüntüleri `docs/screenshots/` içindedir. Testler yerel HTTP sunucularını kendileri açıp kapatır. Yönetilen tarayıcı `file://` erişimini engellediğinden aynı tek HTML yerel HTTP üzerinden sınanmıştır. Gerçek hesap bulutu/Gemini bağlantısı ve otomatik dosya yedeği bu ortamda uçtan uca doğrulanmamıştır.
 
 `src/training-engine.js`, `src/story-options.js` ve `content/genres/` kaynakları `npm run build` ile tek HTML içine gömülür. Hikâye metinlerini JSON veya HTML yerine tür dosyalarında düzenleyin. `scripts/release.py`, HTML ile kaynak ZIP'ini `/workspace/outputs/` altına, ZIP'in GitHub kopyasını `releases/` altına yazar ve içerik bütünlüğünü doğrular.
 

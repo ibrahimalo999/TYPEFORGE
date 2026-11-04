@@ -1,0 +1,13 @@
+{
+  "executedAt": "2026-11-04T09:01:57.235Z",
+  "passed": 7,
+  "checks": [
+    "Lowercase is the default and basic punctuation does not enable capitals",
+    "Normal case preserves sentence starts and proper names independently of punctuation",
+    "All 720 active stories support stable mixed case with more capitals and unchanged letters, symbols, numbers and positions",
+    "Case selector restarts the same story; continuation and replay keep the exact mixed-case text",
+    "Case preferences survive backup/reload; older backups default to lowercase and invalid modes are rejected",
+    "Story case is separate from training and applies to pending punctuation choices",
+    "No browser JavaScript errors"
+  ]
+}
