@@ -31,12 +31,13 @@ function trainingContext(count,cover){
   if(base.size===1&&m.lenMin===m.lenMax&&!m.numbers&&!m.symbols.length)throw Error('Bu seçim yalnızca tek bir kelime biçimi üretiyor; 10 farklı çalışma için harf veya uzunluk aralığı ekle.');
   const pool=trainingDictionaries.get(LANG).filter(w=>w.length>=m.lenMin&&w.length<=m.lenMax&&[...w].every(c=>base.has(c)));
   const wrap=document.getElementById('word-wrap'),style=getComputedStyle(wrap),probe=document.createElement('span');
-  probe.className='word';probe.setAttribute('aria-hidden','true');
+  probe.className='word training-word';probe.setAttribute('aria-hidden','true');
   Object.assign(probe.style,{position:'fixed',left:'-10000px',top:'0',visibility:'hidden',font:style.font,letterSpacing:style.letterSpacing,lineHeight:style.lineHeight,whiteSpace:'nowrap'});
   document.body.appendChild(probe);
   const widths=new Map();
   const measure=w=>{
     if(!widths.has(w)){
+      probe.className=typingWordClass(w,true);
       probe.replaceChildren(...[...w].map(ch=>{const el=document.createElement('span');el.className='letter';el.textContent=ch;return el;}));
       widths.set(w,probe.getBoundingClientRect().width+parseFloat(getComputedStyle(probe).marginRight));
     }return widths.get(w);

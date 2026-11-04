@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TypeForge 4.1.0 — Hikâye ve Harf Antrenmanı</title>
+<title>TypeForge 4.1.1 — Hikâye ve Harf Antrenmanı</title>
 <style>
 :root{
   --bg:#323437; --sub:#646669; --sub-alt:#2c2e31; --text:#d1d0c5;
@@ -143,6 +143,10 @@ body{display:flex; flex-direction:column; background:transparent;}
 #word-wrap::-webkit-scrollbar{width:0; height:0;}
 #word-wrap.blur{filter:blur(6px);}
 .word{display:inline-block; margin:0 8px 0 0; white-space:nowrap;}
+/* One erroneous separator character fits without moving measured training rows. */
+.word.training-word{margin-right:calc(1ch + 9px);}
+.word.join-next{margin-right:0;}
+.training-word .letter.extra{color:var(--error);background:color-mix(in srgb,var(--error) 14%,transparent);border-radius:3px;}
 .letter{color:var(--sub); position:relative; transition:color .12s ease;}
 .letter.correct{color:var(--text); text-shadow:0 0 10px color-mix(in srgb, var(--text) 18%, transparent);}
 .letter.incorrect{color:var(--error); text-shadow:0 0 10px color-mix(in srgb, var(--error) 40%, transparent);}
@@ -364,7 +368,7 @@ body.workspace-training{overflow-y:auto;}
 
 <section id="welcome" class="welcome" aria-labelledby="welcomeTitle">
   <div class="welcome-inner">
-    <header class="welcome-brand"><div class="logo">Type<span>Forge</span></div><span class="preview-tag">4.1.0</span></header>
+    <header class="welcome-brand"><div class="logo">Type<span>Forge</span></div><span class="preview-tag">4.1.1</span></header>
     <div class="welcome-eyebrow">Her tuşta biraz daha iyi.</div>
     <h1 id="welcomeTitle">Bugün nasıl<br>çalışmak istersin?</h1>
     <p class="welcome-intro">Bir hikâyenin akışına katıl ya da odağını seçtiğin harflere ver. Kendi ritminde yaz, hızını ve doğruluğunu geliştir.</p>
@@ -1394,8 +1398,9 @@ function aiStreak(){
 }
 function aiRefreshStreak(){
   const el = document.getElementById('streakBadge'); if(!el) return;
+  if(isTraining()||LANG!=='tr'){el.style.display='none';el.textContent='';return;}
   const P = aiProg(), t = P.days[aiDayKey(new Date())]||0;
-  el.style.display = LANG==='tr' ? 'flex' : 'none';
+  el.style.display='flex';
   el.classList.toggle('done', t>=P.goal);
   el.innerHTML = '<svg viewBox="0 0 24 24"><path d="M13.5 0.7c.4 3-1 4.8-2.6 6.6C9.4 9 8 10.7 8 13.3c0 1.2.4 2.3 1.1 3.1-.1-1.6.7-2.8 1.9-3.7 1.4-1 2.6-2.2 2.6-4.3 2.4 1.9 4.4 4.7 4.4 8.1 0 4-3 7.5-6.5 7.5S4.5 20.5 4.5 16.4c0-3.4 1.7-5.6 3.7-7.8 2.2-2.4 4.7-4.6 5.3-7.9z"/></svg><b>'+aiStreak()+'</b> gün · bugün <b>'+Math.min(t,P.goal)+'/'+P.goal+'</b> hikâye';
 }
@@ -1672,12 +1677,13 @@ function trainingContext(count,cover){
   if(base.size===1&&m.lenMin===m.lenMax&&!m.numbers&&!m.symbols.length)throw Error('Bu seçim yalnızca tek bir kelime biçimi üretiyor; 10 farklı çalışma için harf veya uzunluk aralığı ekle.');
   const pool=trainingDictionaries.get(LANG).filter(w=>w.length>=m.lenMin&&w.length<=m.lenMax&&[...w].every(c=>base.has(c)));
   const wrap=document.getElementById('word-wrap'),style=getComputedStyle(wrap),probe=document.createElement('span');
-  probe.className='word';probe.setAttribute('aria-hidden','true');
+  probe.className='word training-word';probe.setAttribute('aria-hidden','true');
   Object.assign(probe.style,{position:'fixed',left:'-10000px',top:'0',visibility:'hidden',font:style.font,letterSpacing:style.letterSpacing,lineHeight:style.lineHeight,whiteSpace:'nowrap'});
   document.body.appendChild(probe);
   const widths=new Map();
   const measure=w=>{
     if(!widths.has(w)){
+      probe.className=typingWordClass(w,true);
       probe.replaceChildren(...[...w].map(ch=>{const el=document.createElement('span');el.className='letter';el.textContent=ch;return el;}));
       widths.set(w,probe.getBoundingClientRect().width+parseFloat(getComputedStyle(probe).marginRight));
     }return widths.get(w);
@@ -2064,7 +2070,7 @@ function storyRender(e){
     else {final.push(w[i]);mapped.push(tok[i]);}
   }
   const displayed=storyApplyCase(final,o.caseMode,aiId(e));
-  const result={w:displayed,tok:mapped,total:Math.max(mappedTotal,...mapped.map(n=>n+1)),adapted:notes.length>0,profile:storyProfile()};
+  const result={w:displayed,text:exerciseText(displayed),tok:mapped,total:Math.max(mappedTotal,...mapped.map(n=>n+1)),adapted:notes.length>0,profile:storyProfile()};
   const visible=displayed.join(' ');
   if([...visible].some(c=>!/[\p{L}\p{N}\s]/u.test(c)&&!allowed.has(c)))throw Error('Hikâyedeki işaretler seçiminle eşleşmedi.');
   if(o.punctuation==='manual'&&o.symbols.some(c=>!visible.includes(c)))throw Error('Seçili işaretlerin tamamı hikâyeye yerleştirilemedi.');
@@ -2145,10 +2151,15 @@ const wordWrap = document.getElementById('word-wrap');
 const stage = document.getElementById('stage');
 let caretEl = null;
 
+// Keep lexical words separate for coverage, history and source positions.
+// Only the typed/displayed separator after a final comma or period is omitted.
+function wordSeparator(word){return /[.,]$/.test(word)?'':' ';}
+function exerciseText(words){return words.map((w,i)=>w+(i<words.length-1?wordSeparator(w):'')).join('');}
+function typingWordClass(word,training){return 'word'+(training?' training-word':'')+(wordSeparator(word)===''?' join-next':'');}
 function renderWords(){
   wordWrap.innerHTML='';
   state.words.forEach((w,wi)=>{
-    const wd = document.createElement('span'); wd.className='word'; wd.dataset.wi=wi;
+    const wd = document.createElement('span'); wd.className=typingWordClass(w,isTraining()); wd.dataset.wi=wi;
     for(let ci=0; ci<w.length; ci++){
       const ls = document.createElement('span'); ls.className='letter'; ls.textContent=w[ci];
       wd.appendChild(ls);
@@ -2172,7 +2183,7 @@ function updateVisual(){
   const wordEls = wordWrap.querySelectorAll('.word');
   wordEls.forEach((wd,wi)=>{
     const target = state.words[wi];
-    const letterEls = wd.querySelectorAll('.letter');
+    const letterEls = wd.querySelectorAll('.letter:not(.extra)');
     // remove old extras
     wd.querySelectorAll('.letter.extra').forEach(e=>e.remove());
     let typed = wi<state.currentIndex ? state.typedWords[wi] : (wi===state.currentIndex ? state.currentInput : null);
@@ -2184,7 +2195,7 @@ function updateVisual(){
     });
     if(typed!=null && typed.length>target.length){
       for(let ci=target.length; ci<typed.length; ci++){
-        const ex = document.createElement('span'); ex.className='letter extra'; ex.textContent=typed[ci];
+        const ex = document.createElement('span'); ex.className='letter extra'; ex.textContent=typed[ci];ex.title='Boşluk yerine yazıldı';ex.setAttribute('aria-label','Boşluk yerine '+typed[ci]);
         wd.appendChild(ex);
       }
     }
@@ -2397,12 +2408,23 @@ function appendCharToCurrentWord(ch){
   if(limitedWords() && state.currentIndex===state.words.length-1 && state.currentInput===word){
     commitWord(); finishTest(); return;
   }
+  if(wordSeparator(word)===''&&state.currentInput.length===word.length){
+    commitWord();
+    try{popWord(state.currentIndex-1);}catch(e){}
+    updateVisual();highlightNextKey();
+    if(limitedWords()&&state.currentIndex>=state.words.length){finishTest();return;}
+  }
   extendBufferIfNeeded();
 }
 function handleBackspace(){
   checkTrainingResize();if(state.trainingBlocked)return;
   if(state.status==='finished') return;
-  if(state.currentInput.length===0) return;
+  if(state.currentInput.length===0){
+    const previous=state.currentIndex-1;
+    if(previous<0||wordSeparator(state.words[previous])!==''||state.separators[previous])return;
+    state.currentIndex=previous;state.currentInput=state.typedWords.pop()||'';state.separators.pop();
+    if(!state.currentInput.length)return;
+  }
   const i=state.currentInput.length-1;
   if(state.currentInput[i]===state.words[state.currentIndex]?.[i]) state.netCorrect--;
   state.currentInput = state.currentInput.slice(0,-1);
@@ -3653,7 +3675,7 @@ function syncSectionUI(){
   document.getElementById('sectionNote').textContent=training
     ? 'Seçili karakterler · Ölçülen satır hedefleri · İlk 40 kelimede harf kapsamı'
     : LANG==='en' ? 'İngilizce kelime pratiği. Hikâyeler için Ayarlar bölümünden Türkçe seç.' : '';
-  aiRefreshGenreUI();
+  aiRefreshGenreUI();aiRefreshStreak();
 }
 function enterSection(section){
   cfg.section=section;
