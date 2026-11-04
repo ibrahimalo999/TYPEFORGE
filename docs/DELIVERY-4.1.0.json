@@ -1,0 +1,42 @@
+{
+  "release": "4.1.0",
+  "createdAt": "2026-11-04T09:05:40.359640+00:00",
+  "sourceHtml": "TypeForge.html",
+  "htmlSha256": "6b77d3ba57cd14120f65431cd038029df93fc2b5494abcefd6209c4eb03b045b",
+  "originalSources": 336,
+  "newStandardSources": 240,
+  "newAdaptiveSources": 240,
+  "totalSources": 816,
+  "normalPool": 480,
+  "adaptivePool": 240,
+  "preservedLegacyCustom": 96,
+  "checksPassed": 70,
+  "reports": {
+    "smoke-results.json": {
+      "passed": 12,
+      "executedAt": "2026-11-04T09:03:19.351Z"
+    },
+    "training-results.json": {
+      "passed": 13,
+      "executedAt": "2026-11-04T09:03:27.112Z"
+    },
+    "refinement-results.json": {
+      "passed": 14,
+      "executedAt": "2026-11-04T09:03:37.261Z"
+    },
+    "story-options-results.json": {
+      "passed": 14,
+      "executedAt": "2026-11-04T09:03:49.411Z"
+    },
+    "library-results.json": {
+      "passed": 10,
+      "executedAt": "2026-11-04T09:04:19.992Z"
+    },
+    "story-case-results.json": {
+      "passed": 7,
+      "executedAt": "2026-11-04T09:01:57.235Z"
+    }
+  },
+  "verifiedRemoteSourceCommit": "76ca6e61caf01182bf8dc1acc23263c7b5ce8f90",
+  "validation": "Chromium over local HTTP; offline source library tested with external requests blocked. See docs/PROGRESS.md for limits."
+}
