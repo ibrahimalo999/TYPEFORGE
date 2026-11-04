@@ -1,0 +1,38 @@
+{
+  "release": "4.0.0",
+  "createdAt": "2026-11-04T04:53:07.107398+00:00",
+  "sourceHtml": "TypeForge.html",
+  "htmlSha256": "278cda45bb94f592ea1211c66a5b8dc695c814c20efa829b3b62f52ac679bba5",
+  "originalSources": 336,
+  "newStandardSources": 240,
+  "newAdaptiveSources": 240,
+  "totalSources": 816,
+  "normalPool": 480,
+  "adaptivePool": 240,
+  "preservedLegacyCustom": 96,
+  "checksPassed": 63,
+  "reports": {
+    "smoke-results.json": {
+      "passed": 12,
+      "executedAt": "2026-11-04T04:47:26.994Z"
+    },
+    "training-results.json": {
+      "passed": 13,
+      "executedAt": "2026-11-04T04:47:34.073Z"
+    },
+    "refinement-results.json": {
+      "passed": 14,
+      "executedAt": "2026-11-04T04:47:43.449Z"
+    },
+    "story-options-results.json": {
+      "passed": 14,
+      "executedAt": "2026-11-04T04:47:52.794Z"
+    },
+    "library-results.json": {
+      "passed": 10,
+      "executedAt": "2026-11-04T04:48:20.928Z"
+    }
+  },
+  "verifiedRemoteSourceCommit": "ba0f55e282dd675e5a0cac32d718a8ce216902c2",
+  "validation": "Chromium over local HTTP; offline source library tested with external requests blocked. See docs/PROGRESS.md for limits."
+}
