@@ -143,10 +143,11 @@ body{display:flex; flex-direction:column; background:transparent;}
 #word-wrap::-webkit-scrollbar{width:0; height:0;}
 #word-wrap.blur{filter:blur(6px);}
 .word{display:inline-block; margin:0 8px 0 0; white-space:nowrap;}
-/* One erroneous separator character fits without moving measured training rows. */
-.word.training-word{margin-right:calc(1ch + 9px);}
+/* Show separator mistakes in the space above the boundary, keeping measured word widths. */
+.workspace-training #word-wrap{line-height:2.15em;max-height:6.45em;padding-top:.65em;}
 .word.join-next{margin-right:0;}
-.training-word .letter.extra{color:var(--error);background:color-mix(in srgb,var(--error) 14%,transparent);border-radius:3px;}
+.word.join-next.pop{animation:none;}
+.training-word .letter.extra{position:absolute;font-size:.72em;line-height:1.1;padding:0 2px;color:var(--error);background:var(--sub-alt);box-shadow:0 0 0 1px color-mix(in srgb,var(--error) 65%,transparent);border-radius:3px;}
 .letter{color:var(--sub); position:relative; transition:color .12s ease;}
 .letter.correct{color:var(--text); text-shadow:0 0 10px color-mix(in srgb, var(--text) 18%, transparent);}
 .letter.incorrect{color:var(--error); text-shadow:0 0 10px color-mix(in srgb, var(--error) 40%, transparent);}
@@ -2197,6 +2198,11 @@ function updateVisual(){
       for(let ci=target.length; ci<typed.length; ci++){
         const ex = document.createElement('span'); ex.className='letter extra'; ex.textContent=typed[ci];ex.title='Boşluk yerine yazıldı';ex.setAttribute('aria-label','Boşluk yerine '+typed[ci]);
         wd.appendChild(ex);
+        if(isTraining()){
+          const size=ex.getBoundingClientRect().width,font=parseFloat(getComputedStyle(wordWrap).fontSize);
+          ex.style.left=Math.max(0,Math.min(wd.offsetLeft+wd.offsetWidth+4-size/2,wordWrap.clientWidth-size-1))+'px';
+          ex.style.top=(wd.offsetTop-font*.35)+'px';
+        }
       }
     }
   });

@@ -1,8 +1,17 @@
-# TypeForge 4.1.0 — hikâye harf biçimi
+# TypeForge 4.1.1 — boşluk hatası görünümü ve noktalama geçişleri
 
-4 Kasım 2026. Kullanıcının yeni isteği uygulandı: temel noktalama açılınca büyük harf kullanımının kendiliğinden devreye girmesi kaldırıldı. Hikâyede yeni **Harf biçimi** seçimi eklendi. 4.0.0'ın ayrıntılı teslim kaydı `PROGRESS-4.0.0.md` içinde korunur.
+4 Kasım 2026. Son üç istek tamamlandı. Önceki harf biçimi teslimi `PROGRESS-4.1.0.md`, ilk büyük teslim `PROGRESS-4.0.0.md` içinde korunur.
 
-## Bu sürümde değişenler
+## 4.1.1 değişiklikleri
+
+- Türkçe ve İngilizce Harf Antrenmanı'nda boşluk yerine basılan yanlış harf artık komşu kelimenin üzerine taşmaz. Tam karakter, boşluğun üstündeki kırmızı hata kutusunda okunur; üzerine gelince “Boşluk yerine yazıldı” açıklaması vardır. Satırlar arasında kutuya yer ayrılır, hedef kelimelerin genişliği ve satır dağılımı korunur. İlk denemedeki yatay yer ayırma yoğun vurgu planlarını daralttığı için son sürümde kullanılmaz.
+- Hikâye hedefi/seri rozeti antrenmana geçince hemen gizlenir ve içeriği temizlenir. Dil değiştirme ve periyodik yenileme bunu geri getirmez. Hikâye bölümünde gösterilmeye devam eder.
+- Kullanıcının açık tercihiyle yalnız nokta/virgül sonrasındaki kelime ayırıcı boşluk kaldırıldı. Bu, kaynakların yeniden yazılması değil yazma alıştırmasının gösterim/giriş kuralıdır. `geldi,gördü.Sonra gitti!` biçiminde yazılır. Diğer işaretlerin kelime sonu boşluğu korunur; ondalıklar, tarihler ve adreslerin içindeki işaretler parçalanmaz.
+- Nokta/virgülle biten hedef tamamlanınca sonraki kelimeye otomatik geçilir. Otomatik geçiş fazladan tuş veya doğru boşluk olarak sayılmaz. Gereksiz boşluk, sonraki hedef konumunda hata sayılır. Zor mod yanlış tuşu reddeder. Otomatik sınırda geri silme önceki kelimenin son karakterini siler; düzeltme WPM'yi yapay artırmaz.
+- Birleşik nokta/virgül sınırlarında büyüme animasyonu kapatıldı; komşu kelimenin üzerine geçici taşma oluşmaz.
+- Kelimeler içeride ayrı tutulduğundan kelime sayısı/uzunluğu, ilk 40 kelimede kapsam, gerçek satır vurgusu, kaynak konumları ve tekrar kayıtları korunur. Hikâye kaynağının metni ve 816 kaynak sayısı değişmedi.
+
+## Korunan 4.1.0 harf biçimi
 
 - Varsayılan **küçük harf**: noktalama açık olsa da metnin tamamı küçük harftir. Önceki sürümde bu tercihi bulunmayan kayıtlar ve yedekler de küçük harfle açılır.
 - **Normal (dil kuralları)**: kaynak hikâyenin cümle başları, özel adları ve kısaltmaları korunur. Harf biçimi noktalamanın açık/kapalı oluşundan bağımsızdır.
@@ -21,7 +30,7 @@
 | En zayıf 5 karakter | Yalnızca son 40 Harf Antrenmanı sonucu, mevcut dil; karşılaşma/hata oranı ve az veri etiketi. Silip düzeltmek ilk hatayı silmez. Hedefli çalışma düğmesi. |
 | Hikâye işaret seçenekleri | Yalnız Temel/Manuel seçenekleri; fazladan onay kutusu yok. Seçili seçeneğe yeniden tıklayarak kapatma. Manuel seçimde yalnız seçilenler, tamamı tam hikâyede. Özel semboller olay içindeki belge/ileti sahnesinde anlamlandırılır. |
 | Hikâyede üç rakam durumu | Kapalı, genel, belirli rakamlar. Genel kullanım kontrollü sayı+birim dönüşümü; seçili kümenin tamamı ve yalnız o küme. Kaynak sayı değerleri gerekiyorsa yazıya çevrilerek korunur. |
-| Noktalama yerleşimi | Nokta/virgül boşluğu, kesme, parantez, e-posta, ondalık ve tarih örnekleri doğrulandı. Temel mod kaynak nesir noktalamasını korur. Kapalı/kısıtlı metin tam imlalı diye sunulmaz. |
+| Noktalama yerleşimi | Kullanıcının nokta/virgül sonrası boşluksuz alıştırma tercihi, diğer sınırların boşluğu, kesme, parantez, e-posta, ondalık ve tarih örnekleri doğrulandı. Temel mod kaynak nesir noktalamasını korur. Kapalı/kısıtlı metin tam imlalı diye sunulmaz. |
 | İçerik genişletme | 336 orijinal + 240 yeni standart + 240 yeni uyarlanabilir = 816 kaynak. 24 türün her birinde 20 normal veya seçimli kullanımda 10 ayrı uyarlanabilir metin. API gerekmez. |
 | Önceki davranışlar | Kaydet düğmesinin normal kaydırması ve durumu; Türkçe karakter ayrımı; WPM/düzeltme; geçmiş, grafik/sonuç, tekrar, ayar ve JSON yedekleme. Yeni metin/devam ayrımı. Günlük hedefin çift sayılmaması. API anahtarının yedekten dışlanması. |
 
@@ -35,11 +44,13 @@ Hikâyeye ait belge/ileti bağlamında adres, etiket, dosya yolu, alan, para bir
 
 ## Doğrulama
 
-Altı test takımının tamamı geçti: **70 kontrol** (12 temel, 13 antrenman, 14 iyileştirme, 14 hikâye seçenekleri, 10 kütüphane, 7 harf biçimi). Chromium, aynı HTML ve yerel HTTP kullanıldı. Test raporları:
+Yedi test takımının tamamı geçti: **78 kontrol** (12 temel, 13 antrenman, 14 iyileştirme, 14 hikâye seçenekleri, 10 kütüphane, 7 harf biçimi, 8 boşluk/giriş sınırı). Chromium, aynı HTML ve yerel HTTP kullanıldı. Test raporları:
 
 - `smoke-results.json`, `training-results.json`, `refinement-results.json`
-- `story-options-results.json`, `library-results.json`, `story-case-results.json`
+- `story-options-results.json`, `library-results.json`, `story-case-results.json`, `typing-boundaries-results.json`
 - `final-inventory.json`, `content-build.json`, `content-audit.json`
+
+Yeni boşluk/giriş kontrolleri; iki dilde hata kutularının hedef karakterlerle fiziksel olarak çakışmaması ve satırların yer değiştirmemesi, hikâye rozetinin gizlenmesi, iki dil/bölümde yalnız nokta/virgül sınırlarının boşluksuz yazılması, tuş ipucu, WPM/doğruluk, geri silme, zor mod, ondalık/adres korunması ve genişleyen gerçek antrenman tamponunda noktalama vurgu hedeflerini kapsar.
 
 Harf biçimi kontrolleri; varsayılan küçük harf, temel noktalamanın bağımsızlığı, Türkçe dönüşümler, 720 aktif kaynakta karışık biçimin kararlılığı ve ek büyük harfler, aynı metinde devam/tekrar, yedek/yeniden yükleme/eski kayıt taşıma, hatalı tercih reddi ve antrenmandan bağımsızlığı kapsar.
 
@@ -57,6 +68,6 @@ Kaynakların kimlik/metin benzersizliği ve başlıkları denetlendi. Eskiye faz
 
 ## Teslim ve yedek
 
-`TypeForge-4.1.0.html` tek başına uygulamadır. `TypeForge-4.1.0.zip`, HTML, tüm içerik/kod kaynakları, orijinaller, testler ve güncel notları içerir. Paket üretimi ZIP bütünlüğünü ve HTML eşleşmesini denetler; dosya SHA256 listesi ZIP içinde bulunur.
+`TypeForge-4.1.1.html` tek başına uygulamadır. `TypeForge-4.1.1.zip`, HTML, tüm içerik/kod kaynakları, orijinaller, testler ve güncel notları içerir. Paket üretimi ZIP bütünlüğünü ve HTML eşleşmesini denetler; dosya SHA256 listesi ZIP içinde bulunur.
 
 İlk son-bütünleştirme yedeği GitHub'da `6f11e6bfa7311012b9ab67aea1d4b469f96a490d` ile doğrulandı. Son teslim commit'i ayrıca gönderilip uzak SHA ile karşılaştırılacak; sonucu son kullanıcı mesajı bildirir. Çalışma alanındaki kopya veya yalnız yerel commit, uzak yedek olarak sayılmaz.

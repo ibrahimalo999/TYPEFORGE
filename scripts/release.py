@@ -9,8 +9,8 @@ name='TypeForge-'+version
 out=Path('/workspace/outputs');out.mkdir(parents=True,exist_ok=True)
 releases=root/'releases';releases.mkdir(exist_ok=True)
 sha=lambda b:hashlib.sha256(b).hexdigest()
-reports={n:json.loads((root/'docs'/n).read_text()) for n in ['smoke-results.json','training-results.json','refinement-results.json','story-options-results.json','library-results.json','story-case-results.json']}
-passed=sum(r['passed'] for r in reports.values());assert passed==70
+reports={n:json.loads((root/'docs'/n).read_text()) for n in ['smoke-results.json','training-results.json','refinement-results.json','story-options-results.json','library-results.json','story-case-results.json','typing-boundaries-results.json']}
+passed=sum(r['passed'] for r in reports.values());assert passed==78
 inventory=json.loads((root/'docs/final-inventory.json').read_text());assert inventory['totalSourceCount']==816 and not inventory['errors']
 html=(root/'TypeForge.html').read_bytes();assert ('TypeForge '+version+' —').encode() in html
 local=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()

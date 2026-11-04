@@ -23,3 +23,7 @@ Bu kayıtlar başarılı uzak gönderimlerden sonra yazıldı. Yerel dosyalar, t
 ## 4 Kasım 2026 — 4.1.0 harf biçimi
 
 Hikâyede küçük/normal/karışık seçimi eklendi. Varsayılan küçük harf; noktalama harf durumunu değiştirmez. 7 yeni harf biçimi kontrolü ve 63 mevcut kontrol geçti. 816 kaynak korundu. Yeni tercihin yedeklenmesi, eski kayıtların taşınması, aynı metinde devam/tekrar ve antrenmandan bağımsızlık doğrulandı. Teslim manifesti `DELIVERY-4.1.0.json` içinde uzak kaynak commit'ini belirtir.
+
+## 4 Kasım 2026 — 4.1.1 görünüm ve boşluk düzeltmeleri
+
+Ara kaynaklar `5b8af77d4926e33383caa0a69ec23e1f76c71de5` ile GitHub'da doğrulandı. Son uygulamada hata harfi yatay boşluğu artırmadan üstteki kutuda gösterilir; yoğun vurgu senaryoları korunur. Nokta/virgül sonrası otomatik geçiş, geri silme ve WPM; antrenmanda hikâye rozetinin kaldırılması dahil 78 kontrol geçti. Son teslim manifesti `DELIVERY-4.1.1.json` içinde kaynak commit'ini belirtir.
