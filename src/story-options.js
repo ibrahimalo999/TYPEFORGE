@@ -72,11 +72,62 @@ function storySymbolNotes(allowed){
     ['₺', 'Yerli bağışlar ₺ simgesi taşıyan hesapta toplanıyordu.']
   ];
 }
+// These details belong to an authored scene; they never count as extra stories.
+const STORY_CONTEXTS={
+  message:{owner:'İletinin',label:'İleti',tag:'ileti'},
+  ledger:{owner:'Çizelgenin',label:'Çizelge',tag:'hesap'},
+  map:{owner:'Harita açıklamasının',label:'Harita notu',tag:'yol'},
+  form:{owner:'Formun',label:'Form',tag:'başvuru'},
+  terminal:{owner:'Ekrandaki kaydın',label:'Ekran kaydı',tag:'işlem'},
+  notebook:{owner:'Defterdeki notun',label:'Defter notu',tag:'not'},
+  exhibit:{owner:'Etiketin',label:'Sergi etiketi',tag:'eser'},
+  workshop:{owner:'İş kartının',label:'İş kartı',tag:'bakım'},
+  research:{owner:'Araştırma notunun',label:'Araştırma notu',tag:'gözlem'},
+  registry:{owner:'Kaydın',label:'Kayıt',tag:'kayıt'}
+};
+function storyContextNotes(allowed,context){
+  const c=STORY_CONTEXTS[context],owner=c.owner,label=c.label;
+  return [
+    ['.',label+' aslıyla karşılaştırılmıştı.'],
+    [',',owner+' ekinde açıklamalar, görseller ve kaynaklar bulunuyordu.'],
+    [';',owner+' ilk satırı silikti; son açıklama ise okunabiliyordu.'],
+    [':',owner+' altında bir uyarı vardı: Kaynağı kontrol edin.'],
+    ['!',owner+' kenarına Dikkat! yazılmıştı.'],
+    ['?',owner+' son sorusu açıktı: Bu bilgi doğrulandı mı?'],
+    ["'",owner+" bir kopyası İstanbul'daki görevliye iletilmişti."],
+    ['"',owner+' başında "Önce açıklamayı okuyun" deniyordu.'],
+    ['-',owner+' Türkçe-İngilizce sözcük dizini de vardı.'],
+    ['/',owner+' eki dosyalar/ekler yolunda saklanıyordu.'],
+    ['(',label+' (asıl kopya) işaretiyle diğer örneklerden ayrılıyordu.'],
+    ['[',owner+' üzerindeki [onaylı] etiketi kontrolün yapıldığını belirtiyordu.'],
+    ['{',owner+' şablonunda {açıklama} alanı doldurulmuştu.'],
+    ['<',owner+' sayfa düzeninde <başlık> etiketi kullanılıyordu.'],
+    ['@',owner+' iletişim bölümünde '+(allowed.has('.')?'bilgi@example.org adresi':'bilgi@yerel adlı yerel posta kutusu')+' belirtilmişti.'],
+    ['#',owner+' #'+c.tag+' etiketi ilgili belgeleri bir araya getiriyordu.'],
+    ['$',owner+' para birimi açıklamasında $ simgesinin doları belirttiği yazıyordu.'],
+    ['%',owner+' % ile işaretlenen alanı tamamlanma oranını gösteriyordu.'],
+    ['^',owner+' hesaplama örneğinde a^b ifadesi üs alma işlemini anlatıyordu.'],
+    ['&',owner+' tasarımını yapan Işık & İz ekibinin adı kenarda yer alıyordu.'],
+    ['*',owner+' yanındaki * işareti ek açıklamaya yönlendiriyordu.'],
+    ['+',owner+' düzenleme alanındaki + düğmesi yeni bilgi eklemek içindi.'],
+    ['=',owner+' durum=onaylı alanı incelemenin tamamlandığını belirtiyordu.'],
+    ['_',owner+' dijital kopyası ortak_not adıyla kaydedilmişti.'],
+    ['\\',owner+' yerel kopyasına belgeler\\ekler yolundan ulaşılıyordu.'],
+    ['|',owner+' arama yardımında başlık|açıklama ifadesi bu alanlardan birinde arama yapıyordu.'],
+    ['~',owner+' yanında ~ bulunan değerleri yaklaşık olarak okumak gerekiyordu.'],
+    ['`',owner+' yardım satırında `başlık` biçimi bir alan adını gösteriyordu.'],
+    ['€',owner+' birim açıklaması € işaretinin avroyu belirttiğini söylüyordu.'],
+    ['£',owner+' birim açıklamasında £ işareti sterlini gösteriyordu.'],
+    ['₺',owner+' yerel para birimi ₺ işaretiyle belirtiliyordu.']
+  ];
+}
 function storyRender(e){
   const o=storyOptions(),allowed=storyAllowed(o),digits=new Set(o.numbers==='selected'?o.digits:o.numbers==='random'?[...'0123456789']:[]);
   const src=storyNormalize(o.punctuation!=='off'&&e.k!=='h'?aiCapitalize(e.t):e.t),source=src.split(' '),w=[],tok=[];
+  const marker=source.indexOf('{{details}}'),context=marker>=0&&STORY_CONTEXTS[e.context]?e.context:null;
   const bare=s=>lowerWord(s||'').replace(/[^a-zçğıöşü]/g,'');
   source.forEach((word,index)=>{
+    if(word==='{{details}}')return;
     const numeric=STORY_NUMBER_WORDS[bare(word)],previous=STORY_NUMBER_WORDS[bare(source[index-1])];
     if(o.numbers==='random'&&numeric&&previous===undefined&&STORY_UNITS.has(bare(source[index+1])))word=word.replace(/[a-zçğıöşü]+/i,numeric);
     const date=word.match(/^(\d{1,2})([.\/-])(\d{1,2})\2(\d{4})([.,;!?]?)$/);
@@ -93,15 +144,21 @@ function storyRender(e){
     const projected=storyProject(storyCleanSpacing(word),o);if(projected)for(const part of projected.split(' ')){w.push(part);tok.push(index);}
   });
   let rendered=w.join(' '),notes=[];
-  if(o.punctuation==='manual')for(const [mark,sentence] of storySymbolNotes(allowed))if(allowed.has(mark)&&!rendered.includes(mark)){
+  if(o.punctuation==='manual')for(const [mark,sentence] of (context?storyContextNotes(allowed,context):storySymbolNotes(allowed)))if(allowed.has(mark)&&!rendered.includes(mark)){
     notes.push(sentence);rendered+=' '+storyProject(sentence,o);
   }
-  if(o.numbers==='selected'&&o.digits.some(d=>!rendered.includes(d)))notes.push('Kataloğa bu anlatı için '+o.digits.slice().sort().join('')+' kayıt numarası verildi.');
+  if(o.numbers==='selected'&&o.digits.some(d=>!rendered.includes(d)))notes.push((context?STORY_CONTEXTS[context].label+' için ':'Kataloğa bu anlatı için ')+o.digits.slice().sort().join('')+' kayıt numarası verildi.');
   if(o.numbers==='random'&&!/\d/.test(rendered)){
     let hash=0;for(const c of aiId(e))hash=(hash*31+c.charCodeAt(0))>>>0;
-    notes.push('Kataloğa bu anlatı için '+(11+hash%89)+' kayıt numarası verildi.');
+    notes.push((context?STORY_CONTEXTS[context].label+' için ':'Kataloğa bu anlatı için ')+(11+hash%89)+' kayıt numarası verildi.');
   }
-  if(notes.length){
+  let mappedTotal=source.length;
+  if(context){
+    const detail=storyProject(storyCleanSpacing(notes.join(' ')),o),extra=detail?detail.split(' '):[];
+    let at=tok.findIndex(n=>n>marker);if(at<0)at=w.length;
+    for(let i=at;i<tok.length;i++)tok[i]+=extra.length-1;
+    w.splice(at,0,...extra);tok.splice(at,0,...extra.map((_,i)=>marker+i));mappedTotal+=extra.length-1;
+  }else if(notes.length){
     const kind=e.g==='tarih'?'tarihî anlatı':e.g==='yemek tarifi'?'tarif':e.g==='masal/fabl'?'masal':'anlatı';
     const extra=storyProject(storyCleanSpacing('Bu '+kind+' günümüzde bir arşiv kaydına dönüştürüldü. '+notes.join(' ')),o).split(' ');
     extra.forEach((word,i)=>{w.push(word);tok.push(source.length+i);});
@@ -114,7 +171,7 @@ function storyRender(e){
     else if(final.length&&/^[)\]}>]$/.test(w[i]))final[final.length-1]+=w[i];
     else {final.push(w[i]);mapped.push(tok[i]);}
   }
-  const result={w:final,tok:mapped,total:Math.max(source.length,...mapped.map(n=>n+1)),adapted:notes.length>0,profile:storyProfile()};
+  const result={w:final,tok:mapped,total:Math.max(mappedTotal,...mapped.map(n=>n+1)),adapted:notes.length>0,profile:storyProfile()};
   const visible=final.join(' ');
   if([...visible].some(c=>!/[\p{L}\p{N}\s]/u.test(c)&&!allowed.has(c)))throw Error('Hikâyedeki işaretler seçiminle eşleşmedi.');
   if(o.punctuation==='manual'&&o.symbols.some(c=>!visible.includes(c)))throw Error('Seçili işaretlerin tamamı hikâyeye yerleştirilemedi.');

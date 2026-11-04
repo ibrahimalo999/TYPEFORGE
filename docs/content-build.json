@@ -1,9 +1,9 @@
 {
-  "builtAt": "2026-11-03T11:09:07.494Z",
-  "complete": false,
-  "newSources": 440,
-  "newStandard": 220,
-  "newAdaptive": 220,
+  "builtAt": "2026-11-04T04:43:42.978Z",
+  "complete": true,
+  "newSources": 480,
+  "newStandard": 240,
+  "newAdaptive": 240,
   "perGenre": {
     "dram": {
       "standard": 10,
@@ -94,12 +94,12 @@
       "adaptive": 10
     },
     "distopya": {
-      "standard": 0,
-      "adaptive": 0
+      "standard": 10,
+      "adaptive": 10
     },
     "şehir efsanesi": {
-      "standard": 0,
-      "adaptive": 0
+      "standard": 10,
+      "adaptive": 10
     }
   },
   "minimumWords": 39
