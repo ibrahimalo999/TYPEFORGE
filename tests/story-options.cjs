@@ -16,7 +16,7 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
   await test('Basic punctuation preserves story punctuation and adds no forced symbol checklist',async()=>{
    await page.locator('[data-punct]').click();await page.locator('[name="storyPunctuation"][value="basic"]').check();await page.locator('#storyOptionsApply').click();
    assert.equal(await page.evaluate(()=>cfg.storyPunctuation),'basic');assert.match(await page.locator('#storyCap').textContent(),/Temel noktalama/);
-   const r=await page.evaluate(()=>storyRender({id:'simple',g:'dram',k:'h',t:'Ali geldi. Ayşe bekledi.'}));assert.equal(r.w.join(' '),'Ali geldi. Ayşe bekledi.');assert(!r.adapted);
+   const r=await page.evaluate(()=>storyRender({id:'simple',g:'dram',k:'h',t:'Ali geldi. Ayşe bekledi.'}));assert.equal(r.w.join(' '),'ali geldi. ayşe bekledi.');assert(!r.adapted);
    await page.locator('[data-punct]').click();await page.locator('[name="storyPunctuation"][value="basic"]').click();
    assert.equal(await page.locator('[name="storyPunctuation"]:checked').count(),0);await page.locator('#storyOptionsApply').click();
    assert.equal(await page.evaluate(()=>cfg.storyPunctuation),'off');assert(!/[.,;:!?]/.test(await page.evaluate(()=>state.words.join(' '))));
@@ -40,11 +40,11 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
    await page.locator('[data-numbers]').click();await page.screenshot({path:'docs/screenshots/story-digits-dev04.png',fullPage:true,animations:'disabled'});await page.locator('#storyOptionsCancel').click();
   });
   await test('General numbers convert safe quantities, not yüzü, altı çizili or part of a compound number',async()=>{
-   const r=await page.evaluate(()=>{cfg.storyPunctuation='basic';cfg.storyNumberMode='random';return storyRender({id:'quantities',k:'h',t:'Yüzü güldü. Altı çizili sözcüğü okudu. Beş adım attı. Yirmi beş adım daha yürüdü. İki yüz metre ilerledi. Yüz metre sonra durdu.'}).w.join(' ');});
+   const r=await page.evaluate(()=>{cfg.storyCase='normal';cfg.storyPunctuation='basic';cfg.storyNumberMode='random';return storyRender({id:'quantities',k:'h',t:'Yüzü güldü. Altı çizili sözcüğü okudu. Beş adım attı. Yirmi beş adım daha yürüdü. İki yüz metre ilerledi. Yüz metre sonra durdu.'}).w.join(' ');});
    assert.match(r,/Yüzü güldü/);assert.match(r,/Altı çizili/);assert.match(r,/5 adım/);assert.match(r,/Yirmi beş adım/);assert.match(r,/İki yüz metre/);assert.match(r,/100 metre/);
   });
   await test('Restricted digits preserve ages and dates as words; digits off never leaks source digits',async()=>{
-   const r=await page.evaluate(()=>{cfg.storyPunctuation='manual';cfg.storySymbols=['@'];cfg.storyNumberMode='selected';cfg.storyDigits=['3','4','7','9'];const e={id:'dates',g:'tarih',k:'h',t:'29 yaşındaki araştırmacı 24.11.2026 tarihinde 12,5 metre uzunluğundaki belgeyi inceledi.'};const selected=storyRender(e).w.join(' ');cfg.storyPunctuation='off';cfg.storyNumberMode='off';const off=storyRender(e).w.join(' ');return {selected,off};});
+   const r=await page.evaluate(()=>{cfg.storyCase='normal';cfg.storyPunctuation='manual';cfg.storySymbols=['@'];cfg.storyNumberMode='selected';cfg.storyDigits=['3','4','7','9'];const e={id:'dates',g:'tarih',k:'h',t:'29 yaşındaki araştırmacı 24.11.2026 tarihinde 12,5 metre uzunluğundaki belgeyi inceledi.'};const selected=storyRender(e).w.join(' ');cfg.storyCase='lower';cfg.storyPunctuation='off';cfg.storyNumberMode='off';const off=storyRender(e).w.join(' ');return {selected,off};});
    assert.match(r.selected,/yirmi dokuz yaşındaki/);assert.match(r.selected,/yirmi dört Kasım iki bin yirmi altı/);assert.match(r.selected,/on iki virgül beş metre/);assert((r.selected.match(/\d/g)||[]).every(d=>'3479'.includes(d)));
    assert(!/\d/.test(r.off));assert.match(r.off,/yirmi dört kasım iki bin yirmi altı/);
   });
@@ -58,7 +58,7 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
     for(const chosen of choices){cfg.storySymbols=chosen;for(const e of AI_NORMAL.filter((e,i)=>i%10===0)){const text=storyRender(e).w.join(' ');if([...text].some(c=>!/[\p{L}\s]/u.test(c)&&!chosen.includes(c)))throw Error('Forbidden in '+chosen);checked++;}}return checked;});assert(count>600);
   });
   await test('Spacing handles ordinary punctuation, paired brackets, apostrophes, email and decimal expressions',async()=>{
-   const text=await page.evaluate(()=>{cfg.storyPunctuation='basic';cfg.storyNumberMode='random';return storyRender({id:'spacing',k:'h',t:'Ali , geldi.Ayşe ( ilk nüsha ) dedi. İstanbul\'da 12,5 metre ölçüldü.'}).w.join(' ');});
+   const text=await page.evaluate(()=>{cfg.storyCase='normal';cfg.storyPunctuation='basic';cfg.storyNumberMode='random';return storyRender({id:'spacing',k:'h',t:'Ali , geldi.Ayşe ( ilk nüsha ) dedi. İstanbul\'da 12,5 metre ölçüldü.'}).w.join(' ');});
    assert.match(text,/Ali, geldi\. Ayşe \(ilk nüsha\)/);assert.match(text,/İstanbul'da 12,5 metre/);assert(!/\s[.,;]/.test(text));
   });
   await test('Continue resumes a saved story; New text chooses another; changing basic punctuation starts the same story again',async()=>{

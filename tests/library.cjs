@@ -27,7 +27,7 @@ const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/ht
    }return n;});assert.equal(total,216);counts.poolModes=total;
   });
   await test('All 240 adaptive plots retain their ending and insert selected details inside the story',async()=>{
-   const n=await page.evaluate(()=>{cfg.storyPunctuation='manual';cfg.storySymbols=SYMBOLS_LIST.slice();cfg.storyNumberMode='selected';cfg.storyDigits=['3','4','7','9'];let n=0;
+   const n=await page.evaluate(()=>{cfg.storyCase='normal';cfg.storyPunctuation='manual';cfg.storySymbols=SYMBOLS_LIST.slice();cfg.storyNumberMode='selected';cfg.storyDigits=['3','4','7','9'];let n=0;
     for(const e of AI_ADAPTIVE){const r=storyRender(e),text=r.w.join(' '),tail=storyProject(e.t.split('{{details}}')[1],storyOptions());
      if(!text.endsWith(tail)||text.includes('{{details}}')||text.includes('günümüzde bir arşiv kaydına dönüştürüldü'))throw Error('Plot placement '+e.id);
      if(!text.includes('3479')||SYMBOLS_LIST.some(c=>!text.includes(c)))throw Error('Missing choice '+e.id);

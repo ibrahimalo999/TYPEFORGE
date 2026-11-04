@@ -19,3 +19,7 @@ Bu kayıtlar başarılı uzak gönderimlerden sonra yazıldı. Yerel dosyalar, t
 - 480 yeni kaynak ve uyarlanabilir havuzların ilk bütünleştirmesi `6f11e6bfa7311012b9ab67aea1d4b469f96a490d` ile GitHub'a gönderildi; uzak SHA doğrulandı.
 - 63 kontrol geçti. 24 tür, toplam 816 kaynak, özel seçimlerde tür başına 10 ayrı olay örgüsü doğrulandı. Son envanterde JavaScript hatası yok.
 - Tamamlanan kod, raporlar ve son paket ayrıca son teslim commit'lerinde korunur. Güncel kapsam `PROGRESS.md`, dosya manifesti `DELIVERY-4.0.0.json` içindedir.
+
+## 4 Kasım 2026 — 4.1.0 harf biçimi
+
+Hikâyede küçük/normal/karışık seçimi eklendi. Varsayılan küçük harf; noktalama harf durumunu değiştirmez. 7 yeni harf biçimi kontrolü ve 63 mevcut kontrol geçti. 816 kaynak korundu. Yeni tercihin yedeklenmesi, eski kayıtların taşınması, aynı metinde devam/tekrar ve antrenmandan bağımsızlık doğrulandı. Teslim manifesti `DELIVERY-4.1.0.json` içinde uzak kaynak commit'ini belirtir.

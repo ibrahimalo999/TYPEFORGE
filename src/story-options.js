@@ -5,13 +5,14 @@ const STORY_NUMBER_WORDS={sıfır:'0',bir:'1',iki:'2',üç:'3',dört:'4',beş:'5
 const STORY_UNITS=new Set(['adım','saat','dakika','gün','hafta','ay','yıl','metre','kilometre','lira','kuruş','sayfa','bilet','kişi','sandalye','kutu','şişe','dilim','gram','bardak','yaşında']);
 let storyPanelDraft=null,storyStartAction='resume',storyAnchorEntry=null;
 function migrateStoryOptions(raw){
+  if(!Object.hasOwn(raw,'storyCase')||!['lower','normal','mixed'].includes(raw.storyCase))cfg.storyCase='lower';
   if(!Object.hasOwn(raw,'storyPunctuation'))cfg.storyPunctuation=raw.punctuation?'basic':'off';
   if(!Object.hasOwn(raw,'storyNumberMode'))cfg.storyNumberMode=raw.numbers?'random':'off';
   if(!Array.isArray(cfg.storySymbols))cfg.storySymbols=[];
   if(!Array.isArray(cfg.storyDigits))cfg.storyDigits=[];
 }
-function storyOptions(){return {punctuation:cfg.storyPunctuation,symbols:[...cfg.storySymbols],numbers:cfg.storyNumberMode,digits:[...cfg.storyDigits]};}
-function storyProfile(){const o=storyOptions();return JSON.stringify([o.punctuation,o.symbols.slice().sort(),o.numbers,o.digits.slice().sort()]);}
+function storyOptions(){return {punctuation:cfg.storyPunctuation,symbols:[...cfg.storySymbols],numbers:cfg.storyNumberMode,digits:[...cfg.storyDigits],caseMode:cfg.storyCase};}
+function storyProfile(){const o=storyOptions();return JSON.stringify([o.punctuation,o.symbols.slice().sort(),o.numbers,o.digits.slice().sort(),o.caseMode]);}
 function storyAllowed(o){return new Set(o.punctuation==='basic'?STORY_BASIC:o.punctuation==='manual'?o.symbols:[]);}
 function storyNumberText(value){
   const ones=['sıfır','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'],tens=['','on','yirmi','otuz','kırk','elli','altmış','yetmiş','seksen','doksan'];
@@ -27,7 +28,6 @@ function storyNormalize(text){
 function storyProject(text,o){
   const allowed=storyAllowed(o);
   let out=[...storyNormalize(text)].map(c=>/[\p{L}\p{N}\s]/u.test(c)||allowed.has(c)?c:/'/.test(c)?'':['-','/','\\','_','|'].includes(c)?' ':'').join('');
-  if(o.punctuation==='off')out=lowerWord(out);
   return out.replace(/\s+/g,' ').trim();
 }
 function storyCleanSpacing(text){
@@ -121,9 +121,21 @@ function storyContextNotes(allowed,context){
     ['₺',owner+' yerel para birimi ₺ işaretiyle belirtiliyordu.']
   ];
 }
+function storyApplyCase(words,mode,id){
+  if(mode==='lower')return words.map(lowerWord);
+  if(mode!=='mixed')return words;
+  // Stable per source and token: resume/replay never shuffle the letter case.
+  let seed=2166136261;for(const c of String(id))seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;
+  return words.map((word,index)=>{
+    const value=(Math.imul(seed^(index+1),2654435761)>>>0)%100;
+    if(value<35)return wordUpper(word);
+    if(value<65)return word.replace(/\p{L}/u,c=>wordUpper(c));
+    return word;
+  });
+}
 function storyRender(e){
   const o=storyOptions(),allowed=storyAllowed(o),digits=new Set(o.numbers==='selected'?o.digits:o.numbers==='random'?[...'0123456789']:[]);
-  const src=storyNormalize(o.punctuation!=='off'&&e.k!=='h'?aiCapitalize(e.t):e.t),source=src.split(' '),w=[],tok=[];
+  const src=storyNormalize(e.k!=='h'?aiCapitalize(e.t):e.t),source=src.split(' '),w=[],tok=[];
   const marker=source.indexOf('{{details}}'),context=marker>=0&&STORY_CONTEXTS[e.context]?e.context:null;
   const bare=s=>lowerWord(s||'').replace(/[^a-zçğıöşü]/g,'');
   source.forEach((word,index)=>{
@@ -171,15 +183,17 @@ function storyRender(e){
     else if(final.length&&/^[)\]}>]$/.test(w[i]))final[final.length-1]+=w[i];
     else {final.push(w[i]);mapped.push(tok[i]);}
   }
-  const result={w:final,tok:mapped,total:Math.max(mappedTotal,...mapped.map(n=>n+1)),adapted:notes.length>0,profile:storyProfile()};
-  const visible=final.join(' ');
+  const displayed=storyApplyCase(final,o.caseMode,aiId(e));
+  const result={w:displayed,tok:mapped,total:Math.max(mappedTotal,...mapped.map(n=>n+1)),adapted:notes.length>0,profile:storyProfile()};
+  const visible=displayed.join(' ');
   if([...visible].some(c=>!/[\p{L}\p{N}\s]/u.test(c)&&!allowed.has(c)))throw Error('Hikâyedeki işaretler seçiminle eşleşmedi.');
   if(o.punctuation==='manual'&&o.symbols.some(c=>!visible.includes(c)))throw Error('Seçili işaretlerin tamamı hikâyeye yerleştirilemedi.');
   if([...visible].some(c=>/\d/.test(c)&&!digits.has(c))||(o.numbers==='selected'&&o.digits.some(d=>!visible.includes(d))))throw Error('Hikâyedeki rakamlar seçiminle eşleşmedi.');
   return result;
 }
 function storyOptionSummary(){
-  const o=storyOptions();return o.punctuation==='off'?'Noktalamasız alıştırma':o.punctuation==='basic'?'Temel noktalama':'Seçili işaretlerle alıştırma';
+  const o=storyOptions(),punct=o.punctuation==='off'?'Noktalamasız alıştırma':o.punctuation==='basic'?'Temel noktalama':'Seçili işaretlerle alıştırma';
+  return punct+' · '+({lower:'küçük harf',normal:'normal harf biçimi',mixed:'karışık harf biçimi'}[o.caseMode]);
 }
 function closeStoryOptions(){
   document.getElementById('storyOptionsPanel').hidden=true;document.querySelector('[data-punct]').setAttribute('aria-expanded','false');document.querySelector('[data-numbers]').setAttribute('aria-expanded','false');storyPanelDraft=null;
@@ -203,6 +217,12 @@ function renderStoryOptions(){
   document.querySelectorAll('[data-story-digit]').forEach(b=>{const on=o.digits.includes(b.dataset.storyDigit);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
 }
 function initStoryOptions(){
+  document.getElementById('storyCase').addEventListener('change',e=>{
+    if(state.status==='running')finishTest();
+    cfg.storyCase=e.target.value;
+    if(storyPanelDraft)storyPanelDraft.caseMode=cfg.storyCase;
+    saveCfg();syncUIFromCfg();storyStartAction='restart';startNewTest();
+  });
   const pairChars=new Set(STORY_PAIRS.flat());
   const choices=SYMBOLS_LIST.filter(c=>!pairChars.has(c)).concat(STORY_PAIRS.map(p=>p.join('')));
   for(const chars of choices){const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.storySymbol=chars;b.textContent=chars;b.setAttribute('aria-pressed','false');
@@ -228,6 +248,7 @@ function newTextAction(){
   if(!isTraining()&&LANG==='tr'){if(state.status==='running')finishTest();storyStartAction='new';}startNewTest();
 }
 function validateStorySettings(c){
+  if(c.storyCase!==undefined&&!['lower','normal','mixed'].includes(c.storyCase))throw Error('Hikâye harf biçimi geçersiz.');
   if(c.storyPunctuation!==undefined&&!['off','basic','manual'].includes(c.storyPunctuation))throw Error('Hikâye noktalama modu geçersiz.');
   if(c.storyNumberMode!==undefined&&!['off','random','selected'].includes(c.storyNumberMode))throw Error('Hikâye rakam modu geçersiz.');
   if(c.storySymbols!==undefined&&(!Array.isArray(c.storySymbols)||c.storySymbols.some(x=>!SYMBOLS_LIST.includes(x))))throw Error('Hikâye işaret seçimi geçersiz.');

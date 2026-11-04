@@ -1,6 +1,14 @@
-# TypeForge 4.0.0 — tamamlanan güncelleme
+# TypeForge 4.1.0 — hikâye harf biçimi
 
-4 Kasım 2026. Kullanıcının son talimatıyla açıklayıcı notun onaylanan güncelleme kapsamı ve sonraki düzeltme istekleri tamamlandı. Eski ara teslim notları `PROGRESS-dev*.md` içinde tarihsel kayıt olarak korunur; güncel durumu bu dosya anlatır.
+4 Kasım 2026. Kullanıcının yeni isteği uygulandı: temel noktalama açılınca büyük harf kullanımının kendiliğinden devreye girmesi kaldırıldı. Hikâyede yeni **Harf biçimi** seçimi eklendi. 4.0.0'ın ayrıntılı teslim kaydı `PROGRESS-4.0.0.md` içinde korunur.
+
+## Bu sürümde değişenler
+
+- Varsayılan **küçük harf**: noktalama açık olsa da metnin tamamı küçük harftir. Önceki sürümde bu tercihi bulunmayan kayıtlar ve yedekler de küçük harfle açılır.
+- **Normal (dil kuralları)**: kaynak hikâyenin cümle başları, özel adları ve kısaltmaları korunur. Harf biçimi noktalamanın açık/kapalı oluşundan bağımsızdır.
+- **Karışık**: bazı kelimeler tamamen büyük, bazıları büyük başlangıçlı gösterilerek daha fazla büyük harf çalıştırılır. Türkçe i/İ ve ı/I eşlemeleri korunur. Aynı hikâye ve seçeneklerde harf düzeni sabittir; devam ve tekrar metni değiştirmez.
+- Seçim Hikâye bölümünde Yeni metin / Kaldığım yerden devam düğmelerinin yanındadır. Değiştirmek mevcut hikâyeyi seçilen biçimle baştan açar. Tercih ayarlarda, yedekte ve tekrar kaydında korunur; Harf Antrenmanı'nın harf ayarını etkilemez.
+- 816 kaynak içerikte değişiklik yok. İşaret, rakam ve kaynak konumları harf dönüşümünden etkilenmez.
 
 ## Kapsam ve kabul kontrolü
 
@@ -27,11 +35,13 @@ Hikâyeye ait belge/ileti bağlamında adres, etiket, dosya yolu, alan, para bir
 
 ## Doğrulama
 
-Beş test takımının tamamı geçti: **63 kontrol** (12 temel, 13 antrenman, 14 iyileştirme, 14 hikâye seçenekleri, 10 yeni kütüphane). Chromium, aynı HTML ve yerel HTTP kullanıldı. Test raporları:
+Altı test takımının tamamı geçti: **70 kontrol** (12 temel, 13 antrenman, 14 iyileştirme, 14 hikâye seçenekleri, 10 kütüphane, 7 harf biçimi). Chromium, aynı HTML ve yerel HTTP kullanıldı. Test raporları:
 
 - `smoke-results.json`, `training-results.json`, `refinement-results.json`
-- `story-options-results.json`, `library-results.json`
+- `story-options-results.json`, `library-results.json`, `story-case-results.json`
 - `final-inventory.json`, `content-build.json`, `content-audit.json`
+
+Harf biçimi kontrolleri; varsayılan küçük harf, temel noktalamanın bağımsızlığı, Türkçe dönüşümler, 720 aktif kaynakta karışık biçimin kararlılığı ve ek büyük harfler, aynı metinde devam/tekrar, yedek/yeniden yükleme/eski kayıt taşıma, hatalı tercih reddi ve antrenmandan bağımsızlığı kapsar.
 
 Yeni içerik testleri: 216 tür/kip havuzu, 240 tam uyarlanmış hikâye, 7.440 tekli işaret/parantez seçimi, 4.890 ikili/karma işaret denemesi, 3.423 rakam denemesi. Rakam denemeleri 1023 boş olmayan alt kümenin tamamını farklı kaynaklara dağıtarak ve 240 kaynağın her birinde on tek rakamı kapsar. Tüm işaret/rakam çarpımlarının tüketildiği iddia edilmez; her gerçek oluşturma işleminde de seçilen/yasak karakter denetimi uygulanır.
 
@@ -47,6 +57,6 @@ Kaynakların kimlik/metin benzersizliği ve başlıkları denetlendi. Eskiye faz
 
 ## Teslim ve yedek
 
-`TypeForge-4.0.0.html` tek başına uygulamadır. `TypeForge-4.0.0.zip`, HTML, tüm içerik/kod kaynakları, orijinaller, testler ve güncel notları içerir. Paket üretimi ZIP bütünlüğünü ve HTML eşleşmesini denetler; dosya SHA256 listesi ZIP içinde bulunur.
+`TypeForge-4.1.0.html` tek başına uygulamadır. `TypeForge-4.1.0.zip`, HTML, tüm içerik/kod kaynakları, orijinaller, testler ve güncel notları içerir. Paket üretimi ZIP bütünlüğünü ve HTML eşleşmesini denetler; dosya SHA256 listesi ZIP içinde bulunur.
 
 İlk son-bütünleştirme yedeği GitHub'da `6f11e6bfa7311012b9ab67aea1d4b469f96a490d` ile doğrulandı. Son teslim commit'i ayrıca gönderilip uzak SHA ile karşılaştırılacak; sonucu son kullanıcı mesajı bildirir. Çalışma alanındaki kopya veya yalnız yerel commit, uzak yedek olarak sayılmaz.
