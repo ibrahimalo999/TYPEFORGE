@@ -1,0 +1,248 @@
+{
+  "executedAt": "2026-11-04T04:48:06.234104+00:00",
+  "method": "Word bigram Jaccard; twenty closest pairs involving new stories. Editorial aid, not a proof of originality.",
+  "totalSources": 816,
+  "uniqueTexts": 816,
+  "closestPairs": [
+    {
+      "similarity": 0.05,
+      "sharedBigrams": 4,
+      "a": {
+        "id": "tf-v4-17-adaptive-07",
+        "title": "Küçük Liman Müzesi"
+      },
+      "b": {
+        "id": "tf-v4-08-adaptive-07",
+        "title": "Vitrindeki Islak Ayak İzi"
+      }
+    },
+    {
+      "similarity": 0.0494,
+      "sharedBigrams": 4,
+      "a": {
+        "id": "tf-v4-15-adaptive-05",
+        "title": "Makinenin Kararı"
+      },
+      "b": {
+        "id": "tf-v4-01-adaptive-05",
+        "title": "Silinmeyen Kullanıcı"
+      }
+    },
+    {
+      "similarity": 0.0494,
+      "sharedBigrams": 4,
+      "a": {
+        "id": "tf-v4-05-adaptive-03",
+        "title": "Katlanmış Uzay Rotası"
+      },
+      "b": {
+        "id": "tf-v4-04-adaptive-03",
+        "title": "Suyun Önündeki Sokak"
+      }
+    },
+    {
+      "similarity": 0.0482,
+      "sharedBigrams": 4,
+      "a": {
+        "id": "tf-v4-17-adaptive-03",
+        "title": "Merdivensiz Şehir Turu"
+      },
+      "b": {
+        "id": "tf-v4-13-adaptive-03",
+        "title": "Erişilebilir Yolun Kaydı"
+      }
+    },
+    {
+      "similarity": 0.0471,
+      "sharedBigrams": 4,
+      "a": {
+        "id": "tf-v4-16-adaptive-08",
+        "title": "Tek Bir Sağlam Birleşim"
+      },
+      "b": {
+        "id": "tf-v4-15-adaptive-08",
+        "title": "Ustanın Kopyası"
+      }
+    },
+    {
+      "similarity": 0.046,
+      "sharedBigrams": 4,
+      "a": {
+        "id": "tf-v4-22-normal-06",
+        "title": "Beklenen Özür"
+      },
+      "b": {
+        "id": "tf-v4-01-adaptive-04",
+        "title": "Son İzin Dilekçesi"
+      }
+    },
+    {
+      "similarity": 0.0449,
+      "sharedBigrams": 4,
+      "a": {
+        "id": "tf-v4-10-adaptive-07",
+        "title": "Yanlışlıkla Sergilenen Tabure"
+      },
+      "b": {
+        "id": "tf-normal-22-psikolojik-09",
+        "title": "Tanıdık Alkış"
+      }
+    },
+    {
+      "similarity": 0.0444,
+      "sharedBigrams": 4,
+      "a": {
+        "id": "tf-v4-16-adaptive-07",
+        "title": "İlk Sergi Etiketi"
+      },
+      "b": {
+        "id": "tf-custom-22-psikolojik-01",
+        "title": "Fotoğrafın Dışı"
+      }
+    },
+    {
+      "similarity": 0.0412,
+      "sharedBigrams": 4,
+      "a": {
+        "id": "tf-v4-16-adaptive-07",
+        "title": "İlk Sergi Etiketi"
+      },
+      "b": {
+        "id": "tf-normal-19-spor-09",
+        "title": "Derin Çizgi"
+      }
+    },
+    {
+      "similarity": 0.0408,
+      "sharedBigrams": 4,
+      "a": {
+        "id": "tf-v4-16-adaptive-03",
+        "title": "Yürünebilir Hedef"
+      },
+      "b": {
+        "id": "tf-custom-16-motivasyon-01",
+        "title": "Küçük Hedef"
+      }
+    },
+    {
+      "similarity": 0.0408,
+      "sharedBigrams": 4,
+      "a": {
+        "id": "tf-v4-16-normal-07",
+        "title": "İkinci Ders"
+      },
+      "b": {
+        "id": "tf-custom-16-motivasyon-01",
+        "title": "Küçük Hedef"
+      }
+    },
+    {
+      "similarity": 0.04,
+      "sharedBigrams": 3,
+      "a": {
+        "id": "tf-v4-07-adaptive-08",
+        "title": "Tamir Edilmemiş Kilit"
+      },
+      "b": {
+        "id": "tf-v4-05-adaptive-06",
+        "title": "Klonun İlk Sayfası"
+      }
+    },
+    {
+      "similarity": 0.0392,
+      "sharedBigrams": 4,
+      "a": {
+        "id": "tf-v4-21-adaptive-09",
+        "title": "Küçük Ankete Büyük Başlık"
+      },
+      "b": {
+        "id": "tf-normal-22-psikolojik-06",
+        "title": "Son Kontrol"
+      }
+    },
+    {
+      "similarity": 0.0392,
+      "sharedBigrams": 4,
+      "a": {
+        "id": "tf-v4-05-normal-02",
+        "title": "Son İnsan Sesi"
+      },
+      "b": {
+        "id": "tf-normal-01-dram-05",
+        "title": "Ses Kaydı"
+      }
+    },
+    {
+      "similarity": 0.039,
+      "sharedBigrams": 3,
+      "a": {
+        "id": "tf-v4-06-adaptive-07",
+        "title": "Müzede Uyanan Taç"
+      },
+      "b": {
+        "id": "tf-v4-03-adaptive-07",
+        "title": "Gezginin Pusulası"
+      }
+    },
+    {
+      "similarity": 0.0385,
+      "sharedBigrams": 3,
+      "a": {
+        "id": "tf-v4-15-adaptive-05",
+        "title": "Makinenin Kararı"
+      },
+      "b": {
+        "id": "tf-v4-07-adaptive-05",
+        "title": "Açılmaması Gereken Klasör"
+      }
+    },
+    {
+      "similarity": 0.0385,
+      "sharedBigrams": 3,
+      "a": {
+        "id": "tf-v4-10-adaptive-03",
+        "title": "Kestirme Yürüyüş"
+      },
+      "b": {
+        "id": "tf-v4-03-adaptive-03",
+        "title": "Katmanlı Ada"
+      }
+    },
+    {
+      "similarity": 0.0385,
+      "sharedBigrams": 3,
+      "a": {
+        "id": "tf-v4-07-normal-08",
+        "title": "İkinci İmza"
+      },
+      "b": {
+        "id": "tf-v4-05-adaptive-06",
+        "title": "Klonun İlk Sayfası"
+      }
+    },
+    {
+      "similarity": 0.038,
+      "sharedBigrams": 3,
+      "a": {
+        "id": "tf-v4-11-adaptive-01",
+        "title": "Sürgündeki Mektubun Cevabı"
+      },
+      "b": {
+        "id": "tf-v4-05-adaptive-01",
+        "title": "Işık Yılının Yanıtı"
+      }
+    },
+    {
+      "similarity": 0.0375,
+      "sharedBigrams": 3,
+      "a": {
+        "id": "tf-v4-16-normal-03",
+        "title": "Yanlış Çalınan Nota"
+      },
+      "b": {
+        "id": "tf-v4-10-normal-10",
+        "title": "Komşunun Sessiz Matkabı"
+      }
+    }
+  ]
+}

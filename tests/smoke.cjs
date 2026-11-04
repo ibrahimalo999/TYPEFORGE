@@ -20,7 +20,7 @@ async function check(name, fn){await fn();results.push(name);console.log('PASS '
    const original=fs.readFileSync('originals/TypeForge-336-hikaye.html','utf8');
    const extract=s=>JSON.parse(s.match(/const TF_STORY_PACK = (\[.*\]);/)[1]);
    assert.deepEqual(extract(html.toString()),extract(original));
-   assert.deepEqual(await page.evaluate(()=>[TF_STORY_PACK.length,AI_NORMAL.length,AI_CUSTOM.length,AI_GENRES.length]),[336,240,96,24]);
+   assert.deepEqual(await page.evaluate(()=>[TF_STORY_PACK.length,AI_NORMAL.length,AI_CUSTOM.length,AI_GENRES.length]),[336,480,96,24]);
   });
   await check('Home blocks accidental typing and supports keyboard selection',async()=>{
    await page.keyboard.press('a');assert.equal(await page.evaluate(()=>state.startTime),0);
@@ -29,10 +29,10 @@ async function check(name, fn){await fn();results.push(name);console.log('PASS '
    assert.equal(await page.locator('#customPanel').isVisible(),false);
    assert.equal(await page.locator('#genreGrp').isVisible(),true);
   });
-  await check('All 24 genres remain available with ten normal stories each',async()=>{
+  await check('All 24 genres remain available with twenty normal stories each',async()=>{
    await page.locator('#genreBtn').click();
    assert.equal(await page.locator('#genrePop button:disabled').count(),0);
-   assert.equal(await page.evaluate(()=>AI_GENRES.every(g=>aiStories(g).length===10)),true);
+   assert.equal(await page.evaluate(()=>AI_GENRES.every(g=>aiStories(g).length===20)),true);
    await page.locator('[data-g="distopya"]').click();
    assert.equal(await page.evaluate(()=>cfg.genre),'distopya');
    assert.equal(await page.evaluate(()=>aiSQ.active),true);

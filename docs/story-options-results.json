@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-11-03T05:36:57.310Z",
+  "executedAt": "2026-11-04T04:47:52.794Z",
   "passed": 14,
   "checks": [
     "Punctuation button opens basic/manual choices; cancel leaves preferences and exercise unchanged",
@@ -8,10 +8,10 @@
     "Story digits offer off/general/selected; selected 3,4,7,9 are complete and exclusive in typing buffer",
     "General numbers convert safe quantities, not yüzü, altı çizili or part of a compound number",
     "Restricted digits preserve ages and dates as words; digits off never leaks source digits",
-    "All 240 normal stories across 24 genres adapt to every symbol and selected digits without changing source content",
+    "All 240 dedicated stories across 24 genres adapt to every symbol and selected digits without changing source content",
     "Each punctuation/symbol choice also works alone; no unselected punctuation is introduced",
     "Spacing handles ordinary punctuation, paired brackets, apostrophes, email and decimal expressions",
-    "Continue resumes a saved story; New text chooses another; changing options starts the same story again",
+    "Continue resumes a saved story; New text chooses another; changing basic punctuation starts the same story again",
     "Completing or replaying the same story does not award daily progress twice",
     "Story options and completion records survive backup and reload; legacy booleans migrate",
     "Training settings remain independent and English keeps its existing word practice",

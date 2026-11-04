@@ -1,11 +1,11 @@
 {
-  "executedAt": "2026-11-03T04:51:45.147Z",
+  "executedAt": "2026-11-04T04:47:26.994Z",
   "browser": "Chromium",
   "passed": 12,
   "checks": [
     "336 original source stories and 24 genres preserved",
     "Home blocks accidental typing and supports keyboard selection",
-    "All 24 genres remain available with ten normal stories each",
+    "All 24 genres remain available with twenty normal stories each",
     "Training uses words, hides genres and keeps time/word/zen modes",
     "Character selection and word length respected without emphasis",
     "Turkish mismatches stay errors after correction; WPM counts retained text",

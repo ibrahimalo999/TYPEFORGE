@@ -1,45 +1,38 @@
-# TypeForge 4.0.0-dev.04.1
+# TypeForge 4.0.0
 
-Tek dosyalık yazma pratiği uygulaması. `TypeForge.html` dosyasını indirip tarayıcıda açın. Uygulamanın kullanımı için Node.js, API anahtarı veya kaynak klasörü kurulumu gerekmez. Bu sürüm, iki bölümlü mimariye geçişin dördüncü ara teslimidir; tamamlanmış 4.0.0 değildir.
+Tek dosyalık yazma pratiği uygulaması. `TypeForge.html` dosyasını indirip tarayıcıda açın. Kullanım için Node.js, API anahtarı veya kaynak klasörlerinin kurulumu gerekmez.
 
-## Bu paket
+## Tamamlanan güncelleme
 
-- Hikâye ve Harf Antrenmanı için ayrı giriş kartları ve bölüm göstergesi.
-- Hikâyede yalnızca Temel noktalamalar / Manuel seçim; seçili seçeneğe yeniden tıklayarak kapatma; özel semboller ve kapalı/genel/seçili rakam kullanımı.
-- Hikâyede Yeni metin ve Kaldığım yerden devam düğmeleri; aynı hikâyeyi aynı gün tekrar tamamlamak hedefi iki kez artırmaz.
-- Her iki bölümde zaman, kelime ve zen seçenekleri.
-- Antrenmanda hikâye üretimi kapalı; tür seçimi yalnızca Hikâye bölümünde görünür.
-- İlk 40 kelimede seçili harf kapsamı, gerçek görüntülenen satır başına vurgu ve on farklı çalışma üretimi doğrulanır.
-- Sağlanamayan seçimlerde test açık bir açıklamayla engellenir.
-- Ayrı 0–9 seçim paneli; üst düğmeden genel rastgele rakam modu. Sayılar kelimelerden ayrı yazılır.
-- Gerçek kelimeler öncelikli; q/w/x için seyrek tanınan kelimeler, gerektiğinde sayısı belirtilen sınırlı yapay tamamlama.
-- Son 40 antrenmandan en çok zorlanılan 5 karakter ve seçilenlerle çalışma başlatma.
-- Kullanıcının son gönderdiği 336 kaynak hikâyenin tamamı korunmuştur.
-- Önceki `custom` modundaki ayarlar yeni bölüm yapısına taşınır.
+- Ayrı **Hikâye** ve **Harf Antrenmanı** girişleri; zaman, kelime ve zen çalışmaları.
+- **24 türde 816 kaynak:** 336 eski kaynak korunur; 240 yeni standart ve 240 ayrı uyarlanabilir hikâye eklenir. Normal seçimde tür başına 20, manuel işaret veya rakam kullanımında tür başına 10 uyarlanabilir hikâye vardır. Eski 96 özel harf kaynağı arşiv olarak korunur; yeni antrenman hikâye üretmez.
+- Hikâyede **Temel noktalamalar / Manuel seçim**, özel semboller; rakamlar için **kapalı / genel / belirli rakamlar**. Seçili noktalama seçeneğine tekrar tıklamak noktalamayı kapatır. Gereksiz ana onay kutusu yoktur.
+- Özel işaretler hikâyenin içindeki ileti, harita veya kayıt sahnesine yerleşir. Seçilenlerin tamamı tam hikâyede bulunur; seçilmeyenler yazma metnine eklenmez. Yaş, tarih ve miktarların değeri değiştirilmez.
+- **Yeni metin** ve **Kaldığım yerden devam** ayrıdır. Aynı kaynak hikâye aynı gün günlük hedefi ikinci kez artırmaz; tekrar antrenmanı ilerleme kazandırmaz.
+- Antrenmanda ilk 40 konumda harf kapsamı, gerçek görüntülenen satır başına vurgu ve en az on farklı çalışma planı doğrulanır. Sağlanamayan seçimler açık bir açıklamayla engellenir.
+- Antrenmanda ayrı 0–9 seçimi ve üstte genel rastgele rakam düğmesi; sayılar kelimelere yapıştırılmaz. Gerçek kelimeler önceliklidir; gerektiğinde sınırlı yapay tamamlama belirtilir.
+- Son 40 antrenmandan en çok zorlanılan 5 karakter, hata oranı ve örnek sayısı; seçilen karakterlerle hedefli çalışma.
+- Önceki ayarlar, geçmiş, grafikler, tekrar, JSON yedekleme ve İngilizce harf antrenmanı korunur. API anahtarı yedeğe alınmaz.
 
-İlerleme, sınırlar ve sonraki adım: [docs/PROGRESS.md](docs/PROGRESS.md).
-Başlangıç dosyası: `originals/TypeForge-336-hikaye.html`.
-İlk gönderilen daha eski dosya ayrıca `originals/TypeForge-uploaded-original.html` olarak korunmuştur; yeni geliştirme bu dosyayı esas almaz.
+Yeni HTML dosyasında eski geçmiş görünmezse eski sürümden JSON yedeği alıp yeni sürüme yükleyin. Tarayıcı farklı dosya adreslerini ayrı depolama alanlarında tutabilir.
 
-Yeni HTML dosyasında geçmişin görünmezse eski sürümden JSON yedeği alıp yeni sürüme yükleyin; tarayıcı farklı yerel dosyaları ayrı depolama alanlarında tutabilir.
+Kabul kontrolü ve doğrulama sınırları: [docs/PROGRESS.md](docs/PROGRESS.md). İçerik incelemesi: [docs/CONTENT-REVIEW.md](docs/CONTENT-REVIEW.md). Başlangıç dosyası `originals/TypeForge-336-hikaye.html` içinde değişmeden korunur.
 
 ## Geliştirici doğrulaması
 
-Node.js ve Playwright 1.62.1 ile sistem Chromium'u kullanılır:
+Node.js, Playwright 1.62.1 ve sistem Chromium'u kullanılır:
 
 ```sh
 npm ci
-npm run build:training
-CHROMIUM_PATH=/usr/bin/chromium npm test
-node tests/inventory.cjs originals/TypeForge-336-hikaye.html docs/baseline-inventory.json
+npm run build
+npm test
+npm run audit:content
+node tests/inventory.cjs TypeForge.html docs/final-inventory.json
+python3 scripts/release.py
 ```
 
-Testler geçici yerel HTTP sunucusunu kendileri açıp kapatır. Yönetilen tarayıcı `file://` adreslerini engellediği için otomatik kontroller aynı HTML üzerinde yerel HTTP ile yapıldı; doğrudan dosya açılışı bu ortamda test edilmedi. Uygulamadaki CSS ve JavaScript dosyanın içine gömülüdür.
+63 kontrol beş test takımında çalışır. Raporlar `docs/*results.json`, ekran görüntüleri `docs/screenshots/` içindedir. Testler yerel HTTP sunucularını kendileri açıp kapatır. Yönetilen tarayıcı `file://` erişimini engellediğinden aynı tek HTML yerel HTTP üzerinden sınanmıştır. Gerçek hesap bulutu/Gemini bağlantısı ve otomatik dosya yedeği bu ortamda uçtan uca doğrulanmamıştır.
 
-Test raporları: `docs/smoke-results.json` ve `docs/training-results.json` ve `docs/refinement-results.json` ve `docs/story-options-results.json`. Ekran görüntüleri: `docs/screenshots/`.
+`src/training-engine.js`, `src/story-options.js` ve `content/genres/` kaynakları `npm run build` ile tek HTML içine gömülür. Hikâye metinlerini JSON veya HTML yerine tür dosyalarında düzenleyin. `scripts/release.py`, HTML ile kaynak ZIP'ini `/workspace/outputs/` altına, ZIP'in GitHub kopyasını `releases/` altına yazar ve içerik bütünlüğünü doğrular.
 
-Antrenman motoru `src/training-engine.js`, hikâye seçenekleri `src/story-options.js` içindedir. Kaynak değişince `npm run build:training` çalıştırılarak kod tek HTML içine gömülür; kullanıcıya ayrıca JavaScript dosyası verilmesi gerekmez.
-
-## Çalışmaya devam ederken
-
-Mevcut checkout'u kullanın; kullanıcı istemedikçe Git worktree oluşturmayın. Önce `docs/PROGRESS.md` dosyasını okuyun. Kullanıcı, çalışma sırasında yaklaşık her 15 dakikada commit ve GitHub push yapılmasını istedi. Her gönderimde uzak dal SHA'sını yerel commit ile karşılaştırın; yalnızca yerel commit'i uzak yedek diye sunmayın. Her bölüm sonunda açılabilir HTML, kaynaklar ve ilerleme notlarından oluşan paket teslim edip kullanıcının “devam” talimatını bekleyin.
+Çalışma sürdürülürse mevcut checkout'u kullanın. Kullanıcının talimatı aktif çalışmada yaklaşık her 15 dakikada commit ve push yapılması, uzak dal SHA'sının doğrulanmasıdır. Son talimat tüm güncellemeyi tamamlamaktı; önceki ara bölüm sonunda dur kuralı bu teslim için uygulanmadı.

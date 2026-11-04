@@ -603,8 +603,8 @@
     "id": "tf-v4-05-normal-01",
     "genre": "bilim kurgu",
     "scope": "normal",
-    "title": "Geciken Gün Doğumu",
-    "text": "Koloni kubbesinde güneş her sabah aynı anda doğuyordu. Bir çocuk, yapay ışığın ufuktaki gerçek yıldızdan erken yandığını fark etti. Mühendisler saati düzeltmek istedi. Yaşlı bahçıvan onları durdurdu; bitkiler yıllardır bu yanlış güne alışmıştı. Yeni düzen yavaşça kuruldu. Koloni ilk kez bir hatayı silmeden ondan nasıl ayrılacağını öğrendi."
+    "title": "Yanlış Gezegenin Yağmuru",
+    "text": "İklim gemisi, boş sanılan gezegene ilk yağmuru göndermek üzereydi. Genç biyolog kuru taşların yalnızca gece hareket ettiğini fark etti. Yağmur programını durdurunca ekip onu bütün görevi geciktirmekle suçladı. İncelemeler, taşların suyla çözünen canlı kolonileri olduğunu gösterdi. Gemi gezegeni yeşertmeden ayrıldı; başarısı bu kez ardında hiçbir iz bırakmamasıydı."
   },
   {
     "id": "tf-v4-05-normal-02",
@@ -1203,8 +1203,8 @@
     "id": "tf-v4-09-normal-01",
     "genre": "polisiye/gizem",
     "scope": "normal",
-    "title": "Kuru Şemsiye",
-    "text": "Yağmurlu gecede galeriden bir tablo kayboldu. Güvenlik görevlisi bütün ziyaretçilerin ıslandığını söyledi. Komiser, çıkıştaki şemsiyelerden birinin kuru olduğunu fark etti. Sahibi galeriden hiç çıkmamış, servis kapısında beklemişti. Depoda bulunan tabloyu taşıyan ambalaj da kuruydu. Olayı çözen parmak izi değil, yağmurun dokunmadığı kumaş oldu."
+    "title": "İki Farklı Zımba",
+    "text": "Tiyatro yarışmasının sonuçları açıklanmadan jüri notları gazeteye sızdı. Müfettiş, herkese dağıtılan dosyaların aynı olduğunu sandı. Sekreter eski makinenin kâğıtta farklı delikler bıraktığını gösterdi. Gazeteye ulaşan sayfanın delikleri, toplantıda kullanılan dosyalara uymuyordu. Kopya toplantıdan sonra alınmıştı. İnceleme yön değiştirince haksız yere suçlanan oyuncu, ertesi gün provasına dönebildi."
   },
   {
     "id": "tf-v4-09-normal-02",
@@ -3223,7 +3223,7 @@
     "id": "tf-v4-22-adaptive-01",
     "genre": "psikolojik",
     "scope": "adaptive",
-    "title": "Gönderilmeyen Yanıt",
+    "title": "Kısa Mesajın Uzun Gölgesi",
     "text": "Bora, yöneticisinden gelen kısa iletiyi sert bir uyarı olarak yorumladı. İletiyi yeniden açıp ek açıklamayı okudu. {{details}} Konunun bir dosyanın yeriyle ilgili olduğu anlaşılıyordu. Hazırladığı savunma dolu yanıtı göndermeden açıklama istedi. Görüşme kısa sürdü. Bora o gün ilk düşüncesini hemen gerçek kabul etmekle soru sormak arasındaki farkı fark etti.",
     "context": "message"
   },
