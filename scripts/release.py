@@ -14,7 +14,7 @@ passed=sum(r['passed'] for r in reports.values());assert passed==63
 inventory=json.loads((root/'docs/final-inventory.json').read_text());assert inventory['totalSourceCount']==816 and not inventory['errors']
 html=(root/'TypeForge.html').read_bytes();assert ('TypeForge '+version+' —').encode() in html
 local=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
-remote=subprocess.check_output(['git','rev-parse','refs/remotes/origin/main'],cwd=root,text=True).strip()
+remote=subprocess.check_output(['git','ls-remote','origin','refs/heads/main'],cwd=root,text=True).split()[0]
 assert local==remote,'Push the verified source commit before packaging'
 manifest={'release':version,'createdAt':datetime.now(timezone.utc).isoformat(),'sourceHtml':'TypeForge.html','htmlSha256':sha(html),'originalSources':336,'newStandardSources':240,'newAdaptiveSources':240,'totalSources':816,'normalPool':480,'adaptivePool':240,'preservedLegacyCustom':96,'checksPassed':passed,'reports':{n:{'passed':r['passed'],'executedAt':r['executedAt']} for n,r in reports.items()},'verifiedRemoteSourceCommit':remote,'validation':'Chromium over local HTTP; offline source library tested with external requests blocked. See docs/PROGRESS.md for limits.'}
 (root/'docs/DELIVERY-4.0.0.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
