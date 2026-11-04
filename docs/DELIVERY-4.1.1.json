@@ -1,0 +1,46 @@
+{
+  "release": "4.1.1",
+  "createdAt": "2026-11-04T14:46:22.050341+00:00",
+  "sourceHtml": "TypeForge.html",
+  "htmlSha256": "35485d3c43eadd064855ab441f33f185f768ac21d24fe119e0f09ffcc7026052",
+  "originalSources": 336,
+  "newStandardSources": 240,
+  "newAdaptiveSources": 240,
+  "totalSources": 816,
+  "normalPool": 480,
+  "adaptivePool": 240,
+  "preservedLegacyCustom": 96,
+  "checksPassed": 78,
+  "reports": {
+    "smoke-results.json": {
+      "passed": 12,
+      "executedAt": "2026-11-04T14:43:05.550Z"
+    },
+    "training-results.json": {
+      "passed": 13,
+      "executedAt": "2026-11-04T14:42:04.068Z"
+    },
+    "refinement-results.json": {
+      "passed": 14,
+      "executedAt": "2026-11-04T14:43:16.289Z"
+    },
+    "story-options-results.json": {
+      "passed": 14,
+      "executedAt": "2026-11-04T14:43:28.772Z"
+    },
+    "library-results.json": {
+      "passed": 10,
+      "executedAt": "2026-11-04T14:43:59.361Z"
+    },
+    "story-case-results.json": {
+      "passed": 7,
+      "executedAt": "2026-11-04T14:44:22.087Z"
+    },
+    "typing-boundaries-results.json": {
+      "passed": 8,
+      "executedAt": "2026-11-04T14:44:30.198Z"
+    }
+  },
+  "verifiedRemoteSourceCommit": "4a368883bf6e13fa2f04430fcfc7230dc6dc7d78",
+  "validation": "Chromium over local HTTP; offline source library tested with external requests blocked. See docs/PROGRESS.md for limits."
+}
