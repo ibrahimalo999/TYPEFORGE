@@ -1,0 +1,325 @@
+{
+  "adventures": [
+    {
+      "id": "gece",
+      "title": "Gece Yarısı Mesajı",
+      "genre": "Gizem",
+      "icon": "☾",
+      "description": "Kapanmış bir istasyondan gelen mesaj. İki yol, dört farklı son.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Telefonun gece yarısı titredi. Yıllardır kullanılmayan istasyonun hesabından bir mesaj gelmişti. Son treni kaçırma. Ekranın altında senin çocukken çizdiğin bir kuş vardı. O resmi yalnızca kardeşin biliyordu. Evden çıkmadan önce masanın üzerindeki eski istasyon haritasını fark ettin. Haritanın arkasında bir telefon numarası yazıyordu.",
+          "choices": [
+            {
+              "label": "İstasyona git",
+              "next": "station"
+            },
+            {
+              "label": "Numarayı ara",
+              "next": "call"
+            }
+          ]
+        },
+        "station": {
+          "text": "İstasyonun kapısı aralıktı. Raylarda tren yoktu ama bekleme salonundan müzik geliyordu. İçerideki panoda çocukluğunuzdan fotoğraflar asılıydı. Zemindeki sarı oklar perona uzanırken merdivenlerden bir görevli indi. Elindeki kutunun üzerinde kuş çizimi vardı. Seni görünce gülümsedi ve kutuyu sıkıca tuttu.",
+          "choices": [
+            {
+              "label": "Görevliye kutuyu sor",
+              "next": "box"
+            },
+            {
+              "label": "Sarı okları takip et",
+              "next": "platform"
+            }
+          ]
+        },
+        "call": {
+          "text": "Telefona yabancı bir kadın çıktı. Mesajın yanlışlıkla erken gönderildiğini söyleyince merakın arttı. Arka planda kardeşinin kahkahasını duydun. Kadın sana iki adres verdi. Biri eski fotoğrafçı, diğeri istasyonun yanındaki küçük kafeydi. İkisinde de seni bekleyen bir parça olduğunu söyledi.",
+          "choices": [
+            {
+              "label": "Fotoğrafçıya uğra",
+              "next": "photo"
+            },
+            {
+              "label": "Kafeye git",
+              "next": "cafe"
+            }
+          ]
+        },
+        "box": {
+          "text": "Görevli kutuyu açtı. İçinden babanın yıllar önce çektiği sessiz filmler çıktı. Kardeşin istasyonu bir geceliğine küçük bir sinemaya çevirmişti. Perondaki perdede ilk bisiklet sürüşün belirdi. Kendini düşerken görünce güldün. Unuttuğunu sandığın o günü, aynı anda gülmeye başlayan kardeşinle yeniden yaşadın.",
+          "choices": []
+        },
+        "platform": {
+          "text": "Okların sonunda bir teleskop duruyordu. Kardeşin eski istasyonun şehir ışıklarından uzak kaldığını keşfetmişti. Kuş çizimi ise çocukken yıldızlara verdiğiniz isimdi. Teleskoba eğildin. Gökyüzündeki parlak çizgi tam o anda geçti. Son tren bir tren değildi. Bu geceki son meteor birlikte tuttuğunuz dileğe dönüştü.",
+          "choices": []
+        },
+        "photo": {
+          "text": "Fotoğrafçının vitrininde yıllar önce kaybolan aile albümünüz duruyordu. Kardeşin aylarca izini sürmüş, sonunda ikinci el bir kutuda bulmuştu. Son sayfaya boş bir çerçeve bırakmıştı. Fotoğrafçı makinesini kaldırdı. Kapıdan kardeşin girdiğinde ikiniz de aynı anda güldünüz. Albümün eksik sayfası o gece tamamlandı.",
+          "choices": []
+        },
+        "cafe": {
+          "text": "Kafenin camında el yazısıyla hoş geldin yazıyordu. İçeride eski mahalle arkadaşların oturuyordu. Herkes yıllar önce ayrılırken söyleyemediği bir şeyi anlatmak için gelmişti. Kardeşin sana boş bir sandalye gösterdi. Gece uzadı, çaylar soğudu. Son mesajı sen yazdın. Bir sonraki buluşma için bu kadar beklemeyelim.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "robot",
+      "title": "Yanlışlıkla Müdür",
+      "genre": "Komedi",
+      "icon": "✿",
+      "description": "Okul robotu seni müdür sanıyor. Bu karışıklığı nasıl çözersin?",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Okulun yeni yardımcı robotu seni kapıda karşıladı. Günaydın müdürüm dedi ve eline bir tablet tutuşturdu. Fotoğrafın sistemde yanlış kişiye atanmıştı. Kantin menüsü, bahçe düzeni ve kayıp eşya kutusu için onay bekleniyordu. Gerçek müdür toplantıdaydı. Arkadaşın gülmemek için yüzünü çevirdi. Robot ilk kararını bekliyordu.",
+          "choices": [
+            {
+              "label": "Önce hatayı bildir",
+              "next": "fix"
+            },
+            {
+              "label": "Kayıp eşyalara bak",
+              "next": "lost"
+            }
+          ]
+        },
+        "fix": {
+          "text": "Teknik odaya gittiğinde bilgisayarın başında kimse yoktu. Robot sorunu düzeltmek için senden bir güvenlik sorusu istedi. Okulun en sevilen yemeği neydi. Koridordan geçen herkes başka bir cevap verdi. Kantinci el sallayarak seni çağırdı. Aynı anda tabletin ekranında müdürden gelen bir arama belirdi.",
+          "choices": [
+            {
+              "label": "Müdürün aramasını aç",
+              "next": "boss"
+            },
+            {
+              "label": "Kantinciye danış",
+              "next": "food"
+            }
+          ]
+        },
+        "lost": {
+          "text": "Kayıp eşya kutusundan tam yedi sol eldiven, bir plastik taç ve konuşan bir oyuncak çıktı. Robot tacı görünce görevini daha da ciddiye aldı. Artık sana majesteleri diyordu. Arkadaşın eldivenlerden birinin kendisine ait olduğunu söyledi. Kutunun dibinde sahiplerinin isimlerini taşıyan bir defter buldun.",
+          "choices": [
+            {
+              "label": "Eşyaları sahiplerine dağıt",
+              "next": "return"
+            },
+            {
+              "label": "Robotun tacını çıkar",
+              "next": "crown"
+            }
+          ]
+        },
+        "boss": {
+          "text": "Müdür ekrandaki tacı görünce kahkaha attı. Sistem fotoğraflarını birlikte düzelttiniz. Robot senden özür dilerken yanlışlıkla okul zilini çaldı. Herkes teneffüse çıktığında müdür omuz silkti. Birkaç dakika temiz hava kimseye zarar vermezdi. Sen de o günün en kısa müdürlük görevini başarıyla tamamladın.",
+          "choices": []
+        },
+        "food": {
+          "text": "Kantinci güvenlik sorusunun bir test olduğunu anlattı. Doğru cevap tek bir yemek değildi. Herkesin sevdiği şey değişirdi. Tablete farklı seçenekler yazınca sistem açıldı. Robot seni öğrenci olarak tanıdı. Ertesi gün menüye üç yeni yemek geldi. Yanlış kimlik sayesinde okulun en gerçek sorunu çözülmüştü.",
+          "choices": []
+        },
+        "return": {
+          "text": "Öğle arasında küçük bir kayıp eşya masası kurdunuz. Eldivenler, taç ve oyuncak sahiplerine kavuştu. Robot her teslimatta tören müziği çaldığı için koridorda küçük bir kuyruk oluştu. Müdür geldiğinde kimlik hatasını hemen düzeltti. Masanın kalmasını ise özellikle istedi. Robot bu kez sana yardımcım diye seslendi.",
+          "choices": []
+        },
+        "crown": {
+          "text": "Tacın içindeki etiket robotun kamerasına yapışmıştı. Etiketi çıkarınca yüz tanıma yeniden çalıştı. Robot durdu, sana baktı ve uzun bir özür konuşmasına başladı. Arkadaşın konuşmayı alkışla kesti. Tacı kayıp eşya kutusuna koydunuz. Robot kutunun üzerine yeni bir not yazdı. Geçici hükümdarlık hizmeti sona ermiştir.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "sinyal",
+      "title": "Bulutların Üstündeki Sinyal",
+      "genre": "Bilim kurgu",
+      "icon": "✧",
+      "description": "Bir gözlem istasyonu, bilinmeyen bir yayın ve sana kalan karar.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Dağdaki gözlem istasyonunda son vardiyanı tamamlıyordun. Antenlerden biri kimsenin kullanmadığı frekansta düzenli bir sinyal yakaladı. Ses bir melodiye benziyordu. Bilgisayar kaynağı gökyüzünde gösterirken eski telsiz aynı melodiyi çalmaya başladı. Ekip arkadaşın iki ihtimal sundu. Önce veriyi çözebilir ya da dışarı çıkıp anteni kontrol edebilirdiniz.",
+          "choices": [
+            {
+              "label": "Sinyali çöz",
+              "next": "decode"
+            },
+            {
+              "label": "Antene git",
+              "next": "antenna"
+            }
+          ]
+        },
+        "decode": {
+          "text": "Melodinin aralıkları bir koordinat dizisine dönüştü. Koordinatlar yıllar önce kapatılan bir araştırma üssünü gösteriyordu. Arşivdeki dosyada üssün küçük bir haberleşme uydusu fırlattığı yazıyordu. Son satır yarım kalmıştı. Ekranda bir yanıt düğmesi belirdi. Yanıt vermeden önce eski kayıtları incelemek için hâlâ zaman vardı.",
+          "choices": [
+            {
+              "label": "Uyduya yanıt gönder",
+              "next": "reply"
+            },
+            {
+              "label": "Arşivi aç",
+              "next": "archive"
+            }
+          ]
+        },
+        "antenna": {
+          "text": "Rüzgâr antenin çevresindeki karı savuruyordu. Zeminde yeni ayak izleri vardı. İzler küçük bir bakım kulübesine uzanıyordu. Kulübenin penceresinden sıcak bir ışık sızdı. Antenin kontrol kutusunda ise gevşemiş bir kablo gördün. Ekip arkadaşın telsizden sinyalin zayıfladığını söyledi. Bir seçim yapman gerekiyordu.",
+          "choices": [
+            {
+              "label": "Kabloyu düzelt",
+              "next": "cable"
+            },
+            {
+              "label": "Kulübenin kapısını çal",
+              "next": "hut"
+            }
+          ]
+        },
+        "reply": {
+          "text": "Gönderdiğin kısa yanıtın ardından ekrana yüzlerce eski mesaj döküldü. Uydu yıllardır teslim edemediği araştırma notlarını saklıyordu. Son mesajda ilk ekibin birlikte söylediği bir şarkı vardı. Melodi buydu. Kayıtları yeni merkeze aktardın. Sessiz kaldığı sanılan uydu, sonunda kendisini dinleyecek birini bulmuştu.",
+          "choices": []
+        },
+        "archive": {
+          "text": "Arşivde uydunun otomatik olarak yardım çağırdığı yazıyordu. Enerjisi azalınca eski ekibin şarkısını çalıyordu. Yanıtın güvenli biçimini bulup komutu gönderdin. Melodi yavaşça sustu. Güneş panelleri yeniden açıldı. Sabah olduğunda ekrandaki enerji çizgisi yükseliyordu. Eski bir şarkı, küçük bir uydunun yeni gününe dönüşmüştü.",
+          "choices": []
+        },
+        "cable": {
+          "text": "Kabloyu yerine takınca sinyal netleşti. Kontrol ekranı kaynağın gökyüzü yerine kulübeyi gösterdiğini fark etti. İçeride emekli bir mühendis eski bir vericiyi onarıyordu. Kaybolan uydusunu arıyordu. Birlikte anteni yeniden ayarladınız. Şafak sökerken uzaktan tek bir yanıt geldi. Yıllar önce yarım kalan deney tamamlanmıştı.",
+          "choices": []
+        },
+        "hut": {
+          "text": "Kapıyı açan yaşlı mühendis seni görünce şaşırdı. Vericinin yalnızca kulübenin içinde duyulacağını sanmıştı. Melodi torununun bestelediği bir şarkıydı. Sorunun gevşek kablodan kaynaklandığını birlikte buldunuz. İstasyona döndüğünde ekip arkadaşın çay hazırlamıştı. O gece uzaylı bulamamıştınız ama dağın yalnız olmadığını öğrenmiştiniz.",
+          "choices": []
+        }
+      }
+    }
+  ],
+  "chats": [
+    {
+      "id": "asansor",
+      "title": "Asansördeki Paket",
+      "genre": "Gizem",
+      "icon": "◈",
+      "description": "Bina grubunda başlayan küçük bir bilmece.",
+      "messages": [
+        [
+          "Deniz",
+          "Apartman girişindeki paketin üzerinde hepimizin adı var. Sipariş veren oldu mu."
+        ],
+        [
+          "Ece",
+          "Ben vermedim. Kutunun yanındaki küçük zarfı gördün mü. Üzerinde önce beni oku yazıyor."
+        ],
+        [
+          "Deniz",
+          "Zarfın içinde eski bir fotoğraf var. Binanın ilk yapıldığı gün çekilmiş. Bahçede hiç ağaç yok."
+        ],
+        [
+          "Mert",
+          "Fotoğraftaki çocuk dedem. Bu sabah depodaki eşyaları düzenliyordu. Ona sorayım."
+        ],
+        [
+          "Ece",
+          "Paketin içinden tohumlar çıktı. Her daire için ayrı bir kese hazırlamış."
+        ],
+        [
+          "Mert",
+          "Dedem bahçeyi eskisi gibi birlikte düzenlememizi istemiş. Daveti biraz gizemli yapmış sanırım."
+        ],
+        [
+          "Deniz",
+          "O zaman cumartesi buluşalım. Ben kürek getiriyorum. Gizem çözüldü ama işimiz yeni başlıyor."
+        ],
+        [
+          "Ece",
+          "Ben de çay yaparım. Yeni fotoğrafta hepimiz ve ilk fidanımız olsun."
+        ]
+      ]
+    },
+    {
+      "id": "pizza",
+      "title": "Grubun Adı Değişti",
+      "Komedi": "",
+      "genre": "Komedi",
+      "icon": "✿",
+      "description": "Bir yemek planı nasıl bu kadar karışabilir.",
+      "messages": [
+        [
+          "Ada",
+          "Arkadaşlar akşam ne yiyoruz. Bu kez herkes aynı anda farklı bir şey söylemesin."
+        ],
+        [
+          "Can",
+          "Tamam ben sadece pizza diyeceğim. Son derece sakin ve kararlı bir öneri."
+        ],
+        [
+          "Lale",
+          "Ben çorba yaptım bile. Büyük tencereyi yanlışlıkla doldurdum. Bütün apartmana yeter."
+        ],
+        [
+          "Can",
+          "Pizza fikrimi çorba eşliğinde yeniden değerlendirebilirim. Yanında ekmek var mı."
+        ],
+        [
+          "Ada",
+          "Ekmek bende. Grubun adını akşam yemeğinden büyük tencere operasyonuna çeviriyorum."
+        ],
+        [
+          "Lale",
+          "Komşu da tatlı getirecekmiş. Nasıl oldu bilmiyorum ama masa büyümeye devam ediyor."
+        ],
+        [
+          "Can",
+          "Pizza iptal. Kâseleri ben getiriyorum. Bir de tencerenin fotoğrafını çekmek istiyorum."
+        ],
+        [
+          "Ada",
+          "Herkes gelsin. Bu grubun ilk kez karar vermeden doğru karara vardığı akşamı kutluyoruz."
+        ]
+      ]
+    },
+    {
+      "id": "sarki",
+      "title": "Yarım Kalan Şarkı",
+      "genre": "Dostluk",
+      "icon": "♫",
+      "description": "Eski bir kayıt yeniden iki kişiyi buluşturuyor.",
+      "messages": [
+        [
+          "Ekin",
+          "Eski bilgisayarı açtım. Birlikte kaydettiğimiz şarkıyı buldum. Sonunda ikimiz de gülüyoruz."
+        ],
+        [
+          "Mira",
+          "Çünkü sen ikinci kıtayı unutmuştun. Ben de aynı satırı üç kez söylemiştim."
+        ],
+        [
+          "Ekin",
+          "Şimdi dinleyince o kadar kötü gelmedi. Hatta bitirmemiz gerekiyormuş gibi hissettim."
+        ],
+        [
+          "Mira",
+          "Defter hâlâ bende. Son kıtayı bir tren yolculuğunda yazmıştım ama sana gönderemedim."
+        ],
+        [
+          "Ekin",
+          "İstersen şimdi gönder. Gitarın tellerini değiştirdim. Bu akşam bir deneme kaydı alabilirim."
+        ],
+        [
+          "Mira",
+          "Gönderiyorum. Bir kelimeye karar veremedim. Sence son satırda dönmek mi kalmak mı olsun."
+        ],
+        [
+          "Ekin",
+          "İkisini de deneyelim. Bu şarkının tek bir doğru sonu olması gerekmiyor."
+        ],
+        [
+          "Mira",
+          "O zaman yarın aynı yerde buluşalım. Bu kez güldüğümüz kısmı da kayıtta bırakalım."
+        ]
+      ]
+    }
+  ]
+}
