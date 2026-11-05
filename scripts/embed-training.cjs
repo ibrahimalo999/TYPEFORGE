@@ -32,3 +32,12 @@ fs.writeFileSync(file,html);
  if(!page.includes("if(s.play)localStorage.setItem('tf_v5'"))page=page.replace(snapshotAnchor,"    if(s.play)localStorage.setItem('tf_v5',JSON.stringify(s.play));\n"+snapshotAnchor);
  fs.writeFileSync(file,page);
 }
+{
+ let page=fs.readFileSync(file,'utf8');
+ const start='// BEGIN ENGLISH STORIES',end='// END ENGLISH STORIES';
+ const rows=fs.readFileSync('src/english-stories.json','utf8');
+ const code=start+'\nconst TF_EN_STORIES = '+JSON.stringify(JSON.parse(rows)).replace(/</g,'\\u003c')+';\n'+fs.readFileSync('src/english-engine.js','utf8')+'\n'+end;
+ if(page.includes(start))page=page.slice(0,page.indexOf(start))+code+page.slice(page.indexOf(end)+end.length);
+ else page=page.replace('// boot\n',code+'\n// boot\n');
+ fs.writeFileSync(file,page);
+}
