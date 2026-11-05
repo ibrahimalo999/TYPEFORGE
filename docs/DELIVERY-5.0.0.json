@@ -1,0 +1,55 @@
+{
+  "release": "5.0.0",
+  "createdAt": "2026-11-05T05:30:25.735927+00:00",
+  "sourceHtml": "TypeForge.html",
+  "htmlSha256": "530f236e44935f7eaba71bc671cb1f7b4f85b47dc0e3c568cfcb3e4c9c320f04",
+  "originalSources": 336,
+  "newStandardSources": 240,
+  "newAdaptiveSources": 240,
+  "totalSources": 816,
+  "normalPool": 480,
+  "adaptivePool": 240,
+  "preservedLegacyCustom": 96,
+  "interactiveAdventures": 3,
+  "interactiveScenes": 21,
+  "interactiveEndings": 12,
+  "chatStories": 3,
+  "appearanceBundles": 6,
+  "checksPassed": 98,
+  "reports": {
+    "smoke-results.json": {
+      "passed": 12,
+      "executedAt": "2026-11-05T05:23:07.714Z"
+    },
+    "training-results.json": {
+      "passed": 13,
+      "executedAt": "2026-11-05T05:23:15.131Z"
+    },
+    "refinement-results.json": {
+      "passed": 14,
+      "executedAt": "2026-11-05T05:23:25.010Z"
+    },
+    "story-options-results.json": {
+      "passed": 14,
+      "executedAt": "2026-11-05T05:23:36.371Z"
+    },
+    "library-results.json": {
+      "passed": 10,
+      "executedAt": "2026-11-05T05:24:03.860Z"
+    },
+    "story-case-results.json": {
+      "passed": 7,
+      "executedAt": "2026-11-05T05:24:22.322Z"
+    },
+    "typing-boundaries-results.json": {
+      "passed": 8,
+      "executedAt": "2026-11-05T05:24:28.909Z"
+    },
+    "v5-results.json": {
+      "passed": 20,
+      "executedAt": "2026-11-05T05:29:49.226Z"
+    }
+  },
+  "verifiedRemoteSourceCommit": "ca28e07a6e9415dee8965fae9e12011d785364b1",
+  "validation": "Chromium over local HTTP; offline source library tested with external requests blocked. See docs/PROGRESS.md for limits."
+}
