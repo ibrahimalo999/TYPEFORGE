@@ -1,6 +1,20 @@
-# TypeForge 4.1.1
+# TypeForge 5.0.0
 
 Tek dosyalık yazma pratiği uygulaması. `TypeForge.html` dosyasını indirip tarayıcıda açın. Kullanım için Node.js, API anahtarı veya kaynak klasörlerinin kurulumu gerekmez.
+
+## 5.0 — Klavye sende. Ritmi yakala.
+
+- Renkli ana ekran, hareketli karakter ve kartlar; yazma sırasında sabit metin, doğru tuşlarla akış göstergesi.
+- **Altı görünüm paketi:** Orbit, Bubblegum, Lagoon, Sunny Side, After Hours, Retro Wave. Tema, imleç ve ses paketi birlikte değişir; ses kendi isteğinizle açılır. Canlı / dengeli / sakin hareket ve sistemin hareket azaltma tercihi desteklenir.
+- **Üç seçimli macera:** Gece Yarısı Mesajı, Yanlışlıkla Müdür, Bulutların Üstündeki Sinyal. Toplam 21 sahne ve 12 farklı son. Tamamlanan bölüm ve keşfedilen sonlar kaydedilir; yarım bölüm yeniden açılırken baştan başlar.
+- **Üç mesaj hikâyesi:** Asansördeki Paket, Grubun Adı Değişti, Yarım Kalan Şarkı. Yazdıkça konuşmanın sonraki mesajı açılır.
+- **Kendi rekorunla yarış:** Önceki turunuzun gerçek zaman/karakter izi; aynı metin, dil ve zor mod. Son 12 farklı metnin en iyi izleri cihazda tutulur.
+- **Arkadaş meydan okuması:** Turdan kod veya TXT oluşturun; arkadaşınız kodu açıp aynı hedefte çalışsın. Sonuçta hız ve doğruluk yan yana görünür. Ayrı zamanlarda çalışır; canlı oda veya sunucu gerektirmez. Paylaşılan metin ya da süre bitince tur biter.
+- **PNG sonuç kartı:** 1200 × 750 görsel, isteğe bağlı profil adı ve kazanılan çerçeve.
+- **Yerel profil, XP ve günlük görevler:** En az 25 doğru karakter ve 2 saniyelik tamamlanan turlar XP kazandırır. Aynı metnin aynı gün tekrarı ve tekrar modu ek XP vermez. 100/500 XP ile çerçeveler açılır. Eski geçmişe sahte XP eklenmez.
+- Profil, görünüm, yarış izleri ve hikâye yolları mevcut JSON yedeğine dahildir. Eski yedekler kullanılabilir. Ana ekrandan **Yedeğimi indir** ile kopya alınabilir.
+
+Standart hikâye kütüphanesindeki **816 kaynak korunur**: 720 aktif hikâye (480 normal + 240 uyarlanabilir) ve arşivdeki 96 eski özel harf metni. Yeni interaktif sahneler ve mesaj hikâyeleri bu sayıya dahil değildir. Türkçe/İngilizce antrenman, noktalama/rakam seçimi, varsayılan küçük harf ve nokta/virgül sonrası boşluksuz yazma davranışı korunur.
 
 ## 4.1.1 yazma görünümü ve boşluklar
 
@@ -41,8 +55,8 @@ node tests/inventory.cjs TypeForge.html docs/final-inventory.json
 python3 scripts/release.py
 ```
 
-78 kontrol yedi test takımında çalışır. Raporlar `docs/*results.json`, ekran görüntüleri `docs/screenshots/` içindedir. Testler yerel HTTP sunucularını kendileri açıp kapatır. Yönetilen tarayıcı `file://` erişimini engellediğinden aynı tek HTML yerel HTTP üzerinden sınanmıştır. Gerçek hesap bulutu/Gemini bağlantısı ve otomatik dosya yedeği bu ortamda uçtan uca doğrulanmamıştır.
+98 kontrol sekiz test takımında çalışır. Raporlar `docs/*results.json`, ekran görüntüleri `docs/screenshots/` içindedir. Testler yerel HTTP sunucularını kendileri açıp kapatır. Yönetilen tarayıcı `file://` erişimini engellediğinden aynı tek HTML yerel HTTP üzerinden sınanmıştır. Gerçek hesap bulutu/Gemini bağlantısı ve otomatik dosya yedeği bu ortamda uçtan uca doğrulanmamıştır.
 
-`src/training-engine.js`, `src/story-options.js` ve `content/genres/` kaynakları `npm run build` ile tek HTML içine gömülür. Hikâye metinlerini JSON veya HTML yerine tür dosyalarında düzenleyin. `scripts/release.py`, HTML ile kaynak ZIP'ini `/workspace/outputs/` altına, ZIP'in GitHub kopyasını `releases/` altına yazar ve içerik bütünlüğünü doğrular.
+`src/training-engine.js`, `src/story-options.js`, `src/v5.js`, `src/v5.css`, `src/v5-home.html`, `src/v5-content.json` ve `content/genres/` kaynakları `npm run build` ile tek HTML içine gömülür. Hikâye metinlerini JSON veya HTML yerine tür dosyalarında düzenleyin. `scripts/release.py`, HTML ile kaynak ZIP'ini `/workspace/outputs/` altına, ZIP'in GitHub kopyasını `releases/` altına yazar ve içerik bütünlüğünü doğrular.
 
 Çalışma sürdürülürse mevcut checkout'u kullanın. Kullanıcının talimatı aktif çalışmada yaklaşık her 15 dakikada commit ve push yapılması, uzak dal SHA'sının doğrulanmasıdır. Son talimat tüm güncellemeyi tamamlamaktı; önceki ara bölüm sonunda dur kuralı bu teslim için uygulanmadı.
