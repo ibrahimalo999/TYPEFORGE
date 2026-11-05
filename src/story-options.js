@@ -134,6 +134,7 @@ function storyApplyCase(words,mode,id){
   });
 }
 function storyRender(e){
+  if(e.language==='en')return storyRenderEnglish(e);
   const o=storyOptions(),allowed=storyAllowed(o),digits=new Set(o.numbers==='selected'?o.digits:o.numbers==='random'?[...'0123456789']:[]);
   const src=storyNormalize(e.k!=='h'?aiCapitalize(e.t):e.t),source=src.split(' '),w=[],tok=[];
   const marker=source.indexOf('{{details}}'),context=marker>=0&&STORY_CONTEXTS[e.context]?e.context:null;
@@ -245,7 +246,7 @@ function initStoryOptions(){
   document.getElementById('storyResume').addEventListener('click',()=>{if(state.status==='running')finishTest();storyStartAction='resume';startNewTest();});
 }
 function newTextAction(){
-  if(!isTraining()&&LANG==='tr'){if(state.status==='running')finishTest();storyStartAction='new';}startNewTest();
+  if(!isTraining()){if(state.status==='running')finishTest();storyStartAction='new';}startNewTest();
 }
 function validateStorySettings(c){
   if(c.storyCase!==undefined&&!['lower','normal','mixed'].includes(c.storyCase))throw Error('Hikâye harf biçimi geçersiz.');

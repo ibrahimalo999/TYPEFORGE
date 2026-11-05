@@ -19,3 +19,10 @@ body[data-v5-motion=balanced] .v5-mascot{animation:none}body[data-v5-motion=calm
 @media(max-width:650px){.v5-card h2{max-width:100%}.v5-card-art{opacity:.22}.v5-card-art.keys-art{opacity:.3}.results{padding:20px 13px}.results>.res-main{grid-template-columns:1fr 1fr;gap:10px}.results .res-big{padding:20px}.results .res-big .n{font-size:52px}.results .res-mini{grid-column:1/-1;grid-template-columns:repeat(4,1fr);padding:15px;gap:8px}.results .res-mini span{font-size:12px}.v5-flow{display:none}.top .logo{font-size:17px}.workspace-nav{gap:8px}.top{flex-wrap:wrap;gap:8px}.v5-result-top{font-size:21px}.v5-result-actions button{font-size:11px}}
 
 .top{margin:0 auto}
+
+/* A saved setting is quiet; pending changes are the primary action. */
+.save-badge,.save-badge:disabled{background:transparent;color:var(--sub);border:1px solid var(--sub);opacity:.48;filter:none;box-shadow:none;cursor:default;animation:none}
+.save-badge:disabled:hover,.save-badge:disabled:active{transform:none}
+.save-badge.dirty{background:var(--main);color:var(--bg);border-color:var(--main);opacity:1;filter:none;cursor:pointer}
+.save-badge.dirty:hover{opacity:1;filter:brightness(1.08)}
+.save-badge.error{border-color:var(--error);box-shadow:0 0 0 1px var(--error)}

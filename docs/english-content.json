@@ -1,0 +1,31 @@
+{
+  "count": 240,
+  "genres": {
+    "dram": 10,
+    "romantik": 10,
+    "macera": 10,
+    "aksiyon": 10,
+    "bilim kurgu": 10,
+    "fantastik": 10,
+    "gerilim": 10,
+    "hafif korku": 10,
+    "polisiye/gizem": 10,
+    "komedi": 10,
+    "tarih": 10,
+    "doğa ve bilim": 10,
+    "teknoloji": 10,
+    "günlük/mektup": 10,
+    "felsefe": 10,
+    "motivasyon": 10,
+    "seyahat": 10,
+    "yemek tarifi": 10,
+    "spor": 10,
+    "masal/fabl": 10,
+    "haber": 10,
+    "psikolojik": 10,
+    "distopya": 10,
+    "şehir efsanesi": 10
+  },
+  "minimumWords": 40,
+  "generatedAt": "2026-11-05T05:51:37.415Z"
+}
