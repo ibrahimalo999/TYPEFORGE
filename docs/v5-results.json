@@ -1,0 +1,26 @@
+{
+  "executedAt": "2026-11-05T05:29:49.226Z",
+  "passed": 20,
+  "checks": [
+    "Colorful home has real empty states and no horizontal overflow at desktop or phone widths",
+    "Profile accepts a Turkish nickname, saves an avatar and survives a fresh page",
+    "All six appearance bundles change the canvas, sound pack and caret without enabling sound",
+    "Dialogs trap focus, Escape closes them and typing does not start a hidden exercise",
+    "Three branching stories have twelve reachable distinct endings and choices are locked before completion",
+    "Completing an adventure awards XP and daily quests once; the chosen next scene is saved",
+    "Replaying the same scene never grants duplicate XP or duplicate endings",
+    "All branching paths produce their own ending through the actual typing engine",
+    "Chat messages advance only with typed progress and completing all eight messages persists",
+    "Ghost races load the exact recorded target and rules and move using stored progress samples",
+    "Challenge code round-trips Turkish text, punctuation, numeric rules and optional nickname",
+    "Malformed or oversized challenge codes are rejected before replacing an exercise",
+    "Two independent devices exchange a challenge and compare real speed and accuracy",
+    "Shared timed targets stay finite and cannot append a repeated copy of the source",
+    "Leaving or reloading a special activity preserves the previous standard story settings",
+    "PNG cards download as 1200 by 750 pixels and nickname inclusion is opt-in",
+    "Backup restores profiles, XP, settings, race traces and branching progress together",
+    "Invalid play snapshots and quota failures leave the previous profile and settings intact",
+    "Legacy backups remain usable without discarding the play profile",
+    "Reduced motion is respected and the completed app has no browser JavaScript errors"
+  ]
+}

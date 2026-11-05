@@ -8,5 +8,6 @@ const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/ht
  assert.equal(await page.evaluate(()=>aiSQ.segs[0].e.scope),'adaptive');assert(!(await page.evaluate(()=>state.words.join(' '))).includes('{{details}}'));
  await page.screenshot({path:'docs/screenshots/story-'+version+'.png',fullPage:true,animations:'disabled'});await page.locator('[data-punct]').click();await page.screenshot({path:'docs/screenshots/punctuation-'+version+'.png',fullPage:true,animations:'disabled'});await page.locator('#storyOptionsCancel').click();
  await page.locator('[data-numbers]').click();await page.screenshot({path:'docs/screenshots/numbers-'+version+'.png',fullPage:true,animations:'disabled'});assert.deepEqual(errors,[]);
- console.log('Final release label, adaptive start and four screenshots verified.');
+ await page.locator('#storyOptionsCancel').click();await page.locator('#homeBtn').click();await page.locator('[data-v5="adventures"]').click();await page.locator('[data-adventure="gece"]').click();await page.screenshot({path:'docs/screenshots/v5-adventure.png',fullPage:true,animations:'disabled'});assert.deepEqual(errors,[]);
+ console.log('Final release label, adaptive start and five screenshots verified.');
 }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});

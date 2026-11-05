@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-11-04T14:44:30.198Z",
+  "executedAt": "2026-11-05T05:24:28.909Z",
   "passed": 8,
   "checks": [
     "Wrong separator letters have room on Turkish and English training rows without overlap or reflow",
