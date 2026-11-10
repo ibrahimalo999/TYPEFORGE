@@ -1,0 +1,324 @@
+{
+  "adventures": [
+    {
+      "id": "gece",
+      "title": "Midnight Message",
+      "genre": "Mystery",
+      "icon": "☾",
+      "description": "A message from a closed station. Two paths and four different endings.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Your phone vibrated at midnight. A message had arrived from the account of a station closed for years. Do not miss the last train. Below it was a bird you had drawn as a child. Only your sibling knew that picture. An old station map lay on the table, with a phone number written on the back.",
+          "choices": [
+            {
+              "label": "Go to the station",
+              "next": "station"
+            },
+            {
+              "label": "Call the number",
+              "next": "call"
+            }
+          ]
+        },
+        "station": {
+          "text": "The station door stood open. There was no train, but music drifted from the waiting room. Childhood photographs covered a board inside. Yellow arrows pointed toward the platform as a caretaker came down the stairs. The box in his hands carried your bird drawing. He smiled when he saw you.",
+          "choices": [
+            {
+              "label": "Ask about the box",
+              "next": "box"
+            },
+            {
+              "label": "Follow the yellow arrows",
+              "next": "platform"
+            }
+          ]
+        },
+        "call": {
+          "text": "A stranger answered the phone. She said the message had been sent early by mistake. You heard your sibling laughing in the background. The woman gave you two addresses: an old photography shop and a small cafe beside the station. Something was waiting for you at each place.",
+          "choices": [
+            {
+              "label": "Visit the photography shop",
+              "next": "photo"
+            },
+            {
+              "label": "Go to the cafe",
+              "next": "cafe"
+            }
+          ]
+        },
+        "box": {
+          "text": "The caretaker opened the box. Inside were silent films your father had recorded years ago. Your sibling had turned the station into a cinema for one night. Your first bicycle ride appeared on a screen beside the platform. You laughed at the fall, and your sibling laughed at exactly the same moment.",
+          "choices": []
+        },
+        "platform": {
+          "text": "A telescope stood at the end of the arrows. Your sibling had discovered that the old station was sheltered from the city lights. The bird was the name you had given a group of stars as children. You leaned toward the telescope just as a bright streak crossed the sky. The last train was actually the last meteor.",
+          "choices": []
+        },
+        "photo": {
+          "text": "The photography shop displayed the family album you thought was lost. Your sibling had searched for months and finally found it inside a secondhand box. The last page held an empty frame. The photographer lifted her camera as your sibling entered. Your shared smile filled the album's missing space.",
+          "choices": []
+        },
+        "cafe": {
+          "text": "A handwritten welcome sign hung in the cafe window. Inside sat friends from your old neighborhood. Everyone had brought something they never managed to say before moving away. Your sibling pointed to an empty chair. The tea grew cold while the conversation continued. You sent the final message: Let us not wait so long next time.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "robot",
+      "title": "Accidental Principal",
+      "genre": "Comedy",
+      "icon": "✿",
+      "description": "The school robot thinks you are the principal. How will you fix the mix-up?",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "The school's new helper robot greeted you at the door. Good morning, Principal, it said, handing you a tablet. Your photograph had been assigned to the wrong person. Lunch, the garden and the lost-property box all needed approval. The real principal was in a meeting. Your friend tried not to laugh as the robot waited for your first decision.",
+          "choices": [
+            {
+              "label": "Report the mistake",
+              "next": "fix"
+            },
+            {
+              "label": "Check the lost-property box",
+              "next": "lost"
+            }
+          ]
+        },
+        "fix": {
+          "text": "Nobody was in the technical office. The robot requested a security answer before correcting the mistake. What was the school's favorite meal? Everyone passing the door suggested something different. The cook waved from the kitchen. At the same moment, an incoming call from the principal appeared on the tablet.",
+          "choices": [
+            {
+              "label": "Answer the principal",
+              "next": "boss"
+            },
+            {
+              "label": "Ask the cook",
+              "next": "food"
+            }
+          ]
+        },
+        "lost": {
+          "text": "The lost-property box contained seven left gloves, a plastic crown and a talking toy. Seeing the crown, the robot became even more serious. It now called you Your Majesty. Your friend recognized one glove. At the bottom of the box, you discovered a notebook listing the owners of several objects.",
+          "choices": [
+            {
+              "label": "Return the lost objects",
+              "next": "return"
+            },
+            {
+              "label": "Remove the crown",
+              "next": "crown"
+            }
+          ]
+        },
+        "boss": {
+          "text": "The principal laughed when the crown appeared on the screen. Together, you corrected the photographs in the system. While apologizing, the robot accidentally rang the school bell. Everyone came outside for a break. The principal shrugged. A little fresh air would do no harm. Your very short time in charge ended successfully.",
+          "choices": []
+        },
+        "food": {
+          "text": "The cook explained that the security question was a test. There was no single correct meal because people liked different things. You entered several choices, and the system unlocked. The robot recognized you as a student. New options appeared on the menu the next day. A mistaken identity had helped solve a real problem.",
+          "choices": []
+        },
+        "return": {
+          "text": "At lunchtime, you opened a small lost-property table. Gloves, the crown and the toy returned to their owners. The robot played ceremonial music for every delivery, attracting a cheerful queue. The principal corrected the identity error but asked you to keep the table. The robot now called you its assistant.",
+          "choices": []
+        },
+        "crown": {
+          "text": "A label from inside the crown had stuck to the robot's camera. Removing it restored face recognition. The robot paused, looked at you and began a very long apology. Your friend interrupted with applause. You returned the crown to the box. The robot added a note: Temporary royal service has ended.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "sinyal",
+      "title": "A Signal Above the Clouds",
+      "genre": "Science fiction",
+      "icon": "✧",
+      "description": "An observatory, an unknown broadcast and a decision that belongs to you.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "You were finishing the last shift at a mountain observatory when an antenna detected a regular signal on an unused frequency. It sounded like a melody. The computer placed its source in the sky, while an old radio played the same tune. Your colleague suggested decoding the message or going outside to inspect the antenna.",
+          "choices": [
+            {
+              "label": "Decode the signal",
+              "next": "decode"
+            },
+            {
+              "label": "Inspect the antenna",
+              "next": "antenna"
+            }
+          ]
+        },
+        "decode": {
+          "text": "The gaps in the melody formed a series of coordinates. They pointed to a research base closed years ago. Its archive described the launch of a small communications satellite. The final entry was unfinished. A reply button appeared on your screen. There was still time to examine the old records before responding.",
+          "choices": [
+            {
+              "label": "Reply to the satellite",
+              "next": "reply"
+            },
+            {
+              "label": "Read the archive",
+              "next": "archive"
+            }
+          ]
+        },
+        "antenna": {
+          "text": "Wind swept snow around the antenna. Fresh footprints led toward a small maintenance cabin with a light in the window. You also noticed a loose cable inside the antenna's control box. Your colleague reported that the signal was getting weaker. You needed to decide what to investigate first.",
+          "choices": [
+            {
+              "label": "Reconnect the cable",
+              "next": "cable"
+            },
+            {
+              "label": "Knock on the cabin door",
+              "next": "hut"
+            }
+          ]
+        },
+        "reply": {
+          "text": "Your short reply brought hundreds of old messages onto the screen. The satellite had stored research notes it could never deliver. The final message contained a song performed by the original crew. That was the melody. You transferred the records to the new center. The silent satellite had finally found someone who could listen.",
+          "choices": []
+        },
+        "archive": {
+          "text": "The archive explained that the satellite played its crew's song when it needed help. You found the safe response and transmitted it. The melody slowly stopped as the solar panels reopened. By morning, the energy reading was rising. An old song had given the small satellite another chance to see the sun.",
+          "choices": []
+        },
+        "cable": {
+          "text": "You reconnected the cable, and the signal became clear. The control screen now placed its source in the cabin rather than the sky. Inside, a retired engineer was repairing a transmitter to find his missing satellite. You adjusted the antenna together. At dawn, a reply arrived. An experiment abandoned years ago was finally complete.",
+          "choices": []
+        },
+        "hut": {
+          "text": "The elderly engineer who opened the cabin door looked surprised. He thought the transmitter could be heard only inside the room. The melody had been written by his grandchild. Together, you traced the confusion to the loose cable. Back at the observatory, your colleague had made tea. You had found no aliens, but the mountain felt less lonely.",
+          "choices": []
+        }
+      }
+    }
+  ],
+  "chats": [
+    {
+      "id": "asansor",
+      "title": "The Package in the Elevator",
+      "genre": "Mystery",
+      "icon": "◈",
+      "description": "A small puzzle in the building group chat.",
+      "messages": [
+        [
+          "Deniz",
+          "There is a package at the entrance with all our names on it. Did anyone order something?"
+        ],
+        [
+          "Ece",
+          "I did not. Have you seen the little envelope beside it? It says to read that first."
+        ],
+        [
+          "Deniz",
+          "The envelope contains an old photograph from when the building was new. There are no trees in the garden."
+        ],
+        [
+          "Mert",
+          "The child in that picture is my grandfather. He was clearing the storage room this morning. I will ask him."
+        ],
+        [
+          "Ece",
+          "The package contains seeds. He has prepared a separate little bag for every apartment."
+        ],
+        [
+          "Mert",
+          "He wants us to plant the garden together again. I think he decided to make the invitation mysterious."
+        ],
+        [
+          "Deniz",
+          "Let us meet on Saturday. I will bring a spade. The mystery is solved, but the real work is just beginning."
+        ],
+        [
+          "Ece",
+          "I will make tea. The next photograph should include all of us and our first new tree."
+        ]
+      ]
+    },
+    {
+      "id": "pizza",
+      "title": "The Group Has a New Name",
+      "genre": "Comedy",
+      "icon": "✿",
+      "description": "How complicated can one dinner plan become?",
+      "messages": [
+        [
+          "Ada",
+          "What are we eating tonight? Please do not all suggest different things at once this time."
+        ],
+        [
+          "Can",
+          "I will simply say pizza. A very calm and confident suggestion from me."
+        ],
+        [
+          "Lale",
+          "I have already made soup. I accidentally filled the biggest pot. There is enough for the whole building."
+        ],
+        [
+          "Can",
+          "I could reconsider pizza if soup is available. Do we have any bread?"
+        ],
+        [
+          "Ada",
+          "I have bread. I am changing the group name from dinner plans to operation giant pot."
+        ],
+        [
+          "Lale",
+          "Our neighbor is bringing dessert. I do not know how this happened, but the table keeps getting bigger."
+        ],
+        [
+          "Can",
+          "Forget the pizza. I am bringing bowls. I also need a photograph of this legendary pot."
+        ],
+        [
+          "Ada",
+          "Everyone come over. Let us celebrate the first time this group made the right decision without actually deciding."
+        ]
+      ]
+    },
+    {
+      "id": "sarki",
+      "title": "The Unfinished Song",
+      "genre": "Friendship",
+      "icon": "♫",
+      "description": "An old recording brings two friends back together.",
+      "messages": [
+        [
+          "Ekin",
+          "I opened my old computer and found the song we recorded together. We are both laughing at the end."
+        ],
+        [
+          "Mira",
+          "That is because you forgot the second verse, and I sang the same line three times."
+        ],
+        [
+          "Ekin",
+          "It does not sound so bad now. Actually, I suddenly feel as if we should finish it."
+        ],
+        [
+          "Mira",
+          "I still have the notebook. I wrote the final verse on a train journey but never sent it to you."
+        ],
+        [
+          "Ekin",
+          "Send it now if you like. I changed my guitar strings and could make a recording tonight."
+        ],
+        [
+          "Mira",
+          "I am sending it. I could not choose the last word. Should the final line be about returning or staying?"
+        ],
+        [
+          "Ekin",
+          "Let us try both. This song does not need to have only one correct ending."
+        ],
+        [
+          "Mira",
+          "Then let us meet in the same place tomorrow. This time, we should leave the laughter in the recording too."
+        ]
+      ]
+    }
+  ]
+}
