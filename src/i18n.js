@@ -2,7 +2,8 @@
 let UI_LANG=LANG,tfHoldLocale=0;
 const tfOriginalTitle=document.title;
 const tfTextSources=new WeakMap(),tfAttributeSources=new WeakMap();
-const tfUiExcluded='script,style,#word-wrap,#manualKeyboard,#keymap,#v5Name,#v5Code,#v5Outgoing,#langGate';
+const tfUiExcluded='script,style,#word-wrap,#manualKeyboard,#keymap,#langGate';
+const tfUiTextExcluded=tfUiExcluded+',#v5Name,#v5Code,#v5Outgoing';
 function interfaceLang(){try{return UI_LANG;}catch(e){return LANG;}}
 function tfText(value){
  const raw=String(value);if(interfaceLang()!=='en')return raw;
@@ -11,12 +12,14 @@ function tfText(value){
   if((m=s.match(/^Seviye (\d+)$/)))out='Level '+m[1];
   else if((m=s.match(/^Sonraki seviyeye (\d+) XP$/)))out=m[1]+' XP to the next level';
   else if((m=s.match(/^(.*), bugün senin ritmin nasıl\? Bir hikâyeye dal ya da kendi rekorunun peşine düş\.$/)))out=m[1]+", what's your rhythm today? Dive into a story or chase your own best.";
+  else if((m=s.match(/^%([\d.]+) doğruluk$/)))out=m[1]+'% accuracy';
   else if((m=s.match(/^(\d+) WPM · %(\d+) doğruluk\. Sıradaki hamle senin\.$/)))out=m[1]+' WPM · '+m[2]+'% accuracy. Your move next.';
   else if((m=s.match(/^Seçili: (.*?)\. XP için turu en az 25 doğru karakter ve 2 saniyeyle tamamla\.(.*)$/)))out='Selected: '+tfText(m[1])+'. Finish a round with at least 25 correct characters and 2 seconds to earn XP. Accuracy and daily quests add more XP. Repeating the same text on the same day gives no extra XP.';
   else if((m=s.match(/^(\d+)\/4 son keşfedildi · kaldığın bölümü aç$/)))out=m[1]+'/4 endings discovered · resume your chapter';
   else if((m=s.match(/^(\d+)\/4 farklı son keşfedildi\. Başka bir karar, başka bir hikâye\.$/)))out=m[1]+'/4 different endings discovered. A different choice, a different story.';
   else if((m=s.match(/^(\d+) (hikâye|mesaj|kelime|saniye)$/)))out=m[1]+' '+({hikâye:'stories',mesaj:'messages',kelime:'words',saniye:'seconds'}[m[2]]);
   else if((m=s.match(/^(\d+)dk$/)))out=m[1]+'m';
+  else if((m=s.match(/^(\d+)sn$/)))out=m[1]+'s';
   else if((m=s.match(/^tür: (.*?) ▾$/)))out='genre: '+tfText(m[1])+' ▾';
   else if((m=s.match(/^Tuş sesi: (açık|kapalı)$/)))out='Key sound: '+tfText(m[1]);
   else if((m=s.match(/^(.*?) profil işareti$/)))out=m[1]+' profile symbol';
@@ -50,19 +53,19 @@ function tfText(value){
  return out===undefined?raw:pad+out+tail;
 }
 function tfTranslateNode(node){
- const current=node.nodeValue;if(!current?.trim()||!node.parentElement||node.parentElement.closest(tfUiExcluded))return;
+ const current=node.nodeValue;if(!current?.trim()||!node.parentElement||node.parentElement.closest(tfUiTextExcluded))return;
  const old=tfTextSources.get(node),source=old&&current===old.output?old.source:current;
  const output=tfText(source);tfTextSources.set(node,{source,output});if(current!==output)node.nodeValue=output;
 }
 function tfTranslateElement(el){
- if(!(el instanceof Element)||el.closest(tfUiExcluded))return;
+ if(!(el instanceof Element)||el.closest('script,style,#langGate'))return;
  let records=tfAttributeSources.get(el);if(!records){records={};tfAttributeSources.set(el,records);}
  for(const key of ['title','placeholder','aria-label']){const current=el.getAttribute(key);if(!current)continue;const old=records[key],source=old&&current===old.output?old.source:current,output=tfText(source);records[key]={source,output};if(current!==output)el.setAttribute(key,output);}
 }
 function tfLocalize(root=document.body){
  if(root.nodeType===Node.TEXT_NODE){tfTranslateNode(root);return;}
  if(!(root instanceof Element)||root.closest(tfUiExcluded))return;
- tfTranslateElement(root);const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode(n){return n.nodeType===1&&n.matches(tfUiExcluded)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});let node;while(node=walk.nextNode()){if(node.nodeType===3)tfTranslateNode(node);else tfTranslateElement(node);}
+ tfTranslateElement(root);for(const el of root.querySelectorAll('[title],[placeholder],[aria-label]'))tfTranslateElement(el);const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode(n){return n.nodeType===1&&n.matches(tfUiExcluded)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});let node;while(node=walk.nextNode()){if(node.nodeType===3)tfTranslateNode(node);else tfTranslateElement(node);}
  document.documentElement.lang=interfaceLang();document.title=interfaceLang()==='en'?tfOriginalTitle.replace('Hikâye ve Harf Antrenmanı','Stories and Letter Training'):tfOriginalTitle;
 }
 const tfObserver=new MutationObserver(records=>{const roots=new Set();for(const r of records){const n=r.target,el=n.nodeType===1?n:n.parentElement;if(el&&!el.closest(tfUiExcluded))roots.add(n);}for(const root of roots)tfLocalize(root);});

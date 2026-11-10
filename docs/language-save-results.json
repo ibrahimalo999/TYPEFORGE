@@ -1,0 +1,23 @@
+{
+  "executedAt": "2026-11-10T07:22:17.136Z",
+  "passed": 17,
+  "checks": [
+    "English selection localizes home, all six feature dialogs and their accessibility labels",
+    "Save is faded and disabled until an edit, becomes solid and enabled, then returns to saved",
+    "Sliders, sound packs and API fields mark changes as pending; saving persists them",
+    "A failed save preserves stored settings and keeps a bright retry action",
+    "Unsaved classic-theme previews do not overwrite the saved appearance or backup",
+    "Language switches every interface surface and persists only when Save is pressed",
+    "English Story opens complete English narratives and all 24 genre choices",
+    "All 240 English stories preserve their endings with every symbol and selected digits",
+    "Every symbol choice and all nonempty digit subsets work in English without leaking excluded characters",
+    "English punctuation, number dialogs and lowercase/normal/mixed casing remain independent",
+    "Turkish and English story continuation positions remain separate and survive a backup",
+    "All interactive scenes and chats have English text and a choice opens the English next scene",
+    "English result cards, profile progress, race listings and challenge validation use English",
+    "English letter training remains English and dynamic coverage and error messages are translated",
+    "Cross-language friend targets preserve the chosen interface language and return to English practice",
+    "Optional English API requests ask for English and imported English stories stay separated after backup",
+    "Responsive English layout and both-language save states finish without browser errors"
+  ]
+}

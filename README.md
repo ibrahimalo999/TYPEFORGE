@@ -1,6 +1,13 @@
-# TypeForge 5.0.0
+# TypeForge 5.1.0
 
 Tek dosyalık yazma pratiği uygulaması. `TypeForge.html` dosyasını indirip tarayıcıda açın. Kullanım için Node.js, API anahtarı veya kaynak klasörlerinin kurulumu gerekmez.
+
+## 5.1 — İngilizce arayüz, içerik ve açık kayıt durumu
+
+- **Kaydedildi** düğmesi soluk ve pasiftir. Ayarlarda değişiklik yapınca **Kaydet** dolu ve etkin olur; başarılı kayıttan sonra tekrar soluklaşır. Kayıt hatasında önceki ayarlar korunur ve tekrar deneme açık kalır. Klasik tema önizlemesi Kaydet öncesinde kalıcı görünümü değiştirmez.
+- Başlangıçta İngilizce seçildiğinde ana ekran, ayarlar, seçenek adları, hata/yardım metinleri, geçmiş, profil, yarış ve sonuç kartları İngilizce olur. Ayarlardan dil değişimi anında önizlenir; Kaydet ile kalıcılaşır.
+- **24 türde 240 İngilizce hikâye** (her türde 10), İngilizce harf alıştırmaları, üç maceranın 21 sahnesi ve üç sohbetin 24 mesajı hazırdır. İngilizce hikâyeler de noktalama, özel sembol, rakam, küçük/normal/karışık harf ve devam seçeneklerini destekler. Türkçe ve İngilizce hikâye konumları ayrı tutulur.
+- Türkçe 816 kaynak korunur; İngilizce eklemeyle standart kütüphanede **1056 kaynak** vardır. İngilizce hikâyelerin normal ve uyarlanmış görünümleri aynı 240 kaynağa dayanır; iki kez sayılmaz.
 
 ## 5.0 — Klavye sende. Ritmi yakala.
 
@@ -55,8 +62,8 @@ node tests/inventory.cjs TypeForge.html docs/final-inventory.json
 python3 scripts/release.py
 ```
 
-98 kontrol sekiz test takımında çalışır. Raporlar `docs/*results.json`, ekran görüntüleri `docs/screenshots/` içindedir. Testler yerel HTTP sunucularını kendileri açıp kapatır. Yönetilen tarayıcı `file://` erişimini engellediğinden aynı tek HTML yerel HTTP üzerinden sınanmıştır. Gerçek hesap bulutu/Gemini bağlantısı ve otomatik dosya yedeği bu ortamda uçtan uca doğrulanmamıştır.
+115 kontrol dokuz test takımında çalışır. Raporlar `docs/*results.json`, ekran görüntüleri `docs/screenshots/` içindedir. Testler yerel HTTP sunucularını kendileri açıp kapatır. Yönetilen tarayıcı `file://` erişimini engellediğinden aynı tek HTML yerel HTTP üzerinden sınanmıştır. İngilizce API isteği sahte yanıtla doğrulanmıştır; gerçek hesap bulutu/Gemini bağlantısı ve otomatik dosya yedeği bu ortamda uçtan uca doğrulanmamıştır.
 
-`src/training-engine.js`, `src/story-options.js`, `src/v5.js`, `src/v5.css`, `src/v5-home.html`, `src/v5-content.json` ve `content/genres/` kaynakları `npm run build` ile tek HTML içine gömülür. Hikâye metinlerini JSON veya HTML yerine tür dosyalarında düzenleyin. `scripts/release.py`, HTML ile kaynak ZIP'ini `/workspace/outputs/` altına, ZIP'in GitHub kopyasını `releases/` altına yazar ve içerik bütünlüğünü doğrular.
+`src/training-engine.js`, `src/story-options.js`, `src/v5.js`, `src/v5.css`, `src/v5-home.html`, `src/v5-content.json`, `src/v5-content-en.json`, `src/i18n.js`, `src/i18n-en.txt`, `src/english-engine.js`, `content/en/stories.txt` ve `content/genres/` kaynakları `npm run build` ile tek HTML içine gömülür. Hikâye metinlerini JSON veya HTML yerine tür dosyalarında düzenleyin. `scripts/release.py`, HTML ile kaynak ZIP'ini `/workspace/outputs/` altına, ZIP'in GitHub kopyasını `releases/` altına yazar ve içerik bütünlüğünü doğrular.
 
 Çalışma sürdürülürse mevcut checkout'u kullanın. Kullanıcının talimatı aktif çalışmada yaklaşık her 15 dakikada commit ve push yapılması, uzak dal SHA'sının doğrulanmasıdır. Son talimat tüm güncellemeyi tamamlamaktı; önceki ara bölüm sonunda dur kuralı bu teslim için uygulanmadı.
