@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-11-05T05:23:36.371Z",
+  "executedAt": "2026-11-10T07:19:27.196Z",
   "passed": 14,
   "checks": [
     "Punctuation button opens basic/manual choices; cancel leaves preferences and exercise unchanged",
@@ -14,7 +14,7 @@
     "Continue resumes a saved story; New text chooses another; changing basic punctuation starts the same story again",
     "Completing or replaying the same story does not award daily progress twice",
     "Story options and completion records survive backup and reload; legacy booleans migrate",
-    "Training settings remain independent and English keeps its existing word practice",
+    "Training settings remain independent and English stories expose the same character options",
     "No browser JavaScript errors"
   ]
 }

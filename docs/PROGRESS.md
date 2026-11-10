@@ -1,35 +1,27 @@
-# TypeForge 5.0.0 — renkli oyun alanı
+# TypeForge 5.1.0 — İngilizce ve kayıt durumu
 
 ## Tamamlananlar
 
-Ana ekran büyük renkli kartlar, özgün CSS karakteri, tuş illüstrasyonları, fareyi izleyen kart ışığı ve duyarlı yerleşimle yenilendi. Harfler yazma sırasında yer değiştirmez. Doğru tuş serisi üst alanda küçük bir akış göstergesine dönüşür. Sonuçlar ortalanır, kısa ekranlarda kaydırılabilir ve ana eylemler grafikten önce gelir.
+Kaydedildi düğmesi soluk ve pasiftir. Ayarlarda değişiklik yapınca Kaydet dolu ve etkin olur. Kaydet başarılı olursa yeniden soluklaşır. Ses, kaydırıcılar, dil ve API alanları bu akışa dahildir. Depolama hatasında eski kayıt korunur; bekleyen değişiklikler ve yeniden deneme düğmesi açık kalır. Klasik tema önizlemesi kaydedilmeden kalıcı görünümü veya yedekteki görünümü değiştirmez.
 
-Altı görünüm paketi tema, imleç ve ses paketini birleştirir. Ses otomatik açılmaz. Canlı/dengeli/sakin hareket seçimi ve işletim sisteminin hareket azaltma ayarı korunur. Kullanıcının yüklediği arka plan silinmez; eski tema paleti de kullanılabilir.
+İngilizce seçiminde ana ekran, ayarlar, özellik adları, durum ve hata mesajları, yardım/erişilebilirlik etiketleri, geçmiş, profil, yarış, paylaşım ve PNG kartı İngilizce olur. Dil değişimi anında önizlenir, Kaydet ile kalıcılaşır. Türkçe bir arkadaş hedefi İngilizce arayüzde açılırsa hedef korunur; ana ekrana dönünce İngilizce çalışma sürer.
 
-Üç seçimli macera 21 özgün sahne ve 12 ayrı son içerir. Kullanıcı bir sahneyi bitirmeden seçim açılmaz. Dal seçimi, bitirilen bölüm ve keşfedilen sonlar kaydedilir. Yarım sahne yeniden açıldığında baştan başlar. Üç mesaj hikâyesi sekizer mesajla tamamlanır; konuşma yazma ilerlemesine göre açılır. Bu içerikler küçük harf ve temel noktalama kullanır; standart hikâye tercihlerinin üzerine yazılmaz.
+24 türde 240 özgün İngilizce hikâye eklendi; her türde on olay örgüsü vardır. Aynı kaynaklar hem normal hem özel karakterli görünümlerde kullanılır ve iki kez sayılmaz. Noktalama, özel sembol, rastgele/belirli rakam, küçük/normal/karışık harf, devam ve tekrar çalışır. Seçilen işaretler hikâyedeki belge veya mesaj bölümüne, sonundan önce yerleşir. Türkçe ve İngilizce hikâye konumları ayrı saklanır.
 
-Kendi rekoruyla yarış, kaydedilen zaman/doğru karakter örneklerini oynatır. Eski geçmişten uydurma iz çıkarılmaz. En fazla 12 farklı metnin en iyi turu saklanır; daha yüksek hızın rekor sayılması için doğruluğun da düşmemesi gerekir. Kodla meydan okuma aynı hedef, dil, süre ve zor modu taşır; ayrı bir cihazda açılabilir. Sunuculu canlı yarış yoktur. Sonuçta iki hız ve doğruluk gösterilir; erken bitirilen tur belirtilir. Hedef metin biterse süre dolmadan tur tamamlanır ve metin tekrar eklenmez.
+İngilizce harf antrenmanı İngilizce sözlüğü kullanır. Üç interaktif maceranın 21 sahnesi, 12 sonu ve seçimleri; üç mesaj hikâyesinin 24 mesajı İngilizceye çevrildi. İlerleme kimlikleri korundu. İsteğe bağlı API isteği seçilen dilde metin ister; eklenen metnin dili yedekte korunur. Anahtar yedeğe girmez ve kendiliğinden ağ isteği yapılmaz.
 
-PNG kartları 1200 × 750 pikseldir; ad eklemek varsayılan olarak kapalıdır. Yerel profil, avatar, XP, 100/500 XP çerçeveleri ve günlük üç görev çalışır. XP için tamamlanan turda en az 25 doğru karakter ve 2 saniye gerekir. Aynı metin/kurallar aynı gün ikinci kez ödül vermez; tekrar modu ilerleme kazandırmaz. Geçmişe geriye dönük uydurma XP eklenmez.
+## Korunanlar
 
-JSON yedeği görünümü, profili, XP'yi, görevleri, yarış izlerini, macera ve sohbet ilerlemesini içerir. Doğrulama yazmadan önce yapılır; depolama hatasında mevcut ayarlar ve profil geri alınır. Eski yedekler kullanılabilir. Meydan okuma kodu profil adı, hedef ve tur sonucunu taşır; API anahtarı veya tüm geçmişi taşımaz.
-
-## Korunan uygulama
-
-336 orijinal kaynak birebir korunur. 480 önceki genişletmeyle toplam 816 kaynak (480 normal, 240 uyarlanabilir, 96 eski özel harf arşivi) vardır. Yeni interaktif içerikler ayrı kaynak dosyasındadır. Standart tür başına 20 normal/10 uyarlanabilir hikâye, tüm işaret/rakam davranışları, küçük/normal/karışık harf, Türkçe/İngilizce antrenman, gerçek satır ölçümü, kapsam/vurgu kontrolü ve boşluk hata kutuları korunur. Yalnız virgül/noktadan sonraki boşluklar kaldırılmıştır; antrenmanda hikâye sayacı yoktur.
+336 orijinal kaynak değişmeden korunur. Türkçe genişletmeyle 816 kaynak (480 normal, 240 uyarlanabilir, 96 eski özel harf arşivi), İngilizce eklemeyle toplam 1056 kaynak vardır. İnteraktif sahneler ve sohbetler bu sayıya dahil değildir. Önceki tasarım, profil/XP, yarışlar, hikâye seçenekleri, gerçek satır hedefleri, kapsam/vurgu denetimi, boşluk hatası görünümü ve yalnız nokta/virgül sonrasında boşluksuz yazma davranışı korunur.
 
 ## Doğrulama
 
-98 tarayıcı kontrolü: önceki 78 kontrol ve 20 yeni uçtan uca kontrol. Yeni kontroller gerçek yazma motoruyla tüm 12 sona ulaşmayı, iki bağımsız tarayıcıda kod paylaşımını, profil/tema yeniden açılışını, PNG boyutunu, eski yedek uyumluluğunu, bozuk kod reddini ve depolama hatasında geri almayı kapsar. Raporlar `docs/*results.json` içindedir. Ekran görüntüleri `docs/screenshots/` altındadır; sonuç görsellerindeki sayılar otomatik test turlarına aittir.
+Dokuz test takımında 115 kontrol geçti: önceki 98 kontrol ve 17 yeni dil/kayıt kontrolü. Yeni takım tüm ana ekranları, ayar kaydı/yeniden açılışı, kota hatasını, kaydedilmemiş tema önizlemesini, 240 İngilizce hikâyedeki işaretleri, 1023 dolu rakam alt kümesini, ayrı dil konumlarını, interaktif içerikleri, PNG indirmesini, geçmişi ve diller arası meydan okumayı kapsar. İngilizce API sözleşmesi sahte yanıtla doğrulandı; gerçek servise anahtar gönderilmedi.
 
-Masaüstü 1440, tablet 768 ve telefon 390 piksel genişliklerinde yatay taşma denetlendi. Telefon menüleri duyarlıdır; yazma uygulaması fiziksel klavye için tasarlanmıştır. Yeni özellikler için ağ veya sunucu kullanılmaz; testte dış istekler engellenmiştir.
+Masaüstü 1440, tablet 768 ve telefon 390 piksel genişliğinde yatay taşma kontrol edildi. Uygulama fiziksel klavye içindir. Tarayıcı JavaScript hatası yoktur. Derlenmiş tek HTML yeniden gömüldüğünde SHA256 değişmez; gömülü JavaScript ayrıştırılır. Raporlar `docs/*results.json`, görüntüler `docs/screenshots/` içindedir. Görsellerdeki sonuç sayıları otomatik test turlarına aittir.
 
-Bu ortam Chromium'un doğrudan `file://` erişimini engellediğinden aynı tek HTML yerel HTTP üzerinden doğrulandı. Diğer tarayıcılar, eski Gemini/hesap bulutu bağlantıları ve otomatik dosya yedeği bu sürümde canlı servislerle uçtan uca doğrulanmadı. Dosya adresi değişirse tarayıcı depolaması ayrı olabilir; eski dosyadan JSON yedeği alıp yenisine yüklemek desteklenir.
-
-Yarış kayıtları 1500 kelime/40000 karakter, süreli modda 30 dakika ve 1201 iz örneğiyle sınırlıdır. Daha uzun standart çalışmalar devam eder ancak yarış kaydı oluşturulmayabilir. Cihazda saklanan veri ayrıca JSON olarak indirilebilir; yalnız yerel depolama uzak yedek sayılmaz.
+Ortamın Chromium politikası doğrudan `file://` açılışını engellediğinden aynı tek HTML yerel HTTP üzerinden sınandı. Dış ağ istekleri yeni özellik testlerinde engellendi. Diğer tarayıcılar, gerçek Gemini/hesap bulutu ve otomatik dosya yedeği canlı servislerle uçtan uca doğrulanmadı. Dosya adresi değişirse eski sürümden JSON yedeği alıp yeni sürüme yüklenebilir.
 
 ## Kaynak ve teslim
 
-`src/v5-home.html`, `src/v5.css`, `src/v5.js`, `src/v5-content.json` kaynakları `scripts/embed-training.cjs` ile HTML'ye gömülür. Uygulama hâlâ tek HTML'dir; dış yazı tipi, resim veya paket indirmez. `npm run build` yeniden üretir; `npm test` doğrular.
-
-`TypeForge-5.0.0.html` uygulamadır. `TypeForge-5.0.0.zip` HTML, tüm kaynaklar, özgün dosyalar, testler ve notları kapsar. ZIP SHA256 listesini içerir. Paket betiği kaynak commit'inin GitHub'a ulaştığını, test raporlarını, 816 kaynak envanterini ve dosya bütünlüğünü doğrular. Son teslim commit'i ayrıca uzak SHA ile karşılaştırılır.
+`content/en/stories.txt`, `src/english-engine.js`, `src/v5-content-en.json`, `src/i18n-en.txt` ve `src/i18n.js` İngilizce kaynaklardır. Mevcut Türkçe kaynaklarla `npm run build` tek HTML'yi üretir. `npm test` dokuz takımı çalıştırır. `TypeForge-5.1.0.html` uygulamadır; `TypeForge-5.1.0.zip` uygulamayı, tüm kaynakları, özgün dosyaları, testleri ve ilerleme notlarını içerir. SHA256 listesi ve ZIP bütünlüğü paketleme sırasında doğrulanır. Paketleme, kaynak commit'inin GitHub main dalına ulaşmış olmasını gerektirir; son teslim commit'i de ayrıca uzak SHA ile karşılaştırılır.

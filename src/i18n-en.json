@@ -448,5 +448,10 @@
   "Karışık harf": "Mixed case",
   "Önce bir API anahtarı ekle ve Kaydet düğmesine bas.": "Add an API key and press Save first.",
   "normal harf biçimi": "sentence case",
-  "karışık harf biçimi": "mixed case"
+  "karışık harf biçimi": "mixed case",
+  "Metinde kalan doğru / yanlış / fazladan / atlanan karakter. Yazılan boşluklar dahildir.": "Retained correct / incorrect / extra / skipped characters, including typed spaces.",
+  "Henüz kayıtlı bir test yok. Bir test bitirince burada birikmeye başlar.": "No saved rounds yet. Your completed rounds will appear here.",
+  "önceki hız hesabı": "previous speed calculation",
+  "özel harfler": "custom letters",
+  "Veri yok": "No data"
 }
