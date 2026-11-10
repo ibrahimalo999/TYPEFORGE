@@ -1,0 +1,67 @@
+{
+  "release": "5.1.0",
+  "createdAt": "2026-11-10T07:24:42.402302+00:00",
+  "sourceHtml": "TypeForge.html",
+  "htmlSha256": "9163a3a2abf3e3ffaef305ab7dfa7fbcaeafb048f2f545fd0fe84f845c9b9465",
+  "originalSources": 336,
+  "newStandardSources": 240,
+  "newAdaptiveSources": 240,
+  "totalSources": 1056,
+  "turkishSources": 816,
+  "englishSources": 240,
+  "englishGenres": 24,
+  "englishStoriesPerGenre": 10,
+  "normalPool": 480,
+  "adaptivePool": 240,
+  "preservedLegacyCustom": 96,
+  "interactiveAdventures": 3,
+  "interactiveScenes": 21,
+  "interactiveEndings": 12,
+  "chatStories": 3,
+  "interactiveLanguages": [
+    "tr",
+    "en"
+  ],
+  "appearanceBundles": 6,
+  "checksPassed": 115,
+  "reports": {
+    "smoke-results.json": {
+      "passed": 12,
+      "executedAt": "2026-11-10T07:18:58.040Z"
+    },
+    "training-results.json": {
+      "passed": 13,
+      "executedAt": "2026-11-10T07:19:05.888Z"
+    },
+    "refinement-results.json": {
+      "passed": 14,
+      "executedAt": "2026-11-10T07:19:15.884Z"
+    },
+    "story-options-results.json": {
+      "passed": 14,
+      "executedAt": "2026-11-10T07:19:27.196Z"
+    },
+    "library-results.json": {
+      "passed": 10,
+      "executedAt": "2026-11-10T07:19:56.189Z"
+    },
+    "story-case-results.json": {
+      "passed": 7,
+      "executedAt": "2026-11-10T07:20:15.210Z"
+    },
+    "typing-boundaries-results.json": {
+      "passed": 8,
+      "executedAt": "2026-11-10T07:20:22.148Z"
+    },
+    "v5-results.json": {
+      "passed": 20,
+      "executedAt": "2026-11-10T07:20:49.419Z"
+    },
+    "language-save-results.json": {
+      "passed": 17,
+      "executedAt": "2026-11-10T07:22:17.136Z"
+    }
+  },
+  "verifiedRemoteSourceCommit": "e9b7542094be2c3405a0b23047d845c07f8f5d03",
+  "validation": "Chromium over local HTTP; offline source library tested with external requests blocked. See docs/PROGRESS.md for limits."
+}
