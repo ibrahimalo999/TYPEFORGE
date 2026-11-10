@@ -1,7 +1,7 @@
-# TypeForge 5.1.0 — çalışma devam ediyor
+# TypeForge 5.1.0 — son doğrulama sürüyor
 
-İstek: Kaydedildi durumu soluk/pasif; değişiklik beklerken Kaydet dolu/etkin; kayıttan sonra tekrar soluk. İngilizce seçiminde tüm arayüz ve tüm çalışma içerikleri İngilizce.
+Kaydet düğmesinin soluk/pasif ve değişiklikte dolu/etkin durumları düzeltildi. Başarısız kayıtta önceki kayıt korunur ve yeniden deneme açık kalır. Klasik tema önizlemesi Kaydet öncesinde kalıcı görünümü değiştirmez.
 
-Tamamlanan kaynak çalışması: kayıt düğmesinin ters stilleri düzeltildi; 24 türde 240 İngilizce olay örgüsü yazıldı; tümünün noktalama, özel sembol, rakam, harf biçimi ve devam desteği için İngilizce içerik motoru eklendi. Türkçe kaynaklara dokunulmadı. İngilizce ve Türkçe hikâye konumları ayrı kaydediliyor.
+24 türde 240 İngilizce hikâye, özel işaret/rakam uyarlaması ve ayrı dil konumları eklendi. Arayüz çeviri kataloğu, 21 macera sahnesi ve 24 sohbet mesajının İngilizce karşılığı hazır. Türkçe kaynaklar korunur. İngilizce API isteği ve yedeklerde dil ayrımı eklendi.
 
-Sürüyor: tam arayüz çeviri kataloğu, üç seçimli macera ve üç sohbetin çevirisi, dil değişimi/yeniden açılış ve kayıt düğmesi testleri. Henüz teslim sürümü değildir.
+İlk kayıt/dil testleri geçti. Karma harf etiketi ve HTML gömme sırası düzeltildi; tekrar derlemede kod değişmeden üretilebiliyor. Kalan uçtan uca testler ve önceki sürümün regresyon testleri sürüyor. Henüz teslim sürümü değildir.

@@ -78,9 +78,9 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
    assert(await page.evaluate(()=>{const s=buildSnapshot();for(const k of ['storyPunctuation','storySymbols','storyNumberMode','storyDigits'])delete s.cfg[k];s.cfg.punctuation=true;s.cfg.numbers=true;applySnapshot(s);return cfg.storyPunctuation==='basic'&&cfg.storyNumberMode==='random';}));
    assert(await page.evaluate(()=>{const s=buildSnapshot();s.cfg.storySymbols=['('];try{validateSnapshot(s);return false;}catch{return true;}}));
   });
-  await test('Training settings remain independent and English keeps its existing word practice',async()=>{
+  await test('Training settings remain independent and English stories expose the same character options',async()=>{
    await page.evaluate(()=>{const original=exportManual();enterSection('training');if(JSON.stringify(exportManual())!==JSON.stringify({...original,contentMode:'words'}))throw Error('Training preferences changed');});
-   assert.equal(await page.locator('#storyActions').isVisible(),false);await page.evaluate(()=>{applyLanguage('en');enterSection('story');});assert.equal(await page.locator('#storyActions').isVisible(),false);await page.locator('[data-punct]').click();assert.equal(await page.locator('#storyOptionsPanel').isVisible(),false);
+   assert.equal(await page.locator('#storyActions').isVisible(),false);await page.evaluate(()=>{applyLanguage('en');enterSection('story');});assert.equal(await page.locator('#storyActions').isVisible(),true);await page.locator('[data-punct]').click();assert.equal(await page.locator('#storyOptionsPanel').isVisible(),true);assert.equal(await page.evaluate(()=>aiSQ.segs[0].e.language),'en');
   });
   await test('No browser JavaScript errors',async()=>assert.deepEqual(errors,[]));
   fs.writeFileSync('docs/story-options-results.json',JSON.stringify({executedAt:new Date().toISOString(),passed:checks.length,checks},null,2)+'\n');

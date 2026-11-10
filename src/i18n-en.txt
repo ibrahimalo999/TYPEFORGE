@@ -1,0 +1,450 @@
+Hangi dili kullanacaksın?|||Which language will you use?
+Türkçe kelimeler ve klavye (ğ ö ç ü ı ş)|||Turkish stories, words and keyboard (ğ ö ç ü ı ş)
+↺ Yedekten geri yükle|||↺ Restore a backup
+Stüdyo|||Studio
+SENİN ALANIN. SENİN RİTMİN.|||YOUR SPACE. YOUR RHYTHM.
+Klavye sende.|||Own the keys.
+Ritmi yakala.|||Find your flow.
+Bir hikâyeye dal. Tuşlarla akışa geç. Her turda kendinin bir adım önüne geç.|||Dive into a story. Find your typing flow. Go a little further with every round.
+Hadi başlayalım|||Let's get started
+Fiziksel klavyeni kap, gel.|||Bring your physical keyboard.
+%100 sen ✶|||100% you ✶
+Bugün hangi moddasın?|||What's your mood today?
+Birini seç, akışa gir|||Pick a mode. Find your flow.
+24 TÜR · 720 HİKÂYE|||24 GENRES · 240 STORIES
+Bir hikâyeye|||Step into
+karış.|||a story.
+Gizemden bilim kurguya.|||From mystery to science fiction.
+Her satır başka bir dünya.|||A new world in every line.
+Hikâye|||Stories
+TR + EN · SENİN SEÇİMİN|||TR + EN · YOUR CHOICE
+Parmaklarına|||Give your fingers
+ritim ver.|||a rhythm.
+Harflerini seç. Odağını bul.|||Pick your letters. Find your focus.
+Bir sonraki tur senin turun.|||The next round is yours.
+Harf antrenmanı|||Letter training
+Harf Antrenmanı|||Letter Training
+SEÇİMLERİN SONU DEĞİŞTİRİR|||YOUR CHOICES CHANGE THE ENDING
+Sonunu|||Choose your
+sen yaz.|||own ending.
+Üç macera, farklı yollar.|||Three adventures. Different paths.
+Bir karar her şeyi değiştirir.|||One choice can change everything.
+İnteraktif hikâye|||Interactive stories
+BİR MESAJIN VAR|||YOU HAVE A MESSAGE
+Sohbetin içine gir|||Join the conversation
+Mesaj mesaj açılan hikâyeler.|||Stories that unfold one message at a time.
+DÜNKÜ SEN VS. BUGÜNKÜ SEN|||YESTERDAY'S YOU VS. TODAY'S YOU
+Rekoruna yetiş|||Race your best
+İlk turunu tamamla, izin burada kalsın.|||Finish your first round to leave a trail.
+AYNI METİN. İKİ FARKLI RİTİM.|||ONE TEXT. TWO DIFFERENT RHYTHMS.
+Arkadaşına meydan oku|||Challenge a friend
+Kodunu paylaş, sonuçları karşılaştır.|||Share a code. Compare your results.
+BİRAZ DA SENİN RENGİN|||ADD A LITTLE OF YOUR COLOR
+Stüdyoya uğra|||Visit the studio
+Teman, sesin, hareketin.|||Your theme, your sound, your motion.
+Bugünün küçük zaferleri|||Today's little victories
+Bir tur tamamla|||Finish a round
+%95 doğruluğu yakala|||Reach 95% accuracy
+50 doğru karakter yaz|||Type 50 correct characters
+HER TUR BİR İZ BIRAKIR|||EVERY ROUND LEAVES A MARK
+Yaz. Keşfet. Kendini geç.|||Type. Explore. Outdo yourself.
+Yedeğimi indir|||Download my backup
+Yedekten geri yükle|||Restore a backup
+TYPEFORGE / OYUN ALANIN|||TYPEFORGE / YOUR PLAYGROUND
+← Bölümler|||← Home
+Bölümler|||Home
+gün · bugün|||day streak · today
+hikâye|||stories
+@ noktalama|||@ punctuation
+1 2 3 rakam|||1 2 3 numbers
+🔒 zor mod|||🔒 hard mode
+zaman|||time
+kelime|||words
+rastgele tür|||random genre
+karışık|||mixed
+dram|||drama
+romantik|||romance
+macera|||adventure
+aksiyon|||action
+bilim kurgu|||science fiction
+fantastik|||fantasy
+gerilim|||thriller
+hafif korku|||light horror
+polisiye/gizem|||detective / mystery
+komedi|||comedy
+tarih|||history
+doğa ve bilim|||nature and science
+teknoloji|||technology
+günlük/mektup|||diaries and letters
+felsefe|||philosophy
+motivasyon|||motivation
+seyahat|||travel
+yemek tarifi|||recipes
+spor|||sports
+masal/fabl|||fables
+haber|||news fiction
+psikolojik|||psychological
+distopya|||dystopia
+şehir efsanesi|||urban legends
+Yeni metin|||New text
+Kaldığım yerden devam|||Continue where I left off
+Harf biçimi|||Letter case
+küçük harf|||lowercase
+normal (dil kuralları)|||normal (sentence case)
+karışık (daha fazla büyük harf)|||mixed (more capitals)
+Temel noktalamalar|||Basic punctuation
+Manuel seçim|||Manual selection
+Temel kullanım, metnin gerektirdiği noktalamayı korur. Manuel kullanımda yalnızca seçtiğin işaretler bulunur.|||Basic mode keeps the story's punctuation. Manual mode uses only the symbols you select.
+Noktalamayı kapatmak için seçili seçeneğe tekrar tıkla.|||Click the selected option again to turn punctuation off.
+Noktalama işaretleri|||Punctuation marks
+Özel semboller|||Special symbols
+Parantezler çift seçilir. İşaretler hikâyedeki mesaj, belge veya kayıt içinde anlamlı bir bağlamda kullanılır.|||Brackets are selected in pairs. Symbols appear in a meaningful note, message or record within the story.
+Rakamlar kapalı|||Numbers off
+Genel kullanım|||General numbers
+Belirli rakamları seç|||Choose specific digits
+Seçili rakamların tamamı kullanılır; başka rakam eklenmez. Yaş ve tarihler değiştirilmez; gerekirse bir kayıt numarası kullanılır.|||Every selected digit is included; other digits are excluded. Ages and dates keep their values. A reference number is used when needed.
+Uygula, seçimlerine uygun hikâyeyi baştan açar. Kısa veya süreli çalışmada tüm hikâyeye ulaşamayabilirsin.|||Apply restarts a story matching your choices. A short or timed round may end before you reach the whole story.
+Vazgeç|||Cancel
+Uygula|||Apply
+Ayarlar|||Settings
+Kaydedildi ✓|||Saved ✓
+Kaydet|||Save
+Ayarlar kaydedildi.|||Settings saved.
+Ayarlar kaydedildi|||Settings saved
+Kaydedilmemiş değişiklikler var.|||You have unsaved changes.
+Kaydedilemedi. Değişiklikler bekliyor; tekrar deneyebilirsin.|||Could not save. Your changes are still pending; you can try again.
+Değişiklikleri kalıcı olarak kaydet|||Save your changes
+Dil|||Language
+Klavye / kelimeler|||Interface, stories and keyboard
+Görünüm|||Appearance
+Tema|||Theme
+İmleç stili|||Caret style
+Yumuşak imleç|||Smooth caret
+açık|||on
+kapalı|||off
+Ses|||Sound
+Tuş sesi|||Key sound
+Hata sesi|||Error sound
+Ses seviyesi|||Volume
+Ses paketi|||Sound pack
+klasik|||classic
+mekanik|||mechanical
+yumuşak|||soft
+daktilo|||typewriter
+Görüntü|||Display
+Canlı WPM|||Live WPM
+Canlı doğruluk|||Live accuracy
+Klavye göster|||Show keyboard
+Kör mod|||Blind mode
+Arka plan|||Background
+Ana ekran|||Home
+fotoğraf|||photo
+varsayılan|||default
+Geçmiş|||History
+Karartma|||Dimming
+Hikâye kütüphanesi|||Story library
+24 türde 720 aktif Türkçe hikâye bu dosyada hazır. İnternet ve API anahtarı gerekmez. Haber ve tarih metinleri de kurmacadır.|||240 English stories across 24 genres are ready in this file. No internet or API key is required. News and historical stories are fictional too.
+Yapay zekâ · isteğe bağlı|||AI · optional
+API adresi|||API endpoint
+API anahtarı|||API key
+Metin kütüphanesi|||Text library
+API ile ekle|||Add with API
+Çevrim dışı hazır · 24 tür · 720 aktif hikâye|||Ready offline · 24 genres · 240 English stories
+Harf Antrenmanı hikâye üretmez; seçili harfler (q, w, x dahil) ilk 40 kelimede kapsanır. Satır hedefleri ekrandaki gerçek yerleşimde doğrulanır. Anahtar yalnızca bu tarayıcıda durur; yedeğe, hesaba ve dışa aktarmaya girmez. Uygulama kendiliğinden API isteği göndermez. Yalnızca “API ile ekle” düğmesi sağlayıcına istek gönderir. Dar veya yoğun seçimlerde yapay kelime kullanımı ayrıca belirtilir.|||Letter Training uses word exercises. Selected letters, including q, w and x, appear within the first 40 words. Targets are checked against the actual displayed lines. Your API key stays in this browser and is excluded from backups and exports. Only the Add with API button contacts your provider. Synthetic words are labeled when needed for restrictive selections.
+Hafıza|||Storage
+Hesap hafızası|||Account storage
+dosya modu|||local file mode
+Otomatik yedek|||Automatic backup
+yok|||none
+dosya seç|||choose a file
+Elle yedek|||Manual backup
+yedek al|||back up
+geri yükle|||restore
+Tarayıcı çıkışta site verilerini siliyorsa ayarlar uçar. "Otomatik yedek" bir dosya seçersen ayarların ve geçmişin o dosyaya da yazılır; açılış ekranındaki "Yedekten geri yükle" ile geri gelir.|||If your browser clears site data on exit, local settings are removed. Choose an Automatic backup file to keep another copy of your settings and history. Use Restore a backup to load it later.
+⬇ dışa aktar|||⬇ export
+⬆ içe aktar|||⬆ import
+Tümünü temizle|||Clear all
+WPM gelişimi (x: oyun sayısı, y: wpm)|||WPM progress (x: rounds, y: WPM)
+Doğruluk gelişimi (x: oyun sayısı, y: doğruluk %)|||Accuracy progress (x: rounds, y: accuracy %)
+Test Detayı|||Round details
+← Geçmiş|||← History
+doğruluk|||accuracy
+ilk denemede doğruluk|||first-attempt accuracy
+ham hız|||raw speed
+tutarlılık|||consistency
+süre|||time
+karakterler|||characters
+Harf bazlı hata dökümü|||Errors by character
+harf bazlı hata dökümü|||errors by character
+zor modda takıldığın harfler|||characters you struggled with in hard mode
+restart:|||restart:
+bitir:|||finish:
+⚙ Harf Antrenmanı ayarları|||⚙ Letter Training settings
+Harfleri seç|||Choose letters
+tıkladığın harfler kullanılır — hiçbiri seçili değilse tüm alfabe kullanılır|||Only selected letters are used. If none are selected, the full alphabet is used.
+tümünü seç|||select all
+tümünü kaldır|||clear all
+sadece Türkçe harfler|||Turkish letters only
+🔢 rakam ekle ▾|||🔢 add digits ▾
+🔢 rakam ekle|||🔢 add digits
+＃ özel semboller ▾|||＃ special symbols ▾
+Yalnızca seçtiğin rakamlar kullanılır. Üstteki rakam düğmesi rastgele modu açar.|||Only your selected digits are used. The number button above enables random numbers.
+Harf durumu|||Letter case
+doğal|||natural
+küçük|||lower
+büyük|||upper
+Kelime uzunluğu|||Word length
+Uzunluk sınırı harfleri sayar; noktalama işaretleri ve ayrı sayı ifadeleri bu sınıra dahil değildir.|||Length counts letters. Added punctuation and separate numbers are excluded.
+Harf/sembol vurgulama|||Character emphasis
+xN = her gerçek satırda en az N|||xN = at least N on every displayed line
+Harf, seçili sembol veya etkin rakam|||A letter, selected symbol or enabled digit
++ ekle|||+ add
+En çok zorlandığın 5 karakter|||Your 5 most difficult characters
+Henüz yanlış karakter verisi yok. Bu sürümde tamamladığın antrenmanlar burada görünür.|||No error data yet. Completed training rounds in this version will appear here.
+seçili karakterleri çalış|||practice selected characters
+Son 40 antrenman · 10’dan az karşılaşma: az veri. Düzeltmek, ilk yanlışı silmez.|||Last 40 training rounds · fewer than 10 encounters: limited data. Correcting a mistake does not erase the first error.
+▶ Başlat|||▶ Start
+sıradaki test →|||next round →
+↻ aynı testi tekrarla|||↻ repeat this round
+aynı metni yeniden yaz →|||type this text again →
+TypeForge ana sayfa|||TypeForge home
+Bu cihazda kayıtlı|||Saved on this device
+Kapat|||Close
+Çalışmayı bitir ve bölüm seçimine dön|||Finish this round and return home
+Günlük hikâye hedefi ve seri|||Daily story goal and streak
+Ses efektleri|||Sound effects
+Yeni metin (Tab)|||New text (Tab)
+Yeniden başlat (Tab)|||Restart (Tab)
+Hata yaparsan sonraki harfe geçemezsin|||Correct a mistake before moving to the next character
+Metin türünü seç|||Choose a story genre
+Sınırsız: sen bitirene kadar sürer (Esc ile bitir)|||Unlimited: continue until you finish (Esc to end)
+özel|||custom
+Hikâye karakter seçenekleri|||Story character options
+Ayarları kaydet|||Save settings
+Tıkla: sıradaki ses paketi|||Click for the next sound pack
+Gemini API anahtarı|||Gemini API key
+Geçmişi bir dosyaya kaydet|||Export history to a file
+Başka bir kopyadan geçmiş yükle|||Import history from another copy
+Geçmiş listesine dön|||Return to history
+Yalnızca hedefle birebir eşleşen, silinmemiş karakterler ve yazılan boşluklar sayılır. Yanlış tuş WPM kazandırmaz.|||Only retained characters matching the target and correctly typed spaces count. Incorrect keys do not increase WPM.
+Yanlış ve sonradan silinen girişler dahil tüm yazma denemeleri.|||All typing attempts, including incorrect and subsequently deleted input.
+Rengin ne bugün?|||What's your color today?
+Bir görünüm paketi seç. Yazma alanı, imleç ve tuş sesi birlikte değişsin. Sesin açık veya kapalı olması senin kontrolünde kalır.|||Choose a look. The writing canvas, caret and sound pack change together. Turning sound on or off is still up to you.
+Hareket yoğunluğu|||Motion intensity
+Canlı · yüzen karakter, kart hareketleri, kutlamalar|||Lively · floating character, moving cards and celebrations
+Dengeli · kısa geçişler ve küçük kutlamalar|||Balanced · short transitions and small celebrations
+Sakin · animasyonlar kapalı|||Calm · animations off
+Yazdığın harfler her görünümde sabit kalır. Cihazının “hareketi azalt” tercihi önceliklidir.|||Letters stay still in every look. Your device's reduced-motion preference takes priority.
+Burada kendin ol.|||Make yourself at home.
+seviye|||level
+en iyi WPM|||best WPM
+kayıtlı tur|||saved rounds
+Sana ne diyelim?|||What should we call you?
+İsteğe bağlı · en fazla 24 karakter|||Optional · up to 24 characters
+Profil işaretin|||Your profile symbol
+Kazandığın çerçeveler|||Your earned frames
+Sade|||Plain
+✧ Kıvılcım · 100 XP|||✧ Spark · 100 XP
+✦ Nova · 500 XP|||✦ Nova · 500 XP
+Kıvılcım|||Spark
+Profili kaydet|||Save profile
+Bir karar. Başka bir son.|||One choice. A different ending.
+Üç kısa macera, her birinde dört farklı son. Bölümü yazarak tamamla, sonra yolunu seç. Metinler küçük harfle ve temel noktalamayla açılır.|||Three short adventures with four endings each. Type a chapter to finish it, then choose your path. Text uses lowercase and basic punctuation.
+Yaklaşık 3 bölüm · seçim sana ait|||About 3 chapters · the choice is yours
+Sohbetin tam ortasındasın.|||You're in the conversation.
+Mesajları sırayla yaz. Tamamladıkça konuşma açılsın. Üç hikâye de çevrim dışı çalışır.|||Type the messages in order to reveal the conversation. All three stories work offline.
+✓ Tamamlandı · yeniden oku|||✓ Completed · read again
+Yarıştığın kişi: eski sen.|||Your opponent: your past self.
+Henüz bir yarış izin yok. En az 25 doğru karakterle bir tur bitir; son 12 farklı metnindeki en iyi iz burada saklansın.|||No race trail yet. Finish a round with at least 25 correct characters. Your best trails from the last 12 different texts are stored here.
+İlk turumu başlat|||Start my first round
+Önceki turundaki gerçek ilerleme iziyle yarış. Metin, süre ve zor mod aynı kalır. Hızın yanında doğruluğunu da karşılaştır.|||Race the recorded progress of a previous round. The text, time and hard-mode rules stay the same. Compare accuracy as well as speed.
+Aynı metinde buluşun.|||Meet on the same text.
+Bir kod gönder, arkadaşın aynı metni aynı kurallarla yazsın. Sonuç ekranında hız ve doğruluk yan yana görünür. Ayrı zamanlarda oynanır; hesap veya sunucu gerekmez. Süre veya paylaşılan metin bitince tur tamamlanır.|||Send a code so your friend can type the same text with the same rules. Compare speed and accuracy afterward. Play at different times without an account or server. The round ends when the timer or the shared text runs out.
+Kod oluşturmak için önce en az 25 doğru karakterle bir tur bitir.|||Finish a round with at least 25 correct characters before creating a code.
+Arkadaşından gelen kod|||Code from your friend
+Meydan okumayı aç|||Open challenge
+Kod dosyası seç|||Choose a code file
+Son turumdan meydan okuma oluştur|||Create a challenge from my last round
+Sıra arkadaşında. ↗|||Your friend's turn. ↗
+Bu kod yalnızca metni, test kurallarını, tur sonucunu ve profil adını içerir. Arkadaşın “Meydan okumayı aç” alanına yapıştırabilir.|||This code contains only the text, round rules, result and profile name. Your friend can paste it into Open challenge.
+Paylaşılacak meydan okuma kodu|||Challenge code to share
+Kodu kopyala|||Copy code
+Kod dosyasını indir|||Download code file
+Bu ritim paylaşılır.|||Share your rhythm.
+Sonucunu bir görsel olarak indir. Profil adını karta eklemek sana kalmış.|||Download your result as an image. You choose whether to include your profile name.
+Profil adımı ekle|||Include my profile name
+(önce profiline bir ad ekle)|||(add a profile name first)
+Sonuç kartı önizlemesi|||Result card preview
+PNG olarak indir|||Download PNG
+Sonuç kartı|||Result card
+⚑ Arkadaşıma meydan oku|||⚑ Challenge my friend
+Hikâyeye devam →|||Continue the story →
+Ana sayfa|||Home
+Bu tur senin. ✦|||This round is yours. ✦
+Kendi rekorunu geçtin! ✦|||You beat your best! ✦
+Güzel bir başlangıç.|||A good start.
+Tekrar turu|||Replay round
+Doğru tuşların ve günlük görevlerin ilerlemene eklendi.|||Your correct typing and daily quests added to your progress.
+Aynı metnin tekrarında hızını ve doğruluğunu geliştirmeye devam edebilirsin.|||Keep improving your speed and accuracy by practicing this text again.
+XP ve bölüm ilerlemesi için turu tamamla.|||Finish the round to earn XP and advance the chapter.
+Hikâye şimdi sana bakıyor.|||The story is waiting for your choice.
+Bir sona ulaştın. ✦|||You reached an ending. ✦
+Bu seçim bir sonraki bölümü değiştirir.|||This choice changes the next chapter.
+Başka bir yol dene|||Try another path
+Bölümü bitir, yolunu seç.|||Finish the chapter, then choose your path.
+Mesajı yaz, konuşma ilerlesin.|||Type the message to continue the conversation.
+Konuşma|||Conversation
+Rekor yarışı|||Race your best
+Meydan okuma|||Challenge
+Mesaj hikâyesi|||Chat story
+Seçimli macera|||Interactive adventure
+Kendi rekorunun peşinde|||Chasing your own best
+Arkadaş meydan okuması|||Friend challenge
+● Sen|||● You
+● Önceki turun|||● Your previous round
+Önceki turun|||Your previous round
+Arkadaşın|||Your friend
+Profilin hazır. Tam senlik.|||Your profile is ready. Make it yours.
+Çerçeven değişti. Sonuç kartında da görünecek.|||Frame updated. It will also appear on your result card.
+Kod kopyalandı.|||Code copied.
+Kodu seçtim. Ctrl+C ile kopyalayabilirsin.|||The code is selected. Press Ctrl+C to copy it.
+Kod dosyası çok büyük.|||The code file is too large.
+Görsel oluşturulamadı. Yeniden dene.|||Could not create the image. Try again.
+Cihazın depolama alanı dolu. Yedeğini indirerek ilerlemeni koru.|||Device storage is full. Download a backup to keep your progress.
+Ayarlar kaydedilemedi. Yedeğini indir.|||Settings could not be saved. Download a backup.
+TF5. ile başlayan bir TypeForge meydan okuma kodu yapıştır.|||Paste a TypeForge challenge code starting with TF5.
+Kod eksik veya bozuk. Tamamını yeniden kopyala.|||The code is incomplete or damaged. Copy the entire code again.
+Bu meydan okuma sürümü desteklenmiyor.|||This challenge version is not supported.
+RİTMİ YAKALADIM.|||I FOUND MY FLOW.
+BUGÜNKÜ PRATİĞİMDEN.|||FROM TODAY'S PRACTICE.
+Klavye bende. Sıradaki tur sende.|||My keys. Your turn next.
+Boşluk yerine yazıldı|||Typed instead of a space
+Yazma alanı|||Typing area
+Gerçek kelime alıştırması.|||Real-word practice.
+Seçimin nedeniyle bazı kelimeler hece/yapay alıştırmadır.|||Your selection requires a few syllable or synthetic exercises.
+ilk 40 kelimede harf kapsamı tamam.|||all selected letters appear in the first 40 words.
+Seçili karakterler · Ölçülen satır hedefleri · İlk 40 kelimede harf kapsamı|||Selected characters · Measured line targets · Letter coverage in the first 40 words
+kelime alıştırması|||word practice
+seçilen harf kapsamı aşağıda gösterilir|||selected-letter coverage is shown below
+Noktalamasız alıştırma|||Practice without punctuation
+Temel noktalama|||Basic punctuation
+Seçili işaretlerle alıştırma|||Practice with selected symbols
+rakamlar kapalı|||numbers off
+rastgele rakamlar|||random numbers
+seçili rakamlar|||selected digits
+kaldığın yerden devam|||continuing from where you left off
+seçimlerine uyarlanmış|||adapted to your choices
+tekrar antrenmanı|||replay practice
+hazır değil|||not ready
+Günlük hedef tamam, harikasın! 🎉|||Daily goal complete. Nicely done! 🎉
+Kusursuz doğruluk ✨|||Perfect accuracy ✨
+Yeni kişisel rekor:|||New personal best:
+az veri|||limited data
+zümrüt|||emerald
+çimen|||grass
+nane|||mint
+okyanus|||ocean
+grafit|||graphite
+gün batımı|||sunset
+mürdüm|||plum
+lavanta|||lavender
+kahve|||coffee
+kum|||sand
+buz|||ice
+Arka plan geçersiz.|||Invalid background.
+Ayar geçersiz.|||Invalid setting.
+Bölüm geçersiz.|||Invalid section.
+Dil bilgisi geçersiz.|||Invalid language.
+En az bir hikâye işareti seç.|||Select at least one story symbol.
+En az bir hikâye rakamı seç.|||Select at least one story digit.
+Geçersiz dosya, içe aktarılamadı.|||Invalid file. Import failed.
+Geçmiş dosyaya kaydedildi.|||History saved to a file.
+Geçmiş kaydı geçersiz.|||Invalid history record.
+Geçmiş listesi bulunamadı.|||No history list was found.
+Görev kaydı geçersiz.|||Invalid quest record.
+Günlük görevler geçersiz.|||Invalid daily quests.
+Günlük hedef geçersiz.|||Invalid daily goal.
+Harf istatistiği geçersiz.|||Invalid letter statistics.
+Hikâye geçersiz.|||Invalid story.
+Hikâye harf biçimi geçersiz.|||Invalid story letter case.
+Hikâye ilerlemesi geçersiz.|||Invalid story progress.
+Hikâye işaret seçimi geçersiz.|||Invalid story symbol selection.
+Hikâye konumu geçersiz.|||Invalid story position.
+Hikâye noktalama modu geçersiz.|||Invalid story punctuation mode.
+Hikâye rakam modu geçersiz.|||Invalid story number mode.
+Hikâye rakam seçimi geçersiz.|||Invalid story digit selection.
+Hikâyedeki işaretler seçiminle eşleşmedi.|||The story symbols do not match your selection.
+Hikâyedeki rakamlar seçiminle eşleşmedi.|||The story digits do not match your selection.
+Karakter istatistiği geçersiz.|||Invalid character statistics.
+Karartma geçersiz.|||Invalid dimming level.
+Kaydetme başarısız oldu.|||Save failed.
+Kütüphane geçersiz.|||Invalid library.
+Macera kaydı geçersiz.|||Invalid adventure record.
+Macera yolu geçersiz.|||Invalid adventure path.
+Metin biçimi veya uzunluğu geçersiz.|||Invalid text format or length.
+Meydan okuma ayarları geçersiz.|||Invalid challenge settings.
+Oyun profili geçersiz.|||Invalid play profile.
+Parantezleri çift olarak seç.|||Select brackets in pairs.
+Profil adı geçersiz.|||Invalid profile name.
+Rakam modu geçersiz.|||Invalid number mode.
+Rakam seçimi geçersiz.|||Invalid digit selection.
+Ses seviyesi geçersiz.|||Invalid volume.
+Seçili işaretlerin tamamı hikâyeye yerleştirilemedi.|||The story could not include every selected symbol.
+Sohbet kaydı geçersiz.|||Invalid chat record.
+Sonuç bilgisi geçersiz.|||Invalid result information.
+Tamamlanan hikâye kaydı geçersiz.|||Invalid completed-story record.
+Tema geçersiz.|||Invalid theme.
+Test modu geçersiz.|||Invalid round mode.
+Test sınırı geçersiz.|||Invalid round limit.
+TypeForge yedek dosyası değil.|||This is not a TypeForge backup file.
+Tür geçersiz.|||Invalid genre.
+Vurgu geçersiz.|||Invalid emphasis setting.
+Vurgu sayısı 1 ile 10 arasında olmalı.|||Emphasis must be between 1 and 10.
+Yarış izi geçersiz.|||Invalid race trail.
+Yedekten geri yüklendi.|||Backup restored.
+Özel harf ayarları geçersiz.|||Invalid custom-letter settings.
+İlerleme kaydı geçersiz.|||Invalid progress record.
+İmleç geçersiz.|||Invalid caret.
+Bu kadar kısa çalışmada seçilen harflerin tamamı kelime uzunluğu sınırına sığmıyor. Kelime sayısını veya uzunluğunu artır.|||This round is too short to include every selected letter within the word-length limit. Increase the word count or length.
+Bu seçim yalnızca tek bir kelime biçimi üretiyor; 10 farklı çalışma için harf veya uzunluk aralığı ekle.|||This selection produces only one word pattern. Add letters or a length range to allow 10 different exercises.
+Bu seçimlerle satır hedeflerini, harf kapsamını ve en az 10 farklı çalışmayı birlikte sağlayamıyoruz. Vurgu sayılarını azaltabilir, kelime uzunluğu aralığını veya çalışma alanını genişletebilirsin.|||These choices cannot provide the line targets, full letter coverage and at least 10 different exercises together. Reduce emphasis or increase the word-length range or writing width.
+Bu uzunlukta hikâye hazırlanamadı. Kelime sayısını azaltıp yeniden dene.|||Could not prepare a story of this length. Reduce the word count and try again.
+Bu yerleşimde satır hedefleri veya harf kapsamı sağlanamadı. Vurguyu azaltıp yeniden başlat.|||This layout cannot meet the line targets or letter coverage. Reduce emphasis and restart.
+Yazı veya alan ölçüsü değişti; bu çalışma durduruldu. Satır hedeflerini yeniden ölçmek için Başlat düğmesine bas.|||The font or writing area changed, so this exercise stopped. Press Start to measure the line targets again.
+Rastgele rakamlar açık. Buradan rakam seçersen yalnızca seçtiklerin kullanılır.|||Random numbers are on. Selecting digits here switches to using only your choices.
+Manuel kullanım için en az bir işaret veya rakam seç.|||Select at least one symbol or digit for manual mode.
+Önce üstteki Kaydet düğmesine bas, ardından tekrar dene.|||Press Save above, then try again.
+Önce üstteki Kaydet düğmesine bas; ardından yedeğini al.|||Press Save above before making a backup.
+Yedek dosyası hazırlandı.|||Backup file prepared.
+Yedek için tarayıcıda yeterli alan yok. Mevcut veriler korundu.|||There is not enough browser storage for this backup. Your existing data was preserved.
+Dosya seçilemedi.|||Could not select a file.
+hesaptan geri yüklendi|||restored from account
+bağlanamadı|||could not connect
+bağlı|||connected
+izin için sayfada bir yere tıkla|||click the page to grant permission
+yazılamadı|||could not write
+kaydedilemedi|||could not save
+Hesabından ayarlar kontrol ediliyor…|||Checking settings in your account…
+Henüz oyun yok.|||No rounds yet.
+Henüz kayıt yok.|||No records yet.
+Grafik için önce birkaç test tamamla|||Complete a few rounds to see a graph
+Bu kaydı sil|||Delete this record
+Emin misin? (tekrar tıkla)|||Are you sure? (click again)
+sil|||remove
+sınır doldu (429) · çevrim dışı hikâyeler hazır|||rate limit reached (429) · offline stories are ready
+üretilen metinler uygun değildi|||the generated texts did not meet the requirements
+bağlantı kurulamadı|||could not connect
+metin isteniyor…|||requesting text…
+Normal|||Normal
+zor mod|||hard mode
+normal mod|||normal mode
+Aynı metin|||Same text
+Tekrar|||Replay
+İlk denemede doğruluk|||First-attempt accuracy
+normal (kaynak imlası)|||normal (source case)
+Küçük harf|||Lowercase
+Normal harf|||Normal case
+Karışık harf|||Mixed case
+Önce bir API anahtarı ekle ve Kaydet düğmesine bas.|||Add an API key and press Save first.
+normal harf biçimi|||sentence case
+karışık harf biçimi|||mixed case
