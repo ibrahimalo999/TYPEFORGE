@@ -49,21 +49,37 @@ Yeni HTML dosyasında eski geçmiş görünmezse eski sürümden JSON yedeği al
 
 Kabul kontrolü ve doğrulama sınırları: [docs/PROGRESS.md](docs/PROGRESS.md). İçerik incelemesi: [docs/CONTENT-REVIEW.md](docs/CONTENT-REVIEW.md). Başlangıç dosyası `originals/TypeForge-336-hikaye.html` içinde değişmeden korunur.
 
-## Geliştirici doğrulaması
+## Geliştirme
 
-Node.js, Playwright 1.62.1 ve sistem Chromium'u kullanılır:
+| Yol | Kullanım |
+| --- | --- |
+| `src/app.template.html`, `src/` | Ana sayfa iskeleti, yazma motorları, görünüm, çeviri ve interaktif içerik kaynakları |
+| `content/genres/`, `content/en/` | Düzenlenebilir hikâye metinleri |
+| `scripts/`, `tests/` | Derleme, paketleme, içerik denetimi ve tarayıcı kontrolleri |
+| `TypeForge.html` | Tarayıcıda açılabilen tek dosya. Kaynak değişince yeniden derlenip aynı commit’e eklenir. |
+| `build/`, `test-results/`, `dist/` | Sırasıyla üretilen ara veriler, güncel test kanıtları ve doğrulanmış teslim dosyaları |
+| `originals/`, `docs/`, `releases/` | İlk HTML dosyaları, geçmiş teslim kayıtları ve 5.1.0’a kadar olan ZIP arşivleri |
+
+Geliştirme ortamında Node.js 22, npm ve Python 3.12 kullanılabilir. Tarayıcı testleri `CHROMIUM_PATH`, Linux sistem Chromium’u veya Playwright Chromium’u ile çalışır. Playwright tarayıcısı gerekirse `npx playwright install chromium` ile kurulur.
 
 ```sh
 npm ci
 npm run build
 npm test
 npm run audit:content
-node tests/inventory.cjs TypeForge.html docs/final-inventory.json
-python3 scripts/release.py
 ```
 
-115 kontrol dokuz test takımında çalışır. Raporlar `docs/*results.json`, ekran görüntüleri `docs/screenshots/` içindedir. Testler yerel HTTP sunucularını kendileri açıp kapatır. Yönetilen tarayıcı `file://` erişimini engellediğinden aynı tek HTML yerel HTTP üzerinden sınanmıştır. İngilizce API isteği sahte yanıtla doğrulanmıştır; gerçek hesap bulutu/Gemini bağlantısı ve otomatik dosya yedeği bu ortamda uçtan uca doğrulanmamıştır.
+`npm test` önce uygulamayı derler. Dokuz test takımı klavye girişini, içerik seçeneklerini, eski yedekleri, hata istatistiklerini ve diğer kullanıcı akışlarını yerel HTTP üzerinden sınar. İndirilen dosyadan çevrimdışı açılış, yazma ve dil kaydını da denemek için `node tests/standalone.cjs` çalıştırılır. Bu kontrol tarayıcının yerel HTML açılışına izin verdiği bir ortam gerektirir.
 
-`src/training-engine.js`, `src/story-options.js`, `src/v5.js`, `src/v5.css`, `src/v5-home.html`, `src/v5-content.json`, `src/v5-content-en.json`, `src/i18n.js`, `src/i18n-en.txt`, `src/english-engine.js`, `content/en/stories.txt` ve `content/genres/` kaynakları `npm run build` ile tek HTML içine gömülür. Hikâye metinlerini JSON veya HTML yerine tür dosyalarında düzenleyin. `scripts/release.py`, HTML ile kaynak ZIP'ini `/workspace/outputs/` altına, ZIP'in GitHub kopyasını `releases/` altına yazar ve içerik bütünlüğünü doğrular.
+### Çalışma ve kesintiden devam
 
-Çalışma sürdürülürse mevcut checkout'u kullanın. Kullanıcının talimatı aktif çalışmada yaklaşık her 15 dakikada commit ve push yapılması, uzak dal SHA'sının doğrulanmasıdır. Son talimat tüm güncellemeyi tamamlamaktı; önceki ara bölüm sonunda dur kuralı bu teslim için uygulanmadı.
+1. Her güncellemenin beklenen davranışını ve nasıl sınanacağını tanımla. İşe `main` üzerinden kısa ömürlü bir dal açarak başla.
+2. Anlamlı bir adım bitince ve aktif çalışmada en geç 15 dakikada bir değişiklikleri bu dala commit edip push et. Uzun bir kontrol öncesinde mevcut ilerlemeyi gönder. Ara commit mesajında tamamlanan işi, kontrol durumunu ve sıradaki adımı belirt.
+3. Gönderimden sonra `git rev-parse HEAD` ile `git ls-remote origin refs/heads/DAL_ADI` çıktısındaki commit kimliğini karşılaştır. Kesinti sonrası uzak dalı ve son commit mesajını okuyarak devam et.
+4. Pull request’te değişikliği ve sınama sonucunu özetle. Otomatik doğrulama geçince birleştir.
+
+### Doğrulanmış paket ve sürüm
+
+`python3 scripts/release.py --check-file` mevcut commit’i geçici, temiz bir klasöre açar. Bağımlılıkları kilit dosyasından kurar, HTML’yi sıfırdan üretir ve sürüm kontrolündeki kopyayla karşılaştırır. Testleri, içerik incelemesini ve envanteri o kopyada çalıştırır. `dist/` altında sürümlü HTML, kaynak ZIP’i, SHA-256 listesi ve kaynak commit’i belirten `verification.json` oluşur. Yerel dosya açılışını engelleyen ortamlarda `python3 scripts/release.py` HTTP kontrollerini çalıştırır ve atlanan dosya kontrolünü manifeste yazar.
+
+GitHub Actions dal güncellemelerinde ve pull request’lerde tam doğrulama çalıştırır. Yeni ürün sürümü teslim edileceğinde `package.json` sürümüyle eşleşen bir Git etiketi (örneğin `v5.2.0`) gönderilir. Etiket üzerindeki doğrulama başarıyla bittiğinde aynı HTML, ZIP ve doğrulama kayıtları GitHub Releases’a yüklenir.
