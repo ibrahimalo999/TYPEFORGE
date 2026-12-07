@@ -18,8 +18,8 @@ const sections = {
   V5_STYLE: read('src/v5.css'),
   TRAINING_ENGINE: read('src/training-engine.js'),
   STORY_OPTIONS: read('src/story-options.js'),
-  STORY_LIBRARY: 'const TF_STORY_EXPANSION = ' + json('src/story-library.json') + ';',
-  ENGLISH_STORIES: 'const TF_EN_STORIES = ' + json('src/english-stories.json') + ';\n' + read('src/english-engine.js'),
+  STORY_LIBRARY: 'const TF_STORY_EXPANSION = ' + json('build/story-library.json') + ';',
+  ENGLISH_STORIES: 'const TF_EN_STORIES = ' + json('build/english-stories.json') + ';\n' + read('src/english-engine.js'),
   UI_LANGUAGES: 'const I18N_EN = ' + embedded(translations) + ';\n' + read('src/i18n.js'),
   V5_PLAY: [
     'const V5_CONTENT_TR = ' + json('src/v5-content.json') + ';',

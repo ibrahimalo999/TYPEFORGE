@@ -1,10 +1,10 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),http=require('node:http');
-const {chromium}=require('playwright');
+const launchChromium = require('../scripts/launch-chromium.cjs');
 const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end(fs.readFileSync('TypeForge.html'));});
 const checks=[];async function test(name,fn){await fn();checks.push(name);console.log('PASS '+name);}
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
- const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+ const browser=await launchChromium();
  try{
   const page=await browser.newPage({viewport:{width:1440,height:1000}});page.setDefaultTimeout(15000);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -59,7 +59,7 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
    assert.equal(result.blocked,false);assert(result.valid);assert.deepEqual(result.after.slice(0,result.before.length),result.before);assert(result.after.length>result.before.length);
   });
   await test('No browser JavaScript errors',async()=>assert.deepEqual(errors,[]));
-  await page.screenshot({path:'docs/screenshots/training-dev03.png',fullPage:true,animations:'disabled'});
-  fs.writeFileSync('docs/training-results.json',JSON.stringify({executedAt:new Date().toISOString(),passed:checks.length,checks},null,2)+'\n');
+  await page.screenshot({path:'test-results/screenshots/training-dev03.png',fullPage:true,animations:'disabled'});
+  fs.writeFileSync('test-results/training-results.json',JSON.stringify({executedAt:new Date().toISOString(),passed:checks.length,checks},null,2)+'\n');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

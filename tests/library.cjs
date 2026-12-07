@@ -1,7 +1,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),http=require('node:http');
-const {chromium}=require('playwright');
+const launchChromium = require('../scripts/launch-chromium.cjs');
 const checks=[],counts={};async function test(name,fn){await fn();checks.push(name);console.log('PASS '+name);}
-const html=fs.readFileSync('TypeForge.html','utf8'),expanded=JSON.parse(fs.readFileSync('src/story-library.json','utf8'));
+const html=fs.readFileSync('TypeForge.html','utf8'),expanded=JSON.parse(fs.readFileSync('build/story-library.json','utf8'));
 const original=JSON.parse(fs.readFileSync('originals/TypeForge-336-hikaye.html','utf8').match(/const TF_STORY_PACK = (\[.*\]);/)[1]);
 const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end(html);});
 (async()=>{
@@ -14,7 +14,7 @@ const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/ht
   for(const g of genres)for(const scope of ['normal','adaptive'])assert.equal(expanded.filter(e=>e.genre===g&&e.scope===scope).length,10);
   for(const e of expanded){assert(e.text.replace('{{details}}','').trim().split(/\s+/).length>=35);assert.equal(e.text.split('{{details}}').length-1,e.scope==='adaptive'?1:0);}
  });
- await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await launchChromium();
  try{
   const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[],network=[];
   page.on('pageerror',e=>errors.push(e.message));
@@ -71,6 +71,6 @@ const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/ht
   await test('Single HTML embeds sources, works with external requests blocked and has no browser errors',async()=>{
    assert.deepEqual(errors,[]);assert(!/<script[^>]+src=/i.test(html));assert(!/<link[^>]+href=["'](?:src|content)\//i.test(html));
   });
-  fs.writeFileSync('docs/library-results.json',JSON.stringify({executedAt:new Date().toISOString(),passed:checks.length,counts,checks,externalRequestsBlocked:network.length},null,2)+'\n');
+  fs.writeFileSync('test-results/library-results.json',JSON.stringify({executedAt:new Date().toISOString(),passed:checks.length,counts,checks,externalRequestsBlocked:network.length},null,2)+'\n');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});
