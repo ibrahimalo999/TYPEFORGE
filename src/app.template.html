@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TypeForge 5.1.0 — Hikâye ve Harf Antrenmanı</title>
+<title>TypeForge 5.2.0 — Hikâye ve Harf Antrenmanı</title>
 <style>
 :root{
   --bg:#323437; --sub:#646669; --sub-alt:#2c2e31; --text:#d1d0c5;
@@ -386,7 +386,7 @@ body.workspace-training{overflow-y:auto;}
 
 <p class="section-note" id="sectionNote"></p>
 <div class="config-bar" id="configBar">
-  <div class="cfg-group">
+  <div class="cfg-group" id="trainingCharacters">
     <button class="cfg-btn" data-punct>@ noktalama</button>
     <button class="cfg-btn" data-numbers>1 2 3 rakam</button>
     <button class="cfg-btn" data-hardmode title="Hata yaparsan sonraki harfe geçemezsin">🔒 zor mod</button>
@@ -394,7 +394,7 @@ body.workspace-training{overflow-y:auto;}
   <div class="cfg-group">
     <button class="cfg-btn on" data-mode="time">zaman</button>
     <button class="cfg-btn" data-mode="words">kelime</button>
-    <button class="cfg-btn" data-mode="zen">zen</button>
+    <button class="cfg-btn" data-mode="zen">süresiz</button>
   </div>
   <div class="cfg-group" id="genreGrp" style="display:none;">
     <button class="cfg-btn" id="genreBtn" title="Metin türünü seç">tür: karışık ▾</button>
@@ -418,31 +418,34 @@ body.workspace-training{overflow-y:auto;}
 
 <div id="storyActions" class="story-actions" hidden>
   <button class="chip" id="storyNew">Yeni metin</button><button class="chip" id="storyResume">Kaldığım yerden devam</button>
-  <label class="story-case" for="storyCase">Harf biçimi <select class="chip" id="storyCase"><option value="lower">küçük harf</option><option value="normal">normal (dil kuralları)</option><option value="mixed">karışık (daha fazla büyük harf)</option></select></label>
+  <button class="chip" id="storyOptionsToggle" aria-expanded="false">Yazım seçenekleri</button>
+
 </div>
 <section id="storyOptionsPanel" class="story-options" aria-label="Hikâye karakter seçenekleri" hidden>
   <div id="storyPunctuationFields">
-    <div class="story-choice"><label><input type="radio" name="storyPunctuation" value="basic"> Temel noktalamalar</label><label><input type="radio" name="storyPunctuation" value="manual"> Manuel seçim</label></div>
+    <h3>Noktalama</h3><div class="story-choice"><label><input type="radio" name="storyPunctuation" value="off">Kapalı</label><label><input type="radio" name="storyPunctuation" value="basic"> Temel noktalamalar</label><label><input type="radio" name="storyPunctuation" value="manual"> Manuel seçim</label></div>
     <p class="practice-note">Temel kullanım, metnin gerektirdiği noktalamayı korur. Manuel kullanımda yalnızca seçtiğin işaretler bulunur.</p>
-    <p class="practice-note">Noktalamayı kapatmak için seçili seçeneğe tekrar tıkla.</p>
+
     <div id="storySymbolFields" hidden><p>Noktalama işaretleri</p><div id="storyBasicChips" class="chip-row"></div><p>Özel semboller</p><div id="storySpecialChips" class="chip-row"></div><p class="practice-note">Parantezler çift seçilir. İşaretler hikâyedeki mesaj, belge veya kayıt içinde anlamlı bir bağlamda kullanılır.</p></div>
   </div>
-  <div id="storyNumberFields" hidden>
+  <div id="storyNumberFields" hidden><h3>Rakamlar</h3>
     <div class="story-choice"><label><input type="radio" name="storyNumbers" value="off"> Rakamlar kapalı</label><label><input type="radio" name="storyNumbers" value="random"> Genel kullanım</label><label><input type="radio" name="storyNumbers" value="selected"> Belirli rakamları seç</label></div>
     <div id="storyDigitChips" class="chip-row" hidden></div>
     <p class="practice-note">Seçili rakamların tamamı kullanılır; başka rakam eklenmez. Yaş ve tarihler değiştirilmez; gerekirse bir kayıt numarası kullanılır.</p>
   </div>
+  <label class="story-case" for="storyCase">Harf biçimi <select class="chip" id="storyCase"><option value="lower">küçük harf</option><option value="normal">normal (dil kuralları)</option><option value="mixed">karışık (daha fazla büyük harf)</option></select></label>
   <p class="practice-note">Uygula, seçimlerine uygun hikâyeyi baştan açar. Kısa veya süreli çalışmada tüm hikâyeye ulaşamayabilirsin.</p>
   <p id="storyOptionError" role="status"></p>
   <div class="story-option-actions"><button class="chip" id="storyOptionsCancel">Vazgeç</button><button class="start-btn" id="storyOptionsApply">Uygula</button></div>
 </section>
 <div class="overlay" id="overlay"></div>
 <div class="settings-panel" id="settingsPanel">
-  <div class="set-head"><b>Ayarlar</b><button type="button" class="save-badge" id="saveBadge" disabled title="Ayarları kaydet">Kaydedildi ✓</button><span id="settingsSaveStatus" role="status" aria-live="polite">Ayarlar kaydedildi.</span></div>
+  <div class="set-head"><b>Ayarlar</b><button type="button" class="save-badge" id="saveBadge" disabled title="Ayarları kaydet">Kaydedildi ✓</button><button id="settingsCancel" class="chip">Vazgeç</button><button id="settingsClose" class="chip" aria-label="Ayarları kapat">✕</button><span id="settingsSaveStatus" role="status" aria-live="polite">Ayarlar kaydedildi.</span></div>
   <div class="settings-body" id="settingsBody">
   <h3>Dil</h3>
   <div class="set-row">Klavye / kelimeler <button class="cfg-btn" id="langToggleBtn">English</button></div>
-  <h3>Görünüm</h3>
+  <h3>Görünüm ve ses</h3><div id="appearanceChoices" class="v5-theme-grid"></div><label for="v5Motion">Hareket yoğunluğu</label><select id="v5Motion"><option value="lively">Canlı</option><option value="balanced">Dengeli</option><option value="calm">Sakin</option></select>
+  <h3>Özel görünüm</h3>
   <div class="set-row">Tema
     <div class="opts" id="themeSw"></div>
   </div>
@@ -550,28 +553,17 @@ body.workspace-training{overflow-y:auto;}
   </div>
 </div>
 
-<div class="stage" id="stage">
-  <div class="live-stats" id="liveStats">
-    <div><span id="lwpm" title="Yalnızca hedefle birebir eşleşen, silinmemiş karakterler ve yazılan boşluklar sayılır. Yanlış tuş WPM kazandırmaz.">0</span><span class="u">wpm</span></div>
-    <div><span id="lacc">100</span><span class="u">%</span></div>
-  </div>
-  <div class="timerbar" id="timerbar"></div>
-  <div class="story-cap" id="storyCap"></div>
-  <div id="word-wrap" tabindex="0" aria-label="Yazma alanı"></div>
-  <div id="coverageStatus" class="coverage-status" hidden></div>
-  <div id="trainingStatus" class="training-status" role="status" aria-live="polite" hidden></div>
-  <div class="hint">restart: <kbd>tab</kbd> &nbsp; bitir: <kbd>esc</kbd></div>
-  <div class="keymap show" id="keymap"></div>
-</div>
-
 <div class="custom-panel" id="customPanel">
-  <div class="cp-head" id="cpHead"><span>⚙ Harf Antrenmanı ayarları</span><span id="cpArrow">▾</span></div>
+  <button type="button" class="cp-head" id="cpHead" aria-expanded="true"><span>Çalışmanı hazırla</span><span id="cpArrow">▾</span></button>
   <div id="manualPanel">
     <div class="cp-row"><label>Harfleri seç</label><span style="color:#54565a;font-size:11px;">tıkladığın harfler kullanılır — hiçbiri seçili değilse tüm alfabe kullanılır</span></div>
     <div class="mk-wrap" id="manualKeyboard"></div>
     <div class="cp-row" style="margin-top:14px;">
       <button class="chip" id="mkAllToggle">tümünü seç</button>
       <button class="chip" id="mkTrOnly" style="display:none;">sadece Türkçe harfler</button>
+    </div>
+    <details id="trainingAdvanced"><summary>Ayrıntılı ayarlar</summary>
+    <div class="cp-row">
       <button class="chip" id="mkNumbers" aria-expanded="false" aria-controls="mkDigitPanel">🔢 rakam ekle ▾</button>
       <button class="chip" id="mkSymbolsToggle">＃ özel semboller ▾</button>
     </div>
@@ -603,17 +595,34 @@ body.workspace-training{overflow-y:auto;}
         </div>
       </div>
     </div>
+    </details>
     <div class="cp-row" id="mkModeInfo"><span style="color:#54565a;font-size:12px;">0 harf seçili — anlamlı kelime modu için birden fazla harf (özellikle sesli harf) seç</span></div>
-    <div class="cp-row weak-row" id="weakRow">
+    <details class="v52-weak"><summary>Zorlandığım karakterler</summary><div class="cp-row weak-row" id="weakRow">
       <label>En çok zorlandığın 5 karakter</label>
       <span id="weakList" class="weak-list">—</span>
       <button class="cfg-btn" id="weakBtn">seçili karakterleri çalış</button><span class="practice-note">Son 40 antrenman · 10’dan az karşılaşma: az veri. Düzeltmek, ilk yanlışı silmez.</span>
     </div>
+    </details><div id="trainingPlan" class="practice-note"></div>
     <div class="cp-row" style="justify-content:flex-end;">
       <button id="mkStart" class="start-btn">▶ Başlat</button>
     </div>
   </div>
 </div>
+
+<div class="stage" id="stage">
+  <div class="live-stats" id="liveStats">
+    <div><span id="lwpm" title="Yalnızca hedefle birebir eşleşen, silinmemiş karakterler ve yazılan boşluklar sayılır. Yanlış tuş WPM kazandırmaz.">0</span><span class="u">wpm</span></div>
+    <div><span id="lacc">100</span><span class="u">%</span></div>
+  </div>
+  <div class="timerbar" id="timerbar"></div>
+  <div class="story-cap" id="storyCap"></div>
+  <div id="word-wrap" tabindex="0" aria-label="Yazma alanı"></div>
+  <div id="coverageStatus" class="coverage-status" hidden></div>
+  <div id="trainingStatus" class="training-status" role="status" aria-live="polite" hidden></div>
+  <div class="hint">restart: <kbd>tab</kbd> &nbsp; bitir: <kbd>esc</kbd></div>
+  <div class="keymap show" id="keymap"></div>
+</div>
+
 
 <div class="results" id="results">
   <div class="res-main">
@@ -626,11 +635,13 @@ body.workspace-training{overflow-y:auto;}
       <div>karakterler<span id="rChars">0/0/0/0</span></div>
     </div>
   </div>
-  <svg id="graph" width="700" height="160"></svg>
+  <details id="resultDetails"><summary>Grafik ve karakter ayrıntıları</summary>
+  <svg id="graph" viewBox="0 0 700 160" width="700" height="160"></svg>
   <div class="breakdown">
     <h4>Harf bazlı hata dökümü</h4>
     <div class="bd-grid" id="bdGrid"></div>
   </div>
+  </details>
   <div class="res-btns">
     <button id="nextTest">sıradaki test →</button>
     <button id="redoTest">↻ aynı testi tekrarla</button>
@@ -813,6 +824,8 @@ function syncManualUI(){
   document.querySelector('[data-punct]').classList.toggle('on',isTraining()?manualState.symbols.length>0:cfg.storyPunctuation!=='off');
   document.getElementById('mkAllToggle').textContent=manualState.letters.size===document.querySelectorAll('.mk-key').length?'tümünü kaldır':'tümünü seç';
   updateMkInfo();
+  const count=manualState.letters.size||ALPHA_SET.size||[...ALPHA_SET].length;
+  document.getElementById('trainingPlan').textContent=interfaceLang()==='en'?count+' letters · '+(cfg.mode==='time'?cfg.timeVal+' seconds':cfg.mode==='words'?cfg.wordVal+' words':'unlimited'):count+' harf · '+(cfg.mode==='time'?cfg.timeVal+' saniye':cfg.mode==='words'?cfg.wordVal+' kelime':'süresiz');
 }
 let lastTestReplay=null;
 function textMetrics(){
@@ -1700,6 +1713,7 @@ function updateVisual(){
       }
     }
   });
+  if(typeof v5MaskChat==='function')v5MaskChat();
   positionCaret();
   autoScroll();
   updateLive();
@@ -2022,6 +2036,8 @@ function showResults(r){
   document.getElementById('configBar').style.display='none';
   document.getElementById('customPanel').classList.remove('show');
   const res = document.getElementById('results'); res.classList.add('show');
+  document.getElementById('resultDetails').open=false;
+  document.getElementById('storyActions').hidden=true;
   animateNumber(document.getElementById('rWpm'), r.wpm, '', 650);
   animateNumber(document.getElementById('rAcc'), r.acc, '%', 650);
   document.getElementById('rRaw').textContent=r.rawWpm;
@@ -2418,7 +2434,7 @@ function fixNumpadInput(el, digitsOnly){
 }
 document.addEventListener('keydown', e=>{
   if(document.getElementById('appWorkspace').hidden || getComputedStyle(document.getElementById('langGate')).display!=='none') return;
-  if(e.key!=='Escape' && document.activeElement && ['BUTTON','SELECT','TEXTAREA','A'].includes(document.activeElement.tagName)) return;
+  if(e.key!=='Escape' && document.activeElement && ['BUTTON','SELECT','TEXTAREA','A','SUMMARY'].includes(document.activeElement.tagName)) return;
   if(e.key!=='Escape' && document.activeElement && ['INPUT'].includes(document.activeElement.tagName)) return;
   if(document.getElementById('historyPanel').classList.contains('show') || document.getElementById('historyDetailPanel').classList.contains('show') || document.getElementById('settingsPanel').classList.contains('show')){
     if(e.key==='Escape'){
@@ -2600,6 +2616,8 @@ document.getElementById('mkStart').addEventListener('click', ()=>{
   refreshValButtons();
   document.getElementById('customPanel').classList.add('show');
   startNewTest();
+  document.getElementById('customPanel').classList.add('collapsed');document.getElementById('cpHead').setAttribute('aria-expanded','false');document.getElementById('cpArrow').textContent='▸';
+  document.getElementById('word-wrap').focus();
 });
 
 function renderWeights(){
@@ -2629,6 +2647,7 @@ fixNumpadInput(document.getElementById('weightChar'), false);
 document.getElementById('weightChar').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('addWeight').click(); } });
 document.getElementById('cpHead').addEventListener('click', ()=>{
   const p = document.getElementById('customPanel'); p.classList.toggle('collapsed');
+  document.getElementById('cpHead').setAttribute('aria-expanded',String(!p.classList.contains('collapsed')));
   document.getElementById('cpArrow').textContent = p.classList.contains('collapsed') ? '▸' : '▾';
 });
 document.getElementById('weightVal').addEventListener('input',e=>{
@@ -2637,12 +2656,9 @@ document.getElementById('weightVal').addEventListener('input',e=>{
 document.getElementById('weightVal').addEventListener('change',e=>e.target.blur());
 
 // settings panel
-document.getElementById('settingsBtn').addEventListener('click',()=>{
-  document.getElementById('settingsPanel').classList.add('show');
-  document.getElementById('overlay').classList.add('show');
-});
+document.getElementById('settingsBtn').addEventListener('click',()=>openSettings());
 document.getElementById('overlay').addEventListener('click',()=>{
-  document.getElementById('settingsPanel').classList.remove('show');
+  if(document.getElementById('settingsPanel').classList.contains('show'))cancelSettings();
   closeHistory();
   closeHistoryDetail();
   document.getElementById('overlay').classList.remove('show');
@@ -2659,7 +2675,7 @@ document.getElementById('histImportFile').addEventListener('change', e=>{
 document.getElementById('histDetailCloseBtn').addEventListener('click', closeHistoryDetail);
 document.getElementById('histDetailBackBtn').addEventListener('click', backToHistoryList);
 document.getElementById('restartBtn').addEventListener('click',newTextAction);
-document.getElementById('nextTest').addEventListener('click',newTextAction);
+document.getElementById('nextTest').addEventListener('click',()=>continuePractice());
 document.getElementById('redoTest').addEventListener('click',()=>startNewTest(lastTestReplay));
 
 document.querySelectorAll('[data-caret]').forEach(b=>b.addEventListener('click',function(){
@@ -3185,7 +3201,9 @@ function enterSection(section){
   document.getElementById('welcome').hidden=true;
   const app=document.getElementById('appWorkspace');app.hidden=false;app.inert=false;
   saveCfg();syncUIFromCfg();startNewTest();
-  document.getElementById('word-wrap').focus({preventScroll:true});
+  document.getElementById('customPanel').classList.remove('collapsed');document.getElementById('cpHead').setAttribute('aria-expanded','true');document.getElementById('cpArrow').textContent='▾';
+  document.getElementById(section==='training'?'mkStart':'word-wrap').focus({preventScroll:true});
+  app.scrollTop=0;
 }
 function openHome(){
   if(state.status==='running')finishTest();
@@ -3196,7 +3214,8 @@ function openHome(){
   document.getElementById('welcome').hidden=false;
   document.getElementById(isTraining()?'enterTraining':'enterStory').focus();
 }
-document.getElementById('enterStory').addEventListener('click',()=>enterSection('story'));
+document.getElementById('enterStory').addEventListener('click',()=>openStoryLibrary());
+document.getElementById('enterClassic').addEventListener('click',()=>enterSection('story'));
 document.getElementById('enterTraining').addEventListener('click',()=>enterSection('training'));
 document.getElementById('homeBtn').addEventListener('click',openHome);
 document.getElementById('homeRestore').addEventListener('click',startRestore);

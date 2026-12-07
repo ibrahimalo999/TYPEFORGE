@@ -83,7 +83,7 @@ const tfOriginalV5Open=v5Open;v5Open=function(title,body){tfOriginalV5Open(title
 const tfOriginalV5Refresh=v5RefreshHome;v5RefreshHome=function(){tfOriginalV5Refresh();v5El('welcome').querySelector('.v5-key.k3').textContent=interfaceLang()==='en'?'S':'Ş';v5El('v5QuestDate').textContent=new Date().toLocaleDateString(interfaceLang()==='en'?'en-US':'tr-TR',{day:'numeric',month:'long'});tfLocalize(v5El('welcome'));};
 const tfOriginalDownload=v5Download;v5Download=function(blob,name){if(interfaceLang()==='en')name=name.replace('sonuc','result').replace('yedek','backup').replace('meydan-okuma','challenge');return tfOriginalDownload(blob,name);};
 const tfOriginalSettingsValues=settingsValues;settingsValues=function(){return {...tfOriginalSettingsValues(),play:v5Snapshot()};};
-const tfOriginalSnapshot=buildSnapshot;buildSnapshot=function(){const s=tfOriginalSnapshot();if(!settingsDirty||!settingsBaseline)s.lang=interfaceLang();if(settingsDirty&&settingsBaseline?.play&&s.play.skin==='classic')s.play.skin=settingsBaseline.play.skin;return s;};
+const tfOriginalSnapshot=buildSnapshot;buildSnapshot=function(){const s=tfOriginalSnapshot();if(!settingsDirty||!settingsBaseline)s.lang=interfaceLang();if(settingsDirty&&settingsBaseline?.play){s.play.skin=settingsBaseline.play.skin;s.play.motion=settingsBaseline.play.motion;};return s;};
 const tfOriginalConfirm=window.confirm.bind(window);window.confirm=message=>tfOriginalConfirm(tfText(message));
 const tfOriginalAlert=window.alert.bind(window);window.alert=message=>tfOriginalAlert(tfText(message));
 fmtHistDate=function(d){return new Date(d).toLocaleString(interfaceLang()==='en'?'en-US':'tr-TR',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});};

@@ -1,27 +1,25 @@
-# TypeForge 5.1.0 — İngilizce ve kayıt durumu
+# TypeForge 5.2.0 — Akış ve sonuç kartı
 
-## Tamamlananlar
+## Amaç ve kapsam
 
-Kaydedildi düğmesi soluk ve pasiftir. Ayarlarda değişiklik yapınca Kaydet dolu ve etkin olur. Kaydet başarılı olursa yeniden soluklaşır. Ses, kaydırıcılar, dil ve API alanları bu akışa dahildir. Depolama hatasında eski kayıt korunur; bekleyen değişiklikler ve yeniden deneme düğmesi açık kalır. Klasik tema önizlemesi kaydedilmeden kalıcı görünümü veya yedekteki görünümü değiştirmez.
+On parmak yazma hızını geliştirmek için iki kullanım yolunu belirginleştirmek: seçili karakterlerle antrenman ve okuyarak hikâye pratiği. Ana ekrandaki eşit ağırlıklı seçim sayısı azaltıldı. Ayrıntılı ayarlar korunarak daha sonra açılabilir hale getirildi. Bu düzenleme öğrenme hızında ölçülmüş bir artış iddiası taşımaz; bunun değerlendirilmesi kullanıcı oturumları ve zaman içindeki ilerleme verileri gerektirir.
 
-İngilizce seçiminde ana ekran, ayarlar, özellik adları, durum ve hata mesajları, yardım/erişilebilirlik etiketleri, geçmiş, profil, yarış, paylaşım ve PNG kartı İngilizce olur. Dil değişimi anında önizlenir, Kaydet ile kalıcılaşır. Türkçe bir arkadaş hedefi İngilizce arayüzde açılırsa hedef korunur; ana ekrana dönünce İngilizce çalışma sürer.
+## Uygulanan değişiklikler
 
-24 türde 240 özgün İngilizce hikâye eklendi; her türde on olay örgüsü vardır. Aynı kaynaklar hem normal hem özel karakterli görünümlerde kullanılır ve iki kez sayılmaz. Noktalama, özel sembol, rastgele/belirli rakam, küçük/normal/karışık harf, devam ve tekrar çalışır. Seçilen işaretler hikâyedeki belge veya mesaj bölümüne, sonundan önce yerleşir. Türkçe ve İngilizce hikâye konumları ayrı saklanır.
-
-İngilizce harf antrenmanı İngilizce sözlüğü kullanır. Üç interaktif maceranın 21 sahnesi, 12 sonu ve seçimleri; üç mesaj hikâyesinin 24 mesajı İngilizceye çevrildi. İlerleme kimlikleri korundu. İsteğe bağlı API isteği seçilen dilde metin ister; eklenen metnin dili yedekte korunur. Anahtar yedeğe girmez ve kendiliğinden ağ isteği yapılmaz.
-
-## Korunanlar
-
-336 orijinal kaynak değişmeden korunur. Türkçe genişletmeyle 816 kaynak (480 normal, 240 uyarlanabilir, 96 eski özel harf arşivi), İngilizce eklemeyle toplam 1056 kaynak vardır. İnteraktif sahneler ve sohbetler bu sayıya dahil değildir. Önceki tasarım, profil/XP, yarışlar, hikâye seçenekleri, gerçek satır hedefleri, kapsam/vurgu denetimi, boşluk hatası görünümü ve yalnız nokta/virgül sonrasında boşluksuz yazma davranışı korunur.
+- İki ana giriş; üç hikâye biçimi için ortak kütüphane ve adı görünen devam kartı.
+- Antrenman hazırlığı yazma alanının önünde. Gelişmiş kontroller açılır; Başlat hazırlığı kapatıp metne odaklanır. Dar ekranlarda doğal kaydırma devam eder.
+- Hikâye noktalama, rakam ve harf biçimi tek taslakta; noktalama için açık Kapalı / Temel / Manuel seçimi. İptal mevcut metni değiştirmez.
+- Mesaj hikâyeleri hedef kelimelerin indekslerini ve hata geçmişini korurken gelecek mesajları gizler. Önceki noktalama sınırına geri silme mevcut motor kurallarını izler.
+- Görünüm paketleri ve ayrıntılı ayarlar tek panelde. Kalıcılaştırma açık Kaydet ile; diğer kapanışlar iptal eder. Yedek ve otomatik profil kaydı, kaydedilmemiş görünüm/hareket önizlemesini dışarı taşımaz.
+- Sonuçlarda devam eylemi önde, grafik ve karakter ayrıntıları açılır, paylaşım ikincil. Hata içeren antrenman sonuçları mevcut istatistiklerden hedefli çalışmaya bağlanır.
+- Yeni PNG tasarımı, gömülü Inter Latin ve Latin Extended fontları. Lisans `src/fonts/OFL.txt` içinde. Görsel oluşturma ve indirme sunucuya veri göndermez.
 
 ## Doğrulama
 
-Dokuz test takımında 115 kontrol geçti: önceki 98 kontrol ve 17 yeni dil/kayıt kontrolü. Yeni takım tüm ana ekranları, ayar kaydı/yeniden açılışı, kota hatasını, kaydedilmemiş tema önizlemesini, 240 İngilizce hikâyedeki işaretleri, 1023 dolu rakam alt kümesini, ayrı dil konumlarını, interaktif içerikleri, PNG indirmesini, geçmişi ve diller arası meydan okumayı kapsar. İngilizce API sözleşmesi sahte yanıtla doğrulandı; gerçek servise anahtar gönderilmedi.
+`npm test` on takımı çalıştırır. `tests/ux52.cjs` iki girişli gezinmeyi, 1366×768 ekranda Başlat erişimini, ayar önizleme/iptal/kayıt akışını, hikâyeye devamı, gelecek mesajların gizlenmesini ve çevrim dışı PNG indirmesini kapsar. Önceki takımlar yeni gezinme ve açık noktalama seçimine uyarlandı; motorun doğruluk, satır vurgusu, geçmiş ve yedek kontrolleri korunur.
 
-Masaüstü 1440, tablet 768 ve telefon 390 piksel genişliğinde yatay taşma kontrol edildi. Uygulama fiziksel klavye içindir. Tarayıcı JavaScript hatası yoktur. Derlenmiş tek HTML yeniden gömüldüğünde SHA256 değişmez; gömülü JavaScript ayrıştırılır. Raporlar `docs/*results.json`, görüntüler `docs/screenshots/` içindedir. Görsellerdeki sonuç sayıları otomatik test turlarına aittir.
+Sürümün kesin kontrol sayısı ve kaynak commit'i yayımlanan `verification.json` içindedir. GitHub Actions temiz kaynak kopyasından derler, test eder, içerik denetimini ve `file://` çevrim dışı açılışını çalıştırır. Test edilen HTML ve kaynak ZIP'i aynı iş akışı yayımlar.
 
-Ortamın Chromium politikası doğrudan `file://` açılışını engellediğinden aynı tek HTML yerel HTTP üzerinden sınandı. Dış ağ istekleri yeni özellik testlerinde engellendi. Diğer tarayıcılar, gerçek Gemini/hesap bulutu ve otomatik dosya yedeği canlı servislerle uçtan uca doğrulanmadı. Dosya adresi değişirse eski sürümden JSON yedeği alıp yeni sürüme yüklenebilir.
+## Devam edecek değerlendirme
 
-## Kaynak ve teslim
-
-`content/en/stories.txt`, `src/english-engine.js`, `src/v5-content-en.json`, `src/i18n-en.txt` ve `src/i18n.js` İngilizce kaynaklardır. Mevcut Türkçe kaynaklarla `npm run build` tek HTML'yi üretir. `npm test` dokuz takımı çalıştırır. `TypeForge-5.1.0.html` uygulamadır; `TypeForge-5.1.0.zip` uygulamayı, tüm kaynakları, özgün dosyaları, testleri ve ilerleme notlarını içerir. SHA256 listesi ve ZIP bütünlüğü paketleme sırasında doğrulanır. Paketleme, kaynak commit'inin GitHub main dalına ulaşmış olmasını gerektirir; son teslim commit'i de ayrıca uzak SHA ile karşılaştırılır.
+Gerçek kullanıcılarla ilk antrenmana ulaşma, bir karakter grubunu seçme, hikâyeye devam etme ve kart indirme görevlerini gözlemlemek gerekir. Küçük/normal/karışık harf ve nokta/virgül sonrası boşluk davranışı önceki sürümle aynıdır; bu kurallar ayrı ürün kararı gerektirir.

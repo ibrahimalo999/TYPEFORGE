@@ -95,7 +95,7 @@ async function check(name, fn) {
         ]) {
           await p.evaluate((a) => v5Action(a), action);
           assert.deepEqual(await untranslated(), [], action);
-          await p.locator('#v5Close').click();
+          await p.locator(action==='looks'?'#settingsClose':'#v5Close').click();
         }
         await p.screenshot({
           path: 'test-results/screenshots/english-home-5.1.0.png',
@@ -229,7 +229,7 @@ async function check(name, fn) {
     await check(
       'Language switches every interface surface and persists only when Save is pressed',
       async () => {
-        await p.locator('#enterStory').click();
+        await p.locator('#enterStory').click();await p.locator('#enterClassic').click();
         await p.locator('#settingsBtn').click();
         await p.locator('#langToggleBtn').click();
         assert.equal(await p.locator('#saveBadge').textContent(), 'Kaydet');
@@ -242,7 +242,7 @@ async function check(name, fn) {
         await p.locator('#saveBadge').click();
         await p.reload();
         assert.equal(await p.locator('html').getAttribute('lang'), 'tr');
-        await p.locator('#enterStory').click();
+        await p.locator('#enterStory').click();await p.locator('#enterClassic').click();
         await p.locator('#settingsBtn').click();
         await p.locator('#langToggleBtn').click();
         assert.equal(await p.locator('#saveBadge').textContent(), 'Save');
@@ -254,7 +254,7 @@ async function check(name, fn) {
     await check(
       'English Story opens complete English narratives and all 24 genre choices',
       async () => {
-        await p.locator('#enterStory').click();
+        await p.locator('#enterStory').click();await p.locator('#enterClassic').click();
         const r = await p.evaluate(() => ({
           count: TF_EN_STORIES.length,
           genres: AI_GENRES.map((g) => aiStories(g).length),
@@ -361,7 +361,7 @@ async function check(name, fn) {
           startNewTest();
           syncUIFromCfg();
         });
-        await p.locator('[data-punct]').click();
+        await p.locator('#storyOptionsToggle').click();
         await p.locator('[name="storyPunctuation"][value="basic"]').check();
         await p.locator('#storyOptionsApply').click();
         assert(
@@ -369,9 +369,9 @@ async function check(name, fn) {
             state.words.every((w) => w === w.toLowerCase())
           )
         );
-        await p.locator('#storyCase').selectOption('normal');
+        if(!await p.locator('#storyOptionsPanel').isVisible())await p.locator('#storyOptionsToggle').click();await p.locator('#storyCase').selectOption('normal');await p.locator('#storyOptionsApply').click();
         assert(await p.evaluate(() => /[A-Z]/.test(state.words.join(' '))));
-        await p.locator('#storyCase').selectOption('mixed');
+        if(!await p.locator('#storyOptionsPanel').isVisible())await p.locator('#storyOptionsToggle').click();await p.locator('#storyCase').selectOption('mixed');await p.locator('#storyOptionsApply').click();
         const story = await p.evaluate(() => ({
           id: aiSQ.segs[0].id,
           words: storyRender(aiSQ.segs[0].e).w,
@@ -385,7 +385,7 @@ async function check(name, fn) {
           await p.evaluate(() => storyRender(aiSQ.segs[0].e).w),
           story.words
         );
-        await p.locator('[data-numbers]').click();
+        await p.locator('#storyOptionsToggle').click();
         assert.deepEqual(await untranslated(), []);
         await p.locator('#storyOptionsCancel').click();
         await p.screenshot({
@@ -449,11 +449,11 @@ async function check(name, fn) {
         assert(
           result.scenes.concat(result.messages).every((t) => !/[ğışİ]/.test(t))
         );
-        await p.locator('[data-v5="adventures"]').click();
+        await p.locator('#enterStory').click();await p.locator('[data-v5="adventures"]').click();
         await p.locator('[data-adventure="gece"]').click();
         assert.equal(await p.evaluate(() => v5Run.lang), 'en');
         await complete();
-        await p.locator('[data-v5="choose"]').click();
+        await p.locator('#nextTest').click();
         assert.match(
           await p.locator('[data-node="station"]').textContent(),
           /Go to the station/
@@ -461,7 +461,7 @@ async function check(name, fn) {
         await p.locator('[data-node="station"]').click();
         assert.match(await p.locator('#word-wrap').textContent(), /station/);
         await p.locator('#homeBtn').click();
-        await p.locator('[data-v5="chats"]').click();
+        await p.locator('#enterStory').click();await p.locator('[data-v5="chats"]').click();
         await p.locator('[data-chat="asansor"]').click();
         assert.match(await p.locator('#v5ChatStrip').textContent(), /package/);
         await complete();
@@ -491,7 +491,7 @@ async function check(name, fn) {
           assert.deepEqual(await untranslated(), [], action);
           await p.locator('#v5Close').click();
         }
-        await p.locator('#enterStory').click();
+        await p.locator('#enterStory').click();await p.locator('#enterClassic').click();
         await p.locator('#historyBtn').click();
         assert.deepEqual(await untranslated(), []);
         await p.locator('.hist-row').first().click();
