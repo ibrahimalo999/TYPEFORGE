@@ -1,37 +1,101 @@
-"""Package the standalone app and complete, reproducible source tree."""
+"""Build, test and package the committed TypeForge source in a fresh directory."""
+import argparse
+from hashlib import sha256
+from io import BytesIO
+import json
 from pathlib import Path
-import hashlib,json,shutil,subprocess,zipfile
-from datetime import datetime,timezone
-root=Path(__file__).resolve().parent.parent
-version=json.loads((root/'package.json').read_text())['version']
-assert all(c.isalnum() or c in '.-' for c in version)
-name='TypeForge-'+version
-out=Path('/workspace/outputs');out.mkdir(parents=True,exist_ok=True)
-releases=root/'releases';releases.mkdir(exist_ok=True)
-sha=lambda b:hashlib.sha256(b).hexdigest()
-reports={n:json.loads((root/'docs'/n).read_text()) for n in ['smoke-results.json','training-results.json','refinement-results.json','story-options-results.json','library-results.json','story-case-results.json','typing-boundaries-results.json','v5-results.json','language-save-results.json']}
-passed=sum(r['passed'] for r in reports.values());assert passed==115
-inventory=json.loads((root/'docs/final-inventory.json').read_text());assert inventory['totalSourceCount']==816 and inventory['englishSourceCount']==240 and inventory['combinedSourceCount']==1056 and not inventory['errors']
-html=(root/'TypeForge.html').read_bytes();assert ('TypeForge '+version+' —').encode() in html
-local=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
-remote=subprocess.check_output(['git','ls-remote','origin','refs/heads/main'],cwd=root,text=True).split()[0]
-assert local==remote,'Push the verified source commit before packaging'
-manifest={'release':version,'createdAt':datetime.now(timezone.utc).isoformat(),'sourceHtml':'TypeForge.html','htmlSha256':sha(html),'originalSources':336,'newStandardSources':240,'newAdaptiveSources':240,'totalSources':1056,'turkishSources':816,'englishSources':240,'englishGenres':24,'englishStoriesPerGenre':10,'normalPool':480,'adaptivePool':240,'preservedLegacyCustom':96,'interactiveAdventures':3,'interactiveScenes':21,'interactiveEndings':12,'chatStories':3,'interactiveLanguages':['tr','en'],'appearanceBundles':6,'checksPassed':passed,'reports':{n:{'passed':r['passed'],'executedAt':r['executedAt']} for n,r in reports.items()},'verifiedRemoteSourceCommit':remote,'validation':'Chromium over local HTTP; offline source library tested with external requests blocked. See docs/PROGRESS.md for limits.'}
-(root/('docs/DELIVERY-'+version+'.json')).write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
-files=[root/p for p in ['TypeForge.html','README.md','package.json','package-lock.json','.gitignore']]
-for directory in ['src','content','scripts','tests','docs','originals']:
- files.extend(p for p in (root/directory).rglob('*') if p.is_file() and '__pycache__' not in p.parts)
-files=sorted(files,key=lambda p:str(p.relative_to(root)))
-sums=''.join(sha(p.read_bytes())+'  '+p.relative_to(root).as_posix()+'\n' for p in files)
-archive=releases/(name+'.zip')
-with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
- for p in files:z.write(p,name+'/'+p.relative_to(root).as_posix())
- z.writestr(name+'/SHA256SUMS.txt',sums)
-with zipfile.ZipFile(archive) as z:
- assert z.testzip() is None
- assert z.read(name+'/TypeForge.html')==html
- for line in sums.splitlines():
-  digest,path=line.split('  ',1);assert sha(z.read(name+'/'+path))==digest,path
-shutil.copy2(root/'TypeForge.html',out/(name+'.html'));shutil.copy2(archive,out/archive.name)
-(out/(name+'-SHA256SUMS.txt')).write_text(sha(html)+'  '+name+'.html\n'+sha(archive.read_bytes())+'  '+archive.name+'\n')
-print(json.dumps({'html':str(out/(name+'.html')),'zip':str(out/archive.name),'files':len(files)+1,'interactiveAdventures':3,'interactiveScenes':21,'interactiveEndings':12,'chatStories':3,'interactiveLanguages':['tr','en'],'appearanceBundles':6,'checksPassed':passed,'htmlSha256':sha(html),'zipSha256':sha(archive.read_bytes())},ensure_ascii=False))
+import shutil
+import subprocess
+import tarfile
+from tempfile import TemporaryDirectory
+import zipfile
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def verify(work, check_file):
+    html = work / "TypeForge.html"
+    expected = html.read_bytes()
+    html.unlink()
+    for command in [
+        ["npm", "ci", "--no-fund", "--no-audit"],
+        ["npm", "test"],  # pretest builds the HTML from source
+        ["npm", "run", "audit:content"],
+        ["node", "tests/inventory.cjs", "TypeForge.html", "test-results/inventory.json"],
+    ]:
+        subprocess.run(command, cwd=work, check=True)
+    if html.read_bytes() != expected:
+        raise ValueError("Built HTML differs from the committed TypeForge.html. Run npm run build and commit the result.")
+    if check_file:
+        subprocess.run(["node", "tests/standalone.cjs"], cwd=work, check=True)
+
+
+def package(work, source_paths, commit, check_file, output):
+    version = json.loads((work / "package.json").read_text())["version"]
+    prefix = f"TypeForge-{version}"
+    html = work / "TypeForge.html"
+    results = work / "test-results"
+    reports = {}
+    for path in sorted(results.glob("*-results.json")):
+        report = json.loads(path.read_text())
+        if not report["checks"] or len(report["checks"]) != report["passed"]:
+            raise ValueError(f"Incomplete test report: {path.name}")
+        reports[path.name] = report["passed"]
+    if not reports:
+        raise ValueError("No fresh test reports")
+    manifest = {
+        "release": version,
+        "sourceCommit": commit,
+        "htmlSha256": sha256(html.read_bytes()).hexdigest(),
+        "checksPassed": sum(reports.values()),
+        "checksBySuite": reports,
+        "standaloneFileTest": "passed" if check_file else "not run",
+    }
+    manifest_path = results / "verification.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+    source_paths += sorted(p for p in results.rglob("*") if p.is_file())
+    source_paths += [work / "build" / "content-audit.json"]
+    archive_path = output / f"{prefix}.zip"
+    sums = []
+    with zipfile.ZipFile(archive_path, "w", zipfile.ZIP_DEFLATED) as archive:
+        for path in source_paths:
+            name = path.relative_to(work).as_posix()
+            data = path.read_bytes()
+            archive.writestr(f"{prefix}/{name}", data)
+            sums.append(f"{sha256(data).hexdigest()}  {name}\n")
+        archive.writestr(f"{prefix}/SHA256SUMS.txt", "".join(sums))
+    with zipfile.ZipFile(archive_path) as archive:
+        if archive.testzip() or archive.read(f"{prefix}/TypeForge.html") != html.read_bytes():
+            raise ValueError("Package integrity check failed")
+    app = output / f"{prefix}.html"
+    shutil.copyfile(html, app)
+    shutil.copyfile(manifest_path, output / "verification.json")
+    (output / "SHA256SUMS.txt").write_text("".join(
+        f"{sha256(path.read_bytes()).hexdigest()}  {path.name}\n" for path in [app, archive_path]
+    ))
+    print(json.dumps(manifest, indent=2))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-file", action="store_true", help="Also exercise the downloaded app via file://")
+    args = parser.parse_args()
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    if subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT):
+        raise SystemExit("Packaging uses committed sources. Commit or set aside your working changes first.")
+    data = subprocess.check_output(["git", "archive", commit, "--", ".", ":!releases"], cwd=ROOT)
+    dist = ROOT / "dist"
+    dist.mkdir(exist_ok=True)
+    with TemporaryDirectory() as scratch, TemporaryDirectory(dir=dist) as stage:
+        work = Path(scratch)
+        with tarfile.open(fileobj=BytesIO(data)) as archive:
+            archive.extractall(work, filter="data")
+            source_paths = [work / entry.name for entry in archive if entry.isfile()]
+        verify(work, args.check_file)
+        package(work, source_paths, commit, args.check_file, Path(stage))
+        for path in Path(stage).iterdir():
+            path.replace(dist / path.name)
+
+
+if __name__ == "__main__":
+    main()
