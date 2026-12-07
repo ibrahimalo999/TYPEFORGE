@@ -2434,7 +2434,7 @@ function fixNumpadInput(el, digitsOnly){
 }
 document.addEventListener('keydown', e=>{
   if(document.getElementById('appWorkspace').hidden || getComputedStyle(document.getElementById('langGate')).display!=='none') return;
-  if(e.key!=='Escape' && document.activeElement && ['BUTTON','SELECT','TEXTAREA','A'].includes(document.activeElement.tagName)) return;
+  if(e.key!=='Escape' && document.activeElement && ['BUTTON','SELECT','TEXTAREA','A','SUMMARY'].includes(document.activeElement.tagName)) return;
   if(e.key!=='Escape' && document.activeElement && ['INPUT'].includes(document.activeElement.tagName)) return;
   if(document.getElementById('historyPanel').classList.contains('show') || document.getElementById('historyDetailPanel').classList.contains('show') || document.getElementById('settingsPanel').classList.contains('show')){
     if(e.key==='Escape'){

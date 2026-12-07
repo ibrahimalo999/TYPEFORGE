@@ -59,7 +59,16 @@ async function check(name, run) {
         );
         const r = await page.locator('#mkStart').boundingBox();
         assert(r.y >= 0 && r.y + r.height < 768);
-        await page.locator('#trainingAdvanced summary').click();
+        await page.locator('#trainingAdvanced summary').focus();
+        await page.keyboard.press('Space');
+        assert(
+          await page.locator('#trainingAdvanced').evaluate((el) => el.open)
+        );
+        await page.keyboard.press('Tab');
+        assert.equal(
+          await page.evaluate(() => document.activeElement.id),
+          'mkNumbers'
+        );
         await page.locator('[data-case="upper"]').click();
         await page.locator('#mkStart').click();
         assert.equal(await page.locator('#manualPanel').isVisible(), false);
@@ -245,7 +254,10 @@ async function check(name, run) {
           /Yeni antrenman/
         );
         assert.equal(await page.locator('#graph').isVisible(), false);
-        await page.locator('#resultDetails summary').click();
+        await page.locator('#resultDetails summary').focus();
+        await page.keyboard.press('Space');
+        await page.keyboard.press('Tab');
+        assert.equal(await page.evaluate(() => state.status), 'finished');
         assert(await page.locator('#graph').isVisible());
         await page.locator('[data-v5="share"]').click();
         assert(await page.locator('#v5CardName').isDisabled());
