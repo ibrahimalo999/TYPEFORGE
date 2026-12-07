@@ -1,7 +1,7 @@
-const fs=require('node:fs'),assert=require('node:assert/strict'),http=require('node:http'),{chromium}=require('playwright');
+const fs=require('node:fs'),assert=require('node:assert/strict'),http=require('node:http'),launchChromium = require('../scripts/launch-chromium.cjs');
 const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end(fs.readFileSync('TypeForge.html'));});
 const checks=[];async function test(name,fn){await fn();checks.push(name);console.log('PASS '+name);}
-(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});try{
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await launchChromium();try{
  const page=await browser.newPage({viewport:{width:1366,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:'+server.address().port);await page.locator('[data-lang="tr"]').click();await page.locator('#langGate').waitFor({state:'hidden'});await page.locator('#enterStory').click();
  await test('Lowercase is the default and basic punctuation does not enable capitals',async()=>{
@@ -43,8 +43,8 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
   assert(await page.locator('#storyOptionsPanel').isVisible());await page.locator('#storyOptionsApply').click();assert.equal(await page.evaluate(()=>cfg.storyCase),'mixed');
   const manual=await page.evaluate(()=>exportManual().caseMode);await page.locator('#homeBtn').click();await page.locator('#enterTraining').click();assert.equal(await page.locator('#storyCase').isVisible(),false);assert.equal(await page.evaluate(()=>manualState.caseMode),manual);
   await page.locator('#homeBtn').click();await page.locator('#enterStory').click();assert.equal(await page.locator('#storyCase').inputValue(),'mixed');
-  await page.screenshot({path:'docs/screenshots/story-case-4.1.0.png',fullPage:true,animations:'disabled'});
+  await page.screenshot({path:'test-results/screenshots/story-case-4.1.0.png',fullPage:true,animations:'disabled'});
  });
  await test('No browser JavaScript errors',async()=>assert.deepEqual(errors,[]));
- fs.writeFileSync('docs/story-case-results.json',JSON.stringify({executedAt:new Date().toISOString(),passed:checks.length,checks},null,2)+'\n');
+ fs.writeFileSync('test-results/story-case-results.json',JSON.stringify({executedAt:new Date().toISOString(),passed:checks.length,checks},null,2)+'\n');
 }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});

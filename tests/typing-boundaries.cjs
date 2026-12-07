@@ -1,7 +1,7 @@
-const fs=require('node:fs'),assert=require('node:assert/strict'),http=require('node:http'),{chromium}=require('playwright');
+const fs=require('node:fs'),assert=require('node:assert/strict'),http=require('node:http'),launchChromium = require('../scripts/launch-chromium.cjs');
 const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end(fs.readFileSync('TypeForge.html'));});
 const checks=[];async function test(name,fn){await fn();checks.push(name);console.log('PASS '+name);}
-(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});try{
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await launchChromium();try{
  const page=await browser.newPage({viewport:{width:1366,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:'+server.address().port);await page.locator('[data-lang="tr"]').click();await page.locator('#langGate').waitFor({state:'hidden'});await page.locator('#enterTraining').click();
  async function fixture(words,section='story',lang='tr',hard=false){await page.evaluate(o=>{clearInterval(state.timerInterval);applyLanguage(o.lang,true);cfg.section=o.section;cfg.mode='words';cfg.wordVal=o.words.length;cfg.hardMode=o.hard;resetState();state.words=o.words;aiSQ.active=false;stage.style.display='flex';document.getElementById('results').classList.remove('show');wordWrap.scrollTop=0;syncSectionUI();renderWords();highlightNextKey();}, {words,section,lang,hard});}
@@ -14,7 +14,7 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
     return {before,after:tops(),collisions,errors:state.letterStats.W.incorrect,expected:n,valid:validateTrainingLayout(),blocked:!!state.trainingBlocked};
    },lang);
    assert.deepEqual(r.after,r.before);assert.deepEqual(r.collisions,[]);assert.equal(r.errors,r.expected);assert(r.valid&&!r.blocked);
-   await page.screenshot({path:'docs/screenshots/training-spacing-'+lang+'-4.1.1.png',fullPage:true,animations:'disabled'});
+   await page.screenshot({path:'test-results/screenshots/training-spacing-'+lang+'-4.1.1.png',fullPage:true,animations:'disabled'});
   }
  });
  await test('Story progress is hidden and cleared in training, including refresh and language switches',async()=>{
@@ -58,5 +58,5 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
   assert(!r.blocked,r.message);assert(r.valid&&r.afterValid);assert.deepEqual(r.prefix,r.before);assert(r.joined>0);
  });
  await test('No browser JavaScript errors',async()=>assert.deepEqual(errors,[]));
- fs.writeFileSync('docs/typing-boundaries-results.json',JSON.stringify({executedAt:new Date().toISOString(),passed:checks.length,checks},null,2)+'\n');
+ fs.writeFileSync('test-results/typing-boundaries-results.json',JSON.stringify({executedAt:new Date().toISOString(),passed:checks.length,checks},null,2)+'\n');
 }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});

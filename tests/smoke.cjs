@@ -1,14 +1,14 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
-const {chromium} = require('playwright');
+const launchChromium = require('../scripts/launch-chromium.cjs');
 const html = fs.readFileSync('TypeForge.html');
 const server = http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end(html);});
 const results=[];
 async function check(name, fn){await fn();results.push(name);console.log('PASS '+name);}
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
- const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+ const browser=await launchChromium();
  try{
   const page=await browser.newPage({viewport:{width:1440,height:1000}});
   page.setDefaultTimeout(6000);
@@ -119,11 +119,11 @@ async function check(name, fn){await fn();results.push(name);console.log('PASS '
    assert.equal(await page.evaluate(()=>LANG),'en');
   });
   await page.locator('#homeBtn').click();
-  fs.mkdirSync('docs/screenshots',{recursive:true});
-  await page.screenshot({path:'docs/screenshots/home.png',fullPage:true,animations:'disabled'});
+  fs.mkdirSync('test-results/screenshots',{recursive:true});
+  await page.screenshot({path:'test-results/screenshots/home.png',fullPage:true,animations:'disabled'});
   await page.locator('#enterTraining').click();
-  await page.screenshot({path:'docs/screenshots/training.png',fullPage:true,animations:'disabled'});
+  await page.screenshot({path:'test-results/screenshots/training.png',fullPage:true,animations:'disabled'});
   await check('No browser JavaScript errors',async()=>assert.deepEqual(errors,[]));
-  fs.writeFileSync('docs/smoke-results.json',JSON.stringify({executedAt:new Date().toISOString(),browser:'Chromium',passed:results.length,checks:results},null,2)+'\n');
+  fs.writeFileSync('test-results/smoke-results.json',JSON.stringify({executedAt:new Date().toISOString(),browser:'Chromium',passed:results.length,checks:results},null,2)+'\n');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});
