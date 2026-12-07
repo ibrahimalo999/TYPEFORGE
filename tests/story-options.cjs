@@ -1,9 +1,9 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),http=require('node:http');
-const {chromium}=require('playwright');
+const launchChromium = require('../scripts/launch-chromium.cjs');
 const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end(fs.readFileSync('TypeForge.html'));});
 const checks=[];async function test(name,fn){await fn();checks.push(name);console.log('PASS '+name);}
 (async()=>{
- await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await launchChromium();
  try{
   const page=await browser.newPage({viewport:{width:1440,height:1050}});page.setDefaultTimeout(15000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:'+server.address().port);await page.locator('[data-lang="tr"]').click();await page.locator('#langGate').waitFor({state:'hidden'});await page.locator('#enterStory').click();
@@ -30,14 +30,14 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
    assert(!r.blocked);assert.deepEqual(new Set(r.symbols),new Set(['@','/','(',')','.']));
    for(const c of r.symbols)assert(r.full.includes(c));for(const c of r.full)if(!/[\p{L}\p{N}\s]/u.test(c))assert(r.symbols.includes(c),'Unexpected '+c);
    assert.match(r.full,/bilgi@example\.org/);assert.match(r.full,/dosyalar\/ekler/);assert.match(r.full,/\(asıl kopya\)/);assert.equal(await page.evaluate(()=>aiSQ.segs[0].e.scope),'adaptive');
-   await page.locator('[data-punct]').click();await page.screenshot({path:'docs/screenshots/story-punctuation-dev04.png',fullPage:true,animations:'disabled'});await page.locator('#storyOptionsCancel').click();
+   await page.locator('[data-punct]').click();await page.screenshot({path:'test-results/screenshots/story-punctuation-dev04.png',fullPage:true,animations:'disabled'});await page.locator('#storyOptionsCancel').click();
   });
   await test('Story digits offer off/general/selected; selected 3,4,7,9 are complete and exclusive in typing buffer',async()=>{
    await page.locator('[data-numbers]').click();assert.equal(await page.locator('[name="storyNumbers"]').count(),3);await page.locator('[name="storyNumbers"][value="selected"]').check();
    for(const d of ['3','4','7','9'])await page.locator('[data-story-digit="'+d+'"]').click();await page.locator('#storyOptionsApply').click();
    const r=await page.evaluate(()=>{const full=storyRender(aiSQ.segs[0].e).w;while(state.words.length<full.length){state.currentIndex=state.words.length-14;extendBufferIfNeeded();}return {full:full.join(' '),text:state.words.join(' '),blocked:state.trainingBlocked};});
    assert(!r.blocked);assert.deepEqual([...new Set(r.full.match(/\d/g))].sort(),['3','4','7','9']);assert((r.text.match(/\d/g)||[]).every(d=>'3479'.includes(d)));assert.match(r.full,/3479 kayıt numarası/);
-   await page.locator('[data-numbers]').click();await page.screenshot({path:'docs/screenshots/story-digits-dev04.png',fullPage:true,animations:'disabled'});await page.locator('#storyOptionsCancel').click();
+   await page.locator('[data-numbers]').click();await page.screenshot({path:'test-results/screenshots/story-digits-dev04.png',fullPage:true,animations:'disabled'});await page.locator('#storyOptionsCancel').click();
   });
   await test('General numbers convert safe quantities, not yüzü, altı çizili or part of a compound number',async()=>{
    const r=await page.evaluate(()=>{cfg.storyCase='normal';cfg.storyPunctuation='basic';cfg.storyNumberMode='random';return storyRender({id:'quantities',k:'h',t:'Yüzü güldü. Altı çizili sözcüğü okudu. Beş adım attı. Yirmi beş adım daha yürüdü. İki yüz metre ilerledi. Yüz metre sonra durdu.'}).w.join(' ');});
@@ -83,6 +83,6 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
    assert.equal(await page.locator('#storyActions').isVisible(),false);await page.evaluate(()=>{applyLanguage('en');enterSection('story');});assert.equal(await page.locator('#storyActions').isVisible(),true);await page.locator('[data-punct]').click();assert.equal(await page.locator('#storyOptionsPanel').isVisible(),true);assert.equal(await page.evaluate(()=>aiSQ.segs[0].e.language),'en');
   });
   await test('No browser JavaScript errors',async()=>assert.deepEqual(errors,[]));
-  fs.writeFileSync('docs/story-options-results.json',JSON.stringify({executedAt:new Date().toISOString(),passed:checks.length,checks},null,2)+'\n');
+  fs.writeFileSync('test-results/story-options-results.json',JSON.stringify({executedAt:new Date().toISOString(),passed:checks.length,checks},null,2)+'\n');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

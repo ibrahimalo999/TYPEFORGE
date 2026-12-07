@@ -1,4 +1,4 @@
-const { chromium } = require('playwright');
+const launchChromium = require('../scripts/launch-chromium.cjs');
 const path = require('node:path');
 const fs = require('node:fs');
 const http = require('node:http');
@@ -6,7 +6,7 @@ const http = require('node:http');
   const html = fs.readFileSync(path.resolve(process.argv[2] || 'TypeForge.html'));
   const server = http.createServer((req, res) => {res.setHeader('Content-Type','text/html; charset=utf-8');res.end(html);});
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-  const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true, args: ['--no-sandbox']});
+  const browser = await launchChromium();
   try {
     const page = await browser.newPage({viewport: {width: 1440, height: 1000}});
     const errors = [];
