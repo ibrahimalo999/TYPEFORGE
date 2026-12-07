@@ -453,3 +453,58 @@ Henüz kayıtlı bir test yok. Bir test bitirince burada birikmeye başlar.|||No
 önceki hız hesabı|||previous speed calculation
 özel harfler|||custom letters
 Veri yok|||No data
+Görünüm ve ses|||Appearance & sound
+KENDİ RİTMİNDE GELİŞ|||GROW AT YOUR OWN PACE
+HEDEFLİ ÇALIŞMA|||FOCUSED PRACTICE
+Harf Antrenmanı|||Letter Training
+Belirli harfleri, rakamları ve sembolleri çalış.|||Practice specific letters, numbers and symbols.
+Harflerini seç|||Choose your letters
+OKU, YAZ, KEŞFET|||READ, TYPE, EXPLORE
+Hikâye okuyarak yazma hızını geliştir.|||Build your typing speed through stories.
+Hikâyeleri keşfet|||Explore stories
+Kendi rekorunla yarış|||Race your personal best
+Arkadaşına meydan oku|||Challenge a friend
+Kodunu paylaş, aynı metinde çalış.|||Share your code and practice the same text.
+Günlük hedeflerin|||Your daily goals
+GELİŞİMİN|||YOUR PROGRESS
+← Ana sayfa|||← Home
+Bir sonraki hikâyen.|||Your next story.
+Bir metne dal, yolunu seç ya da konuşmanın devamını keşfet.|||Dive into a story, choose your path or discover the next message.
+Hikâyeye devam et|||Continue your story
+24 TÜR|||24 GENRES
+Klasik hikâyeler|||Classic stories
+Gizemden bilim kurguya, kendi hızında yaz.|||From mystery to sci-fi, type at your own pace.
+Türünü seç, başla|||Pick a genre and start
+SEÇİMLİ MACERALAR|||BRANCHING ADVENTURES
+Yolunu sen seç|||Choose your path
+Bölümü tamamla, sonraki adımı seç. Her karar farklı bir son.|||Finish the chapter, then choose your next step. Every choice leads somewhere different.
+Maceraları gör|||Explore adventures
+MESAJ HİKÂYELERİ|||MESSAGE STORIES
+Bir mesajın var|||You've got a message
+Mesajı yaz, konuşmanın devamı açılsın.|||Type the message to reveal what happens next.
+Sohbetleri gör|||Explore conversations
+Fiziksel klavyeyle çalışmak için tasarlandı.|||Designed for practice with a physical keyboard.
+Yedekten geri yükle|||Restore a backup
+süresiz|||unlimited
+Yazım seçenekleri|||Typing options
+Kapalı|||Off
+Rakamlar|||Numbers
+Vazgeç|||Cancel
+Ayarları kapat|||Close settings
+Özel görünüm|||Custom appearance
+Çalışmanı hazırla|||Set up your practice
+Ayrıntılı ayarlar|||Advanced options
+Zorlandığım karakterler|||Characters to practice
+Grafik ve karakter ayrıntıları|||Chart and character details
+Yeni antrenman →|||New practice →
+Yeniden çalış →|||Practice again →
+Zorlandığım karakterleri çalış|||Practice difficult characters
+Sonuç kartın|||Share your result
+Yazma çalışmanı paylaş. Görsel cihazında hazırlanır.|||Share your typing practice. The image is created on your device.
+Sonuç kartı önizlemesi|||Result card preview
+Profil adımı ekle|||Include my profile name
+PNG olarak indir|||Download PNG
+Canlı|||Lively
+Dengeli|||Balanced
+Sakin|||Calm
+Görsel oluşturulamadı. Yeniden dene.|||The image could not be created. Try again.

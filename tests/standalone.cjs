@@ -13,7 +13,7 @@ async function main() {
     await page.goto(pathToFileURL(path.resolve('TypeForge.html')).href);
     await page.locator('[data-lang="tr"]').click();
     await page.locator('#langGate').waitFor({ state: 'hidden' });
-    await page.locator('#enterStory').click();
+    await page.locator('#enterStory').click();await page.locator('#enterClassic').click();
     await page.locator('#word-wrap').focus();
     const firstLetter = await page.evaluate(() => state.words[0][0]);
     await page.locator('#word-wrap').dispatchEvent('keydown', { key: firstLetter });

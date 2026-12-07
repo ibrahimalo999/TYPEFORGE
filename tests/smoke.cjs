@@ -24,7 +24,7 @@ async function check(name, fn){await fn();results.push(name);console.log('PASS '
   });
   await check('Home blocks accidental typing and supports keyboard selection',async()=>{
    await page.keyboard.press('a');assert.equal(await page.evaluate(()=>state.startTime),0);
-   await page.locator('#enterStory').focus();await page.keyboard.press('Enter');
+   await page.locator('#enterStory').focus();await page.keyboard.press('Enter');assert(await page.locator('#storyLibrary').isVisible());await page.locator('#enterClassic').focus();await page.keyboard.press('Enter');
    assert.equal(await page.locator('#sectionBadge').textContent(),'Hikâye');
    assert.equal(await page.locator('#customPanel').isVisible(),false);
    assert.equal(await page.locator('#genreGrp').isVisible(),true);
@@ -93,7 +93,7 @@ async function check(name, fn){await fn();results.push(name);console.log('PASS '
    await page.locator('#saveBadge').click();assert.doesNotMatch(await page.locator('#saveBadge').getAttribute('class'),/dirty/);
    const y=await page.locator('#saveBadge').evaluate(el=>el.getBoundingClientRect().y);
    await page.locator('#settingsPanel').evaluate(el=>el.scrollTop=400);
-   assert(await page.locator('#saveBadge').evaluate(el=>el.getBoundingClientRect().y)<y-200);
+   assert(await page.locator('#saveBadge').evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.bottom<innerHeight;}),'Save remains reachable while scrolling');
    await page.keyboard.press('Escape');
   });
   await check('Backups exclude API keys and round-trip with section settings',async()=>{

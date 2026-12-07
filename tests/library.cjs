@@ -19,7 +19,7 @@ const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/ht
   const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[],network=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>{if(new URL(route.request().url()).hostname!=='127.0.0.1'){network.push(route.request().url());return route.abort();}return route.continue();});
-  await page.goto('http://127.0.0.1:'+server.address().port);await page.locator('[data-lang="tr"]').click();await page.locator('#langGate').waitFor({state:'hidden'});await page.locator('#enterStory').click();
+  await page.goto('http://127.0.0.1:'+server.address().port);await page.locator('[data-lang="tr"]').click();await page.locator('#langGate').waitFor({state:'hidden'});await page.locator('#enterStory').click();await page.locator('#enterClassic').click();
   await test('Offline app uses twenty standard or ten adaptive sources per genre for every option mode',async()=>{
    const total=await page.evaluate(()=>{let n=0;for(const p of ['off','basic','manual'])for(const d of ['off','random','selected']){
     cfg.storyPunctuation=p;cfg.storySymbols=['@'];cfg.storyNumberMode=d;cfg.storyDigits=['7'];
@@ -51,10 +51,10 @@ const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/ht
   await test('The option dialog switches standard/adaptive pools and updates the visible genre count',async()=>{
    await page.evaluate(()=>{cfg.storyPunctuation='basic';cfg.storyNumberMode='off';cfg.genre='dram';storyStartAction='new';startNewTest();syncUIFromCfg();aiRefreshGenreUI();});
    assert.equal(await page.evaluate(()=>aiSQ.segs[0].e.scope),'normal');assert.match(await page.locator('[data-g="dram"]').textContent(),/20 hikâye/);
-   await page.locator('[data-punct]').click();await page.locator('[name="storyPunctuation"][value="manual"]').check();
+   await page.locator('#storyOptionsToggle').click();await page.locator('[name="storyPunctuation"][value="manual"]').check();
    await page.evaluate(()=>{storyPanelDraft.symbols=['@','#'];renderStoryOptions();});await page.locator('#storyOptionsApply').click();
    assert.equal(await page.evaluate(()=>aiSQ.segs[0].e.scope),'adaptive');assert.match(await page.locator('[data-g="dram"]').textContent(),/10 hikâye/);
-   await page.locator('[data-punct]').click();await page.locator('[name="storyPunctuation"][value="basic"]').check();await page.locator('#storyOptionsApply').click();
+   await page.locator('#storyOptionsToggle').click();await page.locator('[name="storyPunctuation"][value="basic"]').check();await page.locator('#storyOptionsApply').click();
    assert.equal(await page.evaluate(()=>aiSQ.segs[0].e.scope),'normal');assert.match(await page.locator('[data-g="dram"]').textContent(),/20 hikâye/);
   });
   await test('Adaptive continuation resumes within inserted details and does not award a story twice',async()=>{

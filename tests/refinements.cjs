@@ -10,7 +10,7 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:'+server.address().port);await page.locator('[data-lang="tr"]').click();await page.locator('#langGate').waitFor({state:'hidden'});await page.locator('#enterTraining').click();
   await test('Redundant format selector removed; digits open as ten accessible individual choices',async()=>{
-   assert.equal(await page.locator('#mkContent').count(),0);await page.locator('#mkNumbers').click();
+   await page.locator('#trainingAdvanced summary').click();assert.equal(await page.locator('#mkContent').count(),0);await page.locator('#mkNumbers').click();
    assert(await page.locator('#mkDigitPanel').isVisible());assert.equal(await page.locator('#mkDigitChips button').count(),10);
    for(const d of ['3','4','7','9'])await page.locator('#mkDigitChips button').filter({hasText:new RegExp('^'+d+'$')}).click();
    assert.equal(await page.locator('#mkDigitChips [aria-pressed="true"]').count(),4);
@@ -21,7 +21,7 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
    assert(!r.blocked);assert(r.valid);const digits=r.words.join(' ').match(/\d/g)||[];
    assert.deepEqual([...new Set(digits)].sort(),['3','4','7','9']);
    assert(r.words.filter(w=>/\d/.test(w)).every(w=>/^\d+$/.test(w)));
-   await page.locator('#mkDigitPanel').scrollIntoViewIfNeeded();await page.screenshot({path:'test-results/screenshots/digits-dev03.png',fullPage:true,animations:'disabled'});
+   await page.locator('#cpHead').click();await page.locator('#mkDigitPanel').scrollIntoViewIfNeeded();await page.screenshot({path:'test-results/screenshots/digits-dev03.png',fullPage:true,animations:'disabled'});
   });
   await test('Top random toggle replaces specific selection and varies number quantity; off removes numbers',async()=>{
    await page.locator('[data-numbers]').click();assert.equal(await page.evaluate(()=>manualState.numberMode),'random');
@@ -73,7 +73,7 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
    assert.deepEqual(result.map(x=>x.c),['/','@','ç','ı','c']);
    await page.evaluate(()=>{const h=loadHistory();delete h.at(-1).characterStats.c;saveHistoryArr(h);aiRefreshWeak();});
    assert.match(await page.locator('[data-weak="7"]').textContent(),/az veri/);assert.match(await page.locator('[data-weak="ç"]').textContent(),/20 karşılaşmada 5 yanlış/);
-   await page.locator('[data-weak="ı"]').click();await page.evaluate(()=>aiRefreshWeak());assert.equal(await page.locator('[data-weak="ı"]').getAttribute('aria-pressed'),'false');
+   await page.locator('.v52-weak summary').click();await page.locator('[data-weak="ı"]').click();await page.evaluate(()=>aiRefreshWeak());assert.equal(await page.locator('[data-weak="ı"]').getAttribute('aria-pressed'),'false');
   });
   await test('Analysis window includes only the last forty training results',async()=>{
    assert(await page.evaluate(()=>{const saved=loadHistory(),template=saved.at(-1);const old={...template,id:'old',characterStats:{z:{encounters:100,errors:100}}};const recent=Array.from({length:40},(_,i)=>({...template,id:'recent'+i,characterStats:{a:{encounters:1,errors:1}}}));saveHistoryArr([old,...recent]);const result=aiWeakLetters();saveHistoryArr(saved);aiRefreshWeak();return result.length===1&&result[0].c==='a'&&result[0].n===40;}));
