@@ -76,7 +76,7 @@ npm run audit:content
 1. Her güncellemenin beklenen davranışını ve nasıl sınanacağını tanımla. İşe `main` üzerinden kısa ömürlü bir dal açarak başla.
 2. Anlamlı bir adım bitince ve aktif çalışmada en geç 15 dakikada bir değişiklikleri bu dala commit edip push et. Uzun bir kontrol öncesinde mevcut ilerlemeyi gönder. Ara commit mesajında tamamlanan işi, kontrol durumunu ve sıradaki adımı belirt.
 3. Gönderimden sonra `git rev-parse HEAD` ile `git ls-remote origin refs/heads/DAL_ADI` çıktısındaki commit kimliğini karşılaştır. Kesinti sonrası uzak dalı ve son commit mesajını okuyarak devam et.
-4. Pull request’te değişikliği ve sınama sonucunu özetle. Otomatik doğrulama geçince birleştir.
+4. Pull request’te değişikliği ve sınama sonucunu özetle. GitHub’ın ilgili commit için başarılı bir doğrulama gösterdiğini kontrol et. Bir dal gönderiminden sonra çalışma oluşmadıysa `gh workflow run verify.yml --ref DAL_ADI` ile başlat, sonuçtaki commit kimliğini doğrula ve başarılı olunca birleştir.
 
 ### Doğrulanmış paket ve sürüm
 
