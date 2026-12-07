@@ -150,6 +150,10 @@ async function check(name, run) {
         await page.locator('#storyOptionsToggle').click();
         await page.locator('#storyCase').selectOption('normal');
         await page.locator('[name="storyPunctuation"][value="basic"]').check();
+        await page.locator('#settingsBtn').click();
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('#settingsPanel').isVisible(), false);
+        assert(await page.locator('#storyOptionsPanel').isVisible());
         await page.locator('#storyOptionsCancel').click();
         assert.equal(
           await page.evaluate(() =>

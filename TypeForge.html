@@ -2285,7 +2285,7 @@ function initStoryOptions(){
     cfg.storyCase=o.caseMode;cfg.storyPunctuation=o.punctuation;cfg.storySymbols=o.symbols.slice();cfg.storyNumberMode=o.numbers;cfg.storyDigits=o.digits.slice();cfg.punctuation=o.punctuation!=='off';cfg.numbers=o.numbers!=='off';
     closeStoryOptions();saveCfg();syncUIFromCfg();storyStartAction='restart';startNewTest();
   });
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('storyOptionsPanel').hidden){closeStoryOptions();e.preventDefault();e.stopImmediatePropagation();}},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('storyOptionsPanel').hidden&&!document.getElementById('overlay').classList.contains('show')&&!document.getElementById('v5Dialog').open){closeStoryOptions();e.preventDefault();e.stopImmediatePropagation();}},true);
   document.getElementById('storyNew').addEventListener('click',()=>newTextAction());
   document.getElementById('storyResume').addEventListener('click',()=>{if(state.status==='running')finishTest();storyStartAction='resume';startNewTest();});
 }
