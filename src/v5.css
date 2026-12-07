@@ -64,3 +64,6 @@ body:not(.workspace-training) #trainingCharacters [data-punct],body:not(.workspa
 @media(max-width:650px){.v5-primary-grid,.v52-story-grid{grid-template-columns:1fr}.v5-card{min-height:200px}.v52-tools{flex-direction:column}.v52-story-grid button{padding:22px}.settings-panel{padding:20px}body:has(#customPanel.show) .custom-panel{width:calc(100% - 24px);padding:18px 14px}.results>.res-btns button{flex:1}.v5-result-actions{flex-wrap:wrap}.results .res-big .n{font-size:48px}}
 .settings-panel{right:-460px;visibility:hidden}.settings-panel.show{visibility:visible;right:0}.set-head{top:0;margin:-24px -24px 0;padding:16px 24px}#mkModeInfo>span{color:var(--sub)!important}
 @media(max-width:650px){.set-head{margin:-20px -20px 0;padding:16px 20px}}
+/* Practice keeps equal-width characters regardless of the menu typeface. */
+#word-wrap{font-family:'JetBrains Mono',Consolas,monospace}
+.v52-back{border:1px solid var(--v5-line);background:transparent;color:var(--v5-ink);font:500 13px Inter,system-ui;border-radius:10px;padding:10px 14px;cursor:pointer}
