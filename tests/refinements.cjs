@@ -1,10 +1,10 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),http=require('node:http');
-const {chromium}=require('playwright');
+const launchChromium = require('../scripts/launch-chromium.cjs');
 const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end(fs.readFileSync('TypeForge.html'));});
 const checks=[];async function test(name,fn){await fn();checks.push(name);console.log('PASS '+name);}
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
- const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+ const browser=await launchChromium();
  try{
   const page=await browser.newPage({viewport:{width:1440,height:1000}});page.setDefaultTimeout(15000);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -21,7 +21,7 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
    assert(!r.blocked);assert(r.valid);const digits=r.words.join(' ').match(/\d/g)||[];
    assert.deepEqual([...new Set(digits)].sort(),['3','4','7','9']);
    assert(r.words.filter(w=>/\d/.test(w)).every(w=>/^\d+$/.test(w)));
-   await page.locator('#mkDigitPanel').scrollIntoViewIfNeeded();await page.screenshot({path:'docs/screenshots/digits-dev03.png',fullPage:true,animations:'disabled'});
+   await page.locator('#mkDigitPanel').scrollIntoViewIfNeeded();await page.screenshot({path:'test-results/screenshots/digits-dev03.png',fullPage:true,animations:'disabled'});
   });
   await test('Top random toggle replaces specific selection and varies number quantity; off removes numbers',async()=>{
    await page.locator('[data-numbers]').click();assert.equal(await page.evaluate(()=>manualState.numberMode),'random');
@@ -82,13 +82,13 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
    await page.locator('#weakBtn').click();const r=await page.evaluate(()=>({weights:cfg.weights,mode:manualState.numberMode,digits:manualState.digits,symbols:manualState.symbols,valid:validateTrainingLayout(),blocked:state.trainingBlocked}));
    assert.match(await page.locator('#mkModeInfo').textContent(),/29 harf seçili/);
    assert.deepEqual(r.weights,{'/':2,'@':2,'ç':2,'7':2});assert.equal(r.mode,'selected');assert.deepEqual(r.digits,['7']);assert.deepEqual(r.symbols,['/','@']);assert(!r.blocked);assert(r.valid);
-   await page.screenshot({path:'docs/screenshots/refinements-dev03.png',fullPage:true,animations:'disabled'});
+   await page.screenshot({path:'test-results/screenshots/refinements-dev03.png',fullPage:true,animations:'disabled'});
   });
   await test('Character statistics round-trip in backup and invalid counts are rejected',async()=>{
    assert(await page.evaluate(()=>{const s=buildSnapshot(),before=JSON.stringify(s.history);applySnapshot(s);return JSON.stringify(buildSnapshot().history)===before;}));
    assert(await page.evaluate(()=>{const s=buildSnapshot();s.history.at(-1).characterStats['ç']={encounters:1,errors:2};try{validateSnapshot(s);return false;}catch{return true;}}));
   });
   await test('No browser JavaScript errors',async()=>assert.deepEqual(errors,[]));
-  fs.writeFileSync('docs/refinement-results.json',JSON.stringify({executedAt:new Date().toISOString(),passed:checks.length,checks},null,2)+'\n');
+  fs.writeFileSync('test-results/refinement-results.json',JSON.stringify({executedAt:new Date().toISOString(),passed:checks.length,checks},null,2)+'\n');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

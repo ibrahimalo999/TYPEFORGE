@@ -12,6 +12,7 @@ for(const file of files){const index=Number(file.slice(0,2))-1,genre=names[index
  assert.deepEqual(count,{N:10,A:10},file+' must have ten standard and ten adaptive stories');
 }
 assert.equal(new Set(all.map(e=>e.id)).size,all.length);assert.equal(new Set(all.map(e=>e.text)).size,all.length);
-fs.writeFileSync('src/story-library.json',JSON.stringify(all,null,2)+'\n');
+fs.mkdirSync('build', {recursive: true});
+fs.writeFileSync('build/story-library.json',JSON.stringify(all,null,2)+'\n');
 const report={builtAt:new Date().toISOString(),complete:files.length===24,newSources:all.length,newStandard:all.filter(e=>e.scope==='normal').length,newAdaptive:all.filter(e=>e.scope==='adaptive').length,perGenre:Object.fromEntries(names.map(g=>[g,{standard:all.filter(e=>e.genre===g&&e.scope==='normal').length,adaptive:all.filter(e=>e.genre===g&&e.scope==='adaptive').length}])),minimumWords:Math.min(...all.map(e=>e.text.replace('{{details}}','').trim().split(/\s+/).length))};
-fs.writeFileSync('docs/content-build.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({newSources:report.newSources,genres:files.length,minimumWords:report.minimumWords,complete:report.complete}));
+fs.writeFileSync('build/content-build.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({newSources:report.newSources,genres:files.length,minimumWords:report.minimumWords,complete:report.complete}));
