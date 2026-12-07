@@ -197,19 +197,20 @@ function storyOptionSummary(){
   return punct+' · '+({lower:'küçük harf',normal:'normal harf biçimi',mixed:'karışık harf biçimi'}[o.caseMode]);
 }
 function closeStoryOptions(){
-  document.getElementById('storyOptionsPanel').hidden=true;document.querySelector('[data-punct]').setAttribute('aria-expanded','false');document.querySelector('[data-numbers]').setAttribute('aria-expanded','false');storyPanelDraft=null;
+  document.getElementById('storyOptionsPanel').hidden=true;document.querySelector('[data-punct]').setAttribute('aria-expanded','false');document.querySelector('[data-numbers]').setAttribute('aria-expanded','false');storyPanelDraft=null;document.getElementById('storyOptionsToggle').setAttribute('aria-expanded','false');
 }
 function openStoryOptions(kind){
   const panel=document.getElementById('storyOptionsPanel');
   if(!panel.hidden&&panel.dataset.kind===kind){closeStoryOptions();return;}
-  storyPanelDraft=storyOptions();panel.dataset.kind=kind;panel.hidden=false;
-  document.getElementById('storyPunctuationFields').hidden=kind!=='punctuation';document.getElementById('storyNumberFields').hidden=kind!=='numbers';
+  storyPanelDraft=storyOptions();panel.dataset.kind=kind;panel.hidden=false;document.getElementById('storyOptionsToggle').setAttribute('aria-expanded','true');
+  document.getElementById('storyPunctuationFields').hidden=kind==='numbers';document.getElementById('storyNumberFields').hidden=kind==='punctuation';
   document.getElementById('storyOptionError').textContent='';
   document.querySelector('[data-punct]').setAttribute('aria-expanded',String(kind==='punctuation'));document.querySelector('[data-numbers]').setAttribute('aria-expanded',String(kind==='numbers'));
   renderStoryOptions();document.getElementById(kind==='punctuation'?'storyPunctuationFields':'storyNumberFields').querySelector('input,button').focus();
 }
 function renderStoryOptions(){
   const o=storyPanelDraft;if(!o)return;
+  document.getElementById('storyCase').value=o.caseMode;
   document.querySelectorAll('[name="storyPunctuation"]').forEach(b=>b.checked=b.value===o.punctuation);
   document.getElementById('storySymbolFields').hidden=o.punctuation!=='manual';
   document.querySelectorAll('[data-story-symbol]').forEach(b=>{const on=[...b.dataset.storySymbol].every(c=>o.symbols.includes(c));b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
@@ -218,7 +219,9 @@ function renderStoryOptions(){
   document.querySelectorAll('[data-story-digit]').forEach(b=>{const on=o.digits.includes(b.dataset.storyDigit);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
 }
 function initStoryOptions(){
+  document.getElementById('storyOptionsToggle').addEventListener('click',()=>openStoryOptions('all'));
   document.getElementById('storyCase').addEventListener('change',e=>{
+    if(storyPanelDraft){storyPanelDraft.caseMode=e.target.value;return;}
     if(state.status==='running')finishTest();
     cfg.storyCase=e.target.value;
     if(storyPanelDraft)storyPanelDraft.caseMode=cfg.storyCase;
@@ -231,14 +234,14 @@ function initStoryOptions(){
     document.getElementById([...chars].every(c=>STORY_BASIC.includes(c))||chars==='/'?'storyBasicChips':'storySpecialChips').appendChild(b);
   }
   for(const d of '0123456789'){const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.storyDigit=d;b.textContent=d;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{const s=new Set(storyPanelDraft.digits);if(s.has(d))s.delete(d);else s.add(d);storyPanelDraft.digits=[...s];renderStoryOptions();});document.getElementById('storyDigitChips').appendChild(b);}
-  document.querySelectorAll('[name="storyPunctuation"]').forEach(b=>b.addEventListener('click',()=>{storyPanelDraft.punctuation=storyPanelDraft.punctuation===b.value?'off':b.value;renderStoryOptions();}));
+  document.querySelectorAll('[name="storyPunctuation"]').forEach(b=>b.addEventListener('click',()=>{storyPanelDraft.punctuation=b.value;renderStoryOptions();}));
   document.querySelectorAll('[name="storyNumbers"]').forEach(b=>b.addEventListener('change',()=>{storyPanelDraft.numbers=b.value;renderStoryOptions();}));
   document.getElementById('storyOptionsCancel').addEventListener('click',closeStoryOptions);
   document.getElementById('storyOptionsApply').addEventListener('click',()=>{
     const o=storyPanelDraft;
     if((o.punctuation==='manual'&&!o.symbols.length)||(o.numbers==='selected'&&!o.digits.length)){document.getElementById('storyOptionError').textContent='Manuel kullanım için en az bir işaret veya rakam seç.';return;}
     if(state.status==='running')finishTest();
-    cfg.storyPunctuation=o.punctuation;cfg.storySymbols=o.symbols.slice();cfg.storyNumberMode=o.numbers;cfg.storyDigits=o.digits.slice();cfg.punctuation=o.punctuation!=='off';cfg.numbers=o.numbers!=='off';
+    cfg.storyCase=o.caseMode;cfg.storyPunctuation=o.punctuation;cfg.storySymbols=o.symbols.slice();cfg.storyNumberMode=o.numbers;cfg.storyDigits=o.digits.slice();cfg.punctuation=o.punctuation!=='off';cfg.numbers=o.numbers!=='off';
     closeStoryOptions();saveCfg();syncUIFromCfg();storyStartAction='restart';startNewTest();
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('storyOptionsPanel').hidden){closeStoryOptions();e.preventDefault();e.stopImmediatePropagation();}},true);

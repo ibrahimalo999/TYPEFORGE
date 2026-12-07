@@ -1,6 +1,15 @@
-# TypeForge 5.1.0
+# TypeForge 5.2.0
 
 Tek dosyalık yazma pratiği uygulaması. `TypeForge.html` dosyasını indirip tarayıcıda açın. Kullanım için Node.js, API anahtarı veya kaynak klasörlerinin kurulumu gerekmez.
+
+## 5.2 — Daha açık akış ve yenilenen sonuç kartı
+
+- Ana ekranda **Harf Antrenmanı** ve **Hikâye**. Klasik hikâyeler, seçimli maceralar ve mesaj hikâyeleri aynı kütüphanede; yarım kalan klasik hikâyenin adıyla devam seçeneği.
+- Antrenmanda harf seçimi, süre ve Başlat önde. Vurgu, uzunluk, harf biçimi, özel semboller ve seçili rakamlar **Ayrıntılı ayarlar** içinde. Başlat yazma alanına odaklanır; hazırlık başlığından seçimler yeniden açılır.
+- Hikâyede **Yazım seçenekleri** noktalama, rakam ve harf biçimini birlikte önizler; Uygula ile geçerli olur. Mesaj hikâyelerinde yazılacak metinde yalnızca mevcut mesaj görünür.
+- Ana ekran ve çalışma alanı aynı **Görünüm ve ses** panelini kullanır. Kaydet kalıcılaştırır; Vazgeç, kapat, Escape ve panel dışına tıklama kaydedilmemiş değişiklikleri geri alır.
+- Sonuçlarda yeni antrenman/hikâyeye devam önde; grafik ve hata ayrıntıları açılır bölümde. Hatalı karakter içeren antrenmanın ardından hedefli çalışmaya geçilebilir.
+- **1200 × 750 PNG kartı** yeniden tasarlandı. Inter fontu HTML'ye gömülüdür; kart çevrim dışı üretilir. Hız, doğruluk, süre, doğru karakter sayısı ve tamamlanma durumu ayrı gösterilir; profil adı isteğe bağlıdır.
 
 ## 5.1 — İngilizce arayüz, içerik ve açık kayıt durumu
 
@@ -69,7 +78,7 @@ npm test
 npm run audit:content
 ```
 
-`npm test` önce uygulamayı derler. Dokuz test takımı klavye girişini, içerik seçeneklerini, eski yedekleri, hata istatistiklerini ve diğer kullanıcı akışlarını yerel HTTP üzerinden sınar. İndirilen dosyadan çevrimdışı açılış, yazma ve dil kaydını da denemek için `node tests/standalone.cjs` çalıştırılır. Bu kontrol tarayıcının yerel HTML açılışına izin verdiği bir ortam gerektirir.
+`npm test` önce uygulamayı derler. On test takımı klavye girişini, içerik seçeneklerini, eski yedekleri, hata istatistiklerini ve diğer kullanıcı akışlarını yerel HTTP üzerinden sınar. İndirilen dosyadan çevrimdışı açılış, yazma ve dil kaydını da denemek için `node tests/standalone.cjs` çalıştırılır. Bu kontrol tarayıcının yerel HTML açılışına izin verdiği bir ortam gerektirir.
 
 ### Çalışma ve kesintiden devam
 

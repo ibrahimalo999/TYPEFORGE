@@ -124,7 +124,7 @@ async function test(name, fn) {
           .evaluate((e) => getComputedStyle(e).animationName),
         'none'
       );
-      await page.locator('#v5Close').click();
+      await page.locator('#saveBadge').click();await page.locator('#settingsClose').click();
       await page.reload();
       assert.equal(await page.evaluate(() => v5State.motion), 'calm');
     });
@@ -154,7 +154,7 @@ async function test(name, fn) {
             endings.push(s.nodes[end.next].text);
       }
       assert.equal(new Set(endings).size, 12);
-      await page.locator('[data-v5="adventures"]').click();
+      await page.locator('#enterStory').click();await page.locator('[data-v5="adventures"]').click();
       await page.locator('[data-adventure="gece"]').click();
       assert.equal(await page.locator('#configBar').isVisible(), false);
       assert.equal(await page.locator('[data-v5="choose"]').count(), 0);
@@ -170,16 +170,16 @@ async function test(name, fn) {
         await page.evaluate(() => v5State.days[v5Day()].done),
         [0, 1, 2]
       );
-      await page.locator('[data-v5="choose"]').click();
+      await page.locator('#nextTest').click();
       await page.locator('[data-node="station"]').click();
       assert.equal(await page.evaluate(() => v5Run.node), 'station');
       await page.locator('#homeBtn').click();
       await page.reload();
-      await page.locator('[data-v5="adventures"]').click();
+      await page.locator('#enterStory').click();await page.locator('[data-v5="adventures"]').click();
       await page.locator('[data-adventure="gece"]').click();
       assert.equal(await page.evaluate(() => v5Run.node), 'station');
       await complete();
-      await page.locator('[data-v5="choose"]').click();
+      await page.locator('#nextTest').click();
       await page.locator('[data-node="box"]').click();
       await complete();
       assert.deepEqual(
@@ -235,7 +235,7 @@ async function test(name, fn) {
       await page.locator('#homeBtn').click();
     });
     await test('Chat messages advance only with typed progress and completing all eight messages persists', async () => {
-      await page.locator('[data-v5="chats"]').click();
+      await page.locator('#enterStory').click();await page.locator('[data-v5="chats"]').click();
       await page.locator('[data-chat="asansor"]').click();
       assert.equal(
         await page.locator('#v5ChatStrip').getAttribute('data-index'),
