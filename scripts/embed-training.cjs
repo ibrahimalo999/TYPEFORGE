@@ -15,7 +15,7 @@ const translations = Object.fromEntries(
 
 const sections = {
   HOME: read('src/v5-home.html'),
-  V5_STYLE: read('src/v5.css'),
+  V5_STYLE: read('src/fonts.css').replace(/url\(fonts\/(.*?)\)/g, (_, name) => 'url(data:font/woff2;base64,' + fs.readFileSync('src/fonts/' + name).toString('base64') + ')') + '\n' + read('src/v5.css'),
   TRAINING_ENGINE: read('src/training-engine.js'),
   STORY_OPTIONS: read('src/story-options.js'),
   STORY_LIBRARY: 'const TF_STORY_EXPANSION = ' + json('build/story-library.json') + ';',
@@ -26,6 +26,7 @@ const sections = {
     'const V5_CONTENT_EN = ' + json('src/v5-content-en.json') + ';',
     "const V5_CONTENT = new Proxy(V5_CONTENT_TR,{get(target,key){return (LANG==='en'?V5_CONTENT_EN:target)[key];}});",
     read('src/v5.js'),
+    read('src/share-card.js'),
   ].join('\n'),
 };
 
