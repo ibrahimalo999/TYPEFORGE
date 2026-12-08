@@ -156,7 +156,7 @@ async function test(name, fn) {
       assert.equal(new Set(endings).size, 12);
       await page.locator('#enterStory').click();await page.locator('[data-v5="adventures"]').click();
       await page.locator('[data-adventure="gece"]').click();
-      assert.equal(await page.locator('#configBar').isVisible(), false);
+      assert.equal(await page.locator('#configBar').isVisible(), true);
       assert.equal(await page.locator('[data-v5="choose"]').count(), 0);
       assert.equal(
         await page.evaluate(() => v5State.adventures.gece.completed),
@@ -430,7 +430,7 @@ async function test(name, fn) {
       assert.equal(await page.evaluate(() => state.status), 'finished');
       await page.locator('#homeBtn').click();
     });
-    await test('Leaving or reloading a special activity preserves the previous standard story settings', async () => {
+    await test('Narrative activities share the standard duration and case preferences after reload', async () => {
       await page.evaluate(() => {
         cfg.section = 'training';
         cfg.mode = 'time';
@@ -443,14 +443,14 @@ async function test(name, fn) {
         await page.evaluate(
           () => JSON.parse(localStorage.getItem(CFG_KEY)).section
         ),
-        'training'
+        'story'
       );
       assert.equal(
         await page.evaluate(() => buildSnapshot().cfg.storyCase),
         'mixed'
       );
       await page.reload();
-      assert.equal(await page.evaluate(() => cfg.section), 'training');
+      assert.equal(await page.evaluate(() => cfg.section), 'story');
       assert.equal(await page.evaluate(() => cfg.timeVal), 60);
       assert.equal(await page.evaluate(() => v5Run), null);
     });
