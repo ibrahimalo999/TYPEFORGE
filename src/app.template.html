@@ -1354,7 +1354,7 @@ function aiStoryStart(genre){
   const action=storyStartAction;storyStartAction='resume';
   aiSQ = {w:[], segs:[], pushed:0, genre, lastEntry:null, active:false};
   const cur=aiProg().cursor[LANG==='en'?'en|'+genre:genre];let prev=null;
-  if(action==='restart'&&previous&&aiStories(genre).some(e=>aiId(e)===aiId(previous))){aiStoryPush(previous,0);return;}
+  if((action==='restart'||action==='retain')&&previous&&aiStories(genre).some(e=>aiId(e)===aiId(previous))){const pos=action==='retain'&&cur?.id===aiId(previous)?cur.pos:0;aiStoryPush(previous,pos);return;}
   if(action==='resume'&&cur){
     prev=aiStories(genre).find(x=>aiId(x)===cur.id)||null;
     const compatible=true;
