@@ -1,20 +1,27 @@
-# TypeForge 5.2.0
+# TypeForge 5.3.0
 
 Tek dosyalık yazma pratiği uygulaması. `TypeForge.html` dosyasını indirip tarayıcıda açın. Kullanım için Node.js, API anahtarı veya kaynak klasörlerinin kurulumu gerekmez.
+
+## 5.3 — Ortak hikâye ayarları ve geçmiş kartları
+
+- Sağ üst giriş **Ayarlar / Settings**. Dil değişikliği anında kaydedilir; diğer ayarlarda **Kaydet** gerekir. Dil seçmek bekleyen ses veya görünüm değişikliklerini kaydetmez.
+- **Mesaj hikâyesi** ve **Yolunu seç** içinde de yazım seçenekleri, süre/kelime/sınırsız çalışma ve zor mod bulunur. Kısa turdan sonra **Hikâyeye devam** kaldığınız kelimeden sürdürür; seçimler ancak bölüm gerçekten bitince açılır.
+- **Geçmiş** ayrıntısında seçilen turun sonuç kartını görün ve PNG olarak indirin. Eski kayıtlarda bulunmayan bilgiler boş veya bilinmiyor olarak gösterilir.
+- Dil ve bölüm bazlı devam konumları yedeğe dahildir. Yazım seçenekleri metni değiştirdiğinde aynı bölüm baştan başlar.
 
 ## 5.2 — Daha açık akış ve yenilenen sonuç kartı
 
 - Ana ekranda **Harf Antrenmanı** ve **Hikâye**. Klasik hikâyeler, seçimli maceralar ve mesaj hikâyeleri aynı kütüphanede; yarım kalan klasik hikâyenin adıyla devam seçeneği.
 - Antrenmanda harf seçimi, süre ve Başlat önde. Vurgu, uzunluk, harf biçimi, özel semboller ve seçili rakamlar **Ayrıntılı ayarlar** içinde. Başlat yazma alanına odaklanır; hazırlık başlığından seçimler yeniden açılır.
 - Hikâyede **Yazım seçenekleri** noktalama, rakam ve harf biçimini birlikte önizler; Uygula ile geçerli olur. Mesaj hikâyelerinde yazılacak metinde yalnızca mevcut mesaj görünür.
-- Ana ekran ve çalışma alanı aynı **Görünüm ve ses** panelini kullanır. Kaydet kalıcılaştırır; Vazgeç, kapat, Escape ve panel dışına tıklama kaydedilmemiş değişiklikleri geri alır.
+- Ana ekran ve çalışma alanı aynı **Ayarlar** panelini kullanır. Dil anında, diğer değişiklikler Kaydet ile kalıcılaşır; Vazgeç, kapat, Escape ve panel dışına tıklama kaydedilmemiş değişiklikleri geri alır.
 - Sonuçlarda yeni antrenman/hikâyeye devam önde; grafik ve hata ayrıntıları açılır bölümde. Hatalı karakter içeren antrenmanın ardından hedefli çalışmaya geçilebilir.
 - **1200 × 750 PNG kartı** yeniden tasarlandı. Inter fontu HTML'ye gömülüdür; kart çevrim dışı üretilir. Hız, doğruluk, süre, doğru karakter sayısı ve tamamlanma durumu ayrı gösterilir; profil adı isteğe bağlıdır.
 
 ## 5.1 — İngilizce arayüz, içerik ve açık kayıt durumu
 
 - **Kaydedildi** düğmesi soluk ve pasiftir. Ayarlarda değişiklik yapınca **Kaydet** dolu ve etkin olur; başarılı kayıttan sonra tekrar soluklaşır. Kayıt hatasında önceki ayarlar korunur ve tekrar deneme açık kalır. Klasik tema önizlemesi Kaydet öncesinde kalıcı görünümü değiştirmez.
-- Başlangıçta İngilizce seçildiğinde ana ekran, ayarlar, seçenek adları, hata/yardım metinleri, geçmiş, profil, yarış ve sonuç kartları İngilizce olur. Ayarlardan dil değişimi anında önizlenir; Kaydet ile kalıcılaşır.
+- Başlangıçta İngilizce seçildiğinde ana ekran, ayarlar, seçenek adları, hata/yardım metinleri, geçmiş, profil, yarış ve sonuç kartları İngilizce olur. 5.3 itibarıyla ayarlardan dil değişimi anında kalıcılaşır.
 - **24 türde 240 İngilizce hikâye** (her türde 10), İngilizce harf alıştırmaları, üç maceranın 21 sahnesi ve üç sohbetin 24 mesajı hazırdır. İngilizce hikâyeler de noktalama, özel sembol, rakam, küçük/normal/karışık harf ve devam seçeneklerini destekler. Türkçe ve İngilizce hikâye konumları ayrı tutulur.
 - Türkçe 816 kaynak korunur; İngilizce eklemeyle standart kütüphanede **1056 kaynak** vardır. İngilizce hikâyelerin normal ve uyarlanmış görünümleri aynı 240 kaynağa dayanır; iki kez sayılmaz.
 
@@ -22,7 +29,7 @@ Tek dosyalık yazma pratiği uygulaması. `TypeForge.html` dosyasını indirip t
 
 - Renkli ana ekran, hareketli karakter ve kartlar; yazma sırasında sabit metin, doğru tuşlarla akış göstergesi.
 - **Altı görünüm paketi:** Orbit, Bubblegum, Lagoon, Sunny Side, After Hours, Retro Wave. Tema, imleç ve ses paketi birlikte değişir; ses kendi isteğinizle açılır. Canlı / dengeli / sakin hareket ve sistemin hareket azaltma tercihi desteklenir.
-- **Üç seçimli macera:** Gece Yarısı Mesajı, Yanlışlıkla Müdür, Bulutların Üstündeki Sinyal. Toplam 21 sahne ve 12 farklı son. Tamamlanan bölüm ve keşfedilen sonlar kaydedilir; yarım bölüm yeniden açılırken baştan başlar.
+- **Üç seçimli macera:** Gece Yarısı Mesajı, Yanlışlıkla Müdür, Bulutların Üstündeki Sinyal. Toplam 21 sahne ve 12 farklı son. Tamamlanan bölüm ve keşfedilen sonlar kaydedilir; 5.3 itibarıyla yarım bölüm tamamlanan son kelimeden devam eder.
 - **Üç mesaj hikâyesi:** Asansördeki Paket, Grubun Adı Değişti, Yarım Kalan Şarkı. Yazdıkça konuşmanın sonraki mesajı açılır.
 - **Kendi rekorunla yarış:** Önceki turunuzun gerçek zaman/karakter izi; aynı metin, dil ve zor mod. Son 12 farklı metnin en iyi izleri cihazda tutulur.
 - **Arkadaş meydan okuması:** Turdan kod veya TXT oluşturun; arkadaşınız kodu açıp aynı hedefte çalışsın. Sonuçta hız ve doğruluk yan yana görünür. Ayrı zamanlarda çalışır; canlı oda veya sunucu gerektirmez. Paylaşılan metin ya da süre bitince tur biter.
@@ -78,7 +85,7 @@ npm test
 npm run audit:content
 ```
 
-`npm test` önce uygulamayı derler. On test takımı klavye girişini, içerik seçeneklerini, eski yedekleri, hata istatistiklerini ve diğer kullanıcı akışlarını yerel HTTP üzerinden sınar. İndirilen dosyadan çevrimdışı açılış, yazma ve dil kaydını da denemek için `node tests/standalone.cjs` çalıştırılır. Bu kontrol tarayıcının yerel HTML açılışına izin verdiği bir ortam gerektirir.
+`npm test` önce uygulamayı derler. On bir test takımı klavye girişini, içerik seçeneklerini, eski yedekleri, hata istatistiklerini ve diğer kullanıcı akışlarını yerel HTTP üzerinden sınar. İndirilen dosyadan çevrimdışı açılış, yazma ve dil kaydını da denemek için `node tests/standalone.cjs` çalıştırılır. Bu kontrol tarayıcının yerel HTML açılışına izin verdiği bir ortam gerektirir.
 
 ### Çalışma ve kesintiden devam
 
@@ -91,4 +98,4 @@ npm run audit:content
 
 `python3 scripts/release.py --check-file` mevcut commit’i geçici, temiz bir klasöre açar. Bağımlılıkları kilit dosyasından kurar, HTML’yi sıfırdan üretir ve sürüm kontrolündeki kopyayla karşılaştırır. Testleri, içerik incelemesini ve envanteri o kopyada çalıştırır. `dist/` altında sürümlü HTML, kaynak ZIP’i, SHA-256 listesi ve kaynak commit’i belirten `verification.json` oluşur. Yerel dosya açılışını engelleyen ortamlarda `python3 scripts/release.py` HTTP kontrollerini çalıştırır ve atlanan dosya kontrolünü manifeste yazar.
 
-GitHub Actions dal güncellemelerinde ve pull request’lerde tam doğrulama çalıştırır. Yeni ürün sürümü teslim edileceğinde `package.json` sürümüyle eşleşen bir Git etiketi (örneğin `v5.2.0`) gönderilir. Etiket üzerindeki doğrulama başarıyla bittiğinde aynı HTML, ZIP ve doğrulama kayıtları GitHub Releases’a yüklenir.
+GitHub Actions dal güncellemelerinde ve pull request’lerde tam doğrulama çalıştırır. Yeni ürün sürümü teslim edileceğinde `package.json` sürümüyle eşleşen bir Git etiketi (örneğin `v5.3.0`) gönderilir. Etiket üzerindeki doğrulama başarıyla bittiğinde aynı HTML, ZIP ve doğrulama kayıtları GitHub Releases’a yüklenir.
