@@ -1,25 +1,19 @@
-# TypeForge 5.2.0 — Akış ve sonuç kartı
+# TypeForge 5.3.0 — Ortak hikâye seçenekleri ve geçmiş kartları
 
-## Amaç ve kapsam
+## Değişiklikler
 
-On parmak yazma hızını geliştirmek için iki kullanım yolunu belirginleştirmek: seçili karakterlerle antrenman ve okuyarak hikâye pratiği. Ana ekrandaki eşit ağırlıklı seçim sayısı azaltıldı. Ayrıntılı ayarlar korunarak daha sonra açılabilir hale getirildi. Bu düzenleme öğrenme hızında ölçülmüş bir artış iddiası taşımaz; bunun değerlendirilmesi kullanıcı oturumları ve zaman içindeki ilerleme verileri gerektirir.
-
-## Uygulanan değişiklikler
-
-- İki ana giriş; üç hikâye biçimi için ortak kütüphane ve adı görünen devam kartı.
-- Antrenman hazırlığı yazma alanının önünde. Gelişmiş kontroller açılır; Başlat hazırlığı kapatıp metne odaklanır. Dar ekranlarda doğal kaydırma devam eder.
-- Hikâye noktalama, rakam ve harf biçimi tek taslakta; noktalama için açık Kapalı / Temel / Manuel seçimi. İptal mevcut metni değiştirmez.
-- Mesaj hikâyeleri hedef kelimelerin indekslerini ve hata geçmişini korurken gelecek mesajları gizler. Önceki noktalama sınırına geri silme mevcut motor kurallarını izler.
-- Görünüm paketleri ve ayrıntılı ayarlar tek panelde. Kalıcılaştırma açık Kaydet ile; diğer kapanışlar iptal eder. Yedek ve otomatik profil kaydı, kaydedilmemiş görünüm/hareket önizlemesini dışarı taşımaz.
-- Sonuçlarda devam eylemi önde, grafik ve karakter ayrıntıları açılır, paylaşım ikincil. Hata içeren antrenman sonuçları mevcut istatistiklerden hedefli çalışmaya bağlanır.
-- Yeni PNG tasarımı, gömülü Inter Latin ve Latin Extended fontları. Lisans `src/fonts/OFL.txt` içinde. Görsel oluşturma ve indirme sunucuya veri göndermez.
+- Ana ekrandaki panel girişi **Ayarlar / Settings** olarak adlandırıldı.
+- Dil seçildiği anda kaydedilir. Diğer ayarlar Kaydet ile kalıcılaşır; dil değişikliği bekleyen görünüm veya ses taslağını kaydetmez. Vazgeç yeni dili korur. Depolama hatasında dil ve kayıt geri alınır, yeniden deneme mesajı gösterilir.
+- Mesaj hikâyeleri ve seçimli maceralar klasik hikâyenin noktalama, özel sembol, rakam ve harf biçimi seçeneklerini kullanır. Süre, kelime, sınırsız çalışma ve zor mod açıktır. Klasik tür seçicisi yerine **Başka hikâye** aynı biçimin kütüphanesini açar.
+- Kısa bir tur bitince bölüm tamamlanmış sayılmaz. Seçimli macerada yollar yalnız bölümün tüm metni yazılınca açılır; mesaj hikâyesinin gelecekteki mesajları gizli kalır. **Hikâyeye devam** sonraki kelimeden sürdürür. Dil ve bölüm bazlı konum JSON yedeğine dahildir. Seçenek değişikliği metni değiştirdiğinde aynı bölüm baştan başlar.
+- Geçmiş ayrıntısında turun PNG kartı görünür ve indirilebilir. Kart seçilen kaydın hızını, doğruluğunu, süresini, tarihini ve varsa doğru karakter/tamamlanma verisini kullanır. Eksik eski veriler uydurulmaz. Güncel sonucun verileri başka bir turun kartına taşınmaz.
 
 ## Doğrulama
 
-`npm test` on takımı çalıştırır. `tests/ux52.cjs` iki girişli gezinmeyi, 1366×768 ekranda Başlat erişimini, ayar önizleme/iptal/kayıt akışını, hikâyeye devamı, gelecek mesajların gizlenmesini ve çevrim dışı PNG indirmesini kapsar. Önceki takımlar yeni gezinme ve açık noktalama seçimine uyarlandı; motorun doğruluk, satır vurgusu, geçmiş ve yedek kontrolleri korunur.
+`npm test` on bir takımı çalıştırır. Yeni `tests/features53.cjs` dil kaydı/iptal/yenileme, depolama hatasında geri alma, iki hikâye biçiminde yazım seçenekleri, kısa turdan devam, bölüm kilidi, tekrarın ilerlemeyi iki kez artırmaması, dil değişimi, eski geçmiş verisi, PNG indirme ve yedek doğrulamasını kapsar. Önceki testler yeni açık kayıt kuralına ve hikâyelerin kullanıcı tercihlerine uymasına göre güncellendi.
 
-Sürümün kesin kontrol sayısı ve kaynak commit'i yayımlanan `verification.json` içindedir. GitHub Actions temiz kaynak kopyasından derler, test eder, içerik denetimini ve `file://` çevrim dışı açılışını çalıştırır. Test edilen HTML ve kaynak ZIP'i aynı iş akışı yayımlar.
+GitHub Actions temiz commit üzerinden yeniden derleme, tüm testler, içerik denetimi ve gerçek `file://` açılışını çalıştırır. Yayımlanan `verification.json` kesin kontrol sayısını ve kaynak commit'ini belirtir; `SHA256SUMS.txt` HTML ve ZIP bütünlüğünü doğrular.
 
-## Devam edecek değerlendirme
+## Sınırlar
 
-Gerçek kullanıcılarla ilk antrenmana ulaşma, bir karakter grubunu seçme, hikâyeye devam etme ve kart indirme görevlerini gözlemlemek gerekir. Küçük/normal/karışık harf ve nokta/virgül sonrası boşluk davranışı önceki sürümle aynıdır; bu kurallar ayrı ürün kararı gerektirir.
+Bu sürüm klavye motorunun mevcut nokta/virgül sonrası boşluksuz yazma kuralını değiştirmez. Yeni seçeneklerin öğrenme hızına etkisi henüz kullanıcı çalışmasıyla ölçülmemiştir. İlerleme tamamlanan kelimeler üzerinden saklanır; yarım yazılan kelime devamda yeniden yazılır.
