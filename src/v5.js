@@ -490,21 +490,14 @@ function openStoryLibrary() {
   const genre = cfg.genre === 'rastgele' ? 'karışık' : cfg.genre || 'karışık';
   const cur = aiProg().cursor[LANG === 'en' ? 'en|' + genre : genre];
   const entry = cur && aiStories(genre).find((e) => aiId(e) === cur.id);
-  const compatible =
-    cur &&
-    (cur.profile === storyProfile() ||
-      (!cur.profile &&
-        cfg.storyPunctuation !== 'manual' &&
-        cfg.storyNumberMode !== 'selected'));
   v5El('libraryResume').hidden = !(
     entry &&
-    compatible &&
     cur.pos > 0 &&
     cur.pos < aiStoryRender(entry).total
   );
   if (entry)
     v5El('libraryResumeTitle').textContent =
-      entry.title || entry.s || entry.t.split(/[.!?]/)[0].slice(0, 100);
+      (entry.title || entry.s || entry.t.split(/[.!?]/)[0].slice(0, 100)) + ' · %' + Math.min(100, Math.round(cur.pos / aiStoryRender(entry).total * 100));
   v5El('libraryBack').focus();
 }
 function v5MaskChat() {
@@ -1093,7 +1086,8 @@ function v5RenderResult(info) {
   }
 }
 function v5Action(action) {
-  if (action === 'looks') v5Looks();
+  if (action === 'history') openHistory();
+  else if (action === 'looks') v5Looks();
   else if (action === 'profile') v5Profile();
   else if (action === 'adventures') v5Adventures();
   else if (action === 'chats') v5Chats();
