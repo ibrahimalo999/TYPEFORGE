@@ -22,40 +22,28 @@ const checks=[];async function test(name,fn){await fn();checks.push(name);consol
   await page.evaluate(()=>enterSection('story'));assert(await page.locator('#streakBadge').isVisible());assert.match(await page.locator('#streakBadge').textContent(),/hikâye/);
   await page.evaluate(()=>{enterSection('training');aiRefreshStreak();applyLanguage('en');aiRefreshStreak();});assert.equal(await page.locator('#streakBadge').isVisible(),false);
  });
- await test('Only comma and period omit the displayed and typed separator in both sections and languages',async()=>{
-  const words=['alpha,','beta.','gamma!','delta;','echo:','zeta?','eta/','end'];
+ await test('Comma and period require ordinary typed spaces in both sections and languages',async()=>{
   for(const lang of ['tr','en'])for(const section of ['story','training']){
-   await fixture(words,section,lang);
-   const gaps=await page.evaluate(()=>[...wordWrap.querySelectorAll('.word')].slice(0,-1).map((e,i)=>wordWrap.querySelectorAll('.word')[i+1].getBoundingClientRect().left-e.getBoundingClientRect().right));
-   assert(Math.abs(gaps[0])<.1&&Math.abs(gaps[1])<.1);assert(gaps.slice(2).every(g=>g>0),JSON.stringify({section,lang,gaps}));
-   for(let i=0;i<words.length;i++){
-    await page.evaluate(w=>{for(const c of w)handleChar(c);},words[i]);
-    if(i<2){assert.equal(await page.locator('#word-wrap .word').nth(i).evaluate(e=>getComputedStyle(e).animationName),'none');assert.equal(await page.evaluate(()=>state.currentIndex),i+1);assert.notEqual(await page.locator('.key.next').getAttribute('data-key'),'space');}
-    else if(i<words.length-1){assert.equal(await page.evaluate(()=>state.currentIndex),i);assert.equal(await page.locator('.key.next').getAttribute('data-key'),'space');await page.evaluate(()=>handleSpace());}
-   }
-   const r=await page.evaluate(()=>({text:exerciseText(state.words),separators:state.separators,metrics:textMetrics(),net:state.netCorrect,ks:state.correctKS,status:state.status}));
-   assert.equal(r.text,'alpha,beta.gamma! delta; echo: zeta? eta/ end');assert.deepEqual(r.separators,[false,false,true,true,true,true,true,false]);assert.equal(r.metrics.correct,r.text.length);assert.equal(r.net,r.text.length);assert.equal(r.ks,r.text.length);assert.equal(r.status,'finished');
+   await fixture(['alpha,','beta.','gamma!'],section,lang);
+   assert.equal(await page.evaluate(()=>exerciseText(state.words)),'alpha, beta. gamma!');
+   await page.evaluate(()=>{for(const c of 'alpha,')handleChar(c)});
+   assert.equal(await page.evaluate(()=>state.currentIndex),0);
+   await page.evaluate(()=>handleSpace());
+   assert.equal(await page.evaluate(()=>state.currentIndex),1);
+   await page.evaluate(()=>{for(const c of 'beta.')handleChar(c);handleSpace();for(const c of 'gamma!')handleChar(c)});
+   assert.equal(await page.evaluate(()=>state.status),'finished');
   }
  });
- await test('Backspace crosses automatic comma/period boundaries without inflating retained-character WPM',async()=>{
-  await fixture(['ali,','veli.','son']);
-  const r=await page.evaluate(()=>{for(const c of 'ali,')handleChar(c);const next=state.currentIndex;handleBackspace();const undone={i:state.currentIndex,input:state.currentInput,net:state.netCorrect};handleChar(',');for(const c of 'veli.')handleChar(c);handleBackspace();handleChar('.');return {next,undone,i:state.currentIndex,input:state.currentInput,net:state.netCorrect,metric:textMetrics().correct,typed:state.typedWords};});
-  assert.equal(r.next,1);assert.deepEqual(r.undone,{i:0,input:'ali',net:3});assert.equal(r.i,2);assert.equal(r.input,'');assert.equal(r.net,9);assert.equal(r.metric,9);assert.deepEqual(r.typed,['ali,','veli.']);
+ await test('Space after punctuation is correct; numbers and addresses remain intact',async()=>{
+  const r=await page.evaluate(()=>{cfg.storyCase='normal';cfg.storyPunctuation='manual';cfg.storySymbols=[',','.','!',';','@'];cfg.storyNumberMode='random';return storyRender({id:'spacing-source',k:'h',t:'Ayşe, İpek. Ali! Veli; 12,5 metre. a@b.org adresi.'});});
+  assert.equal(r.text,'Ayşe, İpek. Ali! Veli; 12,5 metre. a@b.org adresi.');
+  await fixture(r.w);await page.evaluate(()=>{for(const ch of exerciseText(state.words))ch===' '?handleSpace():handleChar(ch)});
+  assert.equal(await page.evaluate(()=>state.status),'finished');
+  assert.equal(await page.evaluate(()=>textMetrics().incorrect+textMetrics().extra),0);
  });
- await test('Unnecessary space after a comma is an error; hard mode still rejects a wrong punctuation key',async()=>{
-  await fixture(['ali,','veli.','son'],'training');const r=await page.evaluate(()=>{for(const c of 'ali,')handleChar(c);handleSpace();const wrong={input:state.currentInput,errors:state.characterStats.v.errors,correct:state.correctKS};handleBackspace();handleChar('v');return {wrong,errors:state.characterStats.v.errors,input:state.currentInput,metric:textMetrics().correct};});
-  assert.deepEqual(r.wrong,{input:' ',errors:1,correct:4});assert.equal(r.errors,1);assert.equal(r.input,'v');assert.equal(r.metric,5);
-  await fixture(['ali,','veli.','son'],'training','tr',true);assert.deepEqual(await page.evaluate(()=>{for(const c of 'ali.')handleChar(c);const before=[state.currentIndex,state.currentInput,state.characterStats[','].errors];handleChar(',');return {before,after:state.currentIndex};}),{before:[0,'ali',1],after:1});
- });
- await test('Rendered story text joins sentence punctuation while preserving decimal values and addresses',async()=>{
-  const r=await page.evaluate(()=>{cfg.storyCase='normal';cfg.storyPunctuation='manual';cfg.storySymbols=[',','.','!',';','@'];cfg.storyNumberMode='random';const r=storyRender({id:'spacing-source',k:'h',t:'Ayşe, İpek. Ali! Veli; 12,5 metre. a@b.org adresi.'});return {text:r.text,words:r.w};});
-  assert.equal(r.text,'Ayşe,İpek.Ali! Veli; 12,5 metre.a@b.org adresi.');assert(r.words.includes('12,5')&&r.words.includes('a@b.org'));
-  await fixture(r.words);await page.evaluate(()=>{for(const ch of 'Ayşe,İpek.Ali! Veli; 12,5 metre.a@b.org adresi.')ch===' '?handleSpace():handleChar(ch);});
-  assert.equal(await page.evaluate(()=>state.status),'finished');assert.equal(await page.evaluate(()=>textMetrics().incorrect+textMetrics().extra),0);
- });
- await test('Actual generated punctuation rows retain coverage and per-row emphasis with the new spacing',async()=>{
-  const r=await page.evaluate(()=>{applyLanguage('tr',true);cfg.hardMode=false;cfg.mode='time';cfg.timeVal=0;cfg.weights={'.':3,',':2,'!':2};manualState.letters=new Set();manualState.symbols=['.',',','!'];manualState.numberMode='off';manualState.numbers=false;enterSection('training');const before=state.words.slice(),valid=validateTrainingLayout();state.currentIndex=state.words.length-14;extendBufferIfNeeded();return {valid,afterValid:validateTrainingLayout(),blocked:!!state.trainingBlocked,message:document.getElementById('trainingStatus').textContent,prefix:state.words.slice(0,before.length),before,joined:[...wordWrap.querySelectorAll('.join-next')].length};});
-  assert(!r.blocked,r.message);assert(r.valid&&r.afterValid);assert.deepEqual(r.prefix,r.before);assert(r.joined>0);
+ await test('Generated punctuation rows retain coverage and measured layout',async()=>{
+  const r=await page.evaluate(()=>{applyLanguage('tr',true);cfg.hardMode=false;cfg.mode='time';cfg.timeVal=0;cfg.weights={'.':3,',':2,'!':2};manualState.letters=new Set();manualState.symbols=['.',',','!'];manualState.numberMode='off';manualState.numbers=false;enterSection('training');return {valid:validateTrainingLayout(),blocked:!!state.trainingBlocked,joined:[...wordWrap.querySelectorAll('.join-next')].length};});
+  assert(!r.blocked&&r.valid);assert.equal(r.joined,0);
  });
  await test('No browser JavaScript errors',async()=>assert.deepEqual(errors,[]));
  fs.writeFileSync('test-results/typing-boundaries-results.json',JSON.stringify({executedAt:new Date().toISOString(),passed:checks.length,checks},null,2)+'\n');

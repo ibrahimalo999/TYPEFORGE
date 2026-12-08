@@ -9,7 +9,7 @@
       "start": "start",
       "nodes": {
         "start": {
-          "text": "Telefonun gece yarısı titredi. Yıllardır kullanılmayan istasyonun hesabından bir mesaj gelmişti. Son treni kaçırma. Ekranın altında senin çocukken çizdiğin bir kuş vardı. O resmi yalnızca kardeşin biliyordu. Evden çıkmadan önce masanın üzerindeki eski istasyon haritasını fark ettin. Haritanın arkasında bir telefon numarası yazıyordu.",
+          "text": "Telefonun gece yarısı titredi. Yıllardır kullanılmayan istasyonun hesabından bir mesaj gelmişti. Son treni kaçırma. Ekranın altında senin çocukken çizdiğin bir kuş vardı. O resmi yalnızca kardeşin biliyordu. Evden çıkmadan önce masanın üzerindeki eski istasyon haritasını fark ettin. Haritanın arkasında bir telefon numarası yazıyordu. İstasyona giden yolun yarısı sökülmüş kaldırım taşlarıyla kaplıydı. Haritadaki işaretin yanına kardeşinin el yazısıyla küçük bir not düşülmüştü. Gelirsen kendi kararını ver. Bu cümle seni rahatlatmadı. Çocukken ikinizin ortak sırrı olan kuş resmini bir yabancının kullanması mümkün değildi, ama kardeşin geçen hafta bile aramamıştı. Pencereyi açıp boş sokağa baktın. Karşı apartmanın ışığı bir kez yanıp söndü. Telefonuna ikinci bir bildirim geldi. Mesajda yalnızca eski istasyon saatinin fotoğrafı vardı. Saat durmuştu; yine de fotoğraftaki saniye ibresi değişiyordu. Montunu giyerken kapının önünde iki ayrı ayak izi gördün. Biri istasyona yöneliyordu, diğeri köşedeki telefon kulübesine. Haritanın arkasındaki numarayı tekrar okudun ve hangi izin önce oluştuğunu anlamaya çalıştın. Seçimin seni farklı bir cevaba götürecekti.",
           "choices": [
             {
               "label": "İstasyona git",
@@ -218,7 +218,19 @@
         ],
         [
           "Mert",
-          "Fotoğraftaki çocuk dedem. Bu sabah depodaki eşyaları düzenliyordu. Ona sorayım."
+          "Fotoğraftaki çocuk dedem. Bu sabah depodaki eşyaları düzenliyordu. Ona sorayım. Depo kapısı şimdi açık. Dedem geçen yıl bahçenin eski planını bulmuştu; fotoğraftaki ağaçların neden kesildiğini öğrenince kimseyi suçlamadan bir şey yapmak istemiş."
+        ],
+        [
+          "Deniz",
+          "Kutunun altında tarihleri yazılı küçük kâğıtlar var. Her daire için başka bir gün seçilmiş. Galiba herkesin uygun olduğu zamanı öğrenmeye çalışmış."
+        ],
+        [
+          "Ece",
+          "Fotoğrafı büyüttüm. Arka köşede babamın da adı görünüyor. Ona sorunca bahçeyi ilk kuranların bütün komşular olduğunu anlattı. Şimdi bizden de aynı şeyi istiyorlar."
+        ],
+        [
+          "Mert",
+          "Dedem paketi gizemli bıraktığı için özür diliyor. Kimseye görev vermek istememiş; önce merak edip etmediğimizi görmek istemiş. Bahçe için gereken aletleri depoda hazırlamış."
         ],
         [
           "Ece",
@@ -241,7 +253,7 @@
     {
       "id": "pizza",
       "title": "Grubun Adı Değişti",
-        "genre": "Komedi",
+      "genre": "Komedi",
       "icon": "✿",
       "description": "Bir yemek planı nasıl bu kadar karışabilir.",
       "messages": [

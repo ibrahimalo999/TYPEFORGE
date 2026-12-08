@@ -218,14 +218,25 @@ function renderStoryOptions(){
   document.getElementById('storyDigitChips').hidden=o.numbers!=='selected';
   document.querySelectorAll('[data-story-digit]').forEach(b=>{const on=o.digits.includes(b.dataset.storyDigit);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
 }
+
+function applyReadingComfort(){
+  const size = localStorage.getItem('tf_reading_size') || 'normal';
+  const line = localStorage.getItem('tf_reading_line') || 'normal';
+  const wrap = document.getElementById('word-wrap');
+  wrap.dataset.readingSize = ['small','normal','large'].includes(size) ? size : 'normal';
+  wrap.dataset.readingLine = ['normal','wide'].includes(line) ? line : 'normal';
+  document.getElementById('readingSize').value = wrap.dataset.readingSize;
+  document.getElementById('readingLine').value = wrap.dataset.readingLine;
+}
 function initStoryOptions(){
+  for(const [id,key] of [['readingSize','tf_reading_size'],['readingLine','tf_reading_line']])document.getElementById(id).addEventListener('change',e=>{localStorage.setItem(key,e.target.value);applyReadingComfort();});
   document.getElementById('storyOptionsToggle').addEventListener('click',()=>openStoryOptions('all'));
   document.getElementById('storyCase').addEventListener('change',e=>{
     if(storyPanelDraft){storyPanelDraft.caseMode=e.target.value;return;}
     if(state.status==='running')finishTest();
     cfg.storyCase=e.target.value;
     if(storyPanelDraft)storyPanelDraft.caseMode=cfg.storyCase;
-    saveCfg();syncUIFromCfg();storyStartAction='restart';startNewTest();
+    saveCfg();syncUIFromCfg();storyStartAction='retain';startNewTest();
   });
   const pairChars=new Set(STORY_PAIRS.flat());
   const choices=SYMBOLS_LIST.filter(c=>!pairChars.has(c)).concat(STORY_PAIRS.map(p=>p.join('')));
@@ -242,7 +253,7 @@ function initStoryOptions(){
     if((o.punctuation==='manual'&&!o.symbols.length)||(o.numbers==='selected'&&!o.digits.length)){document.getElementById('storyOptionError').textContent='Manuel kullanım için en az bir işaret veya rakam seç.';return;}
     if(state.status==='running')finishTest();
     cfg.storyCase=o.caseMode;cfg.storyPunctuation=o.punctuation;cfg.storySymbols=o.symbols.slice();cfg.storyNumberMode=o.numbers;cfg.storyDigits=o.digits.slice();cfg.punctuation=o.punctuation!=='off';cfg.numbers=o.numbers!=='off';
-    closeStoryOptions();saveCfg();syncUIFromCfg();storyStartAction='restart';startNewTest();
+    closeStoryOptions();saveCfg();syncUIFromCfg();storyStartAction='retain';startNewTest();
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('storyOptionsPanel').hidden&&!document.getElementById('overlay').classList.contains('show')&&!document.getElementById('v5Dialog').open){closeStoryOptions();e.preventDefault();e.stopImmediatePropagation();}},true);
   document.getElementById('storyNew').addEventListener('click',()=>{if(v5IsNarrative())v5PickNarrative();else newTextAction();});

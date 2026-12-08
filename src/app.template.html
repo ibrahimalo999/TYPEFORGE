@@ -346,7 +346,7 @@ body.workspace-training{overflow-y:auto;}
 </head>
 <body>
 <div id="langGate" class="lang-gate">
-  <div class="lang-gate-inner">
+  <div class="lang-gate-inner" role="group" aria-label="Dil seçimi / Language choice">
     <div class="lang-gate-logo">Type<span>Forge</span></div>
     <div class="lang-gate-q">Hangi dili kullanacaksın?<br><span class="lang-gate-q-sub">Which language will you use?</span></div>
     <div class="lang-gate-opts">
@@ -434,7 +434,8 @@ body.workspace-training{overflow-y:auto;}
     <p class="practice-note">Seçili rakamların tamamı kullanılır; başka rakam eklenmez. Yaş ve tarihler değiştirilmez; gerekirse bir kayıt numarası kullanılır.</p>
   </div>
   <label class="story-case" for="storyCase">Harf biçimi <select class="chip" id="storyCase"><option value="lower">küçük harf</option><option value="normal">normal (dil kuralları)</option><option value="mixed">karışık (daha fazla büyük harf)</option></select></label>
-  <p class="practice-note">Uygula, seçimlerine uygun hikâyeyi baştan açar. Kısa veya süreli çalışmada tüm hikâyeye ulaşamayabilirsin.</p>
+  <div class="reading-controls"><label>Yazı boyutu <select id="readingSize"><option value="small">Küçük</option><option value="normal">Normal</option><option value="large">Büyük</option></select></label><label>Satır aralığı <select id="readingLine"><option value="normal">Normal</option><option value="wide">Geniş</option></select></label></div>
+  <p class="practice-note">Uygula, değişiklikleri kalan metne uygular. Tamamlanan kısım korunur.</p>
   <p id="storyOptionError" role="status"></p>
   <div class="story-option-actions"><button class="chip" id="storyOptionsCancel">Vazgeç</button><button class="start-btn" id="storyOptionsApply">Uygula</button></div>
 </section>
@@ -1353,10 +1354,10 @@ function aiStoryStart(genre){
   const action=storyStartAction;storyStartAction='resume';
   aiSQ = {w:[], segs:[], pushed:0, genre, lastEntry:null, active:false};
   const cur=aiProg().cursor[LANG==='en'?'en|'+genre:genre];let prev=null;
-  if(action==='restart'&&previous&&aiStories(genre).some(e=>aiId(e)===aiId(previous))){aiStoryPush(previous,0);return;}
+  if((action==='restart'||action==='retain')&&previous&&aiStories(genre).some(e=>aiId(e)===aiId(previous))){const pos=action==='retain'&&cur?.id===aiId(previous)?cur.pos:0;aiStoryPush(previous,pos);return;}
   if(action==='resume'&&cur){
     prev=aiStories(genre).find(x=>aiId(x)===cur.id)||null;
-    const compatible=cur.profile===storyProfile()||(!cur.profile&&cfg.storyPunctuation!=='manual'&&cfg.storyNumberMode!=='selected');
+    const compatible=true;
     if(prev&&compatible){const r=aiStoryRender(prev);if(cur.pos<r.total&&aiStoryPush(prev,cur.pos))return;}
   }
   if(action==='new')aiSQ.lastEntry=previous||null;
@@ -1662,7 +1663,7 @@ let caretEl = null;
 
 // Keep lexical words separate for coverage, history and source positions.
 // Only the typed/displayed separator after a final comma or period is omitted.
-function wordSeparator(word){return /[.,]$/.test(word)?'':' ';}
+function wordSeparator(word){return ' ';}
 function exerciseText(words){return words.map((w,i)=>w+(i<words.length-1?wordSeparator(w):'')).join('');}
 function typingWordClass(word,training){return 'word'+(training?' training-word':'')+(wordSeparator(word)===''?' join-next':'');}
 function renderWords(){
@@ -1923,7 +1924,7 @@ function appendCharToCurrentWord(ch){
   if(limitedWords() && state.currentIndex===state.words.length-1 && state.currentInput===word){
     commitWord(); finishTest(); return;
   }
-  if(wordSeparator(word)===''&&state.currentInput.length===word.length){
+  if(false&&wordSeparator(word)===''&&state.currentInput.length===word.length){
     commitWord();
     try{popWord(state.currentIndex-1);}catch(e){}
     updateVisual();highlightNextKey();
@@ -2410,6 +2411,7 @@ function startNewTest(replay){
   if(replay&&isTraining()&&replay.training){Object.assign(state,replay.training);state.trainingBlocked=false;}
   updateCoverage();
   renderWords();
+  applyReadingComfort();
   try{ aiUpdateCaption(); }catch(e){}
   highlightNextKey();
   if(document.activeElement && document.activeElement!==document.body) document.activeElement.blur();

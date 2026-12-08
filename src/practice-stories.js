@@ -23,10 +23,12 @@ function v5ValidatePractice(raw) {
       value.offset < 0 ||
       value.offset > 20000 ||
       typeof value.signature !== 'string' ||
-      value.signature.length > 100
+      value.signature.length > 100 ||
+      (value.source !== undefined && (!Number.isInteger(value.source) || value.source < 0 || value.source > 1000000))
     )
       throw Error('Hikâye çalışma konumu geçersiz.');
     clean[key] = { offset: value.offset, signature: value.signature };
+    if (value.source !== undefined) clean[key].source = value.source;
   }
   return clean;
 }
@@ -39,19 +41,24 @@ function v5NarrativeWords() {
       language: LANG,
       context: 'message',
       t: text + ' {{details}}',
-    }).w;
+    });
   if (r.kind === 'adventure') {
     const s = V5_CONTENT.adventures.find((s) => s.id === r.id);
     r.title = s.title;
-    r.words = render(s.nodes[r.node].text, r.id + '-' + r.node);
+    const scene = render(s.nodes[r.node].text, r.id + '-' + r.node);
+    r.words = scene.w;
+    r.anchors = scene.tok;
   } else {
     const s = V5_CONTENT.chats.find((s) => s.id === r.id);
     r.title = s.title;
     r.words = [];
+    r.anchors = [];
     r.messages = s.messages.map(([name, text], i) => {
-      const words = render(text, r.id + '-' + i),
+      const projected = render(text, r.id + '-' + i),
+        words = projected.w,
         start = r.words.length;
       r.words.push(...words);
+      r.anchors.push(...projected.tok.map((token) => i * 100000 + token));
       return { name, text: exerciseText(words), start, end: r.words.length };
     });
   }
@@ -59,8 +66,10 @@ function v5NarrativeWords() {
   const signature = v5Hash(JSON.stringify([storyProfile(), r.words]));
   const saved = v5State.practice[v5PracticeKey()];
   const restart = storyStartAction === 'restart' || storyStartAction === 'new';
-  const offset = !restart && saved?.signature === signature ? saved.offset : 0;
-  r.offset = offset < r.words.length ? offset : 0;
+  const offset = restart ? 0 : saved?.source !== undefined
+    ? r.anchors.findIndex((token) => token >= saved.source)
+    : saved?.signature === signature ? saved.offset : 0;
+  r.offset = offset >= 0 && offset < r.words.length ? offset : 0;
   r.signature = signature;
   storyStartAction = 'resume';
   const count =
@@ -75,6 +84,7 @@ function v5CommitNarrative() {
       (v5Run.offset || 0) + state.currentIndex
     ),
     signature: v5Run.signature,
+    source: v5Run.anchors[Math.min(v5Run.anchors.length - 1, (v5Run.offset || 0) + state.currentIndex)] ?? 0,
   };
 }
 function v5NarrativeUI() {
