@@ -514,3 +514,11 @@ Hikâye çalışma konumu geçersiz.|||Invalid story practice position.
 Başka hikâye|||Choose another story
 Bölümü baştan başlat (Tab)|||Restart chapter (Tab)
 Üç kısa macera, her birinde dört farklı son. Bölümü yazarak tamamla, sonra yolunu seç. Yazım seçeneklerini ve çalışma süresini kendin belirle.|||Three short adventures with four endings each. Type the chapter, then choose your path. Choose your typing options and practice duration.
+Yazı boyutu|||Text size
+Küçük|||Small
+Büyük|||Large
+Satır aralığı|||Line spacing
+Geniş|||Wide
+Uygula, değişiklikleri kalan metne uygular. Tamamlanan kısım korunur.|||Apply changes to the remaining text. Completed progress stays saved.
+Üç seçimli macera, her birinde dört farklı son. Bölümü yazarak tamamla, sonra yolunu seç. Yazım seçeneklerini ve çalışma süresini kendin belirle.|||Three branching stories, each with four endings. Type the chapter, then choose your path. Set your own typing options and session length.
+Yaklaşık 3 bölüm · seçim sana ait|||About 3 chapters · the choice is yours
