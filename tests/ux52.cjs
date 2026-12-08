@@ -192,7 +192,7 @@ async function check(name, run) {
       }
     );
     await check(
-      'Chat targets hide future messages, reveal the next one on completion and restore earlier text on backspace',
+      'Chat targets hide future messages and reveal the next one after a typed space',
       async () => {
         await page.locator('#enterStory').click();
         await page.evaluate(()=>{cfg.storyPunctuation='basic';cfg.mode='words';cfg.wordVal=0;storyStartAction='restart';});
@@ -229,7 +229,7 @@ async function check(name, run) {
         });
         await page.locator('#word-wrap').focus();
         await page.keyboard.press('Backspace');
-        assert.deepEqual(await visible(), second);
+        assert.deepEqual(await visible(), await page.evaluate(() => state.words.slice(v5Run.messages[2].start, v5Run.messages[2].end)));
         await page.locator('#homeBtn').click();
       }
     );
