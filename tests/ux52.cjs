@@ -195,7 +195,7 @@ async function check(name, run) {
       'Chat targets hide future messages, reveal the next one on completion and restore earlier text on backspace',
       async () => {
         await page.locator('#enterStory').click();
-        await page.evaluate(()=>{cfg.storyPunctuation='basic';cfg.mode='words';cfg.wordVal=0;});
+        await page.evaluate(()=>{cfg.storyPunctuation='basic';cfg.mode='words';cfg.wordVal=0;storyStartAction='restart';});
         await page.locator('[data-v5="chats"]').click();
         await page.locator('[data-chat="asansor"]').click();
         const visible = () =>
