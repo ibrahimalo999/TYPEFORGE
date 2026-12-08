@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TypeForge 5.2.0 — Hikâye ve Harf Antrenmanı</title>
+<title>TypeForge 5.3.0 — Hikâye ve Harf Antrenmanı</title>
 <style>
 :root{
   --bg:#323437; --sub:#646669; --sub-alt:#2c2e31; --text:#d1d0c5;
@@ -546,6 +546,7 @@ body.workspace-training{overflow-y:auto;}
       <div>karakterler<span id="hdChars">0/0/0/0</span></div>
     </div>
   </div>
+  <section class="history-card"><h4>Sonuç kartı</h4><canvas id="hdCardCanvas" width="1200" height="750" aria-label="Sonuç kartı önizlemesi"></canvas><button id="hdShareCard" class="start-btn">Kartı aç ve indir</button></section>
   <svg id="hdGraph" width="700" height="160"></svg>
   <div class="breakdown">
     <h4>Harf bazlı hata dökümü</h4>
@@ -1627,7 +1628,7 @@ function aiPickGenre(g){
   });
   g('saveBadge').addEventListener('click',commitSettings);
   const panel=g('settingsPanel');
-  const clickedSettings='#langToggleBtn, [data-caret], .theme-sw, #smoothCaret, #soundClick, #soundError, #soundPackBtn, #liveWpm, #liveAcc, #showKeymap, #blindMode';
+  const clickedSettings='[data-caret], .theme-sw, #smoothCaret, #soundClick, #soundError, #soundPackBtn, #liveWpm, #liveAcc, #showKeymap, #blindMode';
   panel.addEventListener('click',e=>{if(e.target.closest(clickedSettings))beginSettingsEdit();},true);
   panel.addEventListener('input',e=>{if(['volume','bgDim','aiEp','aiKey','aiModel'].includes(e.target.id))beginSettingsEdit();},true);
   g('weakBtn').addEventListener('click', aiToggleTrainer);
@@ -2110,7 +2111,8 @@ function addHistoryEntry(r){
     section:cfg.section, date: new Date().toISOString(), metricsVersion:3, language:LANG, replay:state.replay, settings:JSON.parse(JSON.stringify(cfg)),
     wpm: r.wpm, acc: r.acc, raw: r.rawWpm, cons: r.consistency,
     elapsed: Math.round(r.elapsed*10)/10,
-    mode: modeLabel(),
+    mode: modeLabel(), completed:typeof v5LastResult==='object'?v5LastResult?.completed:null,
+    activity:typeof v5Run==='object'&&v5Run?{kind:v5Run.kind,title:v5Run.title}:null,
     correctChars: r.correctChars, incorrectChars: r.incorrectChars,
     extraChars: r.extraChars, missedChars: r.missedChars,
     characterStatsVersion:1, characterStats:r.characterStats||{},
@@ -2320,6 +2322,7 @@ function openHistoryDetail(entry){
   document.getElementById('hdCons').textContent = entry.cons+'%';
   document.getElementById('hdTime').textContent = entry.elapsed+'s';
   document.getElementById('hdChars').textContent = (entry.correctChars||0)+'/'+(entry.incorrectChars||0)+'/'+(entry.extraChars||0)+'/'+(entry.missedChars||0);
+  v5HistoryCard(entry);
   drawHistoryDetailGraph(entry.wpmSamples||[]);
   drawHistoryDetailBreakdown(entry.letterStats||{});
   document.getElementById('historyDetailPanel').classList.add('show');
@@ -2921,11 +2924,7 @@ document.querySelectorAll('.lang-opt').forEach(btn=>{
     hideLangGate();
   });
 });
-document.getElementById('langToggleBtn').addEventListener('click', ()=>{
-  applyLanguage(LANG==='tr' ? 'en' : 'tr'); saveCfg();
-  userTouched=true; touchSaved(); scheduleBackups();
-  startNewTest();
-});
+document.getElementById('langToggleBtn').addEventListener('click',()=>changeLanguageImmediately());
 
 
 // ================= KALICI HAFIZA: bulut + yedek dosyası =================

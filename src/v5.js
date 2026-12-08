@@ -88,6 +88,7 @@ function v5Default() {
     runs: [],
     adventures: {},
     chats: [],
+    practice: {},
     frame: 'plain',
   };
 }
@@ -254,6 +255,7 @@ function v5Validate(raw) {
   )
     throw Error('Sohbet kaydı geçersiz.');
   p.chats = [...new Set(raw.chats)];
+  p.practice = v5ValidatePractice(raw.practice);
   p.frame = ['plain', 'spark', 'nova'].includes(raw.frame)
     ? raw.frame
     : 'plain';
@@ -509,15 +511,20 @@ function v5MaskChat() {
   if (!document.body.classList.contains('v5-run') || v5Run?.kind !== 'chat')
     return;
   const m =
-    v5Run.messages.find((m) => state.currentIndex < m.end) ||
-    v5Run.messages.at(-1);
+    v5Run.messages.find(
+      (m) => state.currentIndex + (v5Run.offset || 0) < m.end
+    ) || v5Run.messages.at(-1);
   wordWrap
     .querySelectorAll('.word')
-    .forEach((word, i) => (word.hidden = i < m.start || i >= m.end));
+    .forEach(
+      (word, i) =>
+        (word.hidden =
+          i + (v5Run.offset || 0) < m.start || i + (v5Run.offset || 0) >= m.end)
+    );
 }
 function continuePractice() {
-  if (v5Run?.kind === 'adventure' && v5LastResult?.completed) {
-    v5Action('choose');
+  if (v5IsNarrative()) {
+    v5ContinueNarrative();
     return;
   }
   if (!v5Run && !isTraining()) storyStartAction = 'resume';
@@ -568,7 +575,7 @@ function v5Profile() {
 function v5Adventures() {
   v5Open(
     'Bir karar. Başka bir son.',
-    `<p>Üç kısa macera, her birinde dört farklı son. Bölümü yazarak tamamla, sonra yolunu seç. Metinler küçük harfle ve temel noktalamayla açılır.</p><div class="v5-list">${V5_CONTENT.adventures
+    `<p>Üç kısa macera, her birinde dört farklı son. Bölümü yazarak tamamla, sonra yolunu seç. Yazım seçeneklerini ve çalışma süresini kendin belirle.</p><div class="v5-list">${V5_CONTENT.adventures
       .map((s) => {
         const p = v5State.adventures[s.id];
         return `<button class="v5-pick" data-adventure="${s.id}"><span>${s.icon}</span><div><strong>${s.title}</strong><small>${s.genre} · ${s.description}</small><small>${p ? `${p.endings.length}/4 son keşfedildi · kaldığın bölümü aç` : 'Yaklaşık 3 bölüm · seçim sana ait'}</small></div><b>↗</b></button>`;
@@ -662,7 +669,9 @@ function v5Chats() {
 function v5LeaveRun() {
   if (!v5Run) return;
   v5Run = null;
-  document.body.classList.remove('v5-run');
+  document.body.classList.remove('v5-run', 'v5-narrative');
+  v5El('storyNew').textContent = 'Yeni metin';
+  closeStoryOptions();
   v5El('v5RunHead').hidden = true;
   if (v5Return) {
     Object.assign(cfg, v5Return.cfg);
@@ -677,20 +686,26 @@ function v5Start(run) {
   v5Close();
   if (state.status === 'running') finishTest();
   v5LeaveRun();
-  v5Return = { cfg: JSON.parse(JSON.stringify(cfg)), lang: LANG };
+  const narrative = run.kind === 'adventure' || run.kind === 'chat';
+  v5Return = narrative
+    ? null
+    : { cfg: JSON.parse(JSON.stringify(cfg)), lang: LANG };
   v5Run = JSON.parse(JSON.stringify(run));
   v5Starting = true;
   try {
     applyLanguage(run.lang, true, false);
     cfg.section = 'story';
-    cfg.mode = run.mode;
-    cfg.wordVal = run.words.length;
-    cfg.timeVal = run.timeVal;
-    cfg.hardMode = run.hardMode;
-    cfg.blindMode = false;
+    if (!narrative) {
+      cfg.mode = run.mode;
+      cfg.wordVal = run.words.length;
+      cfg.timeVal = run.timeVal;
+      cfg.hardMode = run.hardMode;
+      cfg.blindMode = false;
+    }
     enterSection('story');
     document.body.classList.add('v5-run');
-    v5El('settingsBtn').disabled = true;
+    v5El('settingsBtn').disabled = !narrative;
+    v5NarrativeUI();
     v5UpdateRunHead();
     v5MaskChat();
     positionCaret();
@@ -713,6 +728,11 @@ function v5UpdateRunHead() {
           ? 'Mesaj hikâyesi'
           : 'Seçimli macera';
   el.innerHTML = `<strong>${v5Safe(r.title)}</strong><span>${r.kind === 'adventure' ? 'Bölümü bitir, yolunu seç.' : r.kind === 'chat' ? 'Mesajı yaz, konuşma ilerlesin.' : `Aynı metin · ${r.mode === 'time' && r.timeVal ? r.timeVal + ' saniye' : r.words.length + ' kelime'} · ${r.hardMode ? 'zor mod' : 'normal mod'}`}</span>${r.kind === 'ghost' ? '<div class="v5-race-track"><i id="v5Me"></i><b id="v5Ghost"></b></div><div class="v5-race-label"><span>● Sen</span><span id="v5RaceLabel">● Önceki turun</span></div>' : ''}${r.kind === 'chat' ? '<div id="v5ChatStrip" class="v5-chat-strip" aria-label="Konuşma"></div>' : ''}`;
+  if (v5IsNarrative())
+    el.insertAdjacentHTML(
+      'beforeend',
+      '<small id="v5NarrativeProgress" class="practice-note"></small>'
+    );
   v5Tick();
 }
 function v5Capture() {
@@ -731,6 +751,13 @@ function v5Tick() {
   v5Capture();
   const r = v5Run;
   if (!r) return;
+  if (v5IsNarrative() && v5El('v5NarrativeProgress')) {
+    const n = Math.min(r.words.length, (r.offset || 0) + state.currentIndex);
+    v5El('v5NarrativeProgress').textContent =
+      interfaceLang() === 'en'
+        ? n + ' / ' + r.words.length + ' words in this chapter'
+        : n + ' / ' + r.words.length + ' bölüm kelimesi';
+  }
   if (r.kind === 'ghost' && v5El('v5Me')) {
     const trace = r.opponent.trace,
       ms = state.startTime ? Date.now() - state.startTime : 0,
@@ -760,9 +787,13 @@ function v5Tick() {
   if (r.kind === 'chat' && v5El('v5ChatStrip')) {
     const i = Math.min(
       r.messages.length - 1,
-      r.messages.findIndex((m) => state.currentIndex < m.end) < 0
+      r.messages.findIndex(
+        (m) => state.currentIndex + (v5Run.offset || 0) < m.end
+      ) < 0
         ? r.messages.length - 1
-        : r.messages.findIndex((m) => state.currentIndex < m.end)
+        : r.messages.findIndex(
+            (m) => state.currentIndex + (v5Run.offset || 0) < m.end
+          )
     );
     const strip = v5El('v5ChatStrip');
     if (strip.dataset.index !== String(i)) {
@@ -926,7 +957,18 @@ function v5OnFinish(r) {
       completed && r.correctChars >= 25 && r.elapsed >= 2 && !state.replay;
   if (state.startTime)
     v5Trace.push([Math.round(r.elapsed * 1000), r.correctChars]);
-  v5LastResult = { ...r, completed };
+  const sourceFinished = !v5IsNarrative()
+    ? finishedWords
+    : (v5Run.offset || 0) + state.currentIndex >= v5Run.words.length;
+  v5LastResult = {
+    ...r,
+    completed,
+    sourceFinished,
+    date: new Date().toISOString(),
+  };
+  v5CommitNarrative();
+  if (lastTestReplay && v5IsNarrative())
+    lastTestReplay.narrative = JSON.parse(JSON.stringify(v5Run));
   v5UpdateFlow();
   let run = null;
   if (
@@ -983,7 +1025,7 @@ function v5OnFinish(r) {
       v5State.xp += earned;
     }
   }
-  if (v5Run?.kind === 'adventure' && finishedWords && !state.replay) {
+  if (v5Run?.kind === 'adventure' && sourceFinished && !state.replay) {
     const p = v5State.adventures[v5Run.id];
     p.completed = true;
     const s = V5_CONTENT.adventures.find((s) => s.id === v5Run.id);
@@ -992,14 +1034,20 @@ function v5OnFinish(r) {
   }
   if (
     v5Run?.kind === 'chat' &&
-    finishedWords &&
+    sourceFinished &&
     !state.replay &&
     !v5State.chats.includes(v5Run.id)
   )
     v5State.chats.push(v5Run.id);
   v5Save();
   v5RefreshHome();
-  v5RenderResult({ earned, newBest, finishedWords, completed, run });
+  v5RenderResult({
+    earned,
+    newBest,
+    finishedWords: sourceFinished,
+    completed,
+    run,
+  });
   if (newBest || earned >= 50) v5Celebrate();
 }
 function v5RenderResult(info) {
@@ -1021,11 +1069,13 @@ function v5RenderResult(info) {
   v5El('nextTest').textContent =
     v5Run?.kind === 'adventure' && info.finishedWords
       ? 'Hikâyeye devam →'
-      : v5Run
-        ? 'Yeniden çalış →'
-        : isTraining()
-          ? 'Yeni antrenman →'
-          : 'Hikâyeye devam →';
+      : v5IsNarrative() && !r.sourceFinished
+        ? 'Hikâyeye devam →'
+        : v5Run
+          ? 'Yeniden çalış →'
+          : isTraining()
+            ? 'Yeni antrenman →'
+            : 'Hikâyeye devam →';
   v5El('nextTest').onclick = null;
   if (v5Run?.kind === 'adventure' && info.finishedWords)
     v5El('v5ResultActions').querySelector('[data-v5="choose"]')?.remove();
@@ -1118,7 +1168,7 @@ genWords = function (count, first) {
   if (v5Run) {
     aiSQ.active = false;
     aiSQ.segs = [];
-    return v5Run.words.slice();
+    return v5IsNarrative() ? v5NarrativeWords() : v5Run.words.slice();
   }
   return v5OriginalGen(count, first);
 };
@@ -1129,10 +1179,16 @@ startNewTest = function (replay) {
   v5Trace = [[0, 0]];
   v5TraceStep = 250;
   v5LastTrace = -1;
+  if (v5IsNarrative() && replay?.narrative)
+    v5Run = JSON.parse(JSON.stringify(replay.narrative));
   v5OriginalStart(replay);
   if (v5Run) {
     document.body.classList.add('v5-run');
     v5UpdateRunHead();
+    v5NarrativeUI();
+    v5MaskChat();
+    positionCaret();
+    autoScroll();
   } else if (v5El('v5RunHead')) v5El('v5RunHead').hidden = true;
 };
 const v5OriginalEnter = enterSection;
@@ -1276,7 +1332,7 @@ v5RefreshHome();
 document.body.append(v5El('overlay'), v5El('settingsPanel'));
 v5El('settingsPanel').setAttribute('role', 'dialog');
 v5El('settingsPanel').setAttribute('aria-modal', 'true');
-v5El('settingsPanel').setAttribute('aria-label', 'Görünüm ve ses');
+v5El('settingsPanel').setAttribute('aria-label', 'Ayarlar');
 v5El('settingsClose').onclick = cancelSettings;
 v5El('settingsCancel').onclick = cancelSettings;
 v5El('v5Motion').onchange = (e) => {
