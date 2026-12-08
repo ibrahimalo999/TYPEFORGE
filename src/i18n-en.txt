@@ -508,3 +508,9 @@ Canlı|||Lively
 Dengeli|||Balanced
 Sakin|||Calm
 Görsel oluşturulamadı. Yeniden dene.|||The image could not be created. Try again.
+Kartı aç ve indir|||Open and download card
+Dil kaydedilemedi. Yeniden dene.|||The language could not be saved. Try again.
+Hikâye çalışma konumu geçersiz.|||Invalid story practice position.
+Başka hikâye|||Choose another story
+Bölümü baştan başlat (Tab)|||Restart chapter (Tab)
+Üç kısa macera, her birinde dört farklı son. Bölümü yazarak tamamla, sonra yolunu seç. Yazım seçeneklerini ve çalışma süresini kendin belirle.|||Three short adventures with four endings each. Type the chapter, then choose your path. Choose your typing options and practice duration.

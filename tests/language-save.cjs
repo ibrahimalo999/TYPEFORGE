@@ -227,26 +227,24 @@ async function check(name, fn) {
       }
     );
     await check(
-      'Language switches every interface surface and persists only when Save is pressed',
+      'Language switches every interface surface and persists immediately',
       async () => {
         await p.locator('#enterStory').click();await p.locator('#enterClassic').click();
         await p.locator('#settingsBtn').click();
         await p.locator('#langToggleBtn').click();
-        assert.equal(await p.locator('#saveBadge').textContent(), 'Kaydet');
+        assert(await p.locator('#saveBadge').isDisabled());
         assert.equal(await p.locator('html').getAttribute('lang'), 'tr');
         assert.equal(
           await p.evaluate(() => localStorage.getItem('tf_lang')),
-          'en'
+          'tr'
         );
-        assert.equal(await p.evaluate(() => buildSnapshot().lang), 'en');
-        await p.locator('#saveBadge').click();
+        assert.equal(await p.evaluate(() => buildSnapshot().lang), 'tr');
         await p.reload();
         assert.equal(await p.locator('html').getAttribute('lang'), 'tr');
         await p.locator('#enterStory').click();await p.locator('#enterClassic').click();
         await p.locator('#settingsBtn').click();
         await p.locator('#langToggleBtn').click();
-        assert.equal(await p.locator('#saveBadge').textContent(), 'Save');
-        await p.locator('#saveBadge').click();
+        assert(await p.locator('#saveBadge').isDisabled());
         await p.reload();
         assert.equal(await p.locator('html').getAttribute('lang'), 'en');
       }
