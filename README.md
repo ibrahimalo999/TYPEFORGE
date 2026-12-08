@@ -1,6 +1,16 @@
-# TypeForge 5.3.0
+# TypeForge 5.4.0
 
 Tek dosyalık yazma pratiği uygulaması. `TypeForge.html` dosyasını indirip tarayıcıda açın. Kullanım için Node.js, API anahtarı veya kaynak klasörlerinin kurulumu gerekmez.
+
+## 5.4 — Hikâyede devam, boşluk ve okuma konforu
+
+- Ana sayfada **Geçmiş** girişi önceki turları ve sonuç kartlarını açar.
+- Nokta ve virgülden sonra boşluk yazılır. Sayı ve adreslerin içindeki işaretler korunur.
+- Klasik hikâye süre sonunda veya Esc ile bitince tamamlanan kelimelerden devam eder. Yazım seçenekleri değiştiğinde de aynı kaynak konumu korunur; metnin kalan kısmı yeni seçeneklere uyarlanır.
+- Seçimli macera ve mesaj hikâyelerinde seçenek değişince tamamlanan kaynak konumu korunur.
+- İlk dil seçimi kayıtlı dil yoksa kullanıcıyı bekler; kartlarda odak ve üzerine gelme tepkisi vardır.
+- Hikâye yazım seçeneklerinde yazı boyutu ve satır aralığı ayarı bulunur. Hikâye kartları uzunluk ve kayıtlı ilerlemeyi gösterir.
+- Klasik, seçimli ve mesaj biçimlerinden birer örnek hikâye genişletildi. Kütüphanenin geri kalanının editoryal yenilenmesi ayrı içerik çalışmasıdır.
 
 ## 5.3 — Ortak hikâye ayarları ve geçmiş kartları
 
@@ -98,4 +108,4 @@ npm run audit:content
 
 `python3 scripts/release.py --check-file` mevcut commit’i geçici, temiz bir klasöre açar. Bağımlılıkları kilit dosyasından kurar, HTML’yi sıfırdan üretir ve sürüm kontrolündeki kopyayla karşılaştırır. Testleri, içerik incelemesini ve envanteri o kopyada çalıştırır. `dist/` altında sürümlü HTML, kaynak ZIP’i, SHA-256 listesi ve kaynak commit’i belirten `verification.json` oluşur. Yerel dosya açılışını engelleyen ortamlarda `python3 scripts/release.py` HTTP kontrollerini çalıştırır ve atlanan dosya kontrolünü manifeste yazar.
 
-GitHub Actions dal güncellemelerinde ve pull request’lerde tam doğrulama çalıştırır. Yeni ürün sürümü teslim edileceğinde `package.json` sürümüyle eşleşen bir Git etiketi (örneğin `v5.3.0`) gönderilir. Etiket üzerindeki doğrulama başarıyla bittiğinde aynı HTML, ZIP ve doğrulama kayıtları GitHub Releases’a yüklenir.
+GitHub Actions dal güncellemelerinde ve pull request’lerde tam doğrulama çalıştırır. Yeni ürün sürümü teslim edileceğinde `package.json` sürümüyle eşleşen bir Git etiketi (örneğin `v5.4.0`) gönderilir. Etiket üzerindeki doğrulama başarıyla bittiğinde aynı HTML, ZIP ve doğrulama kayıtları GitHub Releases’a yüklenir.
