@@ -245,10 +245,11 @@ function initStoryOptions(){
     closeStoryOptions();saveCfg();syncUIFromCfg();storyStartAction='restart';startNewTest();
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('storyOptionsPanel').hidden&&!document.getElementById('overlay').classList.contains('show')&&!document.getElementById('v5Dialog').open){closeStoryOptions();e.preventDefault();e.stopImmediatePropagation();}},true);
-  document.getElementById('storyNew').addEventListener('click',()=>newTextAction());
+  document.getElementById('storyNew').addEventListener('click',()=>{if(v5IsNarrative())v5PickNarrative();else newTextAction();});
   document.getElementById('storyResume').addEventListener('click',()=>{if(state.status==='running')finishTest();storyStartAction='resume';startNewTest();});
 }
 function newTextAction(){
+  if(typeof v5IsNarrative==='function'&&v5IsNarrative()){if(state.status==='running')finishTest();storyStartAction='restart';startNewTest();return;}
   if(!isTraining()){if(state.status==='running')finishTest();storyStartAction='new';}startNewTest();
 }
 function validateStorySettings(c){
