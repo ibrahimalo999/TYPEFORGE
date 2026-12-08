@@ -571,7 +571,7 @@ function v5Adventures() {
     `<p>Üç seçimli macera, her birinde dört farklı son. Bölümü yazarak tamamla, sonra yolunu seç. Yazım seçeneklerini ve çalışma süresini kendin belirle.</p><div class="v5-list">${V5_CONTENT.adventures
       .map((s) => {
         const p = v5State.adventures[s.id];
-        return `<button class="v5-pick" data-adventure="${s.id}"><span>${s.icon}</span><div><strong>${s.title}</strong><small>${s.genre} · ${s.description}</small><small>${p ? `${p.endings.length}/4 son keşfedildi · kaldığın bölümü aç` : 'Yaklaşık 3 bölüm · seçim sana ait'} · ${v5Words(s.nodes[p?.node || s.start].text).length} bölüm kelimesi${v5State.practice[[LANG, 'adventure', s.id, p?.node || s.start].join('|')] ? ' · ilerleme kayıtlı' : ''}</small></div><b>↗</b></button>`;
+        return `<button class="v5-pick" data-adventure="${s.id}"><span>${s.icon}</span><div><strong>${s.title}</strong><small>${s.genre} · ${s.description}</small><small>${p ? `${p.endings.length}/4 ${LANG === 'en' ? 'endings found · resume chapter' : 'son keşfedildi · kaldığın bölümü aç'}` : (LANG === 'en' ? 'About 3 chapters · choose your path' : 'Yaklaşık 3 bölüm · seçim sana ait')} · ${v5Words(s.nodes[p?.node || s.start].text).length} ${LANG === 'en' ? 'words in chapter' : 'bölüm kelimesi'}${v5State.practice[[LANG, 'adventure', s.id, p?.node || s.start].join('|')] ? (LANG === 'en' ? ' · progress saved' : ' · ilerleme kayıtlı') : ''}</small></div><b>↗</b></button>`;
       })
       .join('')}</div>`
   );
@@ -630,7 +630,7 @@ function v5AdventureChoices(s, p) {
 function v5Chats() {
   v5Open(
     'Sohbetin tam ortasındasın.',
-    `<p>Mesajları sırayla yaz. Tamamladıkça konuşma açılsın. Üç hikâye de çevrim dışı çalışır.</p><div class="v5-list">${V5_CONTENT.chats.map((s) => `<button class="v5-pick" data-chat="${s.id}"><span>${s.icon}</span><div><strong>${s.title}</strong><small>${s.genre} · ${s.description}</small><small>${v5State.chats.includes(s.id) ? '✓ Tamamlandı · yeniden oku' : s.messages.length + ' mesaj · ' + s.messages.reduce((n,m)=>n+v5Words(m[1]).length,0) + ' kelime'}</small></div><b>↗</b></button>`).join('')}</div>`
+    `<p>Mesajları sırayla yaz. Tamamladıkça konuşma açılsın. Üç hikâye de çevrim dışı çalışır.</p><div class="v5-list">${V5_CONTENT.chats.map((s) => `<button class="v5-pick" data-chat="${s.id}"><span>${s.icon}</span><div><strong>${s.title}</strong><small>${s.genre} · ${s.description}</small><small>${v5State.chats.includes(s.id) ? '✓ Tamamlandı · yeniden oku' : s.messages.length + (LANG === 'en' ? ' messages · ' : ' mesaj · ') + s.messages.reduce((n,m)=>n+v5Words(m[1]).length,0) + (LANG === 'en' ? ' words' : ' kelime')}</small></div><b>↗</b></button>`).join('')}</div>`
   );
   v5El('v5DialogBody')
     .querySelectorAll('[data-chat]')
