@@ -7,7 +7,7 @@ const json = (path) => embedded(JSON.parse(read(path)));
 
 const { version } = JSON.parse(read('package.json'));
 assert.match(version, /^\d+\.\d+\.\d+$/);
-const tryLink = '[**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site) · Yalnızca erişim izni olan hesaplar açabilir.';
+const tryLink = '[**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site/) · Yalnızca erişim izni olan hesaplar açabilir.';
 
 const translations = Object.fromEntries(
   read('src/i18n-en.txt').trim().split('\n').map((line) => {
@@ -41,6 +41,9 @@ const sections = {
   ].join('\n'),
 };
 
+// Ship the repository terms with every offline copy.
+sections.PROJECT_LICENSE = read('LICENSE').trim();
+assert(!sections.PROJECT_LICENSE.includes('-->'), 'Invalid license comment');
 const remaining = new Set(Object.keys(sections));
 const html = read('src/app.template.html').replace(/@@TYPEFORGE:(\w+)@@/g, (_, key) => {
   assert(remaining.delete(key), 'Unknown or repeated template section: ' + key);

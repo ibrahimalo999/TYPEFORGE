@@ -1,10 +1,20 @@
-[**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site) · Yalnızca erişim izni olan hesaplar açabilir.
+[**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site/) · Yalnızca erişim izni olan hesaplar açabilir.
 
 # TypeForge 6.2.0
 
 **Deneme sürümü** · [Güncel HTML dosyası](https://github.com/ibrahimalo999/TYPEFORGE/blob/feat/typeforge-6/TypeForge.html) · [Son kararlı sürüm](https://github.com/ibrahimalo999/TYPEFORGE/releases/latest)
 
 TypeForge ile yazma hızınızı ölçün, belirli tuşları çalışın veya hikâye yazarak akıcılığınızı geliştirin. Deneme sitesinde geliştirme dalındaki sürüm çalışır. Ana daldaki `TypeForge.html` dosyası bu değişiklikler birleşene kadar önceki sürümdür. Çevrimdışı kullanmak için istediğiniz sürümün HTML dosyasını indirip tarayıcıda açın.
+
+## Kullanım ve lisans
+
+**[TypeForge Kişisel Kullanım Lisansı](LICENSE)** · Tüm hakları saklıdır.
+
+Dosyaları inceleyebilir, resmî sitede uygulamayı deneyebilir ve değiştirilmemiş sürümü kendi cihazınızda kişisel, ticari olmayan kullanım için indirip çalıştırabilirsiniz.
+
+Yazılı izin olmadan değiştirme, dağıtma ve yeniden yayımlama yasaktır. Uygulamayı kendi adınızla veya başka bir adla Google Play’e, App Store’a, bir web sitesine ya da başka bir platforma yükleyemezsiniz. Ücretsiz sunmak veya kaynak göstermek bu kuralları değiştirmez.
+
+Kanuni istisnalar, [GitHub Hizmet Koşulları](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) kapsamındaki platform hakları ve [Inter yazı tipinin lisansı](src/fonts/OFL.txt) saklıdır.
 
 ## 6.2.0 — Karakter bazlı hız testi ve daha büyük göstergeler
 
