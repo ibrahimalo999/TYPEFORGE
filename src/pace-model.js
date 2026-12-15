@@ -37,8 +37,8 @@ function paceValidateHistory(rows=[]) {
         !whole(r.date,8640000000000000) || !whole(r.edits,100000) ||
         !Array.isArray(r.splits) || r.splits.length!==12 ||
         r.splits.some(n=>!Number.isFinite(n)||n<0||n>60000))fail();
-    const {v,lang,flags,seed,chars,bad,edits,date,splits}=r;
-    return {v,lang,flags,seed,chars,bad,edits,date,splits:[...splits]};
+    const {v,lang,flags,seed,chars,bad,date,edits,splits}=r;
+    return {v,lang,flags,seed,chars,bad,date,edits,splits:[...splits]};
   });
 }
 function paceTransform(text,{lang,flags}) {

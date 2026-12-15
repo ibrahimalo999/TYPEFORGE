@@ -105,7 +105,7 @@ async function load(browser, lang) {
       assert.equal(row.splits.length,12);
       assert.equal(await p.evaluate(()=>loadHistory().length),0);
       assert.equal(await p.evaluate(()=>v5State.runs.length),0);
-      assert.equal(await p.evaluate(()=>JSON.stringify(validateSnapshot(buildSnapshot()).play.tests)===JSON.stringify(v5State.tests)),true);
+      assert.deepEqual(await p.evaluate(()=>validateSnapshot(buildSnapshot()).play.tests),[row]);
     });
     await check('A result exports offline to PNG and a short anonymous code',async()=>{
       await p.click('#paceCard');

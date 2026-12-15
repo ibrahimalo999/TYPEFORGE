@@ -48,6 +48,7 @@ function changeLanguageImmediately() {
   }
   applyLanguage(lang, false, false);
   UI_LANG = lang;
+  paceStats();
   if (v5Return) {
     v5Return.lang = lang;
     v5Return.cfg.weights = base.cfg.weights;

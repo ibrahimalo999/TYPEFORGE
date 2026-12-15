@@ -518,6 +518,7 @@ body.workspace-training{overflow-y:auto;}
       <button class="icon-btn" id="histCloseBtn" title="Kapat">✕</button>
     </div>
   </div>
+  <div class="tf-row hist-sections"><strong>Antrenman ve hikâye</strong><button id="historyTests">Test geçmişi<i data-icon="arrow"></i></button></div>
   <div class="hist-status" id="histStatus"></div>
   <div class="hist-chart-block">
     <div class="hist-chart-label">WPM gelişimi (x: oyun sayısı, y: wpm)</div>
@@ -2307,6 +2308,7 @@ function drawHistoryCharts(arr){
 }
 function openHistory(){
   renderHistory();
+  document.getElementById('historyTests').hidden=document.getElementById('welcome').hidden;
   document.getElementById('historyPanel').classList.add('show');
   document.getElementById('overlay').classList.add('show');
   setOverlayHistBg(true);
@@ -2544,12 +2546,13 @@ refreshValButtons();
 const MK_ROWS_EN = [['q','w','e','r','t','y','u','i','o','p'],['a','s','d','f','g','h','j','k','l'],['z','x','c','v','b','n','m']];
 const MK_ROWS_TR = [['q','w','e','r','t','y','u','ı','o','p','ğ','ü'],['a','s','d','f','g','h','j','k','l','ş','i'],['z','x','c','v','b','n','m','ö','ç']];
 function buildManualKeyboard(){
+  const previous=document.activeElement?.closest('.mk-key')?.dataset.ch;
   const mk=document.getElementById('manualKeyboard'); mk.innerHTML='';
   const MK_ROWS = LANG==='tr' ? MK_ROWS_TR : MK_ROWS_EN;
   MK_ROWS.forEach(row=>{
     const r=document.createElement('div'); r.className='mk-row';
     row.forEach(ch=>{
-      const b=document.createElement('button'); b.className='mk-key'+(manualState.letters.has(ch)?' sel':''); b.textContent=ch; b.dataset.ch=ch;
+      const b=document.createElement('button'); b.setAttribute('aria-pressed',String(manualState.letters.has(ch))); b.className='mk-key'+(manualState.letters.has(ch)?' sel':''); b.textContent=ch; b.dataset.ch=ch;
       b.addEventListener('click',()=>{
         if(manualState.letters.has(ch)){ manualState.letters.delete(ch); b.classList.remove('sel'); }
         else { manualState.letters.add(ch); b.classList.add('sel'); }
@@ -2559,6 +2562,7 @@ function buildManualKeyboard(){
     });
     mk.appendChild(r);
   });
+  if(previous)Array.from(mk.querySelectorAll('.mk-key')).find(b=>b.dataset.ch===previous)?.focus({preventScroll:true});
 }
 function updateMkInfo(){
   document.querySelectorAll('.mk-key').forEach(k=>k.setAttribute('aria-pressed',String(manualState.letters.has(k.dataset.ch))));

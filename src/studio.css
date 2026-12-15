@@ -329,3 +329,14 @@ body[data-v5-motion=calm] .tf-tile:hover{transform:none}
 
 .tf-hero .tf-board{animation:reveal-board .5s var(--v5-ease) both}
 @keyframes reveal-board{from{opacity:0;transform:translate(11px,7px)}to{transform:translate(0,0)}}
+
+.hist-sections{padding-bottom:14px;border-bottom:1px solid var(--edge);font-size:14px}
+.hist-sections strong{font-weight:580}
+.history-panel .hist-head{flex-wrap:wrap;gap:10px}
+.history-panel .hist-head-btns{flex-wrap:wrap;gap:4px}
+@media(max-width:650px){
+ .history-panel{padding:18px 14px}
+ .hist-sections,.hist-sections button{font-size:12px}
+ .tf-hero .tf-switches label{min-height:32px}
+ .tf-hero .tf-switches{margin:17px 0}
+}

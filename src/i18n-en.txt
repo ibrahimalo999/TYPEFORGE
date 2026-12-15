@@ -558,3 +558,5 @@ Rakam ekle ▾|||Add digits ▾
 Zor mod|||Hard mode
 Yeniden başlat|||Restart
 Bitir|||End
+Antrenman ve hikâye|||Practice and stories
+Test geçmişi|||Test history

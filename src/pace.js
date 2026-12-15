@@ -8,7 +8,7 @@ function paceConfig(){
   return {v:1,lang:interfaceLang(),flags:Number(v5El('testCase').checked)*2+Number(v5El('testPunctuation').checked)};
 }
 function paceLabel(r){
-  const modes=pt(['Küçük harf · Noktalamasız','Küçük harf · Noktalama açık','Doğal harfler · Noktalamasız','Standart'],['Lowercase · No punctuation','Lowercase · Punctuation','Capitals · No punctuation','Standard']);
+  const modes=pt(['Yalın metin','Yalnız noktalama','Yalnız harf ayrımı','Standart'],['Plain text','Punctuation only','Capitals only','Standard']);
   return (r.lang==='tr'?pt('Türkçe','Turkish'):pt('İngilizce','English'))+' · '+modes[r.flags];
 }
 function paceRules(r){
@@ -157,9 +157,14 @@ function paceStart(opponent=null,config=paceConfig(),personal=false){
     field.value='';
     if(data.length===1)paceKey(data);
   };
+  field.oncompositionend=()=>{
+    const data=field.value.normalize('NFC');
+    field.value='';
+    if(data.length===1)paceKey(data);
+  };
   pacePaint();
   field.focus({preventScroll:true});
-  r.timer=setInterval(paceTick,150);
+  r.timer=setInterval(paceTick,100);
 }
 function pacePaint(){
   const r=paceRun, index=r.done.length;
@@ -248,6 +253,11 @@ function paceKey(key){
   pacePaint();
 }
 window.addEventListener('resize',()=>{if(paceRun)pacePaint();});
+window.visualViewport?.addEventListener('resize',()=>{
+  if(paceRun&&document.activeElement===v5El('paceInput')&&window.visualViewport.height<innerHeight*.8){
+    v5El('paceView').scrollIntoView({block:'center'});
+  }
+});
 document.addEventListener('visibilitychange',paceTick);
 
 function paceResult(row,opponent,record=false,personal=false,saved=true){
@@ -337,6 +347,11 @@ function paceDrawCard(canvas,r,includeName){
 v5El('enterTest').onclick=()=>paceStart();
 v5El('testInfo').onclick=paceInfo;
 v5El('testHistory').onclick=paceHistory;
+v5El('historyTests').onclick=()=>{
+  closeHistory();
+  v5El('testHistory').focus({preventScroll:true});
+  paceHistory();
+};
 for(const id of ['testCase','testPunctuation']){
   v5El(id).checked=true;
   v5El(id).onchange=paceStats;
