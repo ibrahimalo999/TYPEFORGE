@@ -508,7 +508,7 @@ Canlı|||Lively
 Dengeli|||Balanced
 Sakin|||Calm
 Görsel oluşturulamadı. Yeniden dene.|||The image could not be created. Try again.
-Kartı aç ve indir|||Open and download card
+Sonuç kartını aç|||Open result card
 Dil kaydedilemedi. Yeniden dene.|||The language could not be saved. Try again.
 Hikâye çalışma konumu geçersiz.|||Invalid story practice position.
 Başka hikâye|||Choose another story

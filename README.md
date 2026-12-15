@@ -1,6 +1,6 @@
 [**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site/) · Herkese açık · Giriş veya kurulum gerekmez.
 
-# TypeForge 6.2.0
+# TypeForge 6.3.0
 
 **Deneme sürümü** · [Güncel HTML dosyası](https://github.com/ibrahimalo999/TYPEFORGE/blob/feat/typeforge-6/TypeForge.html) · [Son kararlı sürüm](https://github.com/ibrahimalo999/TYPEFORGE/releases/latest)
 
@@ -15,6 +15,13 @@ Dosyaları inceleyebilir, resmî sitede uygulamayı deneyebilir ve değiştirilm
 Yazılı izin olmadan değiştirme, dağıtma ve yeniden yayımlama yasaktır. Uygulamayı kendi adınızla veya başka bir adla Google Play’e, App Store’a, bir web sitesine ya da başka bir platforma yükleyemezsiniz. Ücretsiz sunmak veya kaynak göstermek bu kuralları değiştirmez.
 
 Kanuni istisnalar, [GitHub Hizmet Koşulları](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) kapsamındaki platform hakları ve [Inter yazı tipinin lisansı](src/fonts/OFL.txt) saklıdır.
+
+## 6.3.0 — Hareketli sonuçlar ve yeni paylaşım kartları
+
+- **Sonuçlar ve geçmiş.** Hız testi, hikâye ve tuş antrenmanında bir sonucu açtığınızda WPM ve doğruluk kısa bir animasyonla sıfırdan yükselir. Grafik soldan sağa çizilir. Geçmişteki başka bir tura geçtiğinizde animasyon o turun değerleriyle yeniden başlar.
+- **Sonuç kartını aç.** Geçmişte bir tur seçtiğinizde önce puanları, grafiği ve hata ayrıntılarını görürsünüz. En alttaki **Sonuç kartını aç** düğmesiyle önizlemeyi açıp **Kutup**, **Füzyon** veya **Alev** renklerini seçebilirsiniz. Kart, yeterli hız ölçümü varsa o turun grafiğini içerir. PNG görsel cihazınızda 1200 × 750 piksel olarak hazırlanır. Profil adı yalnızca siz seçerseniz eklenir.
+- **Hız testi.** İmleç harfler arasında kayar, satırlar yumuşak geçer. Yazarken başlık geri planda kalır. Kişisel rekor kırdığınızda kısa bir kutlama görürsünüz. Süre ve TF6.2 puanlaması aynıdır.
+- **Hareket yoğunluğu.** Ana sayfa, hikâye kütüphanesi, geçmiş ve kart önizlemesinde yeni geçişler var. **Ayarlar → Görünüm ve ses → Hareket yoğunluğu** bölümünden Canlı, Dengeli veya Sakin seçeneklerini kullanabilirsiniz. Sakin modda veya cihazın hareket azaltma tercihi açıkken puanlar ve grafik doğrudan görünür.
 
 ## 6.2.0 — Karakter bazlı hız testi ve daha büyük göstergeler
 

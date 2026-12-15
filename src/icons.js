@@ -17,6 +17,7 @@ const tfIcons = {
   repeat:'M4 12V9a4 4 0 0 1 4-4h12l-3-3m3 3-3 3M20 12v3a4 4 0 0 1-4 4H4l3 3m-3-3 3-3',
   sound:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q6 7 0 14',
   mute:'M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6',
+  card:'M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M6 15l4-5 3 3 5-6M15 7h3v3',
   download:'M12 3v12m5-5-5 5-5-5M3 15v5h18v-5',
   cup:'M6 3h12v5c0 12-12 12-12 0zm0 2H2q0 7 5 7m11-7h4q0 7-5 7m-5 5v4m-5 0h10',
 };

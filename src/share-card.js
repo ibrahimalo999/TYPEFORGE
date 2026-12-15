@@ -1,147 +1,104 @@
-function v5DrawCard(canvas, result, includeName = false) {
-  if (result.pace) return paceDrawCard(canvas,result.pace,includeName);
-  const x = canvas.getContext('2d');
-  const english = interfaceLang() === 'en';
-  const ink = '#191b1e',
-    muted = '#646779',
-    paper = '#f7f5f0',
-    accent = '#ff8651';
-  const text = (value, left, top, size, weight = 500, color = ink, width) => {
-    x.fillStyle = color;
-    x.font = `${weight} ${size}px Inter, sans-serif`;
-    x.fillText(String(value), left, top, width);
+// Draw the same composition for preview and export, entirely offline.
+const cardLooks = [
+  {tr:'Kutup',en:'Polar',accent:'#65ffe1',glow:'#4873ff',base:'#081323'},
+  {tr:'Füzyon',en:'Fusion',accent:'#ffadde',glow:'#9441ff',base:'#180b27'},
+  {tr:'Alev',en:'Flare',accent:'#ffdb76',glow:'#ff5226',base:'#200e13'}
+];
+
+function v5DrawCard(canvas, result, includeName = false, look = cardLooks[0]) {
+  const c=canvas.getContext('2d'), {accent,glow,base}=look;
+  const r=result.pace, score=r && paceScore(r);
+  const speed=r?paceNumber(score.net):String(result.wpm);
+  const accuracy=r?pacePercent(score.accuracy):result.acc+'%';
+  const samples=r?r.splits:result.wpmSamples;
+  const white='#f9fcff',muted='#c4ccdc';
+  c.save();
+  const label=(value,x,y,size,color=white,weight=600,width=1080,align='left')=>{
+    c.fillStyle=color;
+    c.font=`${weight} ${size}px Inter, sans-serif`;
+    c.textAlign=align;
+    c.fillText(String(value),x,y,width);
   };
-  const box = (left, top, width, height, radius, fill) => {
-    x.fillStyle = fill;
-    x.beginPath();
-    x.roundRect(left, top, width, height, radius);
-    x.fill();
-  };
-  x.fillStyle = paper;
-  x.fillRect(0, 0, 1200, 750);
-  box(48, 48, 47, 47, 14, ink);
-  text('tf', 59, 81, 27, 750, paper);
-  text('TypeForge', 109, 80, 27, 750);
-  x.textAlign = 'right';
-  text(
-    english ? 'TYPING PRACTICE' : 'YAZMA ÇALIŞMASI',
-    1148,
-    78,
-    16,
-    600,
-    muted
-  );
-  x.textAlign = 'left';
-  text(
-    result.completed == null
-      ? english
-        ? 'Past session'
-        : 'Geçmiş tur'
-      : result.completed
-        ? english
-          ? 'A little faster. A little further.'
-          : 'Her turda bir adım ileri.'
-        : english
-          ? 'Every practice counts.'
-          : 'Her çalışma bir adım.',
-    52,
-    165,
-    30,
-    600
-  );
-  box(48, 208, 1104, 310, 26, ink);
-  text(english ? 'TYPING SPEED' : 'YAZMA HIZI', 84, 257, 17, 600, '#c5c8d6');
-  const speed = String(result.wpm);
-  text(speed, 78, 413, speed.length > 3 ? 136 : 155, 700, paper, 640);
-  text(
-    english ? 'words per minute' : 'kelime / dakika',
-    86,
-    468,
-    19,
-    500,
-    '#c5c8d6'
-  );
-  box(766, 236, 358, 254, 20, accent);
-  text(english ? 'ACCURACY' : 'DOĞRULUK', 796, 282, 17, 650);
-  text(result.acc + '%', 791, 385, 82, 700, ink, 305);
-  text(
-    english ? 'Keep your rhythm.' : 'Ritmini koru.',
-    797,
-    446,
-    18,
-    500,
-    '#322016'
-  );
-  text(english ? 'DURATION' : 'SÜRE', 54, 566, 14, 600, muted);
-  text(
-    result.elapsed.toFixed(1) + (english ? ' sec' : ' sn'),
-    54,
-    604,
-    27,
-    650
-  );
-  text(
-    english ? 'CORRECT CHARACTERS' : 'DOĞRU KARAKTER',
-    356,
-    566,
-    14,
-    600,
-    muted
-  );
-  text(result.correctChars ?? '—', 356, 604, 27, 650);
-  text(english ? 'ROUND' : 'ÇALIŞMA', 770, 566, 14, 600, muted);
-  text(
-    result.completed == null
-      ? english
-        ? 'Past session'
-        : 'Geçmiş tur'
-      : result.completed
-        ? english
-          ? 'Completed'
-          : 'Tamamlandı'
-        : english
-          ? 'Ended early'
-          : 'Erken bitirildi',
-    770,
-    604,
-    27,
-    650
-  );
-  x.strokeStyle = '#dcdce0';
-  x.lineWidth = 1;
-  x.beginPath();
-  x.moveTo(52, 642);
-  x.lineTo(1148, 642);
-  x.stroke();
-  text(
-    includeName && v5State.name
-      ? v5State.name
-      : english
-        ? 'My pace. My progress.'
-        : 'Kendi ritmim. Kendi gelişimim.',
-    54,
-    694,
-    18,
-    600,
-    ink,
-    760
-  );
-  x.textAlign = 'right';
-  text(
-    new Date(result.date || Date.now()).toLocaleDateString(
-      english ? 'en-GB' : 'tr-TR'
-    ),
-    1146,
-    694,
-    16,
-    500,
-    muted
-  );
-  x.textAlign = 'left';
-  if (v5State.frame !== 'plain') {
-    x.strokeStyle = v5State.frame === 'nova' ? '#8471ca' : '#c2a06e';
-    x.lineWidth = 6;
-    x.strokeRect(12, 12, 1176, 726);
+  c.fillStyle=base;
+  c.fillRect(0,0,1200,750);
+  // Layer a fine wire ribbon over a soft halo, behind the type.
+  const halo=c.createRadialGradient(962,104,0,962,104,586);
+  halo.addColorStop(0,glow+'9c');halo.addColorStop(1,glow+'00');
+  c.fillStyle=halo;c.fillRect(0,0,1200,750);
+  const silk=c.createLinearGradient(325,0,1240,0);
+  silk.addColorStop(0,glow+'00');silk.addColorStop(.46,glow);
+  silk.addColorStop(.74,accent);silk.addColorStop(1,white);
+  c.save();
+  c.strokeStyle=silk;
+  for(let i=0;i<54;i++){
+    const t=i/53;
+    c.lineWidth=i%9===0?2.5:1.15;
+    c.globalAlpha=.3+.62*t;
+    c.beginPath();
+    c.moveTo(295,-40+194*t);
+    c.bezierCurveTo(630,375-384*t,827,-168+510*t,1240,149-255*t);
+    c.stroke();
+  }
+  c.restore();
+  c.save();c.translate(58,48);c.scale(1.95,1.95);c.fillStyle=accent;
+  c.fill(new Path2D(tfIcons.brand));c.restore();
+  label('TypeForge',118,85,36,white,740);
+  const heading=r?pt('HIZ TESTİ','SPEED TEST'):pt('YAZMA ÇALIŞMASI','TYPING PRACTICE');
+  label(heading,60,154,21,accent,730);
+  label(r?pt('NET HIZ','NET SPEED'):pt('YAZMA HIZI','TYPING SPEED'),60,236,21,muted);
+  label(pt('DOĞRULUK','ACCURACY'),710,236,21,muted);
+  c.letterSpacing='-7px';
+  label(speed,49,393,176,white,770,467);
+  const speedWidth=Math.min(467,c.measureText(speed).width);
+  c.letterSpacing='-4px';
+  label(accuracy,705,390,111,accent,720,435);
+  c.letterSpacing='0px';
+  label('WPM',72+speedWidth,389,31,muted,640);
+  if(Array.isArray(samples)&&samples.length>1&&samples.every(Number.isFinite)){
+    const high=Math.max(...samples)+2, low=Math.max(0,Math.min(...samples)-2);
+    const plot=new Path2D();
+    let lastY;
+    samples.forEach((v,i)=>{
+      const x=60+1080*i/(samples.length-1);
+      lastY=538-88*(v-low)/(high-low);
+      if(i)plot.lineTo(x,lastY);else plot.moveTo(x,lastY);
+    });
+    const under=new Path2D(plot);
+    under.lineTo(1140,558);under.lineTo(60,558);under.closePath();
+    const fill=c.createLinearGradient(0,447,0,558);
+    fill.addColorStop(0,accent+'54');fill.addColorStop(1,accent+'00');
+    c.fillStyle=fill;c.fill(under);
+    c.save();c.strokeStyle=accent;c.lineJoin='round';c.lineWidth=4;
+    c.shadowColor=glow;c.shadowBlur=18;c.stroke(plot);
+    c.beginPath();c.arc(1140,lastY,8,0,Math.PI*2);c.fillStyle=accent;c.fill();
+    c.restore();
+  }
+  const duration=r?'120':Number(result.elapsed).toFixed(1);
+  const status=result.completed==null?pt('Geçmiş tur','Past session'):
+    result.completed?pt('Tamamlandı','Completed'):pt('Erken bitirildi','Ended early');
+  label(r?paceLabel(r):status,60,608,28,white,630,525);
+  label(duration+pt(' sn',' sec'),606,608,26,white,630,186);
+  if(r){
+    const errors=r.v===1?pt('hatalı kelime','incorrect words'):pt('hatalı karakter','incorrect characters');
+    label(r.bad+' '+errors,1140,608,26,white,630,335,'right');
+  }else{
+    label(result.correctChars??'—',873,608,26,white,630,95,'right');
+    label(pt('doğru karakter','correct characters'),885,608,24,muted,550,255);
+  }
+  c.fillStyle='#ffffff36';c.fillRect(60,644,1080,1);
+  const stamp=new Date((r||result).date??Date.now()).toLocaleDateString(pt('tr-TR','en-GB'));
+  label(stamp,60,703,23,muted);
+  if(r)label(pt('Puanlama','Scoring')+' · TF6.'+r.v,237,703,20,muted);
+  if(includeName&&v5State.name)label(v5State.name,1140,703,27,accent,680,645,'right');
+  else {
+    c.fillStyle=accent;
+    c.translate(1056,681);c.transform(1,0,-.46,1,0,0);
+    for(let i=0;i<5;i++){c.globalAlpha=.22+i*.195;c.fillRect(i*18,0,11,23);}
+  }
+  c.restore();
+  if(v5State.frame!=='plain'){
+    c.strokeStyle=v5State.frame==='nova'?'#ac8dff':'#ffcf7f';
+    c.lineWidth=6;c.strokeRect(12,12,1176,726);
   }
 }
 
@@ -152,20 +109,30 @@ function v5ShareCard(result = v5LastResult) {
     'Sonuç kartın',
     `
     <p>Yazma çalışmanı paylaş. Görsel cihazında hazırlanır.</p>
-    <canvas id="v5CardCanvas" width="1200" height="750" aria-label="Sonuç kartı önizlemesi"></canvas>
+    <div class="tf-print"><canvas id="v5CardCanvas" width="1200" height="750" aria-label="Sonuç kartı önizlemesi"></canvas></div>
+    <div class="tf-looks" role="group" aria-label="${pt('Kart rengi','Card color')}">
+      ${cardLooks.map((l,i)=>`<button type="button" aria-pressed="${i===0}" style="--swatch:linear-gradient(125deg,${l.accent},${l.glow})">${pt(l.tr,l.en)}</button>`).join('')}
+    </div>
     <div class="v5-card-options">
       <label><input id="v5CardName" type="checkbox" ${v5State.name ? '' : 'disabled'}> Profil adımı ekle</label>
       <button class="v5-button primary" id="v5PNG">PNG olarak indir</button>
     </div>`
   );
-  const canvas = v5El('v5CardCanvas');
-  const draw = () => v5DrawCard(canvas, result, v5El('v5CardName').checked);
+  const canvas=v5El('v5CardCanvas'), name=v5El('v5CardName');
+  let look=cardLooks[0];
+  const draw=()=>v5DrawCard(canvas,result,name.checked,look);
+  const buttons=v5El('v5DialogBody').querySelectorAll('.tf-looks button');
+  buttons.forEach((button,i)=>button.onclick=()=>{
+    look=cardLooks[i];
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    draw();
+  });
   const fonts = v5CardFonts();
   draw();
   fonts.then(() => {
     if (canvas.isConnected) draw();
   });
-  v5El('v5CardName').onchange = draw;
+  name.onchange = draw;
   v5El('v5PNG').onclick = async () => {
     await fonts;
     draw();
@@ -177,22 +144,15 @@ function v5ShareCard(result = v5LastResult) {
 }
 
 function v5HistoryCard(entry) {
-  const result = {
+  v5El('hdShareCard').onclick = () => v5ShareCard({
     wpm: entry.wpm,
     acc: entry.acc,
+    wpmSamples: entry.wpmSamples,
     elapsed: Number(entry.elapsed) || 0,
     correctChars: entry.correctChars,
     completed: typeof entry.completed === 'boolean' ? entry.completed : null,
     date: entry.date,
-  };
-  const canvas = v5El('hdCardCanvas');
-  v5DrawCard(canvas, result);
-  v5CardFonts().then(() => {
-    if (canvas.isConnected && canvas.dataset.entry === entry.date)
-      v5DrawCard(canvas, result);
   });
-  canvas.dataset.entry = entry.date;
-  v5El('hdShareCard').onclick = () => v5ShareCard(result);
 }
 
 function v5CardFonts() {

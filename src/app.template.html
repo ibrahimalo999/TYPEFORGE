@@ -555,12 +555,12 @@ body.workspace-training{overflow-y:auto;}
       <div>karakterler<span id="hdChars">0/0/0/0</span></div>
     </div>
   </div>
-  <section class="history-card"><h4>Sonuç kartı</h4><canvas id="hdCardCanvas" width="1200" height="750" aria-label="Sonuç kartı önizlemesi"></canvas><button id="hdShareCard" class="start-btn">Kartı aç ve indir</button></section>
-  <svg id="hdGraph" width="700" height="160"></svg>
+  <svg id="hdGraph" viewBox="0 0 700 160" width="700" height="160"></svg>
   <div class="breakdown">
     <h4>Harf bazlı hata dökümü</h4>
     <div class="bd-grid" id="hdBdGrid"></div>
   </div>
+  <button type="button" id="hdShareCard" class="start-btn" aria-haspopup="dialog"><i data-icon="card"></i>Sonuç kartını aç</button>
 </div>
 
 <div class="custom-panel" id="customPanel">
@@ -2034,17 +2034,26 @@ function finishTest(){
 }
 
 // ---------- results ----------
-function animateNumber(el, target, suffix, dur){
-  suffix = suffix||''; dur = dur||650;
-  const t0 = performance.now();
-  function step(now){
-    const p = Math.min(1, (now-t0)/dur);
-    const eased = 1-Math.pow(1-p,3);
-    el.textContent = Math.round(target*eased)+suffix;
-    if(p<1) requestAnimationFrame(step);
-    else el.textContent = target+suffix;
+// Reopening a result reuses the same DOM nodes. Never let an old frame overwrite a new score.
+const scoreFrames = new WeakMap();
+function animateNumber(el, target, suffix='', dur=650, format=n=>(n===target?n:Math.round(n))+suffix){
+  cancelAnimationFrame(scoreFrames.get(el));
+  const finalText=format(target);
+  if(v5State.motion==='calm' || matchMedia('(prefers-reduced-motion: reduce)').matches){
+    el.textContent=finalText;
+    return;
   }
-  requestAnimationFrame(step);
+  const start=performance.now();
+  el.textContent=format(0);
+  function step(now){
+    if(!el.isConnected)return;
+    const p=Math.max(0,Math.min(1,(now-start)/dur));
+    const value=p===1?finalText:format(target*(1-(1-p)**3));
+    if(el.textContent!==value)el.textContent=value;
+    if(p<1)scoreFrames.set(el,requestAnimationFrame(step));
+    else scoreFrames.delete(el);
+  }
+  scoreFrames.set(el,requestAnimationFrame(step));
 }
 function showResults(r){
   document.getElementById('stage').style.display='none';
@@ -2066,24 +2075,17 @@ function showResults(r){
   drawBreakdown();
 }
 function drawGraph(){
-  const svg = document.getElementById('graph');
-  svg.innerHTML='';
-  const samples = state.wpmSamples.length?state.wpmSamples:[0];
-  const max = Math.max(...samples,10);
-  const w=700,h=160,pad=20;
-  const pts = samples.map((v,i)=> [pad + i*((w-2*pad)/Math.max(1,samples.length-1)), h-pad-(v/max)*(h-2*pad)]);
-  const path = pts.map((p,i)=> (i===0?'M':'L')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-  const ns='http://www.w3.org/2000/svg';
-  const line = document.createElementNS(ns,'path');
-  line.setAttribute('d',path); line.setAttribute('fill','none');
-  line.setAttribute('stroke', THEMES[cfg.theme].main); line.setAttribute('stroke-width','2');
-  svg.appendChild(line);
-  pts.forEach(p=>{
-    const c = document.createElementNS(ns,'circle');
-    c.setAttribute('cx',p[0]); c.setAttribute('cy',p[1]); c.setAttribute('r','2.5');
-    c.setAttribute('fill', THEMES[cfg.theme].main);
-    svg.appendChild(c);
-  });
+  drawSpeedGraph(document.getElementById('graph'),state.wpmSamples);
+}
+function drawSpeedGraph(svg,samples){
+  const values=Array.isArray(samples)&&samples.length&&samples.every(Number.isFinite)?samples:[0];
+  const peak=Math.max(10,...values);
+  const points=values.map((v,i)=>[20+660*i/Math.max(1,values.length-1),140-v/peak*120]);
+  const path=points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(1)+','+y.toFixed(1)).join(' ');
+  const dots=points.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i===points.length-1?4:2.5}"></circle>`).join('');
+  svg.innerHTML=`<g class="tf-sweep" fill="currentColor">
+    <polygon points="20,140 ${points.join(' ')} ${points.at(-1)[0]},140" opacity=".09"/>
+    <path d="${path}" fill="none" stroke="currentColor" stroke-width="2.5"/>${dots}</g>`;
 }
 function drawBreakdown(){
   const grid = document.getElementById('bdGrid');
@@ -2240,7 +2242,10 @@ function drawAxisChart(svgEl, arr, key, color, suffix){
   const line=document.createElementNS(ns,'path');
   line.setAttribute('d',path); line.setAttribute('fill','none');
   line.setAttribute('stroke',color); line.setAttribute('stroke-width','2');
-  svgEl.appendChild(line);
+  const series=document.createElementNS(ns,'g');
+  series.setAttribute('class','tf-sweep');
+  svgEl.appendChild(series);
+  series.appendChild(line);
 
   arr.forEach((e,i)=>{
     const c=document.createElementNS(ns,'circle');
@@ -2250,7 +2255,7 @@ function drawAxisChart(svgEl, arr, key, color, suffix){
     title.textContent = (i+1)+'. oyun — '+e[key]+suffix;
     c.appendChild(title);
     c.addEventListener('click', ()=> openHistoryDetail(e));
-    svgEl.appendChild(c);
+    series.appendChild(c);
   });
 }
 function showHistStatus(msg, isErr){
@@ -2338,7 +2343,8 @@ function openHistoryDetail(entry){
   document.getElementById('hdTime').textContent = entry.elapsed+'s';
   document.getElementById('hdChars').textContent = (entry.correctChars||0)+'/'+(entry.incorrectChars||0)+'/'+(entry.extraChars||0)+'/'+(entry.missedChars||0);
   v5HistoryCard(entry);
-  drawHistoryDetailGraph(entry.wpmSamples||[]);
+  drawSpeedGraph(document.getElementById('hdGraph'),entry.wpmSamples||[]);
+  document.getElementById('historyDetailPanel').scrollTop=0;
   drawHistoryDetailBreakdown(entry.letterStats||{});
   document.getElementById('historyDetailPanel').classList.add('show');
   document.getElementById('overlay').classList.add('show');
@@ -2353,26 +2359,6 @@ function backToHistoryList(){
   document.getElementById('historyDetailPanel').classList.remove('show');
   document.getElementById('historyPanel').classList.add('show');
   // overlay stays up, we're still inside the history flow
-}
-function drawHistoryDetailGraph(samples){
-  const svg = document.getElementById('hdGraph');
-  svg.innerHTML='';
-  const s = samples.length?samples:[0];
-  const max = Math.max(...s,10);
-  const w=700,h=160,pad=20;
-  const pts = s.map((v,i)=> [pad + i*((w-2*pad)/Math.max(1,s.length-1)), h-pad-(v/max)*(h-2*pad)]);
-  const path = pts.map((p,i)=> (i===0?'M':'L')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-  const ns='http://www.w3.org/2000/svg';
-  const line = document.createElementNS(ns,'path');
-  line.setAttribute('d',path); line.setAttribute('fill','none');
-  line.setAttribute('stroke', THEMES[cfg.theme].main); line.setAttribute('stroke-width','2');
-  svg.appendChild(line);
-  pts.forEach(p=>{
-    const c = document.createElementNS(ns,'circle');
-    c.setAttribute('cx',p[0]); c.setAttribute('cy',p[1]); c.setAttribute('r','2.5');
-    c.setAttribute('fill', THEMES[cfg.theme].main);
-    svg.appendChild(c);
-  });
 }
 function drawHistoryDetailBreakdown(letterStats){
   const grid = document.getElementById('hdBdGrid');

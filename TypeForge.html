@@ -60,7 +60,7 @@ Bu lisans, kullanıcıların kendi özgün içerikleri veya kişisel ölçüm
 verileri üzerinde hak iddiasında bulunmaz.
 -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TypeForge 6.2.0 — Hız Testi, Hikâye ve Harf Antrenmanı</title>
+<title>TypeForge 6.3.0 — Hız Testi, Hikâye ve Harf Antrenmanı</title>
 <!--
 Inter (embedded WOFF2)
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
@@ -602,7 +602,7 @@ body:not(.workspace-training) #trainingCharacters [data-punct],body:not(.workspa
 /* Practice keeps equal-width characters regardless of the menu typeface. */
 #word-wrap{font-family:'JetBrains Mono',Consolas,monospace}
 .v52-back{border:1px solid var(--v5-line);background:transparent;color:var(--v5-ink);font:500 13px Inter,system-ui;border-radius:10px;padding:10px 14px;cursor:pointer}
-.history-card{margin:24px 0}.history-card canvas{display:block;width:min(100%,680px);height:auto;border-radius:14px;margin:12px 0 16px}
+
 body.v5-narrative #configBar{display:flex!important}body.v5-narrative #storyActions:not([hidden]){display:flex!important}
 body.v5-narrative:has(#results.show) #configBar{display:none!important}
 body.v5-narrative #genreGrp{display:none!important}
@@ -860,7 +860,7 @@ body[data-v5-motion=calm] .tf-tile:hover{transform:none}
 #paceWords{position:relative;font-family:'JetBrains Mono',Consolas,monospace;color:color-mix(in srgb,var(--dim) 83%,var(--paper));overflow-wrap:anywhere}
 #paceWords>span{white-space:nowrap}
 #paceCurrent{color:var(--fg)}
-#paceCurrent b{display:inline-block;vertical-align:text-bottom;width:0;height:1.18em;box-shadow:-1px 0 0 1.4px var(--hot)}
+#paceCurrent b{display:inline-block;vertical-align:text-bottom;width:0;height:1.18em}
 #paceWords .hit{color:var(--fg)}
 #paceWords .miss,#pace p.miss{color:var(--error);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
 .pace-hint{justify-content:space-between;margin-top:30px;padding-top:18px;border-top:1px solid var(--edge);font-size:13px}
@@ -1070,6 +1070,98 @@ body:has(#v5Dialog.tf-info-pop[open]) .welcome{overflow:hidden}
  #historyDetailPanel .res-main{gap:16px}
 }
 
+/* Results: reveal the data together without moving the axes or labels. */
+@keyframes tfTrace{from{clip-path:inset(-12px 101% -12px -12px)}to{clip-path:inset(-12px -12px -12px -12px)}}
+@keyframes tfLift{from{opacity:0;translate:0 12px}to{opacity:1;translate:none}}
+@keyframes tfPop{0%{scale:.85;opacity:0}75%{scale:1.04}100%{scale:1;opacity:1}}
+@keyframes tfLight{from{text-shadow:0 0 17px var(--hot);color:var(--hot)}to{text-shadow:0 0 0 transparent}}
+@keyframes tfFlick{from{opacity:1}50%{opacity:.24}to{opacity:1}}
+@keyframes tfInk{from{color:var(--hot);text-shadow:0 0 9px currentColor}}
+@keyframes tfFoil{from{transform:translateX(-120%) skewX(-18deg)}to{transform:translateX(120%) skewX(-18deg)}}
+@keyframes tfDeal{from{opacity:0;transform:perspective(850px) rotateX(11deg) rotateZ(-2deg) scale(.94)}to{opacity:1;transform:none}}
+@keyframes tfBar{from{scale:0 1}}
+.tf-sweep{transform-box:view-box;animation:tfTrace .87s .08s cubic-bezier(.33,.12,.26,1) backwards}
+#resultDetails:not([open]) .tf-sweep,.history-panel:not(.show) .tf-sweep{animation:none}
+#hdGraph,#resultDetails #graph{display:block;width:100%;height:auto;color:var(--main);margin:20px auto;border-radius:12px;background:repeating-linear-gradient(0deg,var(--edge) 0 1px,transparent 1px 25%)}
+#historyDetailPanel .res-main{display:grid;grid-template-columns:1fr 1fr 1.5fr;align-items:center;font-variant-numeric:tabular-nums}
+#historyDetailPanel .res-mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#historyDetailPanel .res-mini span{overflow-wrap:anywhere}
+#historyDetailPanel .res-big .n{letter-spacing:-.055em}
+#hdShareCard,#paceCard{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px auto 0;width:100%;min-height:48px;border-radius:12px;font-size:15px}
+#hdShareCard{font:600 15px Inter,system-ui}
+#paceCard{background:color-mix(in srgb,var(--hot) 7%,var(--panel));color:var(--hot);border-color:color-mix(in srgb,var(--hot) 30%,var(--edge))}
+#paceCard:hover{border-color:var(--hot)}
+.pace-numbers>div:first-child{background:linear-gradient(120deg,color-mix(in srgb,var(--hot) 11%,var(--panel)),var(--panel));border-color:color-mix(in srgb,var(--hot) 34%,var(--edge))}
+.pace-plot,.pace-duel,.pace-numbers>div,.history-panel.show .res-main,.pace-round .pace-monitor{animation:tfLift .34s var(--v5-ease) backwards}
+.pace-numbers>div:nth-child(2){animation-delay:45ms}
+.pace-numbers>div:nth-child(3){animation-delay:90ms}
+.pace-numbers>div:nth-child(4){animation-delay:135ms}
+.pace-new{animation:tfPop .42s .21s backwards}
+.pace-new svg{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--hot) 65%,transparent))}
+.pace-value{font-variant-numeric:tabular-nums}
+.pace-value+em:empty{display:none}
+.pace-numbers>div{min-width:0}
+.pace-numbers strong{overflow-wrap:anywhere}
+@media(max-width:700px){
+  #historyDetailPanel .res-main{grid-template-columns:1fr 1fr;gap:17px}
+  #historyDetailPanel .res-mini{grid-column:1/-1}
+  #historyDetailPanel .res-big .n{font-size:clamp(36px,11vw,60px)}
+}
+
+/* A stable cursor lives beside the text so it survives each character repaint. */
+#paceTrack{position:relative}
+#paceTrack.glide{transition:transform .135s cubic-bezier(.24,.74,.32,1)}
+#paceCaret{position:absolute;left:0;top:0;width:2px;height:1.18em;background:var(--hot);border-radius:3px;pointer-events:none;box-shadow:0 0 9px color-mix(in srgb,var(--hot) 65%,transparent)}
+#paceCaret.slide{transition:transform .065s ease-out}
+#paceBody:not(.typing) #paceCaret,#welcomeTitle:after{animation:tfFlick 1.05s ease-in-out 4}
+.pace-round>:is(h1,p,.pace-eyebrow){transition:opacity .35s}
+#paceBody.typing:has(#paceInput:focus) .pace-round>:is(h1,p,.pace-eyebrow){opacity:.54}
+#paceProgress{box-shadow:0 0 10px color-mix(in srgb,var(--hot) 30%,transparent)}
+body[data-v5-motion=lively] #paceCurrent .fresh.hit{animation:tfInk .16s ease-out}
+body[data-v5-motion=lively] .pace-boost{animation:tfLight .36s ease-out}
+body[data-v5-motion=lively] :is(.tf-tile-slot,.tf-track,.v5-list>.v5-pick:nth-child(-n+6),.hist-list>.hist-row:nth-child(-n+6),#goals[open] .v5-bottom){animation:tfLift .36s var(--v5-ease) backwards}
+body[data-v5-motion=lively] :is(.tf-tile-slot,.v5-pick,.hist-row):nth-child(2){animation-delay:50ms}
+body[data-v5-motion=lively] :is(.tf-tile-slot,.v5-pick,.hist-row):nth-child(3){animation-delay:100ms}
+body[data-v5-motion=lively] .tf-track{animation-delay:145ms}
+body[data-v5-motion=lively] #goals[open] #v5XPBar{transform-origin:left;animation:tfBar .61s var(--v5-ease)}
+body[data-v5-motion=lively] :is(.tf-tile,.tf-btn,.v5-button,.start-btn,.v5-pick):active{scale:.97}
+body[data-v5-motion=lively] #v5Dialog[open]:not(.tf-info-pop) #v5DialogTitle{animation:tfLift .24s ease-out}
+body[data-v5-motion=lively] .tf-hero .tf-board{transition:scale .55s var(--v5-ease)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  body[data-v5-motion=lively] .tf-hero:hover .tf-board{scale:1.034}
+}
+
+/* The foil sweep belongs to the preview, never to the downloaded artwork. */
+.tf-print{position:relative;overflow:hidden;border-radius:16px;margin:18px 0;box-shadow:0 12px 30px #0003}
+.tf-print #v5CardCanvas{margin:0;box-shadow:none}
+body[data-v5-motion=lively] .tf-print{animation:tfDeal .46s var(--v5-ease)}
+body[data-v5-motion=lively] .tf-print:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 32%,#fff3 48%,#fff1 54%,transparent 69%);animation:tfFoil .75s .18s both}
+.tf-looks,.v5-card-options,.v5-card-options label,.tf-looks button{display:flex;align-items:center;gap:10px}
+.tf-looks button{flex:1;justify-content:center;cursor:pointer;padding:10px 3px;border-radius:10px;border:1px solid var(--edge);background:transparent;color:var(--fg);font:560 14px Inter,system-ui;transition:background .18s,border-color .18s}
+.tf-looks button:before{content:'';width:17px;height:17px;border-radius:50%;background:var(--swatch)}
+.tf-looks button[aria-pressed=true]{background:var(--raised);border-color:var(--hot)}
+.v5-card-options{flex-wrap:wrap;justify-content:space-between;margin-top:19px;font-size:14px}
+.v5-card-options label{min-height:40px}
+.v5-card-options input{width:17px;height:17px;accent-color:var(--hot)}
+#v5PNG{font-size:14px}
+@media(max-width:500px){
+  #v5Dialog:has(.tf-print){padding:16px;width:calc(100% - 18px)}
+  .tf-looks,.tf-looks button{gap:5px}
+  .tf-looks button{font-size:13px;min-height:44px}
+  .tf-looks button:before{width:13px;height:13px}
+  #v5PNG{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-v5-motion=lively] :is(.tf-tile,.tf-btn,.v5-button,.start-btn,.v5-pick):active{scale:none}
+}
+/* Keep the unit from changing rows as the score gains digits. */
+@media(min-width:871px) and (max-width:1020px){
+ .pace-numbers em:not(:empty){display:block;margin-left:0}
+}
+@media(max-width:480px){
+ .pace-numbers>div:nth-child(2) strong{font-size:clamp(25px,7.3vw,33px)}
+}
+
 /* END V5 STYLE */
 </style>
 </head>
@@ -1184,7 +1276,7 @@ body:has(#v5Dialog.tf-info-pop[open]) .welcome{overflow:hidden}
     </div>
    </div>
   </section>
-  <footer class="v5-footer"><span>TypeForge <span class="preview-tag">6.2.0</span></span><div><button data-v5="backup">Yedeğimi indir</button><button id="homeRestore">Yedekten geri yükle</button></div></footer>
+  <footer class="v5-footer"><span>TypeForge <span class="preview-tag">6.3.0</span></span><div><button data-v5="backup">Yedeğimi indir</button><button id="homeRestore">Yedekten geri yükle</button></div></footer>
  </div>
 </section>
 <main id="pace" hidden></main>
@@ -1368,12 +1460,12 @@ body:has(#v5Dialog.tf-info-pop[open]) .welcome{overflow:hidden}
       <div>karakterler<span id="hdChars">0/0/0/0</span></div>
     </div>
   </div>
-  <section class="history-card"><h4>Sonuç kartı</h4><canvas id="hdCardCanvas" width="1200" height="750" aria-label="Sonuç kartı önizlemesi"></canvas><button id="hdShareCard" class="start-btn">Kartı aç ve indir</button></section>
-  <svg id="hdGraph" width="700" height="160"></svg>
+  <svg id="hdGraph" viewBox="0 0 700 160" width="700" height="160"></svg>
   <div class="breakdown">
     <h4>Harf bazlı hata dökümü</h4>
     <div class="bd-grid" id="hdBdGrid"></div>
   </div>
+  <button type="button" id="hdShareCard" class="start-btn" aria-haspopup="dialog"><i data-icon="card"></i>Sonuç kartını aç</button>
 </div>
 
 <div class="custom-panel" id="customPanel">
@@ -3384,17 +3476,26 @@ function finishTest(){
 }
 
 // ---------- results ----------
-function animateNumber(el, target, suffix, dur){
-  suffix = suffix||''; dur = dur||650;
-  const t0 = performance.now();
-  function step(now){
-    const p = Math.min(1, (now-t0)/dur);
-    const eased = 1-Math.pow(1-p,3);
-    el.textContent = Math.round(target*eased)+suffix;
-    if(p<1) requestAnimationFrame(step);
-    else el.textContent = target+suffix;
+// Reopening a result reuses the same DOM nodes. Never let an old frame overwrite a new score.
+const scoreFrames = new WeakMap();
+function animateNumber(el, target, suffix='', dur=650, format=n=>(n===target?n:Math.round(n))+suffix){
+  cancelAnimationFrame(scoreFrames.get(el));
+  const finalText=format(target);
+  if(v5State.motion==='calm' || matchMedia('(prefers-reduced-motion: reduce)').matches){
+    el.textContent=finalText;
+    return;
   }
-  requestAnimationFrame(step);
+  const start=performance.now();
+  el.textContent=format(0);
+  function step(now){
+    if(!el.isConnected)return;
+    const p=Math.max(0,Math.min(1,(now-start)/dur));
+    const value=p===1?finalText:format(target*(1-(1-p)**3));
+    if(el.textContent!==value)el.textContent=value;
+    if(p<1)scoreFrames.set(el,requestAnimationFrame(step));
+    else scoreFrames.delete(el);
+  }
+  scoreFrames.set(el,requestAnimationFrame(step));
 }
 function showResults(r){
   document.getElementById('stage').style.display='none';
@@ -3416,24 +3517,17 @@ function showResults(r){
   drawBreakdown();
 }
 function drawGraph(){
-  const svg = document.getElementById('graph');
-  svg.innerHTML='';
-  const samples = state.wpmSamples.length?state.wpmSamples:[0];
-  const max = Math.max(...samples,10);
-  const w=700,h=160,pad=20;
-  const pts = samples.map((v,i)=> [pad + i*((w-2*pad)/Math.max(1,samples.length-1)), h-pad-(v/max)*(h-2*pad)]);
-  const path = pts.map((p,i)=> (i===0?'M':'L')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-  const ns='http://www.w3.org/2000/svg';
-  const line = document.createElementNS(ns,'path');
-  line.setAttribute('d',path); line.setAttribute('fill','none');
-  line.setAttribute('stroke', THEMES[cfg.theme].main); line.setAttribute('stroke-width','2');
-  svg.appendChild(line);
-  pts.forEach(p=>{
-    const c = document.createElementNS(ns,'circle');
-    c.setAttribute('cx',p[0]); c.setAttribute('cy',p[1]); c.setAttribute('r','2.5');
-    c.setAttribute('fill', THEMES[cfg.theme].main);
-    svg.appendChild(c);
-  });
+  drawSpeedGraph(document.getElementById('graph'),state.wpmSamples);
+}
+function drawSpeedGraph(svg,samples){
+  const values=Array.isArray(samples)&&samples.length&&samples.every(Number.isFinite)?samples:[0];
+  const peak=Math.max(10,...values);
+  const points=values.map((v,i)=>[20+660*i/Math.max(1,values.length-1),140-v/peak*120]);
+  const path=points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(1)+','+y.toFixed(1)).join(' ');
+  const dots=points.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i===points.length-1?4:2.5}"></circle>`).join('');
+  svg.innerHTML=`<g class="tf-sweep" fill="currentColor">
+    <polygon points="20,140 ${points.join(' ')} ${points.at(-1)[0]},140" opacity=".09"/>
+    <path d="${path}" fill="none" stroke="currentColor" stroke-width="2.5"/>${dots}</g>`;
 }
 function drawBreakdown(){
   const grid = document.getElementById('bdGrid');
@@ -3590,7 +3684,10 @@ function drawAxisChart(svgEl, arr, key, color, suffix){
   const line=document.createElementNS(ns,'path');
   line.setAttribute('d',path); line.setAttribute('fill','none');
   line.setAttribute('stroke',color); line.setAttribute('stroke-width','2');
-  svgEl.appendChild(line);
+  const series=document.createElementNS(ns,'g');
+  series.setAttribute('class','tf-sweep');
+  svgEl.appendChild(series);
+  series.appendChild(line);
 
   arr.forEach((e,i)=>{
     const c=document.createElementNS(ns,'circle');
@@ -3600,7 +3697,7 @@ function drawAxisChart(svgEl, arr, key, color, suffix){
     title.textContent = (i+1)+'. oyun — '+e[key]+suffix;
     c.appendChild(title);
     c.addEventListener('click', ()=> openHistoryDetail(e));
-    svgEl.appendChild(c);
+    series.appendChild(c);
   });
 }
 function showHistStatus(msg, isErr){
@@ -3688,7 +3785,8 @@ function openHistoryDetail(entry){
   document.getElementById('hdTime').textContent = entry.elapsed+'s';
   document.getElementById('hdChars').textContent = (entry.correctChars||0)+'/'+(entry.incorrectChars||0)+'/'+(entry.extraChars||0)+'/'+(entry.missedChars||0);
   v5HistoryCard(entry);
-  drawHistoryDetailGraph(entry.wpmSamples||[]);
+  drawSpeedGraph(document.getElementById('hdGraph'),entry.wpmSamples||[]);
+  document.getElementById('historyDetailPanel').scrollTop=0;
   drawHistoryDetailBreakdown(entry.letterStats||{});
   document.getElementById('historyDetailPanel').classList.add('show');
   document.getElementById('overlay').classList.add('show');
@@ -3703,26 +3801,6 @@ function backToHistoryList(){
   document.getElementById('historyDetailPanel').classList.remove('show');
   document.getElementById('historyPanel').classList.add('show');
   // overlay stays up, we're still inside the history flow
-}
-function drawHistoryDetailGraph(samples){
-  const svg = document.getElementById('hdGraph');
-  svg.innerHTML='';
-  const s = samples.length?samples:[0];
-  const max = Math.max(...s,10);
-  const w=700,h=160,pad=20;
-  const pts = s.map((v,i)=> [pad + i*((w-2*pad)/Math.max(1,s.length-1)), h-pad-(v/max)*(h-2*pad)]);
-  const path = pts.map((p,i)=> (i===0?'M':'L')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-  const ns='http://www.w3.org/2000/svg';
-  const line = document.createElementNS(ns,'path');
-  line.setAttribute('d',path); line.setAttribute('fill','none');
-  line.setAttribute('stroke', THEMES[cfg.theme].main); line.setAttribute('stroke-width','2');
-  svg.appendChild(line);
-  pts.forEach(p=>{
-    const c = document.createElementNS(ns,'circle');
-    c.setAttribute('cx',p[0]); c.setAttribute('cy',p[1]); c.setAttribute('r','2.5');
-    c.setAttribute('fill', THEMES[cfg.theme].main);
-    svg.appendChild(c);
-  });
 }
 function drawHistoryDetailBreakdown(letterStats){
   const grid = document.getElementById('hdBdGrid');
@@ -4587,6 +4665,7 @@ const tfIcons = {
   repeat:'M4 12V9a4 4 0 0 1 4-4h12l-3-3m3 3-3 3M20 12v3a4 4 0 0 1-4 4H4l3 3m-3-3 3-3',
   sound:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q6 7 0 14',
   mute:'M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6',
+  card:'M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M6 15l4-5 3 3 5-6M15 7h3v3',
   download:'M12 3v12m5-5-5 5-5-5M3 15v5h18v-5',
   cup:'M6 3h12v5c0 12-12 12-12 0zm0 2H2q0 7 5 7m11-7h4q0 7-5 7m-5 5v4m-5 0h10',
 };
@@ -5770,6 +5849,7 @@ function v5OnFinish(r) {
     : (v5Run.offset || 0) + state.currentIndex >= v5Run.words.length;
   v5LastResult = {
     ...r,
+    wpmSamples: state.wpmSamples.slice(),
     completed,
     sourceFinished,
     date: new Date().toISOString(),
@@ -5959,17 +6039,6 @@ trackKeystroke = function (expected, actual) {
   v5OriginalTrack(expected, actual);
   v5Flow = expected !== undefined && expected === actual ? v5Flow + 1 : 0;
   v5UpdateFlow();
-};
-const v5OriginalAnimate = animateNumber;
-animateNumber = function (el, target, suffix, dur) {
-  if (
-    v5State.motion === 'calm' ||
-    matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) {
-    el.textContent = target + (suffix || '');
-    return;
-  }
-  v5OriginalAnimate(el, target, suffix, dur);
 };
 // Explicit bridges keep the original engine's geometry, story filters and error accounting intact.
 const v5OriginalGen = genWords;
@@ -6183,150 +6252,107 @@ document.querySelector('.v5-nav .tf-brand').onclick = (e) => {
   v5El('enterTraining').focus();
 };
 
-function v5DrawCard(canvas, result, includeName = false) {
-  if (result.pace) return paceDrawCard(canvas,result.pace,includeName);
-  const x = canvas.getContext('2d');
-  const english = interfaceLang() === 'en';
-  const ink = '#191b1e',
-    muted = '#646779',
-    paper = '#f7f5f0',
-    accent = '#ff8651';
-  const text = (value, left, top, size, weight = 500, color = ink, width) => {
-    x.fillStyle = color;
-    x.font = `${weight} ${size}px Inter, sans-serif`;
-    x.fillText(String(value), left, top, width);
+// Draw the same composition for preview and export, entirely offline.
+const cardLooks = [
+  {tr:'Kutup',en:'Polar',accent:'#65ffe1',glow:'#4873ff',base:'#081323'},
+  {tr:'Füzyon',en:'Fusion',accent:'#ffadde',glow:'#9441ff',base:'#180b27'},
+  {tr:'Alev',en:'Flare',accent:'#ffdb76',glow:'#ff5226',base:'#200e13'}
+];
+
+function v5DrawCard(canvas, result, includeName = false, look = cardLooks[0]) {
+  const c=canvas.getContext('2d'), {accent,glow,base}=look;
+  const r=result.pace, score=r && paceScore(r);
+  const speed=r?paceNumber(score.net):String(result.wpm);
+  const accuracy=r?pacePercent(score.accuracy):result.acc+'%';
+  const samples=r?r.splits:result.wpmSamples;
+  const white='#f9fcff',muted='#c4ccdc';
+  c.save();
+  const label=(value,x,y,size,color=white,weight=600,width=1080,align='left')=>{
+    c.fillStyle=color;
+    c.font=`${weight} ${size}px Inter, sans-serif`;
+    c.textAlign=align;
+    c.fillText(String(value),x,y,width);
   };
-  const box = (left, top, width, height, radius, fill) => {
-    x.fillStyle = fill;
-    x.beginPath();
-    x.roundRect(left, top, width, height, radius);
-    x.fill();
-  };
-  x.fillStyle = paper;
-  x.fillRect(0, 0, 1200, 750);
-  box(48, 48, 47, 47, 14, ink);
-  text('tf', 59, 81, 27, 750, paper);
-  text('TypeForge', 109, 80, 27, 750);
-  x.textAlign = 'right';
-  text(
-    english ? 'TYPING PRACTICE' : 'YAZMA ÇALIŞMASI',
-    1148,
-    78,
-    16,
-    600,
-    muted
-  );
-  x.textAlign = 'left';
-  text(
-    result.completed == null
-      ? english
-        ? 'Past session'
-        : 'Geçmiş tur'
-      : result.completed
-        ? english
-          ? 'A little faster. A little further.'
-          : 'Her turda bir adım ileri.'
-        : english
-          ? 'Every practice counts.'
-          : 'Her çalışma bir adım.',
-    52,
-    165,
-    30,
-    600
-  );
-  box(48, 208, 1104, 310, 26, ink);
-  text(english ? 'TYPING SPEED' : 'YAZMA HIZI', 84, 257, 17, 600, '#c5c8d6');
-  const speed = String(result.wpm);
-  text(speed, 78, 413, speed.length > 3 ? 136 : 155, 700, paper, 640);
-  text(
-    english ? 'words per minute' : 'kelime / dakika',
-    86,
-    468,
-    19,
-    500,
-    '#c5c8d6'
-  );
-  box(766, 236, 358, 254, 20, accent);
-  text(english ? 'ACCURACY' : 'DOĞRULUK', 796, 282, 17, 650);
-  text(result.acc + '%', 791, 385, 82, 700, ink, 305);
-  text(
-    english ? 'Keep your rhythm.' : 'Ritmini koru.',
-    797,
-    446,
-    18,
-    500,
-    '#322016'
-  );
-  text(english ? 'DURATION' : 'SÜRE', 54, 566, 14, 600, muted);
-  text(
-    result.elapsed.toFixed(1) + (english ? ' sec' : ' sn'),
-    54,
-    604,
-    27,
-    650
-  );
-  text(
-    english ? 'CORRECT CHARACTERS' : 'DOĞRU KARAKTER',
-    356,
-    566,
-    14,
-    600,
-    muted
-  );
-  text(result.correctChars ?? '—', 356, 604, 27, 650);
-  text(english ? 'ROUND' : 'ÇALIŞMA', 770, 566, 14, 600, muted);
-  text(
-    result.completed == null
-      ? english
-        ? 'Past session'
-        : 'Geçmiş tur'
-      : result.completed
-        ? english
-          ? 'Completed'
-          : 'Tamamlandı'
-        : english
-          ? 'Ended early'
-          : 'Erken bitirildi',
-    770,
-    604,
-    27,
-    650
-  );
-  x.strokeStyle = '#dcdce0';
-  x.lineWidth = 1;
-  x.beginPath();
-  x.moveTo(52, 642);
-  x.lineTo(1148, 642);
-  x.stroke();
-  text(
-    includeName && v5State.name
-      ? v5State.name
-      : english
-        ? 'My pace. My progress.'
-        : 'Kendi ritmim. Kendi gelişimim.',
-    54,
-    694,
-    18,
-    600,
-    ink,
-    760
-  );
-  x.textAlign = 'right';
-  text(
-    new Date(result.date || Date.now()).toLocaleDateString(
-      english ? 'en-GB' : 'tr-TR'
-    ),
-    1146,
-    694,
-    16,
-    500,
-    muted
-  );
-  x.textAlign = 'left';
-  if (v5State.frame !== 'plain') {
-    x.strokeStyle = v5State.frame === 'nova' ? '#8471ca' : '#c2a06e';
-    x.lineWidth = 6;
-    x.strokeRect(12, 12, 1176, 726);
+  c.fillStyle=base;
+  c.fillRect(0,0,1200,750);
+  // Layer a fine wire ribbon over a soft halo, behind the type.
+  const halo=c.createRadialGradient(962,104,0,962,104,586);
+  halo.addColorStop(0,glow+'9c');halo.addColorStop(1,glow+'00');
+  c.fillStyle=halo;c.fillRect(0,0,1200,750);
+  const silk=c.createLinearGradient(325,0,1240,0);
+  silk.addColorStop(0,glow+'00');silk.addColorStop(.46,glow);
+  silk.addColorStop(.74,accent);silk.addColorStop(1,white);
+  c.save();
+  c.strokeStyle=silk;
+  for(let i=0;i<54;i++){
+    const t=i/53;
+    c.lineWidth=i%9===0?2.5:1.15;
+    c.globalAlpha=.3+.62*t;
+    c.beginPath();
+    c.moveTo(295,-40+194*t);
+    c.bezierCurveTo(630,375-384*t,827,-168+510*t,1240,149-255*t);
+    c.stroke();
+  }
+  c.restore();
+  c.save();c.translate(58,48);c.scale(1.95,1.95);c.fillStyle=accent;
+  c.fill(new Path2D(tfIcons.brand));c.restore();
+  label('TypeForge',118,85,36,white,740);
+  const heading=r?pt('HIZ TESTİ','SPEED TEST'):pt('YAZMA ÇALIŞMASI','TYPING PRACTICE');
+  label(heading,60,154,21,accent,730);
+  label(r?pt('NET HIZ','NET SPEED'):pt('YAZMA HIZI','TYPING SPEED'),60,236,21,muted);
+  label(pt('DOĞRULUK','ACCURACY'),710,236,21,muted);
+  c.letterSpacing='-7px';
+  label(speed,49,393,176,white,770,467);
+  const speedWidth=Math.min(467,c.measureText(speed).width);
+  c.letterSpacing='-4px';
+  label(accuracy,705,390,111,accent,720,435);
+  c.letterSpacing='0px';
+  label('WPM',72+speedWidth,389,31,muted,640);
+  if(Array.isArray(samples)&&samples.length>1&&samples.every(Number.isFinite)){
+    const high=Math.max(...samples)+2, low=Math.max(0,Math.min(...samples)-2);
+    const plot=new Path2D();
+    let lastY;
+    samples.forEach((v,i)=>{
+      const x=60+1080*i/(samples.length-1);
+      lastY=538-88*(v-low)/(high-low);
+      if(i)plot.lineTo(x,lastY);else plot.moveTo(x,lastY);
+    });
+    const under=new Path2D(plot);
+    under.lineTo(1140,558);under.lineTo(60,558);under.closePath();
+    const fill=c.createLinearGradient(0,447,0,558);
+    fill.addColorStop(0,accent+'54');fill.addColorStop(1,accent+'00');
+    c.fillStyle=fill;c.fill(under);
+    c.save();c.strokeStyle=accent;c.lineJoin='round';c.lineWidth=4;
+    c.shadowColor=glow;c.shadowBlur=18;c.stroke(plot);
+    c.beginPath();c.arc(1140,lastY,8,0,Math.PI*2);c.fillStyle=accent;c.fill();
+    c.restore();
+  }
+  const duration=r?'120':Number(result.elapsed).toFixed(1);
+  const status=result.completed==null?pt('Geçmiş tur','Past session'):
+    result.completed?pt('Tamamlandı','Completed'):pt('Erken bitirildi','Ended early');
+  label(r?paceLabel(r):status,60,608,28,white,630,525);
+  label(duration+pt(' sn',' sec'),606,608,26,white,630,186);
+  if(r){
+    const errors=r.v===1?pt('hatalı kelime','incorrect words'):pt('hatalı karakter','incorrect characters');
+    label(r.bad+' '+errors,1140,608,26,white,630,335,'right');
+  }else{
+    label(result.correctChars??'—',873,608,26,white,630,95,'right');
+    label(pt('doğru karakter','correct characters'),885,608,24,muted,550,255);
+  }
+  c.fillStyle='#ffffff36';c.fillRect(60,644,1080,1);
+  const stamp=new Date((r||result).date??Date.now()).toLocaleDateString(pt('tr-TR','en-GB'));
+  label(stamp,60,703,23,muted);
+  if(r)label(pt('Puanlama','Scoring')+' · TF6.'+r.v,237,703,20,muted);
+  if(includeName&&v5State.name)label(v5State.name,1140,703,27,accent,680,645,'right');
+  else {
+    c.fillStyle=accent;
+    c.translate(1056,681);c.transform(1,0,-.46,1,0,0);
+    for(let i=0;i<5;i++){c.globalAlpha=.22+i*.195;c.fillRect(i*18,0,11,23);}
+  }
+  c.restore();
+  if(v5State.frame!=='plain'){
+    c.strokeStyle=v5State.frame==='nova'?'#ac8dff':'#ffcf7f';
+    c.lineWidth=6;c.strokeRect(12,12,1176,726);
   }
 }
 
@@ -6337,20 +6363,30 @@ function v5ShareCard(result = v5LastResult) {
     'Sonuç kartın',
     `
     <p>Yazma çalışmanı paylaş. Görsel cihazında hazırlanır.</p>
-    <canvas id="v5CardCanvas" width="1200" height="750" aria-label="Sonuç kartı önizlemesi"></canvas>
+    <div class="tf-print"><canvas id="v5CardCanvas" width="1200" height="750" aria-label="Sonuç kartı önizlemesi"></canvas></div>
+    <div class="tf-looks" role="group" aria-label="${pt('Kart rengi','Card color')}">
+      ${cardLooks.map((l,i)=>`<button type="button" aria-pressed="${i===0}" style="--swatch:linear-gradient(125deg,${l.accent},${l.glow})">${pt(l.tr,l.en)}</button>`).join('')}
+    </div>
     <div class="v5-card-options">
       <label><input id="v5CardName" type="checkbox" ${v5State.name ? '' : 'disabled'}> Profil adımı ekle</label>
       <button class="v5-button primary" id="v5PNG">PNG olarak indir</button>
     </div>`
   );
-  const canvas = v5El('v5CardCanvas');
-  const draw = () => v5DrawCard(canvas, result, v5El('v5CardName').checked);
+  const canvas=v5El('v5CardCanvas'), name=v5El('v5CardName');
+  let look=cardLooks[0];
+  const draw=()=>v5DrawCard(canvas,result,name.checked,look);
+  const buttons=v5El('v5DialogBody').querySelectorAll('.tf-looks button');
+  buttons.forEach((button,i)=>button.onclick=()=>{
+    look=cardLooks[i];
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    draw();
+  });
   const fonts = v5CardFonts();
   draw();
   fonts.then(() => {
     if (canvas.isConnected) draw();
   });
-  v5El('v5CardName').onchange = draw;
+  name.onchange = draw;
   v5El('v5PNG').onclick = async () => {
     await fonts;
     draw();
@@ -6362,22 +6398,15 @@ function v5ShareCard(result = v5LastResult) {
 }
 
 function v5HistoryCard(entry) {
-  const result = {
+  v5El('hdShareCard').onclick = () => v5ShareCard({
     wpm: entry.wpm,
     acc: entry.acc,
+    wpmSamples: entry.wpmSamples,
     elapsed: Number(entry.elapsed) || 0,
     correctChars: entry.correctChars,
     completed: typeof entry.completed === 'boolean' ? entry.completed : null,
     date: entry.date,
-  };
-  const canvas = v5El('hdCardCanvas');
-  v5DrawCard(canvas, result);
-  v5CardFonts().then(() => {
-    if (canvas.isConnected && canvas.dataset.entry === entry.date)
-      v5DrawCard(canvas, result);
   });
-  canvas.dataset.entry = entry.date;
-  v5El('hdShareCard').onclick = () => v5ShareCard(result);
 }
 
 function v5CardFonts() {
@@ -6573,7 +6602,7 @@ function v5PickNarrative() {
 
 // END V5 PLAY
 // BEGIN UI LANGUAGES
-const I18N_EN = {"Hangi dili kullanacaksın?":"Which language will you use?","Türkçe kelimeler ve klavye (ğ ö ç ü ı ş)":"Turkish stories, words and keyboard (ğ ö ç ü ı ş)","↺ Yedekten geri yükle":"↺ Restore a backup","Stüdyo":"Studio","SENİN ALANIN. SENİN RİTMİN.":"YOUR SPACE. YOUR RHYTHM.","Klavye sende.":"Own the keys.","Ritmi yakala.":"Find your flow.","Bir hikâyeye dal. Tuşlarla akışa geç. Her turda kendinin bir adım önüne geç.":"Dive into a story. Find your typing flow. Go a little further with every round.","Hadi başlayalım":"Let's get started","Fiziksel klavyeni kap, gel.":"Bring your physical keyboard.","%100 sen ✶":"100% you ✶","Bugün hangi moddasın?":"What's your mood today?","Birini seç, akışa gir":"Pick a mode. Find your flow.","24 TÜR · 720 HİKÂYE":"24 GENRES · 240 STORIES","Bir hikâyeye":"Step into","karış.":"a story.","Gizemden bilim kurguya.":"From mystery to science fiction.","Her satır başka bir dünya.":"A new world in every line.","Hikâye":"Stories","TR + EN · SENİN SEÇİMİN":"TR + EN · YOUR CHOICE","Parmaklarına":"Give your fingers","ritim ver.":"a rhythm.","Harflerini seç. Odağını bul.":"Pick your letters. Find your focus.","Bir sonraki tur senin turun.":"The next round is yours.","Harf antrenmanı":"Letter training","Harf Antrenmanı":"Letter Training","SEÇİMLERİN SONU DEĞİŞTİRİR":"YOUR CHOICES CHANGE THE ENDING","Sonunu":"Choose your","sen yaz.":"own ending.","Üç macera, farklı yollar.":"Three adventures. Different paths.","Bir karar her şeyi değiştirir.":"One choice can change everything.","İnteraktif hikâye":"Interactive stories","BİR MESAJIN VAR":"YOU HAVE A MESSAGE","Sohbetin içine gir":"Join the conversation","Mesaj mesaj açılan hikâyeler.":"Stories that unfold one message at a time.","DÜNKÜ SEN VS. BUGÜNKÜ SEN":"YESTERDAY'S YOU VS. TODAY'S YOU","Rekoruna yetiş":"Race your best","İlk turunu tamamla, izin burada kalsın.":"Finish your first round to leave a trail.","AYNI METİN. İKİ FARKLI RİTİM.":"ONE TEXT. TWO DIFFERENT RHYTHMS.","Arkadaşına meydan oku":"Challenge a friend","Kodunu paylaş, sonuçları karşılaştır.":"Share a code. Compare your results.","BİRAZ DA SENİN RENGİN":"ADD A LITTLE OF YOUR COLOR","Stüdyoya uğra":"Visit the studio","Teman, sesin, hareketin.":"Your theme, your sound, your motion.","Bugünün küçük zaferleri":"Today's little victories","Bir tur tamamla":"Finish a round","%95 doğruluğu yakala":"Reach 95% accuracy","50 doğru karakter yaz":"Type 50 correct characters","HER TUR BİR İZ BIRAKIR":"EVERY ROUND LEAVES A MARK","Yaz. Keşfet. Kendini geç.":"Type. Explore. Outdo yourself.","Yedeğimi indir":"Download my backup","Yedekten geri yükle":"Restore a backup","TYPEFORGE / OYUN ALANIN":"TYPEFORGE / YOUR PLAYGROUND","← Bölümler":"← Home","Bölümler":"Home","gün · bugün":"day streak · today","hikâye":"stories","@ noktalama":"@ punctuation","1 2 3 rakam":"1 2 3 numbers","🔒 zor mod":"🔒 hard mode","zaman":"time","kelime":"words","rastgele tür":"random genre","karışık":"mixed","dram":"drama","romantik":"romance","macera":"adventure","aksiyon":"action","bilim kurgu":"science fiction","fantastik":"fantasy","gerilim":"thriller","hafif korku":"light horror","polisiye/gizem":"detective / mystery","komedi":"comedy","tarih":"history","doğa ve bilim":"nature and science","teknoloji":"technology","günlük/mektup":"diaries and letters","felsefe":"philosophy","motivasyon":"motivation","seyahat":"travel","yemek tarifi":"recipes","spor":"sports","masal/fabl":"fables","haber":"news fiction","psikolojik":"psychological","distopya":"dystopia","şehir efsanesi":"urban legends","Yeni metin":"New text","Kaldığım yerden devam":"Continue where I left off","Harf biçimi":"Letter case","küçük harf":"lowercase","normal (dil kuralları)":"normal (sentence case)","karışık (daha fazla büyük harf)":"mixed (more capitals)","Temel noktalamalar":"Basic punctuation","Manuel seçim":"Manual selection","Temel kullanım, metnin gerektirdiği noktalamayı korur. Manuel kullanımda yalnızca seçtiğin işaretler bulunur.":"Basic mode keeps the story's punctuation. Manual mode uses only the symbols you select.","Noktalamayı kapatmak için seçili seçeneğe tekrar tıkla.":"Click the selected option again to turn punctuation off.","Noktalama işaretleri":"Punctuation marks","Özel semboller":"Special symbols","Parantezler çift seçilir. İşaretler hikâyedeki mesaj, belge veya kayıt içinde anlamlı bir bağlamda kullanılır.":"Brackets are selected in pairs. Symbols appear in a meaningful note, message or record within the story.","Rakamlar kapalı":"Numbers off","Genel kullanım":"General numbers","Belirli rakamları seç":"Choose specific digits","Seçili rakamların tamamı kullanılır; başka rakam eklenmez. Yaş ve tarihler değiştirilmez; gerekirse bir kayıt numarası kullanılır.":"Every selected digit is included; other digits are excluded. Ages and dates keep their values. A reference number is used when needed.","Uygula, seçimlerine uygun hikâyeyi baştan açar. Kısa veya süreli çalışmada tüm hikâyeye ulaşamayabilirsin.":"Apply restarts a story matching your choices. A short or timed round may end before you reach the whole story.","Vazgeç":"Cancel","Uygula":"Apply","Ayarlar":"Settings","Kaydedildi ✓":"Saved ✓","Kaydet":"Save","Ayarlar kaydedildi.":"Settings saved.","Ayarlar kaydedildi":"Settings saved","Kaydedilmemiş değişiklikler var.":"You have unsaved changes.","Kaydedilemedi. Değişiklikler bekliyor; tekrar deneyebilirsin.":"Could not save. Your changes are still pending; you can try again.","Değişiklikleri kalıcı olarak kaydet":"Save your changes","Dil":"Language","Klavye / kelimeler":"Interface, stories and keyboard","Görünüm":"Appearance","Tema":"Theme","İmleç stili":"Caret style","Yumuşak imleç":"Smooth caret","açık":"on","kapalı":"off","Ses":"Sound","Tuş sesi":"Key sound","Hata sesi":"Error sound","Ses seviyesi":"Volume","Ses paketi":"Sound pack","klasik":"classic","mekanik":"mechanical","yumuşak":"soft","daktilo":"typewriter","Görüntü":"Display","Canlı WPM":"Live WPM","Canlı doğruluk":"Live accuracy","Klavye göster":"Show keyboard","Kör mod":"Blind mode","Arka plan":"Background","Ana ekran":"Home","fotoğraf":"photo","varsayılan":"default","Geçmiş":"History","Karartma":"Dimming","Hikâye kütüphanesi":"Story library","24 türde 720 aktif Türkçe hikâye bu dosyada hazır. İnternet ve API anahtarı gerekmez. Haber ve tarih metinleri de kurmacadır.":"240 English stories across 24 genres are ready in this file. No internet or API key is required. News and historical stories are fictional too.","Yapay zekâ · isteğe bağlı":"AI · optional","API adresi":"API endpoint","API anahtarı":"API key","Metin kütüphanesi":"Text library","API ile ekle":"Add with API","Çevrim dışı hazır · 24 tür · 720 aktif hikâye":"Ready offline · 24 genres · 240 English stories","Harf Antrenmanı hikâye üretmez; seçili harfler (q, w, x dahil) ilk 40 kelimede kapsanır. Satır hedefleri ekrandaki gerçek yerleşimde doğrulanır. Anahtar yalnızca bu tarayıcıda durur; yedeğe, hesaba ve dışa aktarmaya girmez. Uygulama kendiliğinden API isteği göndermez. Yalnızca “API ile ekle” düğmesi sağlayıcına istek gönderir. Dar veya yoğun seçimlerde yapay kelime kullanımı ayrıca belirtilir.":"Letter Training uses word exercises. Selected letters, including q, w and x, appear within the first 40 words. Targets are checked against the actual displayed lines. Your API key stays in this browser and is excluded from backups and exports. Only the Add with API button contacts your provider. Synthetic words are labeled when needed for restrictive selections.","Hafıza":"Storage","Hesap hafızası":"Account storage","dosya modu":"local file mode","Otomatik yedek":"Automatic backup","yok":"none","dosya seç":"choose a file","Elle yedek":"Manual backup","yedek al":"back up","geri yükle":"restore","Tarayıcı çıkışta site verilerini siliyorsa ayarlar uçar. \"Otomatik yedek\" bir dosya seçersen ayarların ve geçmişin o dosyaya da yazılır; açılış ekranındaki \"Yedekten geri yükle\" ile geri gelir.":"If your browser clears site data on exit, local settings are removed. Choose an Automatic backup file to keep another copy of your settings and history. Use Restore a backup to load it later.","⬇ dışa aktar":"⬇ export","⬆ içe aktar":"⬆ import","Tümünü temizle":"Clear all","WPM gelişimi (x: oyun sayısı, y: wpm)":"WPM progress (x: rounds, y: WPM)","Doğruluk gelişimi (x: oyun sayısı, y: doğruluk %)":"Accuracy progress (x: rounds, y: accuracy %)","Test Detayı":"Round details","← Geçmiş":"← History","doğruluk":"accuracy","ilk denemede doğruluk":"first-attempt accuracy","ham hız":"raw speed","tutarlılık":"consistency","süre":"time","karakterler":"characters","Harf bazlı hata dökümü":"Errors by character","harf bazlı hata dökümü":"errors by character","zor modda takıldığın harfler":"characters you struggled with in hard mode","restart:":"restart:","bitir:":"finish:","⚙ Harf Antrenmanı ayarları":"⚙ Letter Training settings","Harfleri seç":"Choose letters","tıkladığın harfler kullanılır — hiçbiri seçili değilse tüm alfabe kullanılır":"Only selected letters are used. If none are selected, the full alphabet is used.","tümünü seç":"select all","tümünü kaldır":"clear all","sadece Türkçe harfler":"Turkish letters only","🔢 rakam ekle ▾":"🔢 add digits ▾","🔢 rakam ekle":"🔢 add digits","＃ özel semboller ▾":"＃ special symbols ▾","Yalnızca seçtiğin rakamlar kullanılır. Üstteki rakam düğmesi rastgele modu açar.":"Only your selected digits are used. The number button above enables random numbers.","Harf durumu":"Letter case","doğal":"natural","küçük":"lower","büyük":"upper","Kelime uzunluğu":"Word length","Uzunluk sınırı harfleri sayar; noktalama işaretleri ve ayrı sayı ifadeleri bu sınıra dahil değildir.":"Length counts letters. Added punctuation and separate numbers are excluded.","Harf/sembol vurgulama":"Character emphasis","xN = her gerçek satırda en az N":"xN = at least N on every displayed line","Harf, seçili sembol veya etkin rakam":"A letter, selected symbol or enabled digit","+ ekle":"+ add","En çok zorlandığın 5 karakter":"Your 5 most difficult characters","Henüz yanlış karakter verisi yok. Bu sürümde tamamladığın antrenmanlar burada görünür.":"No error data yet. Completed training rounds in this version will appear here.","seçili karakterleri çalış":"practice selected characters","Son 40 antrenman · 10’dan az karşılaşma: az veri. Düzeltmek, ilk yanlışı silmez.":"Last 40 training rounds · fewer than 10 encounters: limited data. Correcting a mistake does not erase the first error.","▶ Başlat":"▶ Start","sıradaki test →":"next round →","↻ aynı testi tekrarla":"↻ repeat this round","aynı metni yeniden yaz →":"type this text again →","TypeForge ana sayfa":"TypeForge home","Bu cihazda kayıtlı":"Saved on this device","Kapat":"Close","Çalışmayı bitir ve bölüm seçimine dön":"Finish this round and return home","Günlük hikâye hedefi ve seri":"Daily story goal and streak","Ses efektleri":"Sound effects","Yeni metin (Tab)":"New text (Tab)","Yeniden başlat (Tab)":"Restart (Tab)","Hata yaparsan sonraki harfe geçemezsin":"Correct a mistake before moving to the next character","Metin türünü seç":"Choose a story genre","Sınırsız: sen bitirene kadar sürer (Esc ile bitir)":"Unlimited: continue until you finish (Esc to end)","özel":"custom","Hikâye karakter seçenekleri":"Story character options","Ayarları kaydet":"Save settings","Tıkla: sıradaki ses paketi":"Click for the next sound pack","Gemini API anahtarı":"Gemini API key","Geçmişi bir dosyaya kaydet":"Export history to a file","Başka bir kopyadan geçmiş yükle":"Import history from another copy","Geçmiş listesine dön":"Return to history","Yalnızca hedefle birebir eşleşen, silinmemiş karakterler ve yazılan boşluklar sayılır. Yanlış tuş WPM kazandırmaz.":"Only retained characters matching the target and correctly typed spaces count. Incorrect keys do not increase WPM.","Yanlış ve sonradan silinen girişler dahil tüm yazma denemeleri.":"All typing attempts, including incorrect and subsequently deleted input.","Rengin ne bugün?":"What's your color today?","Bir görünüm paketi seç. Yazma alanı, imleç ve tuş sesi birlikte değişsin. Sesin açık veya kapalı olması senin kontrolünde kalır.":"Choose a look. The writing canvas, caret and sound pack change together. Turning sound on or off is still up to you.","Hareket yoğunluğu":"Motion intensity","Canlı · yüzen karakter, kart hareketleri, kutlamalar":"Lively · floating character, moving cards and celebrations","Dengeli · kısa geçişler ve küçük kutlamalar":"Balanced · short transitions and small celebrations","Sakin · animasyonlar kapalı":"Calm · animations off","Yazdığın harfler her görünümde sabit kalır. Cihazının “hareketi azalt” tercihi önceliklidir.":"Letters stay still in every look. Your device's reduced-motion preference takes priority.","Burada kendin ol.":"Make yourself at home.","seviye":"level","en iyi WPM":"best WPM","kayıtlı tur":"saved rounds","Sana ne diyelim?":"What should we call you?","İsteğe bağlı · en fazla 24 karakter":"Optional · up to 24 characters","Profil işaretin":"Your profile symbol","Kazandığın çerçeveler":"Your earned frames","Sade":"Plain","✧ Kıvılcım · 100 XP":"✧ Spark · 100 XP","✦ Nova · 500 XP":"✦ Nova · 500 XP","Kıvılcım":"Spark","Profili kaydet":"Save profile","Bir karar. Başka bir son.":"One choice. A different ending.","Üç kısa macera, her birinde dört farklı son. Bölümü yazarak tamamla, sonra yolunu seç. Metinler küçük harfle ve temel noktalamayla açılır.":"Three short adventures with four endings each. Type a chapter to finish it, then choose your path. Text uses lowercase and basic punctuation.","Yaklaşık 3 bölüm · seçim sana ait":"About 3 chapters · the choice is yours","Sohbetin tam ortasındasın.":"You're in the conversation.","Mesajları sırayla yaz. Tamamladıkça konuşma açılsın. Üç hikâye de çevrim dışı çalışır.":"Type the messages in order to reveal the conversation. All three stories work offline.","✓ Tamamlandı · yeniden oku":"✓ Completed · read again","Yarıştığın kişi: eski sen.":"Your opponent: your past self.","Henüz bir yarış izin yok. En az 25 doğru karakterle bir tur bitir; son 12 farklı metnindeki en iyi iz burada saklansın.":"No race trail yet. Finish a round with at least 25 correct characters. Your best trails from the last 12 different texts are stored here.","İlk turumu başlat":"Start my first round","Önceki turundaki gerçek ilerleme iziyle yarış. Metin, süre ve zor mod aynı kalır. Hızın yanında doğruluğunu da karşılaştır.":"Race the recorded progress of a previous round. The text, time and hard-mode rules stay the same. Compare accuracy as well as speed.","Aynı metinde buluşun.":"Meet on the same text.","Bir kod gönder, arkadaşın aynı metni aynı kurallarla yazsın. Sonuç ekranında hız ve doğruluk yan yana görünür. Ayrı zamanlarda oynanır; hesap veya sunucu gerekmez. Süre veya paylaşılan metin bitince tur tamamlanır.":"Send a code so your friend can type the same text with the same rules. Compare speed and accuracy afterward. Play at different times without an account or server. The round ends when the timer or the shared text runs out.","Kod oluşturmak için önce en az 25 doğru karakterle bir tur bitir.":"Finish a round with at least 25 correct characters before creating a code.","Arkadaşından gelen kod":"Code from your friend","Meydan okumayı aç":"Open challenge","Kod dosyası seç":"Choose a code file","Son turumdan meydan okuma oluştur":"Create a challenge from my last round","Sıra arkadaşında. ↗":"Your friend's turn. ↗","Bu kod yalnızca metni, test kurallarını, tur sonucunu ve profil adını içerir. Arkadaşın “Meydan okumayı aç” alanına yapıştırabilir.":"This code contains only the text, round rules, result and profile name. Your friend can paste it into Open challenge.","Paylaşılacak meydan okuma kodu":"Challenge code to share","Kodu kopyala":"Copy code","Kod dosyasını indir":"Download code file","Bu ritim paylaşılır.":"Share your rhythm.","Sonucunu bir görsel olarak indir. Profil adını karta eklemek sana kalmış.":"Download your result as an image. You choose whether to include your profile name.","Profil adımı ekle":"Include my profile name","(önce profiline bir ad ekle)":"(add a profile name first)","Sonuç kartı önizlemesi":"Result card preview","PNG olarak indir":"Download PNG","Sonuç kartı":"Result card","⚑ Arkadaşıma meydan oku":"⚑ Challenge my friend","Hikâyeye devam →":"Continue the story →","Ana sayfa":"Home","Bu tur senin. ✦":"This round is yours. ✦","Kendi rekorunu geçtin! ✦":"You beat your best! ✦","Güzel bir başlangıç.":"A good start.","Tekrar turu":"Replay round","Doğru tuşların ve günlük görevlerin ilerlemene eklendi.":"Your correct typing and daily quests added to your progress.","Aynı metnin tekrarında hızını ve doğruluğunu geliştirmeye devam edebilirsin.":"Keep improving your speed and accuracy by practicing this text again.","XP ve bölüm ilerlemesi için turu tamamla.":"Finish the round to earn XP and advance the chapter.","Hikâye şimdi sana bakıyor.":"The story is waiting for your choice.","Bir sona ulaştın. ✦":"You reached an ending. ✦","Bu seçim bir sonraki bölümü değiştirir.":"This choice changes the next chapter.","Başka bir yol dene":"Try another path","Bölümü bitir, yolunu seç.":"Finish the chapter, then choose your path.","Mesajı yaz, konuşma ilerlesin.":"Type the message to continue the conversation.","Konuşma":"Conversation","Rekor yarışı":"Race your best","Meydan okuma":"Challenge","Mesaj hikâyesi":"Chat story","Seçimli macera":"Interactive adventure","Kendi rekorunun peşinde":"Chasing your own best","Arkadaş meydan okuması":"Friend challenge","● Sen":"● You","● Önceki turun":"● Your previous round","Önceki turun":"Your previous round","Arkadaşın":"Your friend","Profilin hazır. Tam senlik.":"Your profile is ready. Make it yours.","Çerçeven değişti. Sonuç kartında da görünecek.":"Frame updated. It will also appear on your result card.","Kod kopyalandı.":"Code copied.","Kodu seçtim. Ctrl+C ile kopyalayabilirsin.":"The code is selected. Press Ctrl+C to copy it.","Kod dosyası çok büyük.":"The code file is too large.","Görsel oluşturulamadı. Yeniden dene.":"The image could not be created. Try again.","Cihazın depolama alanı dolu. Yedeğini indirerek ilerlemeni koru.":"Device storage is full. Download a backup to keep your progress.","Ayarlar kaydedilemedi. Yedeğini indir.":"Settings could not be saved. Download a backup.","TF5. ile başlayan bir TypeForge meydan okuma kodu yapıştır.":"Paste a TypeForge challenge code starting with TF5.","Kod eksik veya bozuk. Tamamını yeniden kopyala.":"The code is incomplete or damaged. Copy the entire code again.","Bu meydan okuma sürümü desteklenmiyor.":"This challenge version is not supported.","RİTMİ YAKALADIM.":"I FOUND MY FLOW.","BUGÜNKÜ PRATİĞİMDEN.":"FROM TODAY'S PRACTICE.","Klavye bende. Sıradaki tur sende.":"My keys. Your turn next.","Boşluk yerine yazıldı":"Typed instead of a space","Yazma alanı":"Typing area","Gerçek kelime alıştırması.":"Real-word practice.","Seçimin nedeniyle bazı kelimeler hece/yapay alıştırmadır.":"Your selection requires a few syllable or synthetic exercises.","ilk 40 kelimede harf kapsamı tamam.":"all selected letters appear in the first 40 words.","Seçili karakterler · Ölçülen satır hedefleri · İlk 40 kelimede harf kapsamı":"Selected characters · Measured line targets · Letter coverage in the first 40 words","kelime alıştırması":"word practice","seçilen harf kapsamı aşağıda gösterilir":"selected-letter coverage is shown below","Noktalamasız alıştırma":"Practice without punctuation","Temel noktalama":"Basic punctuation","Seçili işaretlerle alıştırma":"Practice with selected symbols","rakamlar kapalı":"numbers off","rastgele rakamlar":"random numbers","seçili rakamlar":"selected digits","kaldığın yerden devam":"continuing from where you left off","seçimlerine uyarlanmış":"adapted to your choices","tekrar antrenmanı":"replay practice","hazır değil":"not ready","Günlük hedef tamam, harikasın! 🎉":"Daily goal complete. Nicely done! 🎉","Kusursuz doğruluk ✨":"Perfect accuracy ✨","Yeni kişisel rekor:":"New personal best:","az veri":"limited data","zümrüt":"emerald","çimen":"grass","nane":"mint","okyanus":"ocean","grafit":"graphite","gün batımı":"sunset","mürdüm":"plum","lavanta":"lavender","kahve":"coffee","kum":"sand","buz":"ice","Arka plan geçersiz.":"Invalid background.","Ayar geçersiz.":"Invalid setting.","Bölüm geçersiz.":"Invalid section.","Dil bilgisi geçersiz.":"Invalid language.","En az bir hikâye işareti seç.":"Select at least one story symbol.","En az bir hikâye rakamı seç.":"Select at least one story digit.","Geçersiz dosya, içe aktarılamadı.":"Invalid file. Import failed.","Geçmiş dosyaya kaydedildi.":"History saved to a file.","Geçmiş kaydı geçersiz.":"Invalid history record.","Geçmiş listesi bulunamadı.":"No history list was found.","Görev kaydı geçersiz.":"Invalid quest record.","Günlük görevler geçersiz.":"Invalid daily quests.","Günlük hedef geçersiz.":"Invalid daily goal.","Harf istatistiği geçersiz.":"Invalid letter statistics.","Hikâye geçersiz.":"Invalid story.","Hikâye harf biçimi geçersiz.":"Invalid story letter case.","Hikâye ilerlemesi geçersiz.":"Invalid story progress.","Hikâye işaret seçimi geçersiz.":"Invalid story symbol selection.","Hikâye konumu geçersiz.":"Invalid story position.","Hikâye noktalama modu geçersiz.":"Invalid story punctuation mode.","Hikâye rakam modu geçersiz.":"Invalid story number mode.","Hikâye rakam seçimi geçersiz.":"Invalid story digit selection.","Hikâyedeki işaretler seçiminle eşleşmedi.":"The story symbols do not match your selection.","Hikâyedeki rakamlar seçiminle eşleşmedi.":"The story digits do not match your selection.","Karakter istatistiği geçersiz.":"Invalid character statistics.","Karartma geçersiz.":"Invalid dimming level.","Kaydetme başarısız oldu.":"Save failed.","Kütüphane geçersiz.":"Invalid library.","Macera kaydı geçersiz.":"Invalid adventure record.","Macera yolu geçersiz.":"Invalid adventure path.","Metin biçimi veya uzunluğu geçersiz.":"Invalid text format or length.","Meydan okuma ayarları geçersiz.":"Invalid challenge settings.","Oyun profili geçersiz.":"Invalid play profile.","Parantezleri çift olarak seç.":"Select brackets in pairs.","Profil adı geçersiz.":"Invalid profile name.","Rakam modu geçersiz.":"Invalid number mode.","Rakam seçimi geçersiz.":"Invalid digit selection.","Ses seviyesi geçersiz.":"Invalid volume.","Seçili işaretlerin tamamı hikâyeye yerleştirilemedi.":"The story could not include every selected symbol.","Sohbet kaydı geçersiz.":"Invalid chat record.","Sonuç bilgisi geçersiz.":"Invalid result information.","Tamamlanan hikâye kaydı geçersiz.":"Invalid completed-story record.","Tema geçersiz.":"Invalid theme.","Test modu geçersiz.":"Invalid round mode.","Test sınırı geçersiz.":"Invalid round limit.","TypeForge yedek dosyası değil.":"This is not a TypeForge backup file.","Tür geçersiz.":"Invalid genre.","Vurgu geçersiz.":"Invalid emphasis setting.","Vurgu sayısı 1 ile 10 arasında olmalı.":"Emphasis must be between 1 and 10.","Yarış izi geçersiz.":"Invalid race trail.","Yedekten geri yüklendi.":"Backup restored.","Özel harf ayarları geçersiz.":"Invalid custom-letter settings.","İlerleme kaydı geçersiz.":"Invalid progress record.","İmleç geçersiz.":"Invalid caret.","Bu kadar kısa çalışmada seçilen harflerin tamamı kelime uzunluğu sınırına sığmıyor. Kelime sayısını veya uzunluğunu artır.":"This round is too short to include every selected letter within the word-length limit. Increase the word count or length.","Bu seçim yalnızca tek bir kelime biçimi üretiyor; 10 farklı çalışma için harf veya uzunluk aralığı ekle.":"This selection produces only one word pattern. Add letters or a length range to allow 10 different exercises.","Bu seçimlerle satır hedeflerini, harf kapsamını ve en az 10 farklı çalışmayı birlikte sağlayamıyoruz. Vurgu sayılarını azaltabilir, kelime uzunluğu aralığını veya çalışma alanını genişletebilirsin.":"These choices cannot provide the line targets, full letter coverage and at least 10 different exercises together. Reduce emphasis or increase the word-length range or writing width.","Bu uzunlukta hikâye hazırlanamadı. Kelime sayısını azaltıp yeniden dene.":"Could not prepare a story of this length. Reduce the word count and try again.","Bu yerleşimde satır hedefleri veya harf kapsamı sağlanamadı. Vurguyu azaltıp yeniden başlat.":"This layout cannot meet the line targets or letter coverage. Reduce emphasis and restart.","Yazı veya alan ölçüsü değişti; bu çalışma durduruldu. Satır hedeflerini yeniden ölçmek için Başlat düğmesine bas.":"The font or writing area changed, so this exercise stopped. Press Start to measure the line targets again.","Rastgele rakamlar açık. Buradan rakam seçersen yalnızca seçtiklerin kullanılır.":"Random numbers are on. Selecting digits here switches to using only your choices.","Manuel kullanım için en az bir işaret veya rakam seç.":"Select at least one symbol or digit for manual mode.","Önce üstteki Kaydet düğmesine bas, ardından tekrar dene.":"Press Save above, then try again.","Önce üstteki Kaydet düğmesine bas; ardından yedeğini al.":"Press Save above before making a backup.","Yedek dosyası hazırlandı.":"Backup file prepared.","Yedek için tarayıcıda yeterli alan yok. Mevcut veriler korundu.":"There is not enough browser storage for this backup. Your existing data was preserved.","Dosya seçilemedi.":"Could not select a file.","hesaptan geri yüklendi":"restored from account","bağlanamadı":"could not connect","bağlı":"connected","izin için sayfada bir yere tıkla":"click the page to grant permission","yazılamadı":"could not write","kaydedilemedi":"could not save","Hesabından ayarlar kontrol ediliyor…":"Checking settings in your account…","Henüz oyun yok.":"No rounds yet.","Henüz kayıt yok.":"No records yet.","Grafik için önce birkaç test tamamla":"Complete a few rounds to see a graph","Bu kaydı sil":"Delete this record","Emin misin? (tekrar tıkla)":"Are you sure? (click again)","sil":"remove","sınır doldu (429) · çevrim dışı hikâyeler hazır":"rate limit reached (429) · offline stories are ready","üretilen metinler uygun değildi":"the generated texts did not meet the requirements","bağlantı kurulamadı":"could not connect","metin isteniyor…":"requesting text…","Normal":"Normal","zor mod":"hard mode","normal mod":"normal mode","Aynı metin":"Same text","Tekrar":"Replay","İlk denemede doğruluk":"First-attempt accuracy","normal (kaynak imlası)":"normal (source case)","Küçük harf":"Lowercase","Normal harf":"Normal case","Karışık harf":"Mixed case","Önce bir API anahtarı ekle ve Kaydet düğmesine bas.":"Add an API key and press Save first.","normal harf biçimi":"sentence case","karışık harf biçimi":"mixed case","Metinde kalan doğru / yanlış / fazladan / atlanan karakter. Yazılan boşluklar dahildir.":"Retained correct / incorrect / extra / skipped characters, including typed spaces.","Henüz kayıtlı bir test yok. Bir test bitirince burada birikmeye başlar.":"No saved rounds yet. Your completed rounds will appear here.","önceki hız hesabı":"previous speed calculation","özel harfler":"custom letters","Veri yok":"No data","Görünüm ve ses":"Appearance & sound","KENDİ RİTMİNDE GELİŞ":"GROW AT YOUR OWN PACE","HEDEFLİ ÇALIŞMA":"FOCUSED PRACTICE","Belirli harfleri, rakamları ve sembolleri çalış.":"Practice specific letters, numbers and symbols.","Harflerini seç":"Choose your letters","OKU, YAZ, KEŞFET":"READ, TYPE, EXPLORE","Hikâye okuyarak yazma hızını geliştir.":"Build your typing speed through stories.","Hikâyeleri keşfet":"Explore stories","Kendi rekorunla yarış":"Race your personal best","Kodunu paylaş, aynı metinde çalış.":"Share your code and practice the same text.","Günlük hedeflerin":"Your daily goals","GELİŞİMİN":"YOUR PROGRESS","← Ana sayfa":"← Home","Bir sonraki hikâyen.":"Your next story.","Bir metne dal, yolunu seç ya da konuşmanın devamını keşfet.":"Dive into a story, choose your path or discover the next message.","Hikâyeye devam et":"Continue your story","24 TÜR":"24 GENRES","Klasik hikâyeler":"Classic stories","Gizemden bilim kurguya, kendi hızında yaz.":"From mystery to sci-fi, type at your own pace.","Türünü seç, başla":"Pick a genre and start","SEÇİMLİ MACERALAR":"BRANCHING ADVENTURES","Yolunu sen seç":"Choose your path","Bölümü tamamla, sonraki adımı seç. Her karar farklı bir son.":"Finish the chapter, then choose your next step. Every choice leads somewhere different.","Maceraları gör":"Explore adventures","MESAJ HİKÂYELERİ":"MESSAGE STORIES","Bir mesajın var":"You've got a message","Mesajı yaz, konuşmanın devamı açılsın.":"Type the message to reveal what happens next.","Sohbetleri gör":"Explore conversations","Fiziksel klavyeyle çalışmak için tasarlandı.":"Designed for practice with a physical keyboard.","süresiz":"unlimited","Yazım seçenekleri":"Typing options","Kapalı":"Off","Rakamlar":"Numbers","Ayarları kapat":"Close settings","Özel görünüm":"Custom appearance","Çalışmanı hazırla":"Set up your practice","Ayrıntılı ayarlar":"Advanced options","Zorlandığım karakterler":"Characters to practice","Grafik ve karakter ayrıntıları":"Chart and character details","Yeni antrenman →":"New practice →","Yeniden çalış →":"Practice again →","Zorlandığım karakterleri çalış":"Practice difficult characters","Sonuç kartın":"Share your result","Yazma çalışmanı paylaş. Görsel cihazında hazırlanır.":"Share your typing practice. The image is created on your device.","Canlı":"Lively","Dengeli":"Balanced","Sakin":"Calm","Kartı aç ve indir":"Open and download card","Dil kaydedilemedi. Yeniden dene.":"The language could not be saved. Try again.","Hikâye çalışma konumu geçersiz.":"Invalid story practice position.","Başka hikâye":"Choose another story","Bölümü baştan başlat (Tab)":"Restart chapter (Tab)","Üç kısa macera, her birinde dört farklı son. Bölümü yazarak tamamla, sonra yolunu seç. Yazım seçeneklerini ve çalışma süresini kendin belirle.":"Three short adventures with four endings each. Type the chapter, then choose your path. Choose your typing options and practice duration.","Yazı boyutu":"Text size","Küçük":"Small","Büyük":"Large","Satır aralığı":"Line spacing","Geniş":"Wide","Uygula, değişiklikleri kalan metne uygular. Tamamlanan kısım korunur.":"Apply changes to the remaining text. Completed progress stays saved.","Üç seçimli macera, her birinde dört farklı son. Bölümü yazarak tamamla, sonra yolunu seç. Yazım seçeneklerini ve çalışma süresini kendin belirle.":"Three branching stories, each with four endings. Type the chapter, then choose your path. Set your own typing options and session length.","Profil":"Profile","2 DAKİKA":"2 MINUTES","Hız testi":"Speed test","Yazma hızını ölç, doğruluğunu gör.":"Measure your typing speed and accuracy.","Büyük harf":"Capitals","Noktalama":"Punctuation","Test kuralları":"Test rules","Teste başla":"Start test","Arkadaşla yarış":"Challenge a friend","Tuş antrenmanı":"Key practice","Harfleri, rakamları veya çalışmak istediğin eli seç.":"Focus on specific letters, numbers or one hand.","Antrenmanı ayarla":"Set up practice","Öyküler, seçimli maceralar ve mesajlarla akıcılık kazan.":"Build fluency with stories, branching adventures and chats.","Kütüphaneyi aç":"Open library","Test performansı":"Test performance","Tüm testler":"All tests","Antrenman rekorunla yarış":"Race your best practice round","Günlük hedefler":"Daily goals","Okumak ve yazmak için bir anlatım biçimi seç.":"Choose a format to read and type.","Klasik öyküler":"Classic stories","Gizemden bilim kurguya, 24 tür arasından bir metin seç.":"Pick from 24 genres, from mysteries to science fiction.","Türleri keşfet":"Explore genres","Yol ayrımı":"Crossroads","Her bölümün sonunda bir karar ver, hikâyenin sonunu belirle.":"Make a decision at the end of each chapter to shape your ending.","Yazışmalar":"Conversations","Sol el":"Left hand","Sağ el":"Right hand","Bir test bitirip kodunu gönder veya arkadaşının koduyla aynı metni aynı kurallarla yaz. İkiniz de kendi zamanınızda yarışabilirsiniz.":"Finish a test and send your code or use a friend's code to type the same text with the same rules. You can take the test at different times.","Son antrenmanımı paylaş":"Share my last practice round","Test geçmişi geçersiz.":"Invalid test history.","Başlat":"Start","Rakam ekle ▾":"Add digits ▾","Zor mod":"Hard mode","Yeniden başlat":"Restart","Bitir":"End","Antrenman ve hikâye":"Practice and stories","Test geçmişi":"Test history","Süresiz çalışma":"Unlimited practice"};
+const I18N_EN = {"Hangi dili kullanacaksın?":"Which language will you use?","Türkçe kelimeler ve klavye (ğ ö ç ü ı ş)":"Turkish stories, words and keyboard (ğ ö ç ü ı ş)","↺ Yedekten geri yükle":"↺ Restore a backup","Stüdyo":"Studio","SENİN ALANIN. SENİN RİTMİN.":"YOUR SPACE. YOUR RHYTHM.","Klavye sende.":"Own the keys.","Ritmi yakala.":"Find your flow.","Bir hikâyeye dal. Tuşlarla akışa geç. Her turda kendinin bir adım önüne geç.":"Dive into a story. Find your typing flow. Go a little further with every round.","Hadi başlayalım":"Let's get started","Fiziksel klavyeni kap, gel.":"Bring your physical keyboard.","%100 sen ✶":"100% you ✶","Bugün hangi moddasın?":"What's your mood today?","Birini seç, akışa gir":"Pick a mode. Find your flow.","24 TÜR · 720 HİKÂYE":"24 GENRES · 240 STORIES","Bir hikâyeye":"Step into","karış.":"a story.","Gizemden bilim kurguya.":"From mystery to science fiction.","Her satır başka bir dünya.":"A new world in every line.","Hikâye":"Stories","TR + EN · SENİN SEÇİMİN":"TR + EN · YOUR CHOICE","Parmaklarına":"Give your fingers","ritim ver.":"a rhythm.","Harflerini seç. Odağını bul.":"Pick your letters. Find your focus.","Bir sonraki tur senin turun.":"The next round is yours.","Harf antrenmanı":"Letter training","Harf Antrenmanı":"Letter Training","SEÇİMLERİN SONU DEĞİŞTİRİR":"YOUR CHOICES CHANGE THE ENDING","Sonunu":"Choose your","sen yaz.":"own ending.","Üç macera, farklı yollar.":"Three adventures. Different paths.","Bir karar her şeyi değiştirir.":"One choice can change everything.","İnteraktif hikâye":"Interactive stories","BİR MESAJIN VAR":"YOU HAVE A MESSAGE","Sohbetin içine gir":"Join the conversation","Mesaj mesaj açılan hikâyeler.":"Stories that unfold one message at a time.","DÜNKÜ SEN VS. BUGÜNKÜ SEN":"YESTERDAY'S YOU VS. TODAY'S YOU","Rekoruna yetiş":"Race your best","İlk turunu tamamla, izin burada kalsın.":"Finish your first round to leave a trail.","AYNI METİN. İKİ FARKLI RİTİM.":"ONE TEXT. TWO DIFFERENT RHYTHMS.","Arkadaşına meydan oku":"Challenge a friend","Kodunu paylaş, sonuçları karşılaştır.":"Share a code. Compare your results.","BİRAZ DA SENİN RENGİN":"ADD A LITTLE OF YOUR COLOR","Stüdyoya uğra":"Visit the studio","Teman, sesin, hareketin.":"Your theme, your sound, your motion.","Bugünün küçük zaferleri":"Today's little victories","Bir tur tamamla":"Finish a round","%95 doğruluğu yakala":"Reach 95% accuracy","50 doğru karakter yaz":"Type 50 correct characters","HER TUR BİR İZ BIRAKIR":"EVERY ROUND LEAVES A MARK","Yaz. Keşfet. Kendini geç.":"Type. Explore. Outdo yourself.","Yedeğimi indir":"Download my backup","Yedekten geri yükle":"Restore a backup","TYPEFORGE / OYUN ALANIN":"TYPEFORGE / YOUR PLAYGROUND","← Bölümler":"← Home","Bölümler":"Home","gün · bugün":"day streak · today","hikâye":"stories","@ noktalama":"@ punctuation","1 2 3 rakam":"1 2 3 numbers","🔒 zor mod":"🔒 hard mode","zaman":"time","kelime":"words","rastgele tür":"random genre","karışık":"mixed","dram":"drama","romantik":"romance","macera":"adventure","aksiyon":"action","bilim kurgu":"science fiction","fantastik":"fantasy","gerilim":"thriller","hafif korku":"light horror","polisiye/gizem":"detective / mystery","komedi":"comedy","tarih":"history","doğa ve bilim":"nature and science","teknoloji":"technology","günlük/mektup":"diaries and letters","felsefe":"philosophy","motivasyon":"motivation","seyahat":"travel","yemek tarifi":"recipes","spor":"sports","masal/fabl":"fables","haber":"news fiction","psikolojik":"psychological","distopya":"dystopia","şehir efsanesi":"urban legends","Yeni metin":"New text","Kaldığım yerden devam":"Continue where I left off","Harf biçimi":"Letter case","küçük harf":"lowercase","normal (dil kuralları)":"normal (sentence case)","karışık (daha fazla büyük harf)":"mixed (more capitals)","Temel noktalamalar":"Basic punctuation","Manuel seçim":"Manual selection","Temel kullanım, metnin gerektirdiği noktalamayı korur. Manuel kullanımda yalnızca seçtiğin işaretler bulunur.":"Basic mode keeps the story's punctuation. Manual mode uses only the symbols you select.","Noktalamayı kapatmak için seçili seçeneğe tekrar tıkla.":"Click the selected option again to turn punctuation off.","Noktalama işaretleri":"Punctuation marks","Özel semboller":"Special symbols","Parantezler çift seçilir. İşaretler hikâyedeki mesaj, belge veya kayıt içinde anlamlı bir bağlamda kullanılır.":"Brackets are selected in pairs. Symbols appear in a meaningful note, message or record within the story.","Rakamlar kapalı":"Numbers off","Genel kullanım":"General numbers","Belirli rakamları seç":"Choose specific digits","Seçili rakamların tamamı kullanılır; başka rakam eklenmez. Yaş ve tarihler değiştirilmez; gerekirse bir kayıt numarası kullanılır.":"Every selected digit is included; other digits are excluded. Ages and dates keep their values. A reference number is used when needed.","Uygula, seçimlerine uygun hikâyeyi baştan açar. Kısa veya süreli çalışmada tüm hikâyeye ulaşamayabilirsin.":"Apply restarts a story matching your choices. A short or timed round may end before you reach the whole story.","Vazgeç":"Cancel","Uygula":"Apply","Ayarlar":"Settings","Kaydedildi ✓":"Saved ✓","Kaydet":"Save","Ayarlar kaydedildi.":"Settings saved.","Ayarlar kaydedildi":"Settings saved","Kaydedilmemiş değişiklikler var.":"You have unsaved changes.","Kaydedilemedi. Değişiklikler bekliyor; tekrar deneyebilirsin.":"Could not save. Your changes are still pending; you can try again.","Değişiklikleri kalıcı olarak kaydet":"Save your changes","Dil":"Language","Klavye / kelimeler":"Interface, stories and keyboard","Görünüm":"Appearance","Tema":"Theme","İmleç stili":"Caret style","Yumuşak imleç":"Smooth caret","açık":"on","kapalı":"off","Ses":"Sound","Tuş sesi":"Key sound","Hata sesi":"Error sound","Ses seviyesi":"Volume","Ses paketi":"Sound pack","klasik":"classic","mekanik":"mechanical","yumuşak":"soft","daktilo":"typewriter","Görüntü":"Display","Canlı WPM":"Live WPM","Canlı doğruluk":"Live accuracy","Klavye göster":"Show keyboard","Kör mod":"Blind mode","Arka plan":"Background","Ana ekran":"Home","fotoğraf":"photo","varsayılan":"default","Geçmiş":"History","Karartma":"Dimming","Hikâye kütüphanesi":"Story library","24 türde 720 aktif Türkçe hikâye bu dosyada hazır. İnternet ve API anahtarı gerekmez. Haber ve tarih metinleri de kurmacadır.":"240 English stories across 24 genres are ready in this file. No internet or API key is required. News and historical stories are fictional too.","Yapay zekâ · isteğe bağlı":"AI · optional","API adresi":"API endpoint","API anahtarı":"API key","Metin kütüphanesi":"Text library","API ile ekle":"Add with API","Çevrim dışı hazır · 24 tür · 720 aktif hikâye":"Ready offline · 24 genres · 240 English stories","Harf Antrenmanı hikâye üretmez; seçili harfler (q, w, x dahil) ilk 40 kelimede kapsanır. Satır hedefleri ekrandaki gerçek yerleşimde doğrulanır. Anahtar yalnızca bu tarayıcıda durur; yedeğe, hesaba ve dışa aktarmaya girmez. Uygulama kendiliğinden API isteği göndermez. Yalnızca “API ile ekle” düğmesi sağlayıcına istek gönderir. Dar veya yoğun seçimlerde yapay kelime kullanımı ayrıca belirtilir.":"Letter Training uses word exercises. Selected letters, including q, w and x, appear within the first 40 words. Targets are checked against the actual displayed lines. Your API key stays in this browser and is excluded from backups and exports. Only the Add with API button contacts your provider. Synthetic words are labeled when needed for restrictive selections.","Hafıza":"Storage","Hesap hafızası":"Account storage","dosya modu":"local file mode","Otomatik yedek":"Automatic backup","yok":"none","dosya seç":"choose a file","Elle yedek":"Manual backup","yedek al":"back up","geri yükle":"restore","Tarayıcı çıkışta site verilerini siliyorsa ayarlar uçar. \"Otomatik yedek\" bir dosya seçersen ayarların ve geçmişin o dosyaya da yazılır; açılış ekranındaki \"Yedekten geri yükle\" ile geri gelir.":"If your browser clears site data on exit, local settings are removed. Choose an Automatic backup file to keep another copy of your settings and history. Use Restore a backup to load it later.","⬇ dışa aktar":"⬇ export","⬆ içe aktar":"⬆ import","Tümünü temizle":"Clear all","WPM gelişimi (x: oyun sayısı, y: wpm)":"WPM progress (x: rounds, y: WPM)","Doğruluk gelişimi (x: oyun sayısı, y: doğruluk %)":"Accuracy progress (x: rounds, y: accuracy %)","Test Detayı":"Round details","← Geçmiş":"← History","doğruluk":"accuracy","ilk denemede doğruluk":"first-attempt accuracy","ham hız":"raw speed","tutarlılık":"consistency","süre":"time","karakterler":"characters","Harf bazlı hata dökümü":"Errors by character","harf bazlı hata dökümü":"errors by character","zor modda takıldığın harfler":"characters you struggled with in hard mode","restart:":"restart:","bitir:":"finish:","⚙ Harf Antrenmanı ayarları":"⚙ Letter Training settings","Harfleri seç":"Choose letters","tıkladığın harfler kullanılır — hiçbiri seçili değilse tüm alfabe kullanılır":"Only selected letters are used. If none are selected, the full alphabet is used.","tümünü seç":"select all","tümünü kaldır":"clear all","sadece Türkçe harfler":"Turkish letters only","🔢 rakam ekle ▾":"🔢 add digits ▾","🔢 rakam ekle":"🔢 add digits","＃ özel semboller ▾":"＃ special symbols ▾","Yalnızca seçtiğin rakamlar kullanılır. Üstteki rakam düğmesi rastgele modu açar.":"Only your selected digits are used. The number button above enables random numbers.","Harf durumu":"Letter case","doğal":"natural","küçük":"lower","büyük":"upper","Kelime uzunluğu":"Word length","Uzunluk sınırı harfleri sayar; noktalama işaretleri ve ayrı sayı ifadeleri bu sınıra dahil değildir.":"Length counts letters. Added punctuation and separate numbers are excluded.","Harf/sembol vurgulama":"Character emphasis","xN = her gerçek satırda en az N":"xN = at least N on every displayed line","Harf, seçili sembol veya etkin rakam":"A letter, selected symbol or enabled digit","+ ekle":"+ add","En çok zorlandığın 5 karakter":"Your 5 most difficult characters","Henüz yanlış karakter verisi yok. Bu sürümde tamamladığın antrenmanlar burada görünür.":"No error data yet. Completed training rounds in this version will appear here.","seçili karakterleri çalış":"practice selected characters","Son 40 antrenman · 10’dan az karşılaşma: az veri. Düzeltmek, ilk yanlışı silmez.":"Last 40 training rounds · fewer than 10 encounters: limited data. Correcting a mistake does not erase the first error.","▶ Başlat":"▶ Start","sıradaki test →":"next round →","↻ aynı testi tekrarla":"↻ repeat this round","aynı metni yeniden yaz →":"type this text again →","TypeForge ana sayfa":"TypeForge home","Bu cihazda kayıtlı":"Saved on this device","Kapat":"Close","Çalışmayı bitir ve bölüm seçimine dön":"Finish this round and return home","Günlük hikâye hedefi ve seri":"Daily story goal and streak","Ses efektleri":"Sound effects","Yeni metin (Tab)":"New text (Tab)","Yeniden başlat (Tab)":"Restart (Tab)","Hata yaparsan sonraki harfe geçemezsin":"Correct a mistake before moving to the next character","Metin türünü seç":"Choose a story genre","Sınırsız: sen bitirene kadar sürer (Esc ile bitir)":"Unlimited: continue until you finish (Esc to end)","özel":"custom","Hikâye karakter seçenekleri":"Story character options","Ayarları kaydet":"Save settings","Tıkla: sıradaki ses paketi":"Click for the next sound pack","Gemini API anahtarı":"Gemini API key","Geçmişi bir dosyaya kaydet":"Export history to a file","Başka bir kopyadan geçmiş yükle":"Import history from another copy","Geçmiş listesine dön":"Return to history","Yalnızca hedefle birebir eşleşen, silinmemiş karakterler ve yazılan boşluklar sayılır. Yanlış tuş WPM kazandırmaz.":"Only retained characters matching the target and correctly typed spaces count. Incorrect keys do not increase WPM.","Yanlış ve sonradan silinen girişler dahil tüm yazma denemeleri.":"All typing attempts, including incorrect and subsequently deleted input.","Rengin ne bugün?":"What's your color today?","Bir görünüm paketi seç. Yazma alanı, imleç ve tuş sesi birlikte değişsin. Sesin açık veya kapalı olması senin kontrolünde kalır.":"Choose a look. The writing canvas, caret and sound pack change together. Turning sound on or off is still up to you.","Hareket yoğunluğu":"Motion intensity","Canlı · yüzen karakter, kart hareketleri, kutlamalar":"Lively · floating character, moving cards and celebrations","Dengeli · kısa geçişler ve küçük kutlamalar":"Balanced · short transitions and small celebrations","Sakin · animasyonlar kapalı":"Calm · animations off","Yazdığın harfler her görünümde sabit kalır. Cihazının “hareketi azalt” tercihi önceliklidir.":"Letters stay still in every look. Your device's reduced-motion preference takes priority.","Burada kendin ol.":"Make yourself at home.","seviye":"level","en iyi WPM":"best WPM","kayıtlı tur":"saved rounds","Sana ne diyelim?":"What should we call you?","İsteğe bağlı · en fazla 24 karakter":"Optional · up to 24 characters","Profil işaretin":"Your profile symbol","Kazandığın çerçeveler":"Your earned frames","Sade":"Plain","✧ Kıvılcım · 100 XP":"✧ Spark · 100 XP","✦ Nova · 500 XP":"✦ Nova · 500 XP","Kıvılcım":"Spark","Profili kaydet":"Save profile","Bir karar. Başka bir son.":"One choice. A different ending.","Üç kısa macera, her birinde dört farklı son. Bölümü yazarak tamamla, sonra yolunu seç. Metinler küçük harfle ve temel noktalamayla açılır.":"Three short adventures with four endings each. Type a chapter to finish it, then choose your path. Text uses lowercase and basic punctuation.","Yaklaşık 3 bölüm · seçim sana ait":"About 3 chapters · the choice is yours","Sohbetin tam ortasındasın.":"You're in the conversation.","Mesajları sırayla yaz. Tamamladıkça konuşma açılsın. Üç hikâye de çevrim dışı çalışır.":"Type the messages in order to reveal the conversation. All three stories work offline.","✓ Tamamlandı · yeniden oku":"✓ Completed · read again","Yarıştığın kişi: eski sen.":"Your opponent: your past self.","Henüz bir yarış izin yok. En az 25 doğru karakterle bir tur bitir; son 12 farklı metnindeki en iyi iz burada saklansın.":"No race trail yet. Finish a round with at least 25 correct characters. Your best trails from the last 12 different texts are stored here.","İlk turumu başlat":"Start my first round","Önceki turundaki gerçek ilerleme iziyle yarış. Metin, süre ve zor mod aynı kalır. Hızın yanında doğruluğunu da karşılaştır.":"Race the recorded progress of a previous round. The text, time and hard-mode rules stay the same. Compare accuracy as well as speed.","Aynı metinde buluşun.":"Meet on the same text.","Bir kod gönder, arkadaşın aynı metni aynı kurallarla yazsın. Sonuç ekranında hız ve doğruluk yan yana görünür. Ayrı zamanlarda oynanır; hesap veya sunucu gerekmez. Süre veya paylaşılan metin bitince tur tamamlanır.":"Send a code so your friend can type the same text with the same rules. Compare speed and accuracy afterward. Play at different times without an account or server. The round ends when the timer or the shared text runs out.","Kod oluşturmak için önce en az 25 doğru karakterle bir tur bitir.":"Finish a round with at least 25 correct characters before creating a code.","Arkadaşından gelen kod":"Code from your friend","Meydan okumayı aç":"Open challenge","Kod dosyası seç":"Choose a code file","Son turumdan meydan okuma oluştur":"Create a challenge from my last round","Sıra arkadaşında. ↗":"Your friend's turn. ↗","Bu kod yalnızca metni, test kurallarını, tur sonucunu ve profil adını içerir. Arkadaşın “Meydan okumayı aç” alanına yapıştırabilir.":"This code contains only the text, round rules, result and profile name. Your friend can paste it into Open challenge.","Paylaşılacak meydan okuma kodu":"Challenge code to share","Kodu kopyala":"Copy code","Kod dosyasını indir":"Download code file","Bu ritim paylaşılır.":"Share your rhythm.","Sonucunu bir görsel olarak indir. Profil adını karta eklemek sana kalmış.":"Download your result as an image. You choose whether to include your profile name.","Profil adımı ekle":"Include my profile name","(önce profiline bir ad ekle)":"(add a profile name first)","Sonuç kartı önizlemesi":"Result card preview","PNG olarak indir":"Download PNG","Sonuç kartı":"Result card","⚑ Arkadaşıma meydan oku":"⚑ Challenge my friend","Hikâyeye devam →":"Continue the story →","Ana sayfa":"Home","Bu tur senin. ✦":"This round is yours. ✦","Kendi rekorunu geçtin! ✦":"You beat your best! ✦","Güzel bir başlangıç.":"A good start.","Tekrar turu":"Replay round","Doğru tuşların ve günlük görevlerin ilerlemene eklendi.":"Your correct typing and daily quests added to your progress.","Aynı metnin tekrarında hızını ve doğruluğunu geliştirmeye devam edebilirsin.":"Keep improving your speed and accuracy by practicing this text again.","XP ve bölüm ilerlemesi için turu tamamla.":"Finish the round to earn XP and advance the chapter.","Hikâye şimdi sana bakıyor.":"The story is waiting for your choice.","Bir sona ulaştın. ✦":"You reached an ending. ✦","Bu seçim bir sonraki bölümü değiştirir.":"This choice changes the next chapter.","Başka bir yol dene":"Try another path","Bölümü bitir, yolunu seç.":"Finish the chapter, then choose your path.","Mesajı yaz, konuşma ilerlesin.":"Type the message to continue the conversation.","Konuşma":"Conversation","Rekor yarışı":"Race your best","Meydan okuma":"Challenge","Mesaj hikâyesi":"Chat story","Seçimli macera":"Interactive adventure","Kendi rekorunun peşinde":"Chasing your own best","Arkadaş meydan okuması":"Friend challenge","● Sen":"● You","● Önceki turun":"● Your previous round","Önceki turun":"Your previous round","Arkadaşın":"Your friend","Profilin hazır. Tam senlik.":"Your profile is ready. Make it yours.","Çerçeven değişti. Sonuç kartında da görünecek.":"Frame updated. It will also appear on your result card.","Kod kopyalandı.":"Code copied.","Kodu seçtim. Ctrl+C ile kopyalayabilirsin.":"The code is selected. Press Ctrl+C to copy it.","Kod dosyası çok büyük.":"The code file is too large.","Görsel oluşturulamadı. Yeniden dene.":"The image could not be created. Try again.","Cihazın depolama alanı dolu. Yedeğini indirerek ilerlemeni koru.":"Device storage is full. Download a backup to keep your progress.","Ayarlar kaydedilemedi. Yedeğini indir.":"Settings could not be saved. Download a backup.","TF5. ile başlayan bir TypeForge meydan okuma kodu yapıştır.":"Paste a TypeForge challenge code starting with TF5.","Kod eksik veya bozuk. Tamamını yeniden kopyala.":"The code is incomplete or damaged. Copy the entire code again.","Bu meydan okuma sürümü desteklenmiyor.":"This challenge version is not supported.","RİTMİ YAKALADIM.":"I FOUND MY FLOW.","BUGÜNKÜ PRATİĞİMDEN.":"FROM TODAY'S PRACTICE.","Klavye bende. Sıradaki tur sende.":"My keys. Your turn next.","Boşluk yerine yazıldı":"Typed instead of a space","Yazma alanı":"Typing area","Gerçek kelime alıştırması.":"Real-word practice.","Seçimin nedeniyle bazı kelimeler hece/yapay alıştırmadır.":"Your selection requires a few syllable or synthetic exercises.","ilk 40 kelimede harf kapsamı tamam.":"all selected letters appear in the first 40 words.","Seçili karakterler · Ölçülen satır hedefleri · İlk 40 kelimede harf kapsamı":"Selected characters · Measured line targets · Letter coverage in the first 40 words","kelime alıştırması":"word practice","seçilen harf kapsamı aşağıda gösterilir":"selected-letter coverage is shown below","Noktalamasız alıştırma":"Practice without punctuation","Temel noktalama":"Basic punctuation","Seçili işaretlerle alıştırma":"Practice with selected symbols","rakamlar kapalı":"numbers off","rastgele rakamlar":"random numbers","seçili rakamlar":"selected digits","kaldığın yerden devam":"continuing from where you left off","seçimlerine uyarlanmış":"adapted to your choices","tekrar antrenmanı":"replay practice","hazır değil":"not ready","Günlük hedef tamam, harikasın! 🎉":"Daily goal complete. Nicely done! 🎉","Kusursuz doğruluk ✨":"Perfect accuracy ✨","Yeni kişisel rekor:":"New personal best:","az veri":"limited data","zümrüt":"emerald","çimen":"grass","nane":"mint","okyanus":"ocean","grafit":"graphite","gün batımı":"sunset","mürdüm":"plum","lavanta":"lavender","kahve":"coffee","kum":"sand","buz":"ice","Arka plan geçersiz.":"Invalid background.","Ayar geçersiz.":"Invalid setting.","Bölüm geçersiz.":"Invalid section.","Dil bilgisi geçersiz.":"Invalid language.","En az bir hikâye işareti seç.":"Select at least one story symbol.","En az bir hikâye rakamı seç.":"Select at least one story digit.","Geçersiz dosya, içe aktarılamadı.":"Invalid file. Import failed.","Geçmiş dosyaya kaydedildi.":"History saved to a file.","Geçmiş kaydı geçersiz.":"Invalid history record.","Geçmiş listesi bulunamadı.":"No history list was found.","Görev kaydı geçersiz.":"Invalid quest record.","Günlük görevler geçersiz.":"Invalid daily quests.","Günlük hedef geçersiz.":"Invalid daily goal.","Harf istatistiği geçersiz.":"Invalid letter statistics.","Hikâye geçersiz.":"Invalid story.","Hikâye harf biçimi geçersiz.":"Invalid story letter case.","Hikâye ilerlemesi geçersiz.":"Invalid story progress.","Hikâye işaret seçimi geçersiz.":"Invalid story symbol selection.","Hikâye konumu geçersiz.":"Invalid story position.","Hikâye noktalama modu geçersiz.":"Invalid story punctuation mode.","Hikâye rakam modu geçersiz.":"Invalid story number mode.","Hikâye rakam seçimi geçersiz.":"Invalid story digit selection.","Hikâyedeki işaretler seçiminle eşleşmedi.":"The story symbols do not match your selection.","Hikâyedeki rakamlar seçiminle eşleşmedi.":"The story digits do not match your selection.","Karakter istatistiği geçersiz.":"Invalid character statistics.","Karartma geçersiz.":"Invalid dimming level.","Kaydetme başarısız oldu.":"Save failed.","Kütüphane geçersiz.":"Invalid library.","Macera kaydı geçersiz.":"Invalid adventure record.","Macera yolu geçersiz.":"Invalid adventure path.","Metin biçimi veya uzunluğu geçersiz.":"Invalid text format or length.","Meydan okuma ayarları geçersiz.":"Invalid challenge settings.","Oyun profili geçersiz.":"Invalid play profile.","Parantezleri çift olarak seç.":"Select brackets in pairs.","Profil adı geçersiz.":"Invalid profile name.","Rakam modu geçersiz.":"Invalid number mode.","Rakam seçimi geçersiz.":"Invalid digit selection.","Ses seviyesi geçersiz.":"Invalid volume.","Seçili işaretlerin tamamı hikâyeye yerleştirilemedi.":"The story could not include every selected symbol.","Sohbet kaydı geçersiz.":"Invalid chat record.","Sonuç bilgisi geçersiz.":"Invalid result information.","Tamamlanan hikâye kaydı geçersiz.":"Invalid completed-story record.","Tema geçersiz.":"Invalid theme.","Test modu geçersiz.":"Invalid round mode.","Test sınırı geçersiz.":"Invalid round limit.","TypeForge yedek dosyası değil.":"This is not a TypeForge backup file.","Tür geçersiz.":"Invalid genre.","Vurgu geçersiz.":"Invalid emphasis setting.","Vurgu sayısı 1 ile 10 arasında olmalı.":"Emphasis must be between 1 and 10.","Yarış izi geçersiz.":"Invalid race trail.","Yedekten geri yüklendi.":"Backup restored.","Özel harf ayarları geçersiz.":"Invalid custom-letter settings.","İlerleme kaydı geçersiz.":"Invalid progress record.","İmleç geçersiz.":"Invalid caret.","Bu kadar kısa çalışmada seçilen harflerin tamamı kelime uzunluğu sınırına sığmıyor. Kelime sayısını veya uzunluğunu artır.":"This round is too short to include every selected letter within the word-length limit. Increase the word count or length.","Bu seçim yalnızca tek bir kelime biçimi üretiyor; 10 farklı çalışma için harf veya uzunluk aralığı ekle.":"This selection produces only one word pattern. Add letters or a length range to allow 10 different exercises.","Bu seçimlerle satır hedeflerini, harf kapsamını ve en az 10 farklı çalışmayı birlikte sağlayamıyoruz. Vurgu sayılarını azaltabilir, kelime uzunluğu aralığını veya çalışma alanını genişletebilirsin.":"These choices cannot provide the line targets, full letter coverage and at least 10 different exercises together. Reduce emphasis or increase the word-length range or writing width.","Bu uzunlukta hikâye hazırlanamadı. Kelime sayısını azaltıp yeniden dene.":"Could not prepare a story of this length. Reduce the word count and try again.","Bu yerleşimde satır hedefleri veya harf kapsamı sağlanamadı. Vurguyu azaltıp yeniden başlat.":"This layout cannot meet the line targets or letter coverage. Reduce emphasis and restart.","Yazı veya alan ölçüsü değişti; bu çalışma durduruldu. Satır hedeflerini yeniden ölçmek için Başlat düğmesine bas.":"The font or writing area changed, so this exercise stopped. Press Start to measure the line targets again.","Rastgele rakamlar açık. Buradan rakam seçersen yalnızca seçtiklerin kullanılır.":"Random numbers are on. Selecting digits here switches to using only your choices.","Manuel kullanım için en az bir işaret veya rakam seç.":"Select at least one symbol or digit for manual mode.","Önce üstteki Kaydet düğmesine bas, ardından tekrar dene.":"Press Save above, then try again.","Önce üstteki Kaydet düğmesine bas; ardından yedeğini al.":"Press Save above before making a backup.","Yedek dosyası hazırlandı.":"Backup file prepared.","Yedek için tarayıcıda yeterli alan yok. Mevcut veriler korundu.":"There is not enough browser storage for this backup. Your existing data was preserved.","Dosya seçilemedi.":"Could not select a file.","hesaptan geri yüklendi":"restored from account","bağlanamadı":"could not connect","bağlı":"connected","izin için sayfada bir yere tıkla":"click the page to grant permission","yazılamadı":"could not write","kaydedilemedi":"could not save","Hesabından ayarlar kontrol ediliyor…":"Checking settings in your account…","Henüz oyun yok.":"No rounds yet.","Henüz kayıt yok.":"No records yet.","Grafik için önce birkaç test tamamla":"Complete a few rounds to see a graph","Bu kaydı sil":"Delete this record","Emin misin? (tekrar tıkla)":"Are you sure? (click again)","sil":"remove","sınır doldu (429) · çevrim dışı hikâyeler hazır":"rate limit reached (429) · offline stories are ready","üretilen metinler uygun değildi":"the generated texts did not meet the requirements","bağlantı kurulamadı":"could not connect","metin isteniyor…":"requesting text…","Normal":"Normal","zor mod":"hard mode","normal mod":"normal mode","Aynı metin":"Same text","Tekrar":"Replay","İlk denemede doğruluk":"First-attempt accuracy","normal (kaynak imlası)":"normal (source case)","Küçük harf":"Lowercase","Normal harf":"Normal case","Karışık harf":"Mixed case","Önce bir API anahtarı ekle ve Kaydet düğmesine bas.":"Add an API key and press Save first.","normal harf biçimi":"sentence case","karışık harf biçimi":"mixed case","Metinde kalan doğru / yanlış / fazladan / atlanan karakter. Yazılan boşluklar dahildir.":"Retained correct / incorrect / extra / skipped characters, including typed spaces.","Henüz kayıtlı bir test yok. Bir test bitirince burada birikmeye başlar.":"No saved rounds yet. Your completed rounds will appear here.","önceki hız hesabı":"previous speed calculation","özel harfler":"custom letters","Veri yok":"No data","Görünüm ve ses":"Appearance & sound","KENDİ RİTMİNDE GELİŞ":"GROW AT YOUR OWN PACE","HEDEFLİ ÇALIŞMA":"FOCUSED PRACTICE","Belirli harfleri, rakamları ve sembolleri çalış.":"Practice specific letters, numbers and symbols.","Harflerini seç":"Choose your letters","OKU, YAZ, KEŞFET":"READ, TYPE, EXPLORE","Hikâye okuyarak yazma hızını geliştir.":"Build your typing speed through stories.","Hikâyeleri keşfet":"Explore stories","Kendi rekorunla yarış":"Race your personal best","Kodunu paylaş, aynı metinde çalış.":"Share your code and practice the same text.","Günlük hedeflerin":"Your daily goals","GELİŞİMİN":"YOUR PROGRESS","← Ana sayfa":"← Home","Bir sonraki hikâyen.":"Your next story.","Bir metne dal, yolunu seç ya da konuşmanın devamını keşfet.":"Dive into a story, choose your path or discover the next message.","Hikâyeye devam et":"Continue your story","24 TÜR":"24 GENRES","Klasik hikâyeler":"Classic stories","Gizemden bilim kurguya, kendi hızında yaz.":"From mystery to sci-fi, type at your own pace.","Türünü seç, başla":"Pick a genre and start","SEÇİMLİ MACERALAR":"BRANCHING ADVENTURES","Yolunu sen seç":"Choose your path","Bölümü tamamla, sonraki adımı seç. Her karar farklı bir son.":"Finish the chapter, then choose your next step. Every choice leads somewhere different.","Maceraları gör":"Explore adventures","MESAJ HİKÂYELERİ":"MESSAGE STORIES","Bir mesajın var":"You've got a message","Mesajı yaz, konuşmanın devamı açılsın.":"Type the message to reveal what happens next.","Sohbetleri gör":"Explore conversations","Fiziksel klavyeyle çalışmak için tasarlandı.":"Designed for practice with a physical keyboard.","süresiz":"unlimited","Yazım seçenekleri":"Typing options","Kapalı":"Off","Rakamlar":"Numbers","Ayarları kapat":"Close settings","Özel görünüm":"Custom appearance","Çalışmanı hazırla":"Set up your practice","Ayrıntılı ayarlar":"Advanced options","Zorlandığım karakterler":"Characters to practice","Grafik ve karakter ayrıntıları":"Chart and character details","Yeni antrenman →":"New practice →","Yeniden çalış →":"Practice again →","Zorlandığım karakterleri çalış":"Practice difficult characters","Sonuç kartın":"Share your result","Yazma çalışmanı paylaş. Görsel cihazında hazırlanır.":"Share your typing practice. The image is created on your device.","Canlı":"Lively","Dengeli":"Balanced","Sakin":"Calm","Sonuç kartını aç":"Open result card","Dil kaydedilemedi. Yeniden dene.":"The language could not be saved. Try again.","Hikâye çalışma konumu geçersiz.":"Invalid story practice position.","Başka hikâye":"Choose another story","Bölümü baştan başlat (Tab)":"Restart chapter (Tab)","Üç kısa macera, her birinde dört farklı son. Bölümü yazarak tamamla, sonra yolunu seç. Yazım seçeneklerini ve çalışma süresini kendin belirle.":"Three short adventures with four endings each. Type the chapter, then choose your path. Choose your typing options and practice duration.","Yazı boyutu":"Text size","Küçük":"Small","Büyük":"Large","Satır aralığı":"Line spacing","Geniş":"Wide","Uygula, değişiklikleri kalan metne uygular. Tamamlanan kısım korunur.":"Apply changes to the remaining text. Completed progress stays saved.","Üç seçimli macera, her birinde dört farklı son. Bölümü yazarak tamamla, sonra yolunu seç. Yazım seçeneklerini ve çalışma süresini kendin belirle.":"Three branching stories, each with four endings. Type the chapter, then choose your path. Set your own typing options and session length.","Profil":"Profile","2 DAKİKA":"2 MINUTES","Hız testi":"Speed test","Yazma hızını ölç, doğruluğunu gör.":"Measure your typing speed and accuracy.","Büyük harf":"Capitals","Noktalama":"Punctuation","Test kuralları":"Test rules","Teste başla":"Start test","Arkadaşla yarış":"Challenge a friend","Tuş antrenmanı":"Key practice","Harfleri, rakamları veya çalışmak istediğin eli seç.":"Focus on specific letters, numbers or one hand.","Antrenmanı ayarla":"Set up practice","Öyküler, seçimli maceralar ve mesajlarla akıcılık kazan.":"Build fluency with stories, branching adventures and chats.","Kütüphaneyi aç":"Open library","Test performansı":"Test performance","Tüm testler":"All tests","Antrenman rekorunla yarış":"Race your best practice round","Günlük hedefler":"Daily goals","Okumak ve yazmak için bir anlatım biçimi seç.":"Choose a format to read and type.","Klasik öyküler":"Classic stories","Gizemden bilim kurguya, 24 tür arasından bir metin seç.":"Pick from 24 genres, from mysteries to science fiction.","Türleri keşfet":"Explore genres","Yol ayrımı":"Crossroads","Her bölümün sonunda bir karar ver, hikâyenin sonunu belirle.":"Make a decision at the end of each chapter to shape your ending.","Yazışmalar":"Conversations","Sol el":"Left hand","Sağ el":"Right hand","Bir test bitirip kodunu gönder veya arkadaşının koduyla aynı metni aynı kurallarla yaz. İkiniz de kendi zamanınızda yarışabilirsiniz.":"Finish a test and send your code or use a friend's code to type the same text with the same rules. You can take the test at different times.","Son antrenmanımı paylaş":"Share my last practice round","Test geçmişi geçersiz.":"Invalid test history.","Başlat":"Start","Rakam ekle ▾":"Add digits ▾","Zor mod":"Hard mode","Yeniden başlat":"Restart","Bitir":"End","Antrenman ve hikâye":"Practice and stories","Test geçmişi":"Test history","Süresiz çalışma":"Unlimited practice"};
 // Text-only UI localization: target words, identifiers, user input and event handlers are untouched.
 let UI_LANG=LANG,tfHoldLocale=0;
 const tfOriginalTitle=document.title;
@@ -6687,7 +6716,7 @@ function paceLine(points,title){
   if(points.length<2)return '';
   const low=Math.max(0,Math.min(...points)-5), high=Math.max(...points)+5;
   const paths=points.map((p,i)=>(i?'L':'M')+(1000*i/(points.length-1)).toFixed(2)+' '+(92-86*(p-low)/(high-low)).toFixed(2)).join(' ');
-  return `<svg role="img" aria-label="${title}" preserveAspectRatio="none" viewBox="0 0 1000 100"><path d="${paths}L1000 100H0Z" fill="currentColor" opacity=".085"/><path d="${paths}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" vector-effect="non-scaling-stroke" fill="none"/></svg>`;
+  return `<svg role="img" aria-label="${title}" preserveAspectRatio="none" viewBox="0 0 1000 100"><g class="tf-sweep"><path d="${paths}L1000 100H0Z" fill="currentColor" opacity=".085"/><path d="${paths}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" vector-effect="non-scaling-stroke" fill="none"/></g></svg>`;
 }
 function paceStats(){
   const config=paceConfig(), rows=paceGroupRows(config), last=rows.at(-1),best=paceBest(rows);
@@ -6803,7 +6832,7 @@ function paceStart(opponent=null,config=paceConfig(),personal=false){
     </div>
     <div class="pace-rail"><i id="paceProgress"></i></div>
     <div id="paceView" lang="${lang}">
-      <div id="paceWords"></div>
+      <div id="paceTrack"><div id="paceWords"></div><i id="paceCaret" aria-hidden="true"></i></div>
       <textarea rows="1" id="paceInput" lang="${lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="paceWords" aria-label="${pt('Hız testi yazma alanı','Speed test input')}"></textarea>
     </div>
     <div class="pace-hint"><span id="paceHelp" role="status"></span><button class="tf-link" id="paceStop">Esc · ${pt('Çık','Leave')}</button></div>
@@ -6814,6 +6843,7 @@ function paceStart(opponent=null,config=paceConfig(),personal=false){
     v5El('paceHelp').textContent=document.activeElement!==field?pt('Devam etmek için metne dokun.','Tap the text to focus.'):r.start?pt('Backspace ile düzeltebilirsin.','Use Backspace to correct mistakes.'):pt('İlk harfi yazınca süre başlar.','Type the first letter to start.');
   }
   field.onfocus=field.onblur=hint;
+  v5El('paceLive').onanimationend=e=>e.target.classList.remove('pace-boost');
   v5El('paceStop').onclick=paceLeave;
   v5El('paceView').onclick=()=>field.focus({preventScroll:true});
   field.onpaste=field.ondrop=e=>e.preventDefault();
@@ -6856,6 +6886,8 @@ function pacePaintWord(node,word,start,active){
     if(i<length)ch.className=word[i]===r.typed[start+i]?'hit':'miss';
     frag.append(ch);
   }
+  if(active && length>0 && length<=word.length && r.typed.length>r.lastLength)
+    frag.lastChild.classList.add('fresh');
   if(active && length===word.length)frag.append(document.createElement('b'));
   if(!active && r.typed[start+word.length]!==' '){
     const space=document.createElement('i');
@@ -6891,9 +6923,22 @@ function pacePaint(){
   }
   const curr=v5El('paceCurrent');
   pacePaintWord(curr,r.words[index],r.offset,true);
+  r.lastLength=r.typed.length;
   const line=parseFloat(getComputedStyle(area).lineHeight);
-  const y=curr.querySelector('b').offsetTop;
-  area.style.transform='translateY('+(-Math.max(0,Math.floor(y/line)-1)*line)+'px)';
+  const anchor=curr.querySelector('b'), caret=v5El('paceCaret');
+  const y=anchor.offsetTop, x=anchor.offsetLeft;
+  const shift=Math.max(0,Math.floor(y/line)-1)*line;
+  // Slide a single line, but snap on resize or rapid multi-line input.
+  const sameLine=r.lastY===y;
+  if(!sameLine || r.shift!==shift){
+    const track=v5El('paceTrack');
+    track.classList.toggle('glide',Math.abs(shift-r.shift)<=line+1);
+    track.style.transform='translateY('+(-shift)+'px)';
+    r.shift=shift;
+    r.lastY=y;
+  }
+  caret.classList.toggle('slide',sameLine && cfg.smoothCaret);
+  caret.style.transform='translate('+x+'px,'+y+'px)';
 }
 function paceTick(){
   const r=paceRun;
@@ -6914,8 +6959,15 @@ function paceTick(){
   const remain=Math.ceil(PACE_DURATION-elapsed);
   v5El('paceTime').textContent=String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0');
   v5El('paceProgress').style.width=(100-elapsed*100/PACE_DURATION)+'%';
-  v5El('paceLive').textContent=paceNumber(s.net);
-  v5El('paceAcc').textContent=counts.chars?pacePercent(s.accuracy):'—';
+  const speed=v5El('paceLive'), accuracy=v5El('paceAcc');
+  const next=paceNumber(s.net), percent=counts.chars?pacePercent(s.accuracy):'—';
+  if(speed.textContent!==next){
+    const band=Math.floor(s.net/10);
+    if(band>r.band && elapsed>=3 && v5State.motion==='lively')speed.classList.add('pace-boost');
+    r.band=band;
+    speed.textContent=next;
+  }
+  if(accuracy.textContent!==percent)accuracy.textContent=percent;
 }
 function paceKey(key){
   const r=paceRun;
@@ -6924,6 +6976,7 @@ function paceKey(key){
   if(!r.start){
     if(key===' '||key==='Backspace')return;
     r.start=Date.now();
+    v5El('paceBody').classList.add('typing');
     v5El('paceHelp').textContent=pt('Backspace ile düzeltebilirsin.','Use Backspace to correct mistakes.');
   }
   paceType(r,key);
@@ -6940,7 +6993,7 @@ document.addEventListener('visibilitychange',paceTick);
 function paceResult(row,opponent,record=false,personal=false,saved=true){
   const body=paceContainer();
   const legacy=row.v===1, s=paceScore(row), best=paceBest(paceGroupRows(row));
-  const metric=(name,value,unit='')=>`<div><small>${name}</small><strong>${value}<em>${unit}</em></strong></div>`;
+  const metric=(name,unit='')=>`<div><small>${name}</small><strong><span class="pace-value"></span><em>${unit}</em></strong></div>`;
   const other=opponent&&paceScore(opponent);
   let compare='';
   if(opponent){
@@ -6956,10 +7009,10 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
     ${saved?'':`<p class="miss">${pt('Depolama alanı dolu. Bu sonucu kaydetmek için kartını indir.','Storage full. Download a card to keep this result.')}</p>`}
     ${compare}
     <div class="pace-numbers">
-      ${metric(pt('Net hız','Net speed'),paceNumber(s.net),'WPM')}
-      ${metric(pt('Doğruluk','Accuracy'),pacePercent(s.accuracy))}
-      ${metric(pt('Brüt hız','Gross speed'),paceNumber(s.gross),'WPM')}
-      ${metric(legacy?pt('Hatalı kelime','Incorrect words'):pt('Hatalı karakter','Incorrect characters'),row.bad)}
+      ${metric(pt('Net hız','Net speed'),'WPM')}
+      ${metric(pt('Doğruluk','Accuracy'))}
+      ${metric(pt('Brüt hız','Gross speed'),'WPM')}
+      ${metric(legacy?pt('Hatalı kelime','Incorrect words'):pt('Hatalı karakter','Incorrect characters'))}
     </div>
     <div class="pace-plot">
      <div class="tf-row"><h2>${tfIcon('trend')} ${pt('Net hız','Net speed')} · WPM</h2><span>${pt('En yüksek','Peak')} ${paceNumber(Math.max(...row.splits))}</span></div>
@@ -6975,14 +7028,22 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
     </div>
     <div class="tf-actions">
      <button class="tf-btn action" id="paceAgain">${tfIcon('repeat')}${legacy?pt('Yeni kurallarla yaz','Try new rules'):opponent?pt('Tekrar yarış','Race again'):pt('Yeni test','New test')}</button>
-     <button class="tf-btn" id="paceCard">${tfIcon('download')}${pt('Sonuç kartı','Result card')}</button>
      ${legacy?'':`<button class="tf-btn" id="paceChallenge">${tfIcon('friends')}${pt('Arkadaşına meydan oku','Challenge a friend')}</button>`}
     </div>
     <div class="pace-links">
       ${best&&!legacy?`<button class="tf-link" id="paceBest">${tfIcon('cup')}${pt('Rekorunla yarış','Race your best')}</button>`:''}
       <button class="tf-link" id="pacePast">${tfIcon('history')}${pt('Test geçmişi','Test history')}</button>
     </div>
+    <button class="tf-btn" id="paceCard" aria-haspopup="dialog">${tfIcon('card')}${pt('Sonuç kartını aç','Open result card')}</button>
    </section>`;
+  const values=body.querySelectorAll('.pace-value');
+  const formats=[paceNumber,pacePercent,paceNumber,n=>String(Math.round(n))];
+  [s.net,s.accuracy,s.gross,row.bad].forEach((n,i)=>{
+    const format=formats[i];
+    values[i].parentElement.setAttribute('aria-label',format(n)+(i===0||i===2?' WPM':''));
+    animateNumber(values[i],n,'',720,format);
+  });
+  if(record)v5Celebrate();
   v5El('paceAgain').onclick=()=>paceStart(opponent,row,personal);
   v5El('paceCard').onclick=()=>v5ShareCard({pace:row});
   if(!legacy)v5El('paceChallenge').onclick=()=>paceShareCode(row);
@@ -6991,37 +7052,6 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
   const heading=body.querySelector('h1');
   heading.tabIndex=-1;
   heading.focus({preventScroll:true});
-}
-function paceDrawCard(canvas,r,includeName){
-  const c=canvas.getContext('2d'),s=paceScore(r);
-  const white='#f7f8fa',accent='#ff7846',dim='#b6b7bd';
-  const label=(str,x,y,size,color=white,weight=550,max=1080)=>{
-    c.font=`${weight} ${size}px Inter, sans-serif`;
-    c.fillStyle=color;c.fillText(String(str),x,y,max);
-  };
-  c.fillStyle='#131416';c.fillRect(0,0,1200,750);
-  c.save();c.translate(60,53);c.scale(1.95,1.95);c.fillStyle=accent;
-  c.fill(new Path2D(tfIcons.brand));c.restore();
-  label('TypeForge',118,90,36,white,700);
-  c.textAlign='right';label(pt('HIZ TESTİ','SPEED TEST')+'    /    120 '+pt('SN','SEC'),1138,86,20,dim,630);
-  c.textAlign='left';label(paceLabel(r),60,184,27,accent,620);
-  label(pt('Net hız','Net speed'),58,264,22,dim);
-  label(paceNumber(s.net),50,403,156,white,650,540);
-  label('WPM',61,458,28,dim);
-  label(pt('Doğruluk','Accuracy'),692,264,22,dim);
-  label(pacePercent(s.accuracy),685,400,114,accent,650,454);
-  label(r.bad+' '+(r.v===1?pt('hatalı kelime','incorrect words'):pt('hatalı karakter','incorrect characters')),695,458,25,dim);
-  const max=Math.max(...r.splits,1);
-  r.splits.forEach((n,i)=>{
-    const h=4+91*n/max;
-    c.fillStyle=i===11?accent:'#43474e';
-    c.beginPath();c.roundRect(60+i*91,604-h,79,h,4);c.fill();
-  });
-  label(paceRules(r),60,662,23,white);
-  label(new Date(r.date).toLocaleDateString(pt('tr-TR','en-GB'))+'    /    TF6.'+r.v,60,704,18,dim);
-  c.textAlign='right';
-  if(includeName&&v5State.name)label(v5State.name,1140,701,24,white,600,570);
-  c.textAlign='left';
 }
 v5El('enterTest').onclick=()=>paceStart();
 v5El('testHistory').onclick=paceHistory;

@@ -961,6 +961,7 @@ function v5OnFinish(r) {
     : (v5Run.offset || 0) + state.currentIndex >= v5Run.words.length;
   v5LastResult = {
     ...r,
+    wpmSamples: state.wpmSamples.slice(),
     completed,
     sourceFinished,
     date: new Date().toISOString(),
@@ -1150,17 +1151,6 @@ trackKeystroke = function (expected, actual) {
   v5OriginalTrack(expected, actual);
   v5Flow = expected !== undefined && expected === actual ? v5Flow + 1 : 0;
   v5UpdateFlow();
-};
-const v5OriginalAnimate = animateNumber;
-animateNumber = function (el, target, suffix, dur) {
-  if (
-    v5State.motion === 'calm' ||
-    matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) {
-    el.textContent = target + (suffix || '');
-    return;
-  }
-  v5OriginalAnimate(el, target, suffix, dur);
 };
 // Explicit bridges keep the original engine's geometry, story filters and error accounting intact.
 const v5OriginalGen = genWords;

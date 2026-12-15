@@ -240,7 +240,7 @@ body[data-v5-motion=calm] .tf-tile:hover{transform:none}
 #paceWords{position:relative;font-family:'JetBrains Mono',Consolas,monospace;color:color-mix(in srgb,var(--dim) 83%,var(--paper));overflow-wrap:anywhere}
 #paceWords>span{white-space:nowrap}
 #paceCurrent{color:var(--fg)}
-#paceCurrent b{display:inline-block;vertical-align:text-bottom;width:0;height:1.18em;box-shadow:-1px 0 0 1.4px var(--hot)}
+#paceCurrent b{display:inline-block;vertical-align:text-bottom;width:0;height:1.18em}
 #paceWords .hit{color:var(--fg)}
 #paceWords .miss,#pace p.miss{color:var(--error);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
 .pace-hint{justify-content:space-between;margin-top:30px;padding-top:18px;border-top:1px solid var(--edge);font-size:13px}
@@ -448,4 +448,96 @@ body:has(#v5Dialog.tf-info-pop[open]) .welcome{overflow:hidden}
  .pace-duel>div strong{white-space:nowrap}
  .pace-duel>div span:first-child{overflow-wrap:anywhere}
  #historyDetailPanel .res-main{gap:16px}
+}
+
+/* Results: reveal the data together without moving the axes or labels. */
+@keyframes tfTrace{from{clip-path:inset(-12px 101% -12px -12px)}to{clip-path:inset(-12px -12px -12px -12px)}}
+@keyframes tfLift{from{opacity:0;translate:0 12px}to{opacity:1;translate:none}}
+@keyframes tfPop{0%{scale:.85;opacity:0}75%{scale:1.04}100%{scale:1;opacity:1}}
+@keyframes tfLight{from{text-shadow:0 0 17px var(--hot);color:var(--hot)}to{text-shadow:0 0 0 transparent}}
+@keyframes tfFlick{from{opacity:1}50%{opacity:.24}to{opacity:1}}
+@keyframes tfInk{from{color:var(--hot);text-shadow:0 0 9px currentColor}}
+@keyframes tfFoil{from{transform:translateX(-120%) skewX(-18deg)}to{transform:translateX(120%) skewX(-18deg)}}
+@keyframes tfDeal{from{opacity:0;transform:perspective(850px) rotateX(11deg) rotateZ(-2deg) scale(.94)}to{opacity:1;transform:none}}
+@keyframes tfBar{from{scale:0 1}}
+.tf-sweep{transform-box:view-box;animation:tfTrace .87s .08s cubic-bezier(.33,.12,.26,1) backwards}
+#resultDetails:not([open]) .tf-sweep,.history-panel:not(.show) .tf-sweep{animation:none}
+#hdGraph,#resultDetails #graph{display:block;width:100%;height:auto;color:var(--main);margin:20px auto;border-radius:12px;background:repeating-linear-gradient(0deg,var(--edge) 0 1px,transparent 1px 25%)}
+#historyDetailPanel .res-main{display:grid;grid-template-columns:1fr 1fr 1.5fr;align-items:center;font-variant-numeric:tabular-nums}
+#historyDetailPanel .res-mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#historyDetailPanel .res-mini span{overflow-wrap:anywhere}
+#historyDetailPanel .res-big .n{letter-spacing:-.055em}
+#hdShareCard,#paceCard{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px auto 0;width:100%;min-height:48px;border-radius:12px;font-size:15px}
+#hdShareCard{font:600 15px Inter,system-ui}
+#paceCard{background:color-mix(in srgb,var(--hot) 7%,var(--panel));color:var(--hot);border-color:color-mix(in srgb,var(--hot) 30%,var(--edge))}
+#paceCard:hover{border-color:var(--hot)}
+.pace-numbers>div:first-child{background:linear-gradient(120deg,color-mix(in srgb,var(--hot) 11%,var(--panel)),var(--panel));border-color:color-mix(in srgb,var(--hot) 34%,var(--edge))}
+.pace-plot,.pace-duel,.pace-numbers>div,.history-panel.show .res-main,.pace-round .pace-monitor{animation:tfLift .34s var(--v5-ease) backwards}
+.pace-numbers>div:nth-child(2){animation-delay:45ms}
+.pace-numbers>div:nth-child(3){animation-delay:90ms}
+.pace-numbers>div:nth-child(4){animation-delay:135ms}
+.pace-new{animation:tfPop .42s .21s backwards}
+.pace-new svg{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--hot) 65%,transparent))}
+.pace-value{font-variant-numeric:tabular-nums}
+.pace-value+em:empty{display:none}
+.pace-numbers>div{min-width:0}
+.pace-numbers strong{overflow-wrap:anywhere}
+@media(max-width:700px){
+  #historyDetailPanel .res-main{grid-template-columns:1fr 1fr;gap:17px}
+  #historyDetailPanel .res-mini{grid-column:1/-1}
+  #historyDetailPanel .res-big .n{font-size:clamp(36px,11vw,60px)}
+}
+
+/* A stable cursor lives beside the text so it survives each character repaint. */
+#paceTrack{position:relative}
+#paceTrack.glide{transition:transform .135s cubic-bezier(.24,.74,.32,1)}
+#paceCaret{position:absolute;left:0;top:0;width:2px;height:1.18em;background:var(--hot);border-radius:3px;pointer-events:none;box-shadow:0 0 9px color-mix(in srgb,var(--hot) 65%,transparent)}
+#paceCaret.slide{transition:transform .065s ease-out}
+#paceBody:not(.typing) #paceCaret,#welcomeTitle:after{animation:tfFlick 1.05s ease-in-out 4}
+.pace-round>:is(h1,p,.pace-eyebrow){transition:opacity .35s}
+#paceBody.typing:has(#paceInput:focus) .pace-round>:is(h1,p,.pace-eyebrow){opacity:.54}
+#paceProgress{box-shadow:0 0 10px color-mix(in srgb,var(--hot) 30%,transparent)}
+body[data-v5-motion=lively] #paceCurrent .fresh.hit{animation:tfInk .16s ease-out}
+body[data-v5-motion=lively] .pace-boost{animation:tfLight .36s ease-out}
+body[data-v5-motion=lively] :is(.tf-tile-slot,.tf-track,.v5-list>.v5-pick:nth-child(-n+6),.hist-list>.hist-row:nth-child(-n+6),#goals[open] .v5-bottom){animation:tfLift .36s var(--v5-ease) backwards}
+body[data-v5-motion=lively] :is(.tf-tile-slot,.v5-pick,.hist-row):nth-child(2){animation-delay:50ms}
+body[data-v5-motion=lively] :is(.tf-tile-slot,.v5-pick,.hist-row):nth-child(3){animation-delay:100ms}
+body[data-v5-motion=lively] .tf-track{animation-delay:145ms}
+body[data-v5-motion=lively] #goals[open] #v5XPBar{transform-origin:left;animation:tfBar .61s var(--v5-ease)}
+body[data-v5-motion=lively] :is(.tf-tile,.tf-btn,.v5-button,.start-btn,.v5-pick):active{scale:.97}
+body[data-v5-motion=lively] #v5Dialog[open]:not(.tf-info-pop) #v5DialogTitle{animation:tfLift .24s ease-out}
+body[data-v5-motion=lively] .tf-hero .tf-board{transition:scale .55s var(--v5-ease)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  body[data-v5-motion=lively] .tf-hero:hover .tf-board{scale:1.034}
+}
+
+/* The foil sweep belongs to the preview, never to the downloaded artwork. */
+.tf-print{position:relative;overflow:hidden;border-radius:16px;margin:18px 0;box-shadow:0 12px 30px #0003}
+.tf-print #v5CardCanvas{margin:0;box-shadow:none}
+body[data-v5-motion=lively] .tf-print{animation:tfDeal .46s var(--v5-ease)}
+body[data-v5-motion=lively] .tf-print:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 32%,#fff3 48%,#fff1 54%,transparent 69%);animation:tfFoil .75s .18s both}
+.tf-looks,.v5-card-options,.v5-card-options label,.tf-looks button{display:flex;align-items:center;gap:10px}
+.tf-looks button{flex:1;justify-content:center;cursor:pointer;padding:10px 3px;border-radius:10px;border:1px solid var(--edge);background:transparent;color:var(--fg);font:560 14px Inter,system-ui;transition:background .18s,border-color .18s}
+.tf-looks button:before{content:'';width:17px;height:17px;border-radius:50%;background:var(--swatch)}
+.tf-looks button[aria-pressed=true]{background:var(--raised);border-color:var(--hot)}
+.v5-card-options{flex-wrap:wrap;justify-content:space-between;margin-top:19px;font-size:14px}
+.v5-card-options label{min-height:40px}
+.v5-card-options input{width:17px;height:17px;accent-color:var(--hot)}
+#v5PNG{font-size:14px}
+@media(max-width:500px){
+  #v5Dialog:has(.tf-print){padding:16px;width:calc(100% - 18px)}
+  .tf-looks,.tf-looks button{gap:5px}
+  .tf-looks button{font-size:13px;min-height:44px}
+  .tf-looks button:before{width:13px;height:13px}
+  #v5PNG{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-v5-motion=lively] :is(.tf-tile,.tf-btn,.v5-button,.start-btn,.v5-pick):active{scale:none}
+}
+/* Keep the unit from changing rows as the score gains digits. */
+@media(min-width:871px) and (max-width:1020px){
+ .pace-numbers em:not(:empty){display:block;margin-left:0}
+}
+@media(max-width:480px){
+ .pace-numbers>div:nth-child(2) strong{font-size:clamp(25px,7.3vw,33px)}
 }

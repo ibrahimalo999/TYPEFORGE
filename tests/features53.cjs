@@ -296,7 +296,9 @@ async function check(name, fn) {
         });
         await p.locator('#historyBtn').click();
         await p.locator('.hist-row').last().click();
-        assert(await p.locator('#hdCardCanvas').isVisible());
+        assert.equal(await p.locator('#historyDetailPanel canvas').count(), 0);
+        assert.equal(await p.evaluate(() => window.drawn.length), 0);
+        assert(await p.locator('#hdShareCard').evaluate(b => b === b.parentElement.lastElementChild));
         await p.locator('#hdShareCard').click();
         const drawn = await p.evaluate(() => window.drawn);
         for (const label of ['87', '96%', '435', 'Ended early', '03/02/2025'])
@@ -332,7 +334,9 @@ async function check(name, fn) {
             mode: 'old',
           });
         });
+        await p.locator('#hdShareCard').click();
         const drawn = await p.evaluate(() => window.drawn);
+        await p.locator('#v5Close').click();
         assert(drawn.includes('Past session'));
         assert(drawn.includes('—'));
         await p.locator('#histDetailCloseBtn').click();

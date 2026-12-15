@@ -105,6 +105,7 @@ async function load(browser, lang) {
       });
       assert.deepEqual([row.v,row.chars,row.bad,row.fixed,row.edits],[2,2,1,1,2]);
       assert.match(await p.innerText('.pace-details'),/1 düzeltilen hata/);
+      await p.waitForFunction(()=>document.querySelectorAll('.pace-value')[1].textContent==='%50');
       assert.match(await p.innerText('.pace-numbers'),/%50/);
       await p.evaluate(()=>{v5Save();paceHome();});
     });
@@ -164,6 +165,7 @@ async function load(browser, lang) {
         paceTick();
       });
       assert.equal(await p.locator('#paceTime').textContent(),'00:01');
+      await p.waitForFunction(()=>!document.getElementById('paceTrack').getAnimations().length);
       const pos=await p.locator('#paceCurrent b').boundingBox();
       const wrap=await p.locator('#paceView').boundingBox();
       assert(pos.y>=wrap.y && pos.y+pos.height<=wrap.y+wrap.height);

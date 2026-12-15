@@ -20,7 +20,7 @@ function paceLine(points,title){
   if(points.length<2)return '';
   const low=Math.max(0,Math.min(...points)-5), high=Math.max(...points)+5;
   const paths=points.map((p,i)=>(i?'L':'M')+(1000*i/(points.length-1)).toFixed(2)+' '+(92-86*(p-low)/(high-low)).toFixed(2)).join(' ');
-  return `<svg role="img" aria-label="${title}" preserveAspectRatio="none" viewBox="0 0 1000 100"><path d="${paths}L1000 100H0Z" fill="currentColor" opacity=".085"/><path d="${paths}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" vector-effect="non-scaling-stroke" fill="none"/></svg>`;
+  return `<svg role="img" aria-label="${title}" preserveAspectRatio="none" viewBox="0 0 1000 100"><g class="tf-sweep"><path d="${paths}L1000 100H0Z" fill="currentColor" opacity=".085"/><path d="${paths}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" vector-effect="non-scaling-stroke" fill="none"/></g></svg>`;
 }
 function paceStats(){
   const config=paceConfig(), rows=paceGroupRows(config), last=rows.at(-1),best=paceBest(rows);
@@ -136,7 +136,7 @@ function paceStart(opponent=null,config=paceConfig(),personal=false){
     </div>
     <div class="pace-rail"><i id="paceProgress"></i></div>
     <div id="paceView" lang="${lang}">
-      <div id="paceWords"></div>
+      <div id="paceTrack"><div id="paceWords"></div><i id="paceCaret" aria-hidden="true"></i></div>
       <textarea rows="1" id="paceInput" lang="${lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="paceWords" aria-label="${pt('Hız testi yazma alanı','Speed test input')}"></textarea>
     </div>
     <div class="pace-hint"><span id="paceHelp" role="status"></span><button class="tf-link" id="paceStop">Esc · ${pt('Çık','Leave')}</button></div>
@@ -147,6 +147,7 @@ function paceStart(opponent=null,config=paceConfig(),personal=false){
     v5El('paceHelp').textContent=document.activeElement!==field?pt('Devam etmek için metne dokun.','Tap the text to focus.'):r.start?pt('Backspace ile düzeltebilirsin.','Use Backspace to correct mistakes.'):pt('İlk harfi yazınca süre başlar.','Type the first letter to start.');
   }
   field.onfocus=field.onblur=hint;
+  v5El('paceLive').onanimationend=e=>e.target.classList.remove('pace-boost');
   v5El('paceStop').onclick=paceLeave;
   v5El('paceView').onclick=()=>field.focus({preventScroll:true});
   field.onpaste=field.ondrop=e=>e.preventDefault();
@@ -189,6 +190,8 @@ function pacePaintWord(node,word,start,active){
     if(i<length)ch.className=word[i]===r.typed[start+i]?'hit':'miss';
     frag.append(ch);
   }
+  if(active && length>0 && length<=word.length && r.typed.length>r.lastLength)
+    frag.lastChild.classList.add('fresh');
   if(active && length===word.length)frag.append(document.createElement('b'));
   if(!active && r.typed[start+word.length]!==' '){
     const space=document.createElement('i');
@@ -224,9 +227,22 @@ function pacePaint(){
   }
   const curr=v5El('paceCurrent');
   pacePaintWord(curr,r.words[index],r.offset,true);
+  r.lastLength=r.typed.length;
   const line=parseFloat(getComputedStyle(area).lineHeight);
-  const y=curr.querySelector('b').offsetTop;
-  area.style.transform='translateY('+(-Math.max(0,Math.floor(y/line)-1)*line)+'px)';
+  const anchor=curr.querySelector('b'), caret=v5El('paceCaret');
+  const y=anchor.offsetTop, x=anchor.offsetLeft;
+  const shift=Math.max(0,Math.floor(y/line)-1)*line;
+  // Slide a single line, but snap on resize or rapid multi-line input.
+  const sameLine=r.lastY===y;
+  if(!sameLine || r.shift!==shift){
+    const track=v5El('paceTrack');
+    track.classList.toggle('glide',Math.abs(shift-r.shift)<=line+1);
+    track.style.transform='translateY('+(-shift)+'px)';
+    r.shift=shift;
+    r.lastY=y;
+  }
+  caret.classList.toggle('slide',sameLine && cfg.smoothCaret);
+  caret.style.transform='translate('+x+'px,'+y+'px)';
 }
 function paceTick(){
   const r=paceRun;
@@ -247,8 +263,15 @@ function paceTick(){
   const remain=Math.ceil(PACE_DURATION-elapsed);
   v5El('paceTime').textContent=String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0');
   v5El('paceProgress').style.width=(100-elapsed*100/PACE_DURATION)+'%';
-  v5El('paceLive').textContent=paceNumber(s.net);
-  v5El('paceAcc').textContent=counts.chars?pacePercent(s.accuracy):'—';
+  const speed=v5El('paceLive'), accuracy=v5El('paceAcc');
+  const next=paceNumber(s.net), percent=counts.chars?pacePercent(s.accuracy):'—';
+  if(speed.textContent!==next){
+    const band=Math.floor(s.net/10);
+    if(band>r.band && elapsed>=3 && v5State.motion==='lively')speed.classList.add('pace-boost');
+    r.band=band;
+    speed.textContent=next;
+  }
+  if(accuracy.textContent!==percent)accuracy.textContent=percent;
 }
 function paceKey(key){
   const r=paceRun;
@@ -257,6 +280,7 @@ function paceKey(key){
   if(!r.start){
     if(key===' '||key==='Backspace')return;
     r.start=Date.now();
+    v5El('paceBody').classList.add('typing');
     v5El('paceHelp').textContent=pt('Backspace ile düzeltebilirsin.','Use Backspace to correct mistakes.');
   }
   paceType(r,key);
@@ -273,7 +297,7 @@ document.addEventListener('visibilitychange',paceTick);
 function paceResult(row,opponent,record=false,personal=false,saved=true){
   const body=paceContainer();
   const legacy=row.v===1, s=paceScore(row), best=paceBest(paceGroupRows(row));
-  const metric=(name,value,unit='')=>`<div><small>${name}</small><strong>${value}<em>${unit}</em></strong></div>`;
+  const metric=(name,unit='')=>`<div><small>${name}</small><strong><span class="pace-value"></span><em>${unit}</em></strong></div>`;
   const other=opponent&&paceScore(opponent);
   let compare='';
   if(opponent){
@@ -289,10 +313,10 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
     ${saved?'':`<p class="miss">${pt('Depolama alanı dolu. Bu sonucu kaydetmek için kartını indir.','Storage full. Download a card to keep this result.')}</p>`}
     ${compare}
     <div class="pace-numbers">
-      ${metric(pt('Net hız','Net speed'),paceNumber(s.net),'WPM')}
-      ${metric(pt('Doğruluk','Accuracy'),pacePercent(s.accuracy))}
-      ${metric(pt('Brüt hız','Gross speed'),paceNumber(s.gross),'WPM')}
-      ${metric(legacy?pt('Hatalı kelime','Incorrect words'):pt('Hatalı karakter','Incorrect characters'),row.bad)}
+      ${metric(pt('Net hız','Net speed'),'WPM')}
+      ${metric(pt('Doğruluk','Accuracy'))}
+      ${metric(pt('Brüt hız','Gross speed'),'WPM')}
+      ${metric(legacy?pt('Hatalı kelime','Incorrect words'):pt('Hatalı karakter','Incorrect characters'))}
     </div>
     <div class="pace-plot">
      <div class="tf-row"><h2>${tfIcon('trend')} ${pt('Net hız','Net speed')} · WPM</h2><span>${pt('En yüksek','Peak')} ${paceNumber(Math.max(...row.splits))}</span></div>
@@ -308,14 +332,22 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
     </div>
     <div class="tf-actions">
      <button class="tf-btn action" id="paceAgain">${tfIcon('repeat')}${legacy?pt('Yeni kurallarla yaz','Try new rules'):opponent?pt('Tekrar yarış','Race again'):pt('Yeni test','New test')}</button>
-     <button class="tf-btn" id="paceCard">${tfIcon('download')}${pt('Sonuç kartı','Result card')}</button>
      ${legacy?'':`<button class="tf-btn" id="paceChallenge">${tfIcon('friends')}${pt('Arkadaşına meydan oku','Challenge a friend')}</button>`}
     </div>
     <div class="pace-links">
       ${best&&!legacy?`<button class="tf-link" id="paceBest">${tfIcon('cup')}${pt('Rekorunla yarış','Race your best')}</button>`:''}
       <button class="tf-link" id="pacePast">${tfIcon('history')}${pt('Test geçmişi','Test history')}</button>
     </div>
+    <button class="tf-btn" id="paceCard" aria-haspopup="dialog">${tfIcon('card')}${pt('Sonuç kartını aç','Open result card')}</button>
    </section>`;
+  const values=body.querySelectorAll('.pace-value');
+  const formats=[paceNumber,pacePercent,paceNumber,n=>String(Math.round(n))];
+  [s.net,s.accuracy,s.gross,row.bad].forEach((n,i)=>{
+    const format=formats[i];
+    values[i].parentElement.setAttribute('aria-label',format(n)+(i===0||i===2?' WPM':''));
+    animateNumber(values[i],n,'',720,format);
+  });
+  if(record)v5Celebrate();
   v5El('paceAgain').onclick=()=>paceStart(opponent,row,personal);
   v5El('paceCard').onclick=()=>v5ShareCard({pace:row});
   if(!legacy)v5El('paceChallenge').onclick=()=>paceShareCode(row);
@@ -324,37 +356,6 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
   const heading=body.querySelector('h1');
   heading.tabIndex=-1;
   heading.focus({preventScroll:true});
-}
-function paceDrawCard(canvas,r,includeName){
-  const c=canvas.getContext('2d'),s=paceScore(r);
-  const white='#f7f8fa',accent='#ff7846',dim='#b6b7bd';
-  const label=(str,x,y,size,color=white,weight=550,max=1080)=>{
-    c.font=`${weight} ${size}px Inter, sans-serif`;
-    c.fillStyle=color;c.fillText(String(str),x,y,max);
-  };
-  c.fillStyle='#131416';c.fillRect(0,0,1200,750);
-  c.save();c.translate(60,53);c.scale(1.95,1.95);c.fillStyle=accent;
-  c.fill(new Path2D(tfIcons.brand));c.restore();
-  label('TypeForge',118,90,36,white,700);
-  c.textAlign='right';label(pt('HIZ TESTİ','SPEED TEST')+'    /    120 '+pt('SN','SEC'),1138,86,20,dim,630);
-  c.textAlign='left';label(paceLabel(r),60,184,27,accent,620);
-  label(pt('Net hız','Net speed'),58,264,22,dim);
-  label(paceNumber(s.net),50,403,156,white,650,540);
-  label('WPM',61,458,28,dim);
-  label(pt('Doğruluk','Accuracy'),692,264,22,dim);
-  label(pacePercent(s.accuracy),685,400,114,accent,650,454);
-  label(r.bad+' '+(r.v===1?pt('hatalı kelime','incorrect words'):pt('hatalı karakter','incorrect characters')),695,458,25,dim);
-  const max=Math.max(...r.splits,1);
-  r.splits.forEach((n,i)=>{
-    const h=4+91*n/max;
-    c.fillStyle=i===11?accent:'#43474e';
-    c.beginPath();c.roundRect(60+i*91,604-h,79,h,4);c.fill();
-  });
-  label(paceRules(r),60,662,23,white);
-  label(new Date(r.date).toLocaleDateString(pt('tr-TR','en-GB'))+'    /    TF6.'+r.v,60,704,18,dim);
-  c.textAlign='right';
-  if(includeName&&v5State.name)label(v5State.name,1140,701,24,white,600,570);
-  c.textAlign='left';
 }
 v5El('enterTest').onclick=()=>paceStart();
 v5El('testHistory').onclick=paceHistory;
