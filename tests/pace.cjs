@@ -40,24 +40,96 @@ async function load(browser, lang) {
           const info=await p.evaluate(spec=>{
             const words=paceWords(spec);
             return [words.length,words.join(' '),paceGroup(spec)];
-          },{lang,flags,v:1,seed:43221});
+          },{lang,flags,v:2,seed:43221});
           assert(info[0]>1000);
           assert.equal(/[A-ZÇĞİÖŞÜ]/.test(info[1]),Boolean(flags&2));
           assert.equal(/[.,?']/.test(info[1]),Boolean(flags&1));
-          assert.equal(info[2],lang+flags);
+          assert.equal(info[2],['2',lang,flags].join('.'));
         }
       }
       await p.click('#testInfo');
       assert.match(await p.locator('.pace-sample').textContent(),/İzmir'deki/);
       await p.click('#v5Close');
     });
-    await check('Scoring counts completed words, one penalty per word, caps extras and skips unfinished input', async()=>{
-      assert.deepEqual(await p.evaluate(()=>paceScore({chars:500,bad:2})),{net:49,gross:50,accuracy:98});
+    await check('Character scoring counts spaces, punctuation and the last fragment without a word penalty', async()=>{
+      const score = await p.evaluate(()=>paceScore({v:2,chars:600,bad:4}));
+      assert.equal(score.gross,60);
+      assert.equal(score.net,59.6);
+      assert.equal(score.accuracy.toFixed(1),'99.3');
       const totals=await p.evaluate(()=>{
-        const words=['Her','sabah','olsun.'];
-        return ['ol','olsun.','olsun?'].map(input=>paceCount({done:['XXXz','sabah'],words,input}));
+        const sample='bilgisayar';
+        return ['bilgisayaz','bilgisaXXX','XXXXXXXXXX','bilgisayar ev','bilgisayarXevet!','bilgisayar evet?','bilg sayar'].map(input=>{
+          const r=paceBuffer([sample,'evet?','İzmir']);
+          for(const c of input)paceType(r,c);
+          return paceCount(r);
+        });
       });
-      assert.deepEqual(totals,[{chars:10,bad:1},{chars:16,bad:1},{chars:16,bad:2}]);
+      assert.deepEqual(totals.map(r=>[r.chars,r.bad]),[[10,1],[10,3],[10,10],[13,0],[16,2],[16,0],[10,1]]);
+      assert.deepEqual(await p.evaluate(()=>paceScore(paceCount({typed:'xxx',target:'abc',mistakes:new Set()}))),{net:0,gross:.3,accuracy:0});
+    });
+    await check('A wrong space advances into ettiğiniz, accepts further typos and Backspace repairs the boundary',async()=>{
+      await p.click('#enterTest');
+      await p.evaluate(()=>{
+        const r=paceRun;
+        const words=PACE_BANK.tr.find(t=>t.startsWith('Telefon görüşmemizde')).split(' ');
+        Object.assign(r,paceBuffer(words.concat(r.words)));
+        v5El('paceWords').replaceChildren();
+        r.pageIndex=undefined;
+        pacePaint();
+        for(const c of 'Telefon görüşmemizde sözünü')paceKey(c);
+      });
+      await p.keyboard.press('j');
+      assert.equal(await p.innerText('#paceCurrent'),'ettiğiniz');
+      assert.equal(await p.locator('.pace-space-error').count(),1);
+      await p.keyboard.type('fjdsabcdx');
+      assert.equal(await p.evaluate(()=>paceRun.typed.slice(-10)),'jfjdsabcdx');
+      assert.equal(await p.evaluate(()=>paceRun.index),3);
+      await p.keyboard.press('k');
+      assert.equal(await p.innerText('#paceCurrent'),'kumaş');
+      for(let i=0;i<11;i++)await p.keyboard.press('Backspace');
+      assert.equal(await p.innerText('#paceCurrent'),'sözünü');
+      assert.equal(await p.locator('.pace-space-error').count(),0);
+      await p.keyboard.press('Space');
+      await p.keyboard.type('etti');
+      assert.deepEqual(await p.evaluate(()=>paceCount(paceRun)),{chars:'Telefon görüşmemizde sözünü etti'.length,bad:0,fixed:5});
+      await p.evaluate(()=>paceHome());
+    });
+    await check('Corrections count once per position, even after repeat edits and at timeout',async()=>{
+      await p.click('#enterTest');
+      const row=await p.evaluate(()=>{
+        const r=paceRun;
+        for(const k of ['#','Backspace','!','Backspace',r.target[0],'!'])paceKey(k);
+        r.start=Date.now()-120001;
+        paceTick();
+        return v5State.tests.pop();
+      });
+      assert.deepEqual([row.v,row.chars,row.bad,row.fixed,row.edits],[2,2,1,1,2]);
+      assert.match(await p.innerText('.pace-details'),/1 düzeltilen hata/);
+      assert.match(await p.innerText('.pace-numbers'),/%50/);
+      await p.evaluate(()=>{v5Save();paceHome();});
+    });
+    await check('Legacy results and codes remain readable, with separate rankings and no mixed scoring',async()=>{
+      const old=await p.evaluate(()=>{
+        const row={v:1,lang:'tr',flags:3,chars:500,bad:2,seed:123,edits:2,date:Date.now(),splits:Array(12).fill(49)};
+        const copy=paceValidateHistory([row])[0], code=paceEncode(row);
+        v5State.tests.push(copy);
+        return {code,valid:paceDecode(code).v,score:paceScore(copy),mixed:paceGroupRows(paceConfig()).length};
+      });
+      assert.deepEqual(old.score,{net:49,gross:50,accuracy:98});
+      assert.equal(old.valid,1);
+      assert.equal(old.mixed,0);
+      await p.click('#testHistory');
+      await p.click('[data-pace-row="0"]');
+      assert.match(await p.innerText('.pace-report'),/Eski puanlama/);
+      assert.equal(await p.locator('#paceBest,#paceChallenge').count(),0);
+      await p.click('#paceExit');
+      await p.click('[data-v5=friends]');
+      await p.fill('#v5Code',old.code);
+      await p.click('#v5Join');
+      await p.click('#paceLegacyPlay');
+      assert.deepEqual(await p.evaluate(()=>[paceRun.spec.v,paceRun.spec.seed,paceRun.opponent]),[2,123,null]);
+      await p.click('#paceExit');
+      await p.evaluate(()=>{v5State.tests=[];paceStats();});
     });
     await check('A cancelled test cannot write a record and a paste cannot start the clock', async()=>{
       await p.click('#enterTest');
@@ -81,7 +153,7 @@ async function load(browser, lang) {
       for (const c of text[0]) await p.keyboard.insertText(c);
       await p.keyboard.press('Space');
       await p.keyboard.press('Backspace');
-      assert.equal(await p.evaluate(()=>paceRun.input),text[0]);
+      assert.equal(await p.evaluate(()=>paceRun.typed),text[0]);
       await p.keyboard.press('Space');
       await p.evaluate(()=>{
         for(let i=1; i<70; i++){
@@ -117,7 +189,7 @@ async function load(browser, lang) {
       await p.click('#v5Close');
       await p.click('#paceChallenge');
       code=await p.inputValue('#v5Outgoing');
-      assert.match(code,/^TF6\.1\.tr\.1\.\d+\.\d+\.0\.[a-z0-9]+$/);
+      assert.match(code,/^TF6\.2\.tr\.1\.\d+\.\d+\.0\.[a-z0-9]+$/);
       await p.click('#v5Close');
       await p.click('#paceExit');
       assert.match(await p.locator('#testStats').textContent(),/%100/);
@@ -168,6 +240,7 @@ async function load(browser, lang) {
         assert(await p.evaluate(()=>v5El('welcome').scrollWidth<=innerWidth));
         await p.click('#enterTest');
         assert(await p.evaluate(()=>v5El('pace').scrollWidth<=innerWidth));
+        assert(await p.evaluate(()=>['paceLive','paceAcc'].every(id=>parseFloat(getComputedStyle(v5El(id)).fontSize)>=(innerWidth<=650?20:25))));
         await p.click('#paceExit');
         await p.click('#testHistory');
         await p.click('[data-pace-row="0"]');

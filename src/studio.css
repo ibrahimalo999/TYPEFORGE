@@ -59,8 +59,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible,label:has(input[role=
 #testStats{margin-top:15px;border:1px solid var(--edge);background:var(--panel);border-radius:15px;padding:23px 0;display:grid;grid-template-columns:repeat(3,1fr) 1.3fr;align-items:center;font-variant-numeric:tabular-nums}
 #testStats>div{padding:0 28px;font-size:13px;color:var(--dim)}
 #testStats>div+div{border-left:1px solid var(--edge)}
-#testStats strong{display:block;font-size:25px;font-weight:600;color:var(--fg);margin-top:6px;letter-spacing:-1px}
-#testStats small{color:var(--dim);font-size:12px;letter-spacing:0;font-weight:500}
+#testStats strong{display:block;font-size:29px;font-weight:600;color:var(--fg);margin-top:6px;letter-spacing:-1px}
+#testStats small{color:var(--dim);font-size:13px;letter-spacing:0;font-weight:500}
 #testStats .tf-trace{line-height:1.65;font-size:13px}
 .tf-trace svg{height:52px;width:100%;display:block;color:var(--hot)}
 .tf-shortcuts{position:relative;padding:21px 0 32px;display:flex;gap:15px;align-items:baseline;flex-wrap:wrap;color:var(--dim);font-size:12px}
@@ -185,7 +185,7 @@ body[data-v5-motion=calm] .tf-tile:hover{transform:none}
  .tf-row h2{font-size:16px}
  #testStats{padding:17px 0}
  #testStats>div{padding:0 12px;font-size:11px}
- #testStats strong{font-size:20px}
+ #testStats strong{font-size:clamp(21px,5.9vw,25px)}
  #testStats .tf-trace{font-size:12px}
  .tf-shortcuts{gap:18px;flex-direction:column}
  #goals{margin:0;width:100%}
@@ -228,9 +228,10 @@ body[data-v5-motion=calm] .tf-tile:hover{transform:none}
 #pace h1{font-size:clamp(28px,3.2vw,43px);font-weight:620;line-height:1.17;letter-spacing:-.045em;margin:12px 0 9px;outline:none}
 #pace p{font-size:14px;line-height:1.55;color:var(--dim);margin:0}
 .pace-monitor,.pace-hint,.pace-details,.pace-links,.pace-duel>div{display:flex;align-items:center;flex-wrap:wrap;gap:24px;font-size:14px;color:var(--dim)}
-.pace-monitor{margin-top:clamp(36px,7vh,70px)}
-.pace-monitor b{color:var(--fg);font-size:18px;font-weight:570}
-#paceTime{font-size:29px;margin-right:auto;letter-spacing:-1px;color:var(--hot)}
+.pace-monitor{margin-top:clamp(36px,7vh,70px);font-size:15px;gap:16px 32px}
+.pace-monitor span{display:inline-flex;align-items:baseline;gap:7px;white-space:nowrap}
+.pace-monitor b{color:var(--fg);font-size:27px;font-weight:620;letter-spacing:-.7px}
+#paceTime{font-size:31px;margin-right:auto;letter-spacing:-1px;color:var(--hot)}
 .pace-rail{margin:16px 0 30px;border-radius:4px;background:var(--raised);height:3px}
 .pace-rail i{display:block;width:100%;height:100%;background:var(--hot);border-radius:4px;transition:width .18s linear}
 #paceView{position:relative;cursor:text;font-size:clamp(21px,2.22vw,30px);line-height:1.83;height:7.32em;overflow:hidden;transition:opacity .15s}
@@ -251,8 +252,8 @@ body[data-v5-motion=calm] .tf-tile:hover{transform:none}
 .pace-numbers{display:grid;grid-template-columns:1.3fr 1.1fr 1fr .9fr;gap:14px;margin:28px 0 17px}
 .pace-numbers>div,.pace-plot,.pace-duel{background:var(--panel);padding:23px 24px;border-radius:15px;border:1px solid var(--edge)}
 .pace-numbers small,.pace-numbers em{color:var(--dim);font-size:14px;font-style:normal;letter-spacing:normal;font-weight:480}
-.pace-numbers em{margin-left:6px;font-size:13px}
-.pace-numbers strong{display:block;color:var(--fg);font-size:32px;line-height:1.3;letter-spacing:-1.7px;font-weight:610;margin-top:7px}
+.pace-numbers em{display:inline-block;margin-left:6px;font-size:14px}
+.pace-numbers strong{display:block;color:var(--fg);font-size:37px;line-height:1.3;letter-spacing:-1.7px;font-weight:610;margin-top:7px}
 .pace-numbers div:first-child strong{color:var(--hot)}
 .pace-plot{padding-bottom:16px}
 .pace-plot>.tf-row h2{font-size:15px;letter-spacing:-.25px}
@@ -262,14 +263,14 @@ body[data-v5-motion=calm] .tf-tile:hover{transform:none}
 .pace-plot>.tf-row:last-child span:nth-child(4){grid-column:9}
 .pace-plot>.tf-row:last-child span:last-child{grid-column:12;text-align:right}
 .pace-plot>svg{width:100%;height:clamp(88px,14vh,154px);margin:13px 0 7px;color:var(--hot);background:repeating-linear-gradient(0deg,var(--edge) 0 1px,transparent 1px 25%);overflow:visible}
-.pace-details{font-size:13px;gap:21px;padding:19px 0 29px}
+.pace-details{font-size:14px;gap:12px 20px;padding:19px 0 29px}
 .pace-links{margin-top:20px}
 .pace-links .tf-link{font-size:13px}
 .pace-sample{padding:18px 22px;margin:18px 0;background:var(--surface);border-left:2px solid var(--hot);font:16px/1.75 monospace}
 .pace-duel{margin-top:22px}
 .pace-duel h2{font-size:19px;font-weight:600;margin:0 0 14px;color:var(--hot)}
 .pace-duel>div{display:grid;gap:8px;grid-template-columns:1fr 1fr 1fr;margin-top:8px}
-.pace-duel>div strong{color:var(--fg);font-size:17px;text-align:right}
+.pace-duel>div strong{color:var(--fg);font-size:20px;text-align:right}
 .pace-duel>div span:last-child,[data-pace-row] span+span{text-align:right}
 #paceInvite{display:inline-block;margin:5px 8px 5px 0}
 .v5-primary-grid .tf-tile p{max-width:min(64%,275px)}
@@ -294,14 +295,15 @@ body[data-v5-motion=calm] .tf-tile:hover{transform:none}
  .pace-shell .v5-nav{height:58px}
  .pace-round,.pace-report{padding:26px 0 36px}
  .pace-monitor{gap:10px 15px;font-size:12px;margin-top:25px}
- .pace-monitor b{font-size:15px}
+ .pace-monitor b{font-size:clamp(20px,5.5vw,24px)}
+ .pace-monitor span{gap:4px}
  #paceTime{font-size:23px}
  #pace h1{font-size:26px}
  #pace p,.pace-hint,.pace-hint .tf-link{font-size:12px}
  .pace-hint{gap:9px;margin-top:15px;padding:12px 0}
  .pace-rail{margin:12px 0 20px}
  .pace-numbers{gap:9px;margin:19px 0 10px}
- .pace-numbers strong{font-size:26px;margin-top:3px}
+ .pace-numbers strong{font-size:clamp(28px,7.8vw,33px);margin-top:3px}
  .pace-numbers small,.pace-numbers em,.pace-report .tf-row,.pace-details{font-size:12px}
  .pace-numbers>div,.pace-plot,.pace-duel{padding:15px}
  .pace-plot>.tf-row h2{font-size:13px}
@@ -312,7 +314,7 @@ body[data-v5-motion=calm] .tf-tile:hover{transform:none}
  #paceWords>span{white-space:normal}
  #paceWords #paceCurrent{white-space:normal}
  .pace-duel>div{font-size:13px;grid-template-columns:1fr 1.1fr .8fr}
- .pace-duel>div strong{font-size:14px}
+ .pace-duel>div strong{font-size:16px}
  .pace-report .tf-actions .tf-btn{flex:1;white-space:nowrap}
 }
 @media(max-width:365px){.tf-hero .tf-actions{grid-template-columns:auto}}
@@ -393,3 +395,57 @@ body:has(#v5Dialog.tf-info-pop[open]) .welcome{overflow:hidden}
 .tf-info-pop #v5DialogBody summary{cursor:pointer;color:var(--hot);font-weight:570}
 .tf-info-pop #v5DialogBody details p{margin-top:12px}
 .tf-info-pop .pace-sample{margin:12px 0;padding:10px 13px;font:14px/1.6 monospace}
+
+
+/* The wrong-space mark occupies the existing gap without reflowing the line. */
+.pace-space-error{display:inline-block;width:0;position:relative;vertical-align:baseline}
+.pace-space-error:after{content:'';position:absolute;bottom:-.1em;left:.08em;width:.43em;height:.17em;box-sizing:border-box;border:2px solid var(--error);border-top:none}
+
+.pace-duel>div span:last-child,.pace-code-score,.pace-history-score{color:var(--fg);font-size:19px;font-weight:590;font-variant-numeric:tabular-nums}
+.v5-pick[data-pace-row]>span:first-child{font-size:16px;min-width:0}
+.pace-history-score{flex:none}
+.pace-history-score small{font-size:17px}
+#liveStats{font-size:31px;font-variant-numeric:tabular-nums;gap:24px}
+#liveStats .u{font-size:15px}
+.results .res-big .n{font-size:clamp(58px,7vw,79px)}
+.results .res-big .l{font-size:15px}
+#historyDetailPanel .res-main{flex-wrap:wrap;gap:28px}
+#historyDetailPanel .res-big .n{font-size:clamp(44px,9vw,70px)}
+.hist-wpm,.hist-acc{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hist-wpm .u{font-size:11px}
+#v5GhostHint{font-size:14px}
+.v5-stat-grid b{font-size:28px}
+.v5-pick[data-race] strong{font-size:18px}
+#v5ResultNote{font-size:15px}
+@media(max-width:870px){
+ .pace-monitor span:nth-of-type(3){flex-basis:100%;justify-content:flex-end}
+ .pace-monitor span:nth-of-type(3) b{font-size:19px}
+ .results .res-big .n{font-size:clamp(45px,9vw,61px)}
+}
+@media(max-width:650px){
+ .pace-duel>div span:last-child,.pace-history-score{font-size:16px}
+ .pace-history-score small{font-size:15px}
+ .v5-pick[data-pace-row]{padding:14px;gap:10px}
+ .v5-pick[data-pace-row]>span:first-child{font-size:14px}
+ #liveStats{font-size:29px;gap:18px}
+ .results .res-big{padding:15px 12px;min-width:0}
+ .results .res-big .n{font-size:clamp(38px,11.7vw,54px);letter-spacing:-2px}
+ .hist-row{grid-template-columns:1fr 1fr auto 25px;gap:6px 10px}
+ .hist-date,.hist-mode{grid-column:span 2;overflow-wrap:anywhere}
+ .hist-mode{text-align:right}
+}
+@media(max-width:480px){
+ #testStats>div:not(.tf-trace){padding:0 8px}
+ #testStats small:not(:empty){font-size:11px;display:inline-block}
+ .pace-monitor{display:grid;grid-template-columns:1fr auto auto;column-gap:18px;align-items:baseline}
+ .pace-monitor span{display:grid;gap:2px;justify-items:end}
+ .pace-monitor span:nth-of-type(3){grid-column:1/-1;display:flex;justify-content:flex-end;align-items:baseline}
+ .pace-monitor span:nth-of-type(3) b{font-size:16px}
+ .pace-numbers{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pace-numbers>div{padding:13px 11px}
+ .pace-numbers em:not(:empty){display:block;margin:1px 0 0;font-size:12px}
+ .pace-duel>div{grid-template-columns:1fr auto auto}
+ .pace-duel>div strong{white-space:nowrap}
+ .pace-duel>div span:first-child{overflow-wrap:anywhere}
+ #historyDetailPanel .res-main{gap:16px}
+}

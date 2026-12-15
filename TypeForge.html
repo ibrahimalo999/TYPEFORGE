@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TypeForge 6.1.0 — Hız Testi, Hikâye ve Harf Antrenmanı</title>
+<title>TypeForge 6.2.0 — Hız Testi, Hikâye ve Harf Antrenmanı</title>
 <style>
 :root{
   --bg:#323437; --sub:#646669; --sub-alt:#2c2e31; --text:#d1d0c5;
@@ -525,8 +525,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible,label:has(input[role=
 #testStats{margin-top:15px;border:1px solid var(--edge);background:var(--panel);border-radius:15px;padding:23px 0;display:grid;grid-template-columns:repeat(3,1fr) 1.3fr;align-items:center;font-variant-numeric:tabular-nums}
 #testStats>div{padding:0 28px;font-size:13px;color:var(--dim)}
 #testStats>div+div{border-left:1px solid var(--edge)}
-#testStats strong{display:block;font-size:25px;font-weight:600;color:var(--fg);margin-top:6px;letter-spacing:-1px}
-#testStats small{color:var(--dim);font-size:12px;letter-spacing:0;font-weight:500}
+#testStats strong{display:block;font-size:29px;font-weight:600;color:var(--fg);margin-top:6px;letter-spacing:-1px}
+#testStats small{color:var(--dim);font-size:13px;letter-spacing:0;font-weight:500}
 #testStats .tf-trace{line-height:1.65;font-size:13px}
 .tf-trace svg{height:52px;width:100%;display:block;color:var(--hot)}
 .tf-shortcuts{position:relative;padding:21px 0 32px;display:flex;gap:15px;align-items:baseline;flex-wrap:wrap;color:var(--dim);font-size:12px}
@@ -651,7 +651,7 @@ body[data-v5-motion=calm] .tf-tile:hover{transform:none}
  .tf-row h2{font-size:16px}
  #testStats{padding:17px 0}
  #testStats>div{padding:0 12px;font-size:11px}
- #testStats strong{font-size:20px}
+ #testStats strong{font-size:clamp(21px,5.9vw,25px)}
  #testStats .tf-trace{font-size:12px}
  .tf-shortcuts{gap:18px;flex-direction:column}
  #goals{margin:0;width:100%}
@@ -694,9 +694,10 @@ body[data-v5-motion=calm] .tf-tile:hover{transform:none}
 #pace h1{font-size:clamp(28px,3.2vw,43px);font-weight:620;line-height:1.17;letter-spacing:-.045em;margin:12px 0 9px;outline:none}
 #pace p{font-size:14px;line-height:1.55;color:var(--dim);margin:0}
 .pace-monitor,.pace-hint,.pace-details,.pace-links,.pace-duel>div{display:flex;align-items:center;flex-wrap:wrap;gap:24px;font-size:14px;color:var(--dim)}
-.pace-monitor{margin-top:clamp(36px,7vh,70px)}
-.pace-monitor b{color:var(--fg);font-size:18px;font-weight:570}
-#paceTime{font-size:29px;margin-right:auto;letter-spacing:-1px;color:var(--hot)}
+.pace-monitor{margin-top:clamp(36px,7vh,70px);font-size:15px;gap:16px 32px}
+.pace-monitor span{display:inline-flex;align-items:baseline;gap:7px;white-space:nowrap}
+.pace-monitor b{color:var(--fg);font-size:27px;font-weight:620;letter-spacing:-.7px}
+#paceTime{font-size:31px;margin-right:auto;letter-spacing:-1px;color:var(--hot)}
 .pace-rail{margin:16px 0 30px;border-radius:4px;background:var(--raised);height:3px}
 .pace-rail i{display:block;width:100%;height:100%;background:var(--hot);border-radius:4px;transition:width .18s linear}
 #paceView{position:relative;cursor:text;font-size:clamp(21px,2.22vw,30px);line-height:1.83;height:7.32em;overflow:hidden;transition:opacity .15s}
@@ -717,8 +718,8 @@ body[data-v5-motion=calm] .tf-tile:hover{transform:none}
 .pace-numbers{display:grid;grid-template-columns:1.3fr 1.1fr 1fr .9fr;gap:14px;margin:28px 0 17px}
 .pace-numbers>div,.pace-plot,.pace-duel{background:var(--panel);padding:23px 24px;border-radius:15px;border:1px solid var(--edge)}
 .pace-numbers small,.pace-numbers em{color:var(--dim);font-size:14px;font-style:normal;letter-spacing:normal;font-weight:480}
-.pace-numbers em{margin-left:6px;font-size:13px}
-.pace-numbers strong{display:block;color:var(--fg);font-size:32px;line-height:1.3;letter-spacing:-1.7px;font-weight:610;margin-top:7px}
+.pace-numbers em{display:inline-block;margin-left:6px;font-size:14px}
+.pace-numbers strong{display:block;color:var(--fg);font-size:37px;line-height:1.3;letter-spacing:-1.7px;font-weight:610;margin-top:7px}
 .pace-numbers div:first-child strong{color:var(--hot)}
 .pace-plot{padding-bottom:16px}
 .pace-plot>.tf-row h2{font-size:15px;letter-spacing:-.25px}
@@ -728,14 +729,14 @@ body[data-v5-motion=calm] .tf-tile:hover{transform:none}
 .pace-plot>.tf-row:last-child span:nth-child(4){grid-column:9}
 .pace-plot>.tf-row:last-child span:last-child{grid-column:12;text-align:right}
 .pace-plot>svg{width:100%;height:clamp(88px,14vh,154px);margin:13px 0 7px;color:var(--hot);background:repeating-linear-gradient(0deg,var(--edge) 0 1px,transparent 1px 25%);overflow:visible}
-.pace-details{font-size:13px;gap:21px;padding:19px 0 29px}
+.pace-details{font-size:14px;gap:12px 20px;padding:19px 0 29px}
 .pace-links{margin-top:20px}
 .pace-links .tf-link{font-size:13px}
 .pace-sample{padding:18px 22px;margin:18px 0;background:var(--surface);border-left:2px solid var(--hot);font:16px/1.75 monospace}
 .pace-duel{margin-top:22px}
 .pace-duel h2{font-size:19px;font-weight:600;margin:0 0 14px;color:var(--hot)}
 .pace-duel>div{display:grid;gap:8px;grid-template-columns:1fr 1fr 1fr;margin-top:8px}
-.pace-duel>div strong{color:var(--fg);font-size:17px;text-align:right}
+.pace-duel>div strong{color:var(--fg);font-size:20px;text-align:right}
 .pace-duel>div span:last-child,[data-pace-row] span+span{text-align:right}
 #paceInvite{display:inline-block;margin:5px 8px 5px 0}
 .v5-primary-grid .tf-tile p{max-width:min(64%,275px)}
@@ -760,14 +761,15 @@ body[data-v5-motion=calm] .tf-tile:hover{transform:none}
  .pace-shell .v5-nav{height:58px}
  .pace-round,.pace-report{padding:26px 0 36px}
  .pace-monitor{gap:10px 15px;font-size:12px;margin-top:25px}
- .pace-monitor b{font-size:15px}
+ .pace-monitor b{font-size:clamp(20px,5.5vw,24px)}
+ .pace-monitor span{gap:4px}
  #paceTime{font-size:23px}
  #pace h1{font-size:26px}
  #pace p,.pace-hint,.pace-hint .tf-link{font-size:12px}
  .pace-hint{gap:9px;margin-top:15px;padding:12px 0}
  .pace-rail{margin:12px 0 20px}
  .pace-numbers{gap:9px;margin:19px 0 10px}
- .pace-numbers strong{font-size:26px;margin-top:3px}
+ .pace-numbers strong{font-size:clamp(28px,7.8vw,33px);margin-top:3px}
  .pace-numbers small,.pace-numbers em,.pace-report .tf-row,.pace-details{font-size:12px}
  .pace-numbers>div,.pace-plot,.pace-duel{padding:15px}
  .pace-plot>.tf-row h2{font-size:13px}
@@ -778,7 +780,7 @@ body[data-v5-motion=calm] .tf-tile:hover{transform:none}
  #paceWords>span{white-space:normal}
  #paceWords #paceCurrent{white-space:normal}
  .pace-duel>div{font-size:13px;grid-template-columns:1fr 1.1fr .8fr}
- .pace-duel>div strong{font-size:14px}
+ .pace-duel>div strong{font-size:16px}
  .pace-report .tf-actions .tf-btn{flex:1;white-space:nowrap}
 }
 @media(max-width:365px){.tf-hero .tf-actions{grid-template-columns:auto}}
@@ -859,6 +861,60 @@ body:has(#v5Dialog.tf-info-pop[open]) .welcome{overflow:hidden}
 .tf-info-pop #v5DialogBody summary{cursor:pointer;color:var(--hot);font-weight:570}
 .tf-info-pop #v5DialogBody details p{margin-top:12px}
 .tf-info-pop .pace-sample{margin:12px 0;padding:10px 13px;font:14px/1.6 monospace}
+
+
+/* The wrong-space mark occupies the existing gap without reflowing the line. */
+.pace-space-error{display:inline-block;width:0;position:relative;vertical-align:baseline}
+.pace-space-error:after{content:'';position:absolute;bottom:-.1em;left:.08em;width:.43em;height:.17em;box-sizing:border-box;border:2px solid var(--error);border-top:none}
+
+.pace-duel>div span:last-child,.pace-code-score,.pace-history-score{color:var(--fg);font-size:19px;font-weight:590;font-variant-numeric:tabular-nums}
+.v5-pick[data-pace-row]>span:first-child{font-size:16px;min-width:0}
+.pace-history-score{flex:none}
+.pace-history-score small{font-size:17px}
+#liveStats{font-size:31px;font-variant-numeric:tabular-nums;gap:24px}
+#liveStats .u{font-size:15px}
+.results .res-big .n{font-size:clamp(58px,7vw,79px)}
+.results .res-big .l{font-size:15px}
+#historyDetailPanel .res-main{flex-wrap:wrap;gap:28px}
+#historyDetailPanel .res-big .n{font-size:clamp(44px,9vw,70px)}
+.hist-wpm,.hist-acc{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hist-wpm .u{font-size:11px}
+#v5GhostHint{font-size:14px}
+.v5-stat-grid b{font-size:28px}
+.v5-pick[data-race] strong{font-size:18px}
+#v5ResultNote{font-size:15px}
+@media(max-width:870px){
+ .pace-monitor span:nth-of-type(3){flex-basis:100%;justify-content:flex-end}
+ .pace-monitor span:nth-of-type(3) b{font-size:19px}
+ .results .res-big .n{font-size:clamp(45px,9vw,61px)}
+}
+@media(max-width:650px){
+ .pace-duel>div span:last-child,.pace-history-score{font-size:16px}
+ .pace-history-score small{font-size:15px}
+ .v5-pick[data-pace-row]{padding:14px;gap:10px}
+ .v5-pick[data-pace-row]>span:first-child{font-size:14px}
+ #liveStats{font-size:29px;gap:18px}
+ .results .res-big{padding:15px 12px;min-width:0}
+ .results .res-big .n{font-size:clamp(38px,11.7vw,54px);letter-spacing:-2px}
+ .hist-row{grid-template-columns:1fr 1fr auto 25px;gap:6px 10px}
+ .hist-date,.hist-mode{grid-column:span 2;overflow-wrap:anywhere}
+ .hist-mode{text-align:right}
+}
+@media(max-width:480px){
+ #testStats>div:not(.tf-trace){padding:0 8px}
+ #testStats small:not(:empty){font-size:11px;display:inline-block}
+ .pace-monitor{display:grid;grid-template-columns:1fr auto auto;column-gap:18px;align-items:baseline}
+ .pace-monitor span{display:grid;gap:2px;justify-items:end}
+ .pace-monitor span:nth-of-type(3){grid-column:1/-1;display:flex;justify-content:flex-end;align-items:baseline}
+ .pace-monitor span:nth-of-type(3) b{font-size:16px}
+ .pace-numbers{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pace-numbers>div{padding:13px 11px}
+ .pace-numbers em:not(:empty){display:block;margin:1px 0 0;font-size:12px}
+ .pace-duel>div{grid-template-columns:1fr auto auto}
+ .pace-duel>div strong{white-space:nowrap}
+ .pace-duel>div span:first-child{overflow-wrap:anywhere}
+ #historyDetailPanel .res-main{gap:16px}
+}
 
 /* END V5 STYLE */
 </style>
@@ -974,7 +1030,7 @@ body:has(#v5Dialog.tf-info-pop[open]) .welcome{overflow:hidden}
     </div>
    </div>
   </section>
-  <footer class="v5-footer"><span>TypeForge <span class="preview-tag">6.1.0</span></span><div><button data-v5="backup">Yedeğimi indir</button><button id="homeRestore">Yedekten geri yükle</button></div></footer>
+  <footer class="v5-footer"><span>TypeForge <span class="preview-tag">6.2.0</span></span><div><button data-v5="backup">Yedeğimi indir</button><button id="homeRestore">Yedekten geri yükle</button></div></footer>
  </div>
 </section>
 <main id="pace" hidden></main>
@@ -4470,12 +4526,14 @@ const V5_CONTENT_TR = {"adventures":[{"id":"gece","title":"Gece Yarısı Mesajı
 const V5_CONTENT_EN = {"adventures":[{"id":"gece","title":"Midnight Message","genre":"Mystery","icon":"☾","description":"A message from a closed station. Two paths and four different endings.","start":"start","nodes":{"start":{"text":"Your phone vibrated at midnight. A message had arrived from the account of a station closed for years. Do not miss the last train. Below it was a bird you had drawn as a child. Only your sibling knew that picture. An old station map lay on the table, with a phone number written on the back.","choices":[{"label":"Go to the station","next":"station"},{"label":"Call the number","next":"call"}]},"station":{"text":"The station door stood open. There was no train, but music drifted from the waiting room. Childhood photographs covered a board inside. Yellow arrows pointed toward the platform as a caretaker came down the stairs. The box in his hands carried your bird drawing. He smiled when he saw you.","choices":[{"label":"Ask about the box","next":"box"},{"label":"Follow the yellow arrows","next":"platform"}]},"call":{"text":"A stranger answered the phone. She said the message had been sent early by mistake. You heard your sibling laughing in the background. The woman gave you two addresses: an old photography shop and a small cafe beside the station. Something was waiting for you at each place.","choices":[{"label":"Visit the photography shop","next":"photo"},{"label":"Go to the cafe","next":"cafe"}]},"box":{"text":"The caretaker opened the box. Inside were silent films your father had recorded years ago. Your sibling had turned the station into a cinema for one night. Your first bicycle ride appeared on a screen beside the platform. You laughed at the fall, and your sibling laughed at exactly the same moment.","choices":[]},"platform":{"text":"A telescope stood at the end of the arrows. Your sibling had discovered that the old station was sheltered from the city lights. The bird was the name you had given a group of stars as children. You leaned toward the telescope just as a bright streak crossed the sky. The last train was actually the last meteor.","choices":[]},"photo":{"text":"The photography shop displayed the family album you thought was lost. Your sibling had searched for months and finally found it inside a secondhand box. The last page held an empty frame. The photographer lifted her camera as your sibling entered. Your shared smile filled the album's missing space.","choices":[]},"cafe":{"text":"A handwritten welcome sign hung in the cafe window. Inside sat friends from your old neighborhood. Everyone had brought something they never managed to say before moving away. Your sibling pointed to an empty chair. The tea grew cold while the conversation continued. You sent the final message: Let us not wait so long next time.","choices":[]}}},{"id":"robot","title":"Accidental Principal","genre":"Comedy","icon":"✿","description":"The school robot thinks you are the principal. How will you fix the mix-up?","start":"start","nodes":{"start":{"text":"The school's new helper robot greeted you at the door. Good morning, Principal, it said, handing you a tablet. Your photograph had been assigned to the wrong person. Lunch, the garden and the lost-property box all needed approval. The real principal was in a meeting. Your friend tried not to laugh as the robot waited for your first decision.","choices":[{"label":"Report the mistake","next":"fix"},{"label":"Check the lost-property box","next":"lost"}]},"fix":{"text":"Nobody was in the technical office. The robot requested a security answer before correcting the mistake. What was the school's favorite meal? Everyone passing the door suggested something different. The cook waved from the kitchen. At the same moment, an incoming call from the principal appeared on the tablet.","choices":[{"label":"Answer the principal","next":"boss"},{"label":"Ask the cook","next":"food"}]},"lost":{"text":"The lost-property box contained seven left gloves, a plastic crown and a talking toy. Seeing the crown, the robot became even more serious. It now called you Your Majesty. Your friend recognized one glove. At the bottom of the box, you discovered a notebook listing the owners of several objects.","choices":[{"label":"Return the lost objects","next":"return"},{"label":"Remove the crown","next":"crown"}]},"boss":{"text":"The principal laughed when the crown appeared on the screen. Together, you corrected the photographs in the system. While apologizing, the robot accidentally rang the school bell. Everyone came outside for a break. The principal shrugged. A little fresh air would do no harm. Your very short time in charge ended successfully.","choices":[]},"food":{"text":"The cook explained that the security question was a test. There was no single correct meal because people liked different things. You entered several choices, and the system unlocked. The robot recognized you as a student. New options appeared on the menu the next day. A mistaken identity had helped solve a real problem.","choices":[]},"return":{"text":"At lunchtime, you opened a small lost-property table. Gloves, the crown and the toy returned to their owners. The robot played ceremonial music for every delivery, attracting a cheerful queue. The principal corrected the identity error but asked you to keep the table. The robot now called you its assistant.","choices":[]},"crown":{"text":"A label from inside the crown had stuck to the robot's camera. Removing it restored face recognition. The robot paused, looked at you and began a very long apology. Your friend interrupted with applause. You returned the crown to the box. The robot added a note: Temporary royal service has ended.","choices":[]}}},{"id":"sinyal","title":"A Signal Above the Clouds","genre":"Science fiction","icon":"✧","description":"An observatory, an unknown broadcast and a decision that belongs to you.","start":"start","nodes":{"start":{"text":"You were finishing the last shift at a mountain observatory when an antenna detected a regular signal on an unused frequency. It sounded like a melody. The computer placed its source in the sky, while an old radio played the same tune. Your colleague suggested decoding the message or going outside to inspect the antenna.","choices":[{"label":"Decode the signal","next":"decode"},{"label":"Inspect the antenna","next":"antenna"}]},"decode":{"text":"The gaps in the melody formed a series of coordinates. They pointed to a research base closed years ago. Its archive described the launch of a small communications satellite. The final entry was unfinished. A reply button appeared on your screen. There was still time to examine the old records before responding.","choices":[{"label":"Reply to the satellite","next":"reply"},{"label":"Read the archive","next":"archive"}]},"antenna":{"text":"Wind swept snow around the antenna. Fresh footprints led toward a small maintenance cabin with a light in the window. You also noticed a loose cable inside the antenna's control box. Your colleague reported that the signal was getting weaker. You needed to decide what to investigate first.","choices":[{"label":"Reconnect the cable","next":"cable"},{"label":"Knock on the cabin door","next":"hut"}]},"reply":{"text":"Your short reply brought hundreds of old messages onto the screen. The satellite had stored research notes it could never deliver. The final message contained a song performed by the original crew. That was the melody. You transferred the records to the new center. The silent satellite had finally found someone who could listen.","choices":[]},"archive":{"text":"The archive explained that the satellite played its crew's song when it needed help. You found the safe response and transmitted it. The melody slowly stopped as the solar panels reopened. By morning, the energy reading was rising. An old song had given the small satellite another chance to see the sun.","choices":[]},"cable":{"text":"You reconnected the cable, and the signal became clear. The control screen now placed its source in the cabin rather than the sky. Inside, a retired engineer was repairing a transmitter to find his missing satellite. You adjusted the antenna together. At dawn, a reply arrived. An experiment abandoned years ago was finally complete.","choices":[]},"hut":{"text":"The elderly engineer who opened the cabin door looked surprised. He thought the transmitter could be heard only inside the room. The melody had been written by his grandchild. Together, you traced the confusion to the loose cable. Back at the observatory, your colleague had made tea. You had found no aliens, but the mountain felt less lonely.","choices":[]}}}],"chats":[{"id":"asansor","title":"The Package in the Elevator","genre":"Mystery","icon":"◈","description":"A small puzzle in the building group chat.","messages":[["Deniz","There is a package at the entrance with all our names on it. Did anyone order something?"],["Ece","I did not. Have you seen the little envelope beside it? It says to read that first."],["Deniz","The envelope contains an old photograph from when the building was new. There are no trees in the garden."],["Mert","The child in that picture is my grandfather. He was clearing the storage room this morning. I will ask him."],["Ece","The package contains seeds. He has prepared a separate little bag for every apartment."],["Mert","He wants us to plant the garden together again. I think he decided to make the invitation mysterious."],["Deniz","Let us meet on Saturday. I will bring a spade. The mystery is solved, but the real work is just beginning."],["Ece","I will make tea. The next photograph should include all of us and our first new tree."]]},{"id":"pizza","title":"The Group Has a New Name","genre":"Comedy","icon":"✿","description":"How complicated can one dinner plan become?","messages":[["Ada","What are we eating tonight? Please do not all suggest different things at once this time."],["Can","I will simply say pizza. A very calm and confident suggestion from me."],["Lale","I have already made soup. I accidentally filled the biggest pot. There is enough for the whole building."],["Can","I could reconsider pizza if soup is available. Do we have any bread?"],["Ada","I have bread. I am changing the group name from dinner plans to operation giant pot."],["Lale","Our neighbor is bringing dessert. I do not know how this happened, but the table keeps getting bigger."],["Can","Forget the pizza. I am bringing bowls. I also need a photograph of this legendary pot."],["Ada","Everyone come over. Let us celebrate the first time this group made the right decision without actually deciding."]]},{"id":"sarki","title":"The Unfinished Song","genre":"Friendship","icon":"♫","description":"An old recording brings two friends back together.","messages":[["Ekin","I opened my old computer and found the song we recorded together. We are both laughing at the end."],["Mira","That is because you forgot the second verse, and I sang the same line three times."],["Ekin","It does not sound so bad now. Actually, I suddenly feel as if we should finish it."],["Mira","I still have the notebook. I wrote the final verse on a train journey but never sent it to you."],["Ekin","Send it now if you like. I changed my guitar strings and could make a recording tonight."],["Mira","I am sending it. I could not choose the last word. Should the final line be about returning or staying?"],["Ekin","Let us try both. This song does not need to have only one correct ending."],["Mira","Then let us meet in the same place tomorrow. This time, we should leave the laughter in the recording too."]]}]};
 const V5_CONTENT = new Proxy(V5_CONTENT_TR,{get(target,key){return (LANG==='en'?V5_CONTENT_EN:target)[key];}});
 const PACE_BANK = {"tr":["İzmir'deki ofisimiz gelecek hafta yeni binasına taşınıyor. Işıl, toplantı odalarında kullanacağımız ekranları bugün kontrol edebilir misin? Öğleden sonra teknik ekip de bize katılacak. Herkes masasındaki kişisel eşyaları küçük bir kutuya koyup üzerine adını yazsın. Yeni adresi ve yol tarifini içeren kısa bir notu yarın müşterilerimize göndereceğiz.","Bu sabah açılış saatleriyle ilgili bir öneri aldık. Kütüphane, sınav döneminde akşamları biraz daha geç kapanabilir mi? Danışmadaki arkadaşlar geçen yılın ziyaretçi sayılarını inceliyor. Burcu da yakın çevredeki okullarla görüşüp öğrencilerin hangi günler ek çalışma alanına ihtiyaç duyduğunu öğrenecek. Sonuçları cuma günü birlikte değerlendirelim.","Dün akşam gelen siparişlerin çoğu sabah erkenden yola çıktı. Ankara'ya gidecek koliler için küçük bir değişiklik yaptık. Kapıya yakın duran kutulardan birinin köşesi ıslanmıştı, içindeki kitapları kuru bir kutuya aktardık. Teslim alan görevli yeni etiketi gördü mü? Kargo takibini güncellemeden önce bu bilgiyi doğrulamamız gerekiyor.","Bir süredir mahallede boş kalan mağazaların fotoğraflarını çekiyoruz. Çarşının girişindeki eski fırını hatırlıyor musun? Dün orada çalışan ustalardan biri, yıllar önce çekilmiş bir fotoğraf getirdi. Fotoğrafta vitrinin önünde sıra bekleyen çocuklar da var. Ece bu kareyi serginin girişine yerleştirip altına kısa bir açıklama yazmayı önerdi.","Gelecek ay Bursa'da düzenlenecek fuar için hazırlıklara başladık. Bu kez ürünleri cam bir dolapta sergilemek yerine ziyaretçilere deneme fırsatı sunacağız. Küçük masaları pencere kenarına taşırsak ortada yeterli alan kalır mı? Sabah gelen çizimi inceledim, girişin hemen yanında bir priz daha olduğunu gördüm.","Toplantıdan sonra hazırladığım taslağı ortak klasöre ekledim. Deniz, giriş bölümündeki haritayı biraz büyütebilir misin? Baskı örneğinde kıyıya yakın sokakların adlarını okumakta zorlandım. Renkleri olduğu gibi bırakalım. Son sayfaya ulaşım bilgilerini de ekleyince belgeyi kontrol için tekrar göndereceğim, böylece yarın sabah baskıya geçebiliriz.","Bugün istasyonu ziyaret eden yolculara kısa bir soru sorduk. Bilet alırken en çok hangi adımda beklediniz? Yanıtların çoğu, ödeme ekranındaki uzun açıklamalara işaret ediyor. Selin sade bir metin hazırladı ve örnek ekranı danışma masasına bıraktı. Yarın aynı saatte yeni düzeni küçük bir grupla deneyeceğiz.","Sabah ilk iş olarak bahçedeki ölçüm cihazlarını kontrol ettim. Gece boyunca esen şiddetli lodos, ağaçlardan kopardığı yapraklarla yağmur kabını doldurmuş. Bu durum sonuçları ne kadar etkilemiş olabilir? Murat yakındaki istasyondan da kayıtları istedi. Öğleden sonra iki ölçümü karşılaştırıp rapora kısa bir not ekleriz.","Telefon görüşmemizde sözünü ettiğiniz kumaş örnekleri elimize ulaştı. Özellikle açık gri olanı gün ışığında çok beğendik. Aynı dokunun koyu mavi rengini de görmemiz mümkün mü? Çizimler için Derya ile anlaştık, kendisi önümüzdeki hafta atölyeye uğrayacak. Ölçüleri birlikte aldıktan sonra size kesin sipariş miktarını bildireceğim.","Üretim ekibi dün yeni ambalajı ilk kez denedi. Kapak kolayca açılıyor, ancak kutunun altındaki küçük yazılar henüz yeterince belirgin görünmüyor. Can bu bölümü yeniden düzenleyecek. Yazı boyutunu artırmak için sağ taraftaki boşluğu kullanabilir miyiz? Son örneği yarın öğle saatlerinde satış ekibiyle de paylaşalım.","Müzenin arşivinde eski vapur seferlerine ait bir defter bulduk. Her sayfada tarih, kalkış saati ve kaptanın imzası yer alıyor. Bu kayıtları dijital ortama aktarırken nasıl bir sıra izleyelim? Arda önce en eski sayfaları taramayı önerdi. İnce sayfalar için özel bir destek hazırlamamız gerekecek.","Antalya'dan gelen konuklar yarın sabah erken saatte otelde olacak. Rehberimiz grubu girişte karşılayıp doğrudan avluya götürecek. Kahvaltı için dışarıda yeterli gölge var mı? Hava sıcak olursa küçük salondaki masaları kullanabiliriz. Öğle yemeğinden sonra kıyıya ineceğiz, dönüş yolunda da pazara uğramak için biraz zamanımız kalacak.","Yeni tarifin ilk denemesinde çilekleri biraz erken eklemişiz. Fırından çıkan kekin ortası yumuşak kaldı, kenarları ise çok güzel kızardı. Elif ikinci denemede daha geniş bir kalıp kullanacak. Meyveleri en son eklemeye ne dersin? İki dilimi de soğuduktan sonra tartıp sonuçları mutfak defterine yazalım.","Gönüllüler hafta sonu için hazırlanan bisiklet rotasını dün tamamladı. Köprüden sonraki dar yolda birkaç çukur var. O bölümü geçmek için daha güvenli bir yol bulabilir miyiz? İnci sabah erkenden yan sokağı kontrol edecek, ben de parkın görevlisinden kapının hangi saatte açıldığını öğreneceğim."],"en":["Our office in Bristol is moving to a new building next week. Could you check the screens in the meeting rooms today? The support team will join us after lunch. Please put your belongings in a small box and write your name on the lid. We will send the new address to our clients tomorrow.","A reader sent us a suggestion about opening hours this morning. Could the library stay open a little later during the exam season? Maya is looking at visitor numbers from last year. After she speaks with the local schools, we can agree on the days when students need extra space to study.","Most of the orders went out early this morning. A box of books near the door had a damp corner, so we moved the contents into a dry box. Did the driver see the new label? Please check with the team in Leeds before you update the delivery record.","We are putting together a collection of pictures of the old market. Do you remember the bakery near the entrance? Yesterday a baker brought us a photograph of children waiting outside the shop. Sam suggested putting it by the gallery door, with a few lines about the people in the picture.","The team has started work on our stand for the spring fair. This year visitors will be able to try each product. If we move the tables closer to the window, will there be room in the middle? I checked the plans and found another power outlet near the entrance.","I saved the latest draft in the shared folder after our meeting. Alex, could you make the map at the front a bit larger? The street names near the coast are hard to read on paper. Once we add the travel details to the last page, the guide will be ready to print.","Today we asked passengers a simple question. Which part of buying a ticket took the longest? Most people mentioned the lengthy instructions on the payment screen. Clara wrote a shorter version and left a copy at the information desk. Tomorrow we will try the new layout with a small group.","I checked the equipment in the garden this morning. The wind was strong last night, and leaves had fallen into the rain gauge. How much could that affect our results? Adam has requested the records from a nearby station. We can compare the readings and add a note to the report.","The fabric samples arrived safely this morning. We especially liked the light grey one in natural daylight. Could you send us the same material in dark blue? Nina will visit the workshop next week to finish the drawings. Once we have the exact measurements, we can confirm the size of our order.","The production team tried the new packaging yesterday. The lid is easy to open, but the small print on the bottom is hard to read. Can we use the empty space on the right for a larger label? Liam will prepare another draft for the sales team to review tomorrow.","We found an old log of ferry crossings in the museum archives. Each page lists a date, a departure time and the name of the captain. How should we organise the digital copies? Grace suggested starting with the earliest records. We will need a special support for the fragile paper.","Our guests from London will arrive at the hotel early tomorrow morning. A guide will meet them at the door and take them to the garden. Is there enough shade for breakfast outside? If it gets too hot, we can use the small dining room before our walk down to the coast.","We added the berries too early in our first attempt at the recipe. The middle of the cake was soft, but the edges were golden. Olivia will try a wider pan for the next batch. Shall we add the fruit at the end? We can weigh both slices once they cool.","The volunteers rode the proposed route for the weekend yesterday. There are several holes in the narrow road beyond the bridge. Could we find a safer way around that section? Ben will check the side street in the morning, and I will ask the park staff when they open the gate."]};
-// Version 1 fixes the corpus, shuffle, scoring and duration for TF6 challenges.
+// TF6.1 recorded incorrect words, TF6.2 records incorrect characters.
+// Never reinterpret or rank a historical score against a new scoring method.
+const PACE_VERSION = 2;
 const PACE_DURATION = 120;
 const PACE_LIMIT = 40; // recent runs per language and ruleset, plus the best if older
-function paceGroup(r) { return r.lang + r.flags; }
-function paceScore({chars, bad}, seconds = PACE_DURATION) {
-  const net = Math.max(0, chars - 5 * bad);
+function paceGroup(r) { return [r.v,r.lang,r.flags].join('.'); }
+function paceScore({v = PACE_VERSION, chars, bad}, seconds = PACE_DURATION) {
+  const net = Math.max(0, chars - (v === 1 ? 5 : 1) * bad);
   return {
     gross: chars * 12 / seconds, net: net * 12 / seconds,
     accuracy: chars ? net * 100 / chars : 0
@@ -4501,16 +4559,19 @@ function paceStore(r) {
 }
 function paceValidateHistory(rows=[]) {
   const fail=()=>{throw Error('Test geçmişi geçersiz.');};
-  if(!Array.isArray(rows)||rows.length>8*(PACE_LIMIT+1))fail();
+  if(!Array.isArray(rows)||rows.length>16*(PACE_LIMIT+1))fail();
   const whole=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
   return rows.map(r=>{
-    if (!r || r.v!==1 || !['tr','en'].includes(r.lang) || !whole(r.flags,3) ||
+    if (!r || ![1,PACE_VERSION].includes(r.v) ||
+        (r.v===PACE_VERSION && (!whole(r.fixed,r.chars-r.bad)||r.fixed>r.edits)) || !['tr','en'].includes(r.lang) || !whole(r.flags,3) ||
         !whole(r.seed,0xffffffff) || !whole(r.chars,50000) || !whole(r.bad,r.chars) ||
         !whole(r.date,8640000000000000) || !whole(r.edits,100000) ||
         !Array.isArray(r.splits) || r.splits.length!==12 ||
         r.splits.some(n=>!Number.isFinite(n)||n<0||n>60000))fail();
     const {v,lang,flags,seed,chars,bad,date,edits,splits}=r;
-    return {v,lang,flags,seed,chars,bad,date,edits,splits:[...splits]};
+    const row={v,lang,flags,seed,chars,bad,date,edits,splits:[...splits]};
+    if(v===PACE_VERSION)row.fixed=r.fixed;
+    return row;
   });
 }
 function paceTransform(text,{lang,flags}) {
@@ -4542,27 +4603,54 @@ function paceDecode(code) {
   if(parts.length===8 && parts.shift()==='TF6') {
     const check=parts.pop();
     const [version,lang,flags,seed,chars,bad]=parts;
-    if(check===v5Hash(parts.join('.')) && version==='1' && ['tr','en'].includes(lang) &&
+    if(check===v5Hash(parts.join('.')) && (version==='1'||version===String(PACE_VERSION)) && ['tr','en'].includes(lang) &&
       [flags,seed,chars,bad].every(n=>/^(0|[1-9]\d{0,9})$/.test(n)) &&
       +flags<=3 && +seed<=0xffffffff && +chars>0 && +chars<=50000 && +bad<=+chars){
-      return {v:1,lang,flags:+flags,seed:+seed,chars:+chars,bad:+bad};
+      return {v:+version,lang,flags:+flags,seed:+seed,chars:+chars,bad:+bad};
     }
   }
   throw Error(interfaceLang()==='en'?'Invalid test code. Copy the complete code.':'Test kodu geçersiz. Kodun tamamını kopyala.');
 }
+// Exactly one position per input, including word separators. Corrections
+// are counted once per position that is now correct, even after several edits.
 function paceCount(r) {
-  // A space commits a word. At timeout, omit the final fragment, not a complete final word.
-  let chars=0,bad=0;
-  for(let i=0;i<r.done.length;i++){
-    chars+=Math.min(r.done[i].length,r.words[i].length)+1;
-    bad+=Number(r.done[i]!==r.words[i]);
+  const chars=r.typed.length;
+  let bad=0, fixed=0;
+  for(let i=0;i<chars;i++) {
+    if(r.typed[i]!==r.target[i])bad++;
+    else if(r.mistakes.has(i))fixed++;
   }
-  const target=r.words[r.done.length];
-  if(r.input.length>=target.length){
-    chars+=target.length;
-    bad+=Number(r.input!==target);
+  return {chars,bad,fixed};
+}
+
+function paceBuffer(words) {
+  return {words,target:words.join(' ')+' ',typed:'',index:0,offset:0,edits:0,mistakes:new Set()};
+}
+
+function paceType(r,key) {
+  const pos=r.typed.length;
+  if(key==='Backspace'){
+    if(!pos)return;
+    r.edits++;
+    r.typed=r.typed.slice(0,-1);
+    if(pos===r.offset){
+      r.index--;
+      r.offset-=r.words[r.index].length+1;
+    }
+    return;
   }
-  return {chars,bad};
+  if(key==='’')key="'";
+  if(key!==r.target[pos])r.mistakes.add(pos);
+  r.typed+=key;
+  if(r.target[pos]===' '){
+    r.index++;
+    r.offset=pos+1;
+    if(r.index===r.words.length){
+      const more=paceWords(r.spec);
+      r.words.push(...more);
+      r.target+=more.join(' ')+' ';
+    }
+  }
 }
 
 /* TypeForge 5: local-first play layer. No network, account, or external asset required. */
@@ -5995,7 +6083,7 @@ function v5DrawCard(canvas, result, includeName = false) {
   box(48, 208, 1104, 310, 26, ink);
   text(english ? 'TYPING SPEED' : 'YAZMA HIZI', 84, 257, 17, 600, '#c5c8d6');
   const speed = String(result.wpm);
-  text(speed, 78, 413, speed.length > 3 ? 126 : 146, 700, paper);
+  text(speed, 78, 413, speed.length > 3 ? 136 : 155, 700, paper, 640);
   text(
     english ? 'words per minute' : 'kelime / dakika',
     86,
@@ -6006,7 +6094,7 @@ function v5DrawCard(canvas, result, includeName = false) {
   );
   box(766, 236, 358, 254, 20, accent);
   text(english ? 'ACCURACY' : 'DOĞRULUK', 796, 282, 17, 650);
-  text(result.acc + '%', 791, 385, 74, 700);
+  text(result.acc + '%', 791, 385, 82, 700, ink, 305);
   text(
     english ? 'Keep your rhythm.' : 'Ritmini koru.',
     797,
@@ -6430,7 +6518,7 @@ function pt(tr,en){return interfaceLang()==='tr'?tr:en;}
 function paceNumber(n){return n.toLocaleString(pt('tr-TR','en-US'),{maximumFractionDigits:1});}
 function pacePercent(n){return pt('%'+paceNumber(n),paceNumber(n)+'%');}
 function paceConfig(){
-  return {v:1,lang:interfaceLang(),flags:Number(v5El('testCase').checked)*2+Number(v5El('testPunctuation').checked)};
+  return {v:PACE_VERSION,lang:interfaceLang(),flags:Number(v5El('testCase').checked)*2+Number(v5El('testPunctuation').checked)};
 }
 function paceLabel(r){
   const modes=pt(['Yalın metin','Yalnız noktalama','Yalnız harf ayrımı','Standart'],['Plain text','Punctuation only','Capitals only','Standard']);
@@ -6463,28 +6551,29 @@ function paceStats(){
 function paceInfo(){
   const r=paceConfig(), sample=paceTransform(PACE_BANK[r.lang][0].split('?')[0]+'?',r);
   v5Open(pt('Test kuralları','Test rules'),`
-    <p>${pt('İlk karakteri yazınca iki dakika başlar. Kelimeler arasında bir boşluk bırak. Yanlışlarını Backspace ile düzeltebilirsin.','The first character starts the two-minute timer. Leave one space between words. Use Backspace to correct mistakes.')}</p>
+    <p>${pt('İlk karakterle iki dakika başlar. Her tuş bir karakter ilerletir. Boşluk yerine harf yazarsan bir hata sayılır ve sonraki kelimeye geçersin. Backspace ile geri dönebilirsin.','The first character starts the two-minute timer. Each character advances one position. A letter in place of a space counts as one error and moves you to the next word. Use Backspace to go back.')}</p>
     <details><summary>${pt('Örnek metin ve puanlama','Sample text and scoring')}</summary>
     <p class="pace-rules">${paceLabel(r)} · ${paceRules(r)}</p>
     <blockquote class="pace-sample">${sample}</blockquote>
     <p>${pt('Satırlar kendiliğinden ilerler. Duraklatma ve yapıştırma kapalıdır.','Lines wrap automatically. Pausing and pasting are disabled.')}</p>
     <p>${pt('Cümle başları ve özel adlar doğal biçimde yazılır. Kullanılan işaretler nokta, virgül, soru işareti ve düz kesmedir. Her ayar ve dil için ayrı rekor tutulur.','Sentences and proper names use natural capitalization. Texts may contain periods, commas, question marks and straight apostrophes. Each language and rule combination has its own record.')}</p>
-    <p>${pt('Boşluk ve noktalama dahil beş karakter bir standart kelimedir. Yanlış kalan her kelime için beş karakter düşülür. Fazladan karakterler hız kazandırmaz. Son yarım kelime hesaba katılmaz. Doğruluk, net hızın brüt hıza oranıdır.','Five characters including spaces and punctuation equal one standard word. Each incorrect word costs five characters. Extra characters earn no credit. The last unfinished word is ignored. Accuracy is net speed divided by gross speed.')}</p></details>`);
+    <p>${pt('Boşluk ve noktalama dahil her beş karakter bir standart kelimedir. Brüt hız yazdığın tüm karakterleri, net hız yalnızca doğru karakterleri sayar. Son kelimenin yazdığın kısmı da sayılır.','Five characters, including spaces and punctuation, equal one standard word. Gross speed counts all remaining characters, net speed counts correct characters only. The part of the final word you typed counts too.')}</p>
+    <p>${pt('Doğruluk, doğru karakterlerin yazdığın karakterlere oranıdır. Düzelttiğin hatalar ayrıca gösterilir. Örneğin iki dakikada 600 karakter ve 4 hata, 59,6 net WPM ve %99,3 doğruluk verir.','Accuracy is the percentage of characters that match. Corrected errors are shown separately. For example, 600 characters with 4 errors in two minutes give 59.6 net WPM and 99.3% accuracy.')}</p></details>`);
 }
 function paceHistory(){
   const rows=v5State.tests.slice().reverse();
   v5Open(pt('Test geçmişi','Speed test history'),`
-    <p>${pt('Her dil ve yazım ayarı için son 40 test ve kişisel rekor saklanır. Bir sonucu seçerek ayrıntılarını görebilirsin.','The last 40 tests and best score are kept for each language and rule set. Select a result to inspect it.')}</p>
+    <p>${pt('Her dil ve yazım ayarı için son 40 test ve kişisel rekor saklanır. Eski puanlamayla alınan sonuçlar ayrı tutulur. Bir sonucu seçerek ayrıntılarını görebilirsin.','The last 40 tests and best score are kept for each language and rule set. Legacy scores are kept separately. Select a result to inspect it.')}</p>
     <div class="v5-list">${rows.map((r,i)=>{
       const s=paceScore(r);
-      return `<button class="v5-pick" data-pace-row="${i}"><span>${paceLabel(r)}<small>${fmtHistDate(r.date)}</small></span><span>${paceNumber(s.net)} WPM<small>${pacePercent(s.accuracy)}</small></span></button>`;
+      return `<button class="v5-pick" data-pace-row="${i}"><span>${paceLabel(r)}<small>${fmtHistDate(r.date)}${r.v===1?pt(' · Eski puanlama',' · Legacy score'):''}</small></span><span class="pace-history-score">${paceNumber(s.net)} WPM<small>${pacePercent(s.accuracy)}</small></span></button>`;
     }).join('') || pt('Henüz bir hız testi tamamlamadın.','No completed speed tests yet.')}</div>`);
   for(const el of v5El('v5DialogBody').querySelectorAll('[data-pace-row]')){
     el.onclick=()=>{v5Close();paceResult(rows[+el.dataset.paceRow],null);};
   }
 }
 function paceInvite(){
-  const latest=v5State.tests.at(-1);
+  const latest=v5State.tests.filter(r=>r.v===PACE_VERSION).at(-1);
   const el=v5El('paceInvite');
   el.innerHTML=`<button class="v5-button primary">${latest?pt('Son hız testimin kodunu al','Get my latest test code'):pt('Hız testine başla','Start speed test')}</button>`;
   el.firstChild.onclick=()=>latest?paceShareCode(latest):paceStart();
@@ -6492,7 +6581,7 @@ function paceInvite(){
 function paceShareCode(r){
   const code=paceEncode(r);
   v5Open(pt('Aynı metinde yarışın','Race on the same text'),`
-    <p>${paceLabel(r)} · ${paceNumber(paceScore(r).net)} WPM</p>
+    <p>${paceLabel(r)} · <strong class="pace-code-score">${paceNumber(paceScore(r).net)} WPM</strong></p>
     <p>${pt('Arkadaşın ana sayfada “Arkadaşla yarış” bölümüne bu kodu yapıştırsın. Kod yalnızca metin numarası, test kuralları ve puan bilgisi içerir. Çevrimdışı yarış sonuçları doğrulanmaz.','Your friend can paste this under “Challenge a friend” on the home screen. The code contains only the text ID, rules and score data. Offline results are unverified.')}</p>
     <textarea id="v5Outgoing" rows="2" readonly aria-label="${pt('Yarış kodu','Race code')}">${code}</textarea>
     <div class="v5-row"><button id="v5CopyCode" class="v5-button primary">${pt('Kodu kopyala','Copy code')}</button>
@@ -6505,6 +6594,13 @@ function paceShareCode(r){
 }
 function paceJoin(code){
   const opponent=paceDecode(code);
+  if(opponent.v===1){
+    v5Open(pt('Eski yarış kodu','Legacy challenge code'),`
+      <p>${pt('Bu kod kelime başına ceza uygulayan eski bir testten geliyor. Aynı metni yeni kurallarla yazıp yeni bir kod paylaşabilirsin. İki farklı puan karşılaştırılmayacak.','This code uses the old word penalty. You can type the same text under the new rules and share a new code. The two scoring methods are kept separate.')}</p>
+      <button class="v5-button primary" id="paceLegacyPlay">${pt('Aynı metni yaz','Type the same text')}</button>`);
+    v5El('paceLegacyPlay').onclick=()=>paceStart(null,opponent);
+    return;
+  }
   paceStart(opponent);
 }
 function paceHome(){
@@ -6538,8 +6634,9 @@ function paceContainer(){
 // Show one locked test. Only the two switches on the home screen can change a solo ruleset.
 function paceStart(opponent=null,config=paceConfig(),personal=false){
   const {lang,flags}=opponent||config;
-  const spec={v:1,lang,flags,seed:opponent?.seed??crypto.getRandomValues(new Uint32Array(1))[0]};
-  const r=paceRun={spec,opponent,personal,start:0,done:[],input:'',edits:0,splits:[],words:paceWords(spec)};
+  const seed=opponent?.seed??(config.v===1?config.seed:undefined)??crypto.getRandomValues(new Uint32Array(1))[0];
+  const spec={v:PACE_VERSION,lang,flags,seed};
+  const r=paceRun={spec,opponent,personal,start:0,splits:[],...paceBuffer(paceWords(spec))};
   const body=paceContainer();
   body.innerHTML=`<section class="pace-round">
     <div class="pace-eyebrow">${opponent?personal?pt('KİŞİSEL REKOR','PERSONAL BEST'):pt('ARKADAŞ YARIŞI','FRIEND CHALLENGE'):pt('HIZ TESTİ','SPEED TEST')}</div>
@@ -6593,10 +6690,31 @@ function paceStart(opponent=null,config=paceConfig(),personal=false){
   field.focus({preventScroll:true});
   r.timer=setInterval(paceTick,100);
 }
+// Completed words stay in place. Only the previous and active word need
+// repainting when the cursor crosses a space, in either direction.
+function pacePaintWord(node,word,start,active){
+  const r=paceRun, length=r.typed.length-start;
+  const frag=document.createDocumentFragment();
+  for(let i=0;i<word.length;i++){
+    if(active && i===length)frag.append(document.createElement('b'));
+    const ch=document.createElement('span');
+    ch.textContent=word[i];
+    if(i<length)ch.className=word[i]===r.typed[start+i]?'hit':'miss';
+    frag.append(ch);
+  }
+  if(active && length===word.length)frag.append(document.createElement('b'));
+  if(!active && r.typed[start+word.length]!==' '){
+    const space=document.createElement('i');
+    space.className='pace-space-error';
+    space.setAttribute('aria-label',pt('Hatalı boşluk','Incorrect space'));
+    frag.append(space);
+  }
+  node.replaceChildren(frag);
+}
+
 function pacePaint(){
-  const r=paceRun, index=r.done.length;
+  const r=paceRun, index=r.index;
   const area=v5El('paceWords');
-  // Append in batches without shifting previously laid-out words between lines.
   if(area.children.length<index+65){
     const frag=document.createDocumentFragment();
     for(let i=area.children.length;i<Math.min(index+150,r.words.length);i++){
@@ -6611,25 +6729,14 @@ function pacePaint(){
     if(old){
       const i=r.pageIndex;
       old.removeAttribute('id');
-      old.textContent=r.words[i];
-      old.className=i>=index?'':r.done[i]===r.words[i]?'hit':'miss';
+      if(i<index)pacePaintWord(old,r.words[i],r.offset-r.words[i].length-1,false);
+      else old.textContent=r.words[i];
     }
     r.pageIndex=index;
-    const current=area.children[index];
-    current.id='paceCurrent';
-    current.className='';
+    area.children[index].id='paceCurrent';
   }
-  const word=r.words[index],curr=v5El('paceCurrent');
-  const chars=document.createDocumentFragment();
-  for(let i=0;i<Math.max(r.input.length,word.length);i++){
-    const c=document.createElement('span');
-    c.textContent=word[i]||r.input[i];
-    if(i<r.input.length)c.className=word[i]===r.input[i]?'hit':'miss';
-    chars.appendChild(c);
-    if(i===r.input.length-1)c.after(document.createElement('b'));
-  }
-  if(!r.input.length)chars.prepend(document.createElement('b'));
-  curr.replaceChildren(chars);
+  const curr=v5El('paceCurrent');
+  pacePaintWord(curr,r.words[index],r.offset,true);
   const line=parseFloat(getComputedStyle(area).lineHeight);
   const y=curr.querySelector('b').offsetTop;
   area.style.transform='translateY('+(-Math.max(0,Math.floor(y/line)-1)*line)+'px)';
@@ -6644,7 +6751,7 @@ function paceTick(){
     clearInterval(r.timer);
     paceRun=null;
     const row={...r.spec,...counts,date:Date.now(),edits:r.edits,splits:r.splits};
-    if(!row.chars){paceHome();v5Toast(pt('Tamamlanmış kelime yok. Test kaydedilmedi.','No completed words. Test not saved.'));return;}
+    if(!row.chars){paceHome();v5Toast(pt('Yazılan karakter kalmadı. Test kaydedilmedi.','No characters left. Test not saved.'));return;}
     const best=paceBest(paceGroupRows(row)),record=!best||paceCompare(row,best)>0;
     const saved=paceStore(row);
     paceResult(row,r.opponent,record,r.personal,saved);
@@ -6653,30 +6760,19 @@ function paceTick(){
   const remain=Math.ceil(PACE_DURATION-elapsed);
   v5El('paceTime').textContent=String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0');
   v5El('paceProgress').style.width=(100-elapsed*100/PACE_DURATION)+'%';
-  v5El('paceLive').textContent=Math.round(s.net);
+  v5El('paceLive').textContent=paceNumber(s.net);
   v5El('paceAcc').textContent=counts.chars?pacePercent(s.accuracy):'—';
 }
 function paceKey(key){
   const r=paceRun;
   if(!r)return;
   if(r.start&&Date.now()-r.start>=PACE_DURATION*1000){paceTick();return;}
-  if(key==='Backspace'){
-    if(!r.input&&!r.done.length)return;
-    r.input=r.input?r.input.slice(0,-1):r.done.pop();
-    r.edits++;
-  }else if(key===' '){
-    if(!r.input)return;
-    r.done.push(r.input);
-    r.input='';
-    if(r.done.length===r.words.length)r.words.push(...paceWords(r.spec));
-  }else{
-    if(!r.start){
-      r.start=Date.now();
-      v5El('paceHelp').textContent=pt('Backspace ile düzeltebilirsin.','Use Backspace to correct mistakes.');
-    }
-    if(r.input.length>=r.words[r.done.length].length+5)return;
-    r.input+=key==='’'?"'":key;
+  if(!r.start){
+    if(key===' '||key==='Backspace')return;
+    r.start=Date.now();
+    v5El('paceHelp').textContent=pt('Backspace ile düzeltebilirsin.','Use Backspace to correct mistakes.');
   }
+  paceType(r,key);
   pacePaint();
 }
 window.addEventListener('resize',()=>{if(paceRun)pacePaint();});
@@ -6689,7 +6785,7 @@ document.addEventListener('visibilitychange',paceTick);
 
 function paceResult(row,opponent,record=false,personal=false,saved=true){
   const body=paceContainer();
-  const s=paceScore(row), best=paceBest(paceGroupRows(row));
+  const legacy=row.v===1, s=paceScore(row), best=paceBest(paceGroupRows(row));
   const metric=(name,value,unit='')=>`<div><small>${name}</small><strong>${value}<em>${unit}</em></strong></div>`;
   const other=opponent&&paceScore(opponent);
   let compare='';
@@ -6702,14 +6798,14 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
   body.innerHTML=`<section class="pace-report">
     <div class="pace-eyebrow">${paceLabel(row)} · 120 ${pt('sn','s')}</div>
     <div class="tf-row"><h1>${pt('Test sonucu','Test result')}</h1>${record?`<span class="pace-new">${tfIcon('cup')} ${pt('Kişisel rekor','Personal best')}</span>`:fmtHistDate(row.date)}</div>
-    <p>${paceRules(row)}</p>
+    <p>${paceRules(row)}${legacy?pt(' · Eski puanlama (hatalı kelime başına 5 karakter)',' · Legacy score (5 characters per incorrect word)'):''}</p>
     ${saved?'':`<p class="miss">${pt('Depolama alanı dolu. Bu sonucu kaydetmek için kartını indir.','Storage full. Download a card to keep this result.')}</p>`}
     ${compare}
     <div class="pace-numbers">
       ${metric(pt('Net hız','Net speed'),paceNumber(s.net),'WPM')}
       ${metric(pt('Doğruluk','Accuracy'),pacePercent(s.accuracy))}
       ${metric(pt('Brüt hız','Gross speed'),paceNumber(s.gross),'WPM')}
-      ${metric(pt('Hatalı kelime','Incorrect words'),row.bad)}
+      ${metric(legacy?pt('Hatalı kelime','Incorrect words'):pt('Hatalı karakter','Incorrect characters'),row.bad)}
     </div>
     <div class="pace-plot">
      <div class="tf-row"><h2>${tfIcon('trend')} ${pt('Net hız','Net speed')} · WPM</h2><span>${pt('En yüksek','Peak')} ${paceNumber(Math.max(...row.splits))}</span></div>
@@ -6718,23 +6814,25 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
     </div>
     <div class="pace-details">
       <span>${paceNumber(row.chars/2)} ${pt('karakter/dk','chars/min')}</span>
+      ${legacy?'':`<span>${row.chars-row.bad} / ${row.chars} ${pt('doğru karakter','correct characters')}</span>
+      <span>${row.fixed} ${pt('düzeltilen hata','corrected errors')}</span>`}
       <span>${row.edits} ${pt('silme','deletions')}</span>
       <span>${pt('Rekor','Best')} ${paceNumber(paceScore(best||row).net)} WPM</span>
     </div>
     <div class="tf-actions">
-     <button class="tf-btn action" id="paceAgain">${tfIcon('repeat')}${opponent?pt('Tekrar yarış','Race again'):pt('Yeni test','New test')}</button>
+     <button class="tf-btn action" id="paceAgain">${tfIcon('repeat')}${legacy?pt('Yeni kurallarla yaz','Try new rules'):opponent?pt('Tekrar yarış','Race again'):pt('Yeni test','New test')}</button>
      <button class="tf-btn" id="paceCard">${tfIcon('download')}${pt('Sonuç kartı','Result card')}</button>
-     <button class="tf-btn" id="paceChallenge">${tfIcon('friends')}${pt('Arkadaşına meydan oku','Challenge a friend')}</button>
+     ${legacy?'':`<button class="tf-btn" id="paceChallenge">${tfIcon('friends')}${pt('Arkadaşına meydan oku','Challenge a friend')}</button>`}
     </div>
     <div class="pace-links">
-      ${best?`<button class="tf-link" id="paceBest">${tfIcon('cup')}${pt('Rekorunla yarış','Race your best')}</button>`:''}
+      ${best&&!legacy?`<button class="tf-link" id="paceBest">${tfIcon('cup')}${pt('Rekorunla yarış','Race your best')}</button>`:''}
       <button class="tf-link" id="pacePast">${tfIcon('history')}${pt('Test geçmişi','Test history')}</button>
     </div>
    </section>`;
   v5El('paceAgain').onclick=()=>paceStart(opponent,row,personal);
   v5El('paceCard').onclick=()=>v5ShareCard({pace:row});
-  v5El('paceChallenge').onclick=()=>paceShareCode(row);
-  if(best)v5El('paceBest').onclick=()=>paceStart(best,row,true);
+  if(!legacy)v5El('paceChallenge').onclick=()=>paceShareCode(row);
+  if(best&&!legacy)v5El('paceBest').onclick=()=>paceStart(best,row,true);
   v5El('pacePast').onclick=()=>{paceHome();paceHistory();};
   const heading=body.querySelector('h1');
   heading.tabIndex=-1;
@@ -6754,11 +6852,11 @@ function paceDrawCard(canvas,r,includeName){
   c.textAlign='right';label(pt('HIZ TESTİ','SPEED TEST')+'    /    120 '+pt('SN','SEC'),1138,86,20,dim,630);
   c.textAlign='left';label(paceLabel(r),60,184,27,accent,620);
   label(pt('Net hız','Net speed'),58,264,22,dim);
-  label(paceNumber(s.net),50,403,145,white,650,460);
+  label(paceNumber(s.net),50,403,156,white,650,540);
   label('WPM',61,458,28,dim);
   label(pt('Doğruluk','Accuracy'),692,264,22,dim);
-  label(pacePercent(s.accuracy),685,400,104,accent,650,448);
-  label(r.bad+' '+pt('hatalı kelime','incorrect words'),695,458,25,dim);
+  label(pacePercent(s.accuracy),685,400,114,accent,650,454);
+  label(r.bad+' '+(r.v===1?pt('hatalı kelime','incorrect words'):pt('hatalı karakter','incorrect characters')),695,458,25,dim);
   const max=Math.max(...r.splits,1);
   r.splits.forEach((n,i)=>{
     const h=4+91*n/max;
@@ -6766,7 +6864,7 @@ function paceDrawCard(canvas,r,includeName){
     c.beginPath();c.roundRect(60+i*91,604-h,79,h,4);c.fill();
   });
   label(paceRules(r),60,662,23,white);
-  label(new Date(r.date).toLocaleDateString(pt('tr-TR','en-GB'))+'    /    TF6',60,704,18,dim);
+  label(new Date(r.date).toLocaleDateString(pt('tr-TR','en-GB'))+'    /    TF6.'+r.v,60,704,18,dim);
   c.textAlign='right';
   if(includeName&&v5State.name)label(v5State.name,1140,701,24,white,600,570);
   c.textAlign='left';
@@ -6808,8 +6906,8 @@ paceStats();
       '“Asansördeki koli kimin?” gibi hazır mesajları sırayla yaz. Her mesajı bitirdiğinde sıradaki açılır. Bu kurgusal sohbette yazdıkların kimseye gönderilmez.',
       'Type messages from a fictional conversation, such as “Did anyone order something?” Each one reveals the next. Nothing you type is sent to anyone.'],
     stats: ['Test performansı',
-      'WPM, dakikada yazdığın standart kelime sayısıdır. Beş karakter bir kelime sayılır. Rekorun seçtiğin dile, büyük harf ve noktalama ayarlarına göre tutulur.',
-      'WPM means words per minute. Five characters count as one word. Your personal best is tracked separately for each language, capitalization and punctuation setting.'],
+      'Net hızda doğru yazdığın her beş karakter bir kelime sayılır. Doğruluk, metinle eşleşen karakterlerin yüzdesidir. Her dil ve yazım ayarının ayrı rekoru vardır.',
+      'Net WPM counts every five correct characters as one word. Accuracy shows the percentage of matching characters. Each language and rule combination has its own best score.'],
     ghost: ['Antrenman rekorunla yarış',
       'Önceki bir antrenmanını seçip aynı metni tekrar yaz. İlerleme çizgileri sayesinde hangi noktada eski hızını geçtiğini görebilirsin.',
       'Choose a previous practice round and type the same text again. The progress lines show when you pull ahead of your earlier pace.'],

@@ -52,7 +52,7 @@ function v5DrawCard(canvas, result, includeName = false) {
   box(48, 208, 1104, 310, 26, ink);
   text(english ? 'TYPING SPEED' : 'YAZMA HIZI', 84, 257, 17, 600, '#c5c8d6');
   const speed = String(result.wpm);
-  text(speed, 78, 413, speed.length > 3 ? 126 : 146, 700, paper);
+  text(speed, 78, 413, speed.length > 3 ? 136 : 155, 700, paper, 640);
   text(
     english ? 'words per minute' : 'kelime / dakika',
     86,
@@ -63,7 +63,7 @@ function v5DrawCard(canvas, result, includeName = false) {
   );
   box(766, 236, 358, 254, 20, accent);
   text(english ? 'ACCURACY' : 'DOĞRULUK', 796, 282, 17, 650);
-  text(result.acc + '%', 791, 385, 74, 700);
+  text(result.acc + '%', 791, 385, 82, 700, ink, 305);
   text(
     english ? 'Keep your rhythm.' : 'Ritmini koru.',
     797,

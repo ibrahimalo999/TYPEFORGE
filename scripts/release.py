@@ -17,6 +17,9 @@ def verify(work, check_file):
     html = work / "TypeForge.html"
     expected = html.read_bytes()
     readme = (work / "README.md").read_bytes()
+    version = json.loads((work / "package.json").read_text())["version"]
+    if not any(line.startswith(f"## {version} — ") for line in readme.decode().splitlines()):
+        raise ValueError(f"Add release notes under '## {version} — …' in README.md.")
     html.unlink()
     for command in [
         ["npm", "ci", "--no-fund", "--no-audit"],

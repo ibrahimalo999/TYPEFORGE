@@ -1,9 +1,11 @@
-// Version 1 fixes the corpus, shuffle, scoring and duration for TF6 challenges.
+// TF6.1 recorded incorrect words, TF6.2 records incorrect characters.
+// Never reinterpret or rank a historical score against a new scoring method.
+const PACE_VERSION = 2;
 const PACE_DURATION = 120;
 const PACE_LIMIT = 40; // recent runs per language and ruleset, plus the best if older
-function paceGroup(r) { return r.lang + r.flags; }
-function paceScore({chars, bad}, seconds = PACE_DURATION) {
-  const net = Math.max(0, chars - 5 * bad);
+function paceGroup(r) { return [r.v,r.lang,r.flags].join('.'); }
+function paceScore({v = PACE_VERSION, chars, bad}, seconds = PACE_DURATION) {
+  const net = Math.max(0, chars - (v === 1 ? 5 : 1) * bad);
   return {
     gross: chars * 12 / seconds, net: net * 12 / seconds,
     accuracy: chars ? net * 100 / chars : 0
@@ -29,16 +31,19 @@ function paceStore(r) {
 }
 function paceValidateHistory(rows=[]) {
   const fail=()=>{throw Error('Test geçmişi geçersiz.');};
-  if(!Array.isArray(rows)||rows.length>8*(PACE_LIMIT+1))fail();
+  if(!Array.isArray(rows)||rows.length>16*(PACE_LIMIT+1))fail();
   const whole=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
   return rows.map(r=>{
-    if (!r || r.v!==1 || !['tr','en'].includes(r.lang) || !whole(r.flags,3) ||
+    if (!r || ![1,PACE_VERSION].includes(r.v) ||
+        (r.v===PACE_VERSION && (!whole(r.fixed,r.chars-r.bad)||r.fixed>r.edits)) || !['tr','en'].includes(r.lang) || !whole(r.flags,3) ||
         !whole(r.seed,0xffffffff) || !whole(r.chars,50000) || !whole(r.bad,r.chars) ||
         !whole(r.date,8640000000000000) || !whole(r.edits,100000) ||
         !Array.isArray(r.splits) || r.splits.length!==12 ||
         r.splits.some(n=>!Number.isFinite(n)||n<0||n>60000))fail();
     const {v,lang,flags,seed,chars,bad,date,edits,splits}=r;
-    return {v,lang,flags,seed,chars,bad,date,edits,splits:[...splits]};
+    const row={v,lang,flags,seed,chars,bad,date,edits,splits:[...splits]};
+    if(v===PACE_VERSION)row.fixed=r.fixed;
+    return row;
   });
 }
 function paceTransform(text,{lang,flags}) {
@@ -70,25 +75,52 @@ function paceDecode(code) {
   if(parts.length===8 && parts.shift()==='TF6') {
     const check=parts.pop();
     const [version,lang,flags,seed,chars,bad]=parts;
-    if(check===v5Hash(parts.join('.')) && version==='1' && ['tr','en'].includes(lang) &&
+    if(check===v5Hash(parts.join('.')) && (version==='1'||version===String(PACE_VERSION)) && ['tr','en'].includes(lang) &&
       [flags,seed,chars,bad].every(n=>/^(0|[1-9]\d{0,9})$/.test(n)) &&
       +flags<=3 && +seed<=0xffffffff && +chars>0 && +chars<=50000 && +bad<=+chars){
-      return {v:1,lang,flags:+flags,seed:+seed,chars:+chars,bad:+bad};
+      return {v:+version,lang,flags:+flags,seed:+seed,chars:+chars,bad:+bad};
     }
   }
   throw Error(interfaceLang()==='en'?'Invalid test code. Copy the complete code.':'Test kodu geçersiz. Kodun tamamını kopyala.');
 }
+// Exactly one position per input, including word separators. Corrections
+// are counted once per position that is now correct, even after several edits.
 function paceCount(r) {
-  // A space commits a word. At timeout, omit the final fragment, not a complete final word.
-  let chars=0,bad=0;
-  for(let i=0;i<r.done.length;i++){
-    chars+=Math.min(r.done[i].length,r.words[i].length)+1;
-    bad+=Number(r.done[i]!==r.words[i]);
+  const chars=r.typed.length;
+  let bad=0, fixed=0;
+  for(let i=0;i<chars;i++) {
+    if(r.typed[i]!==r.target[i])bad++;
+    else if(r.mistakes.has(i))fixed++;
   }
-  const target=r.words[r.done.length];
-  if(r.input.length>=target.length){
-    chars+=target.length;
-    bad+=Number(r.input!==target);
+  return {chars,bad,fixed};
+}
+
+function paceBuffer(words) {
+  return {words,target:words.join(' ')+' ',typed:'',index:0,offset:0,edits:0,mistakes:new Set()};
+}
+
+function paceType(r,key) {
+  const pos=r.typed.length;
+  if(key==='Backspace'){
+    if(!pos)return;
+    r.edits++;
+    r.typed=r.typed.slice(0,-1);
+    if(pos===r.offset){
+      r.index--;
+      r.offset-=r.words[r.index].length+1;
+    }
+    return;
   }
-  return {chars,bad};
+  if(key==='’')key="'";
+  if(key!==r.target[pos])r.mistakes.add(pos);
+  r.typed+=key;
+  if(r.target[pos]===' '){
+    r.index++;
+    r.offset=pos+1;
+    if(r.index===r.words.length){
+      const more=paceWords(r.spec);
+      r.words.push(...more);
+      r.target+=more.join(' ')+' ';
+    }
+  }
 }

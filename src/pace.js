@@ -5,7 +5,7 @@ function pt(tr,en){return interfaceLang()==='tr'?tr:en;}
 function paceNumber(n){return n.toLocaleString(pt('tr-TR','en-US'),{maximumFractionDigits:1});}
 function pacePercent(n){return pt('%'+paceNumber(n),paceNumber(n)+'%');}
 function paceConfig(){
-  return {v:1,lang:interfaceLang(),flags:Number(v5El('testCase').checked)*2+Number(v5El('testPunctuation').checked)};
+  return {v:PACE_VERSION,lang:interfaceLang(),flags:Number(v5El('testCase').checked)*2+Number(v5El('testPunctuation').checked)};
 }
 function paceLabel(r){
   const modes=pt(['Yalın metin','Yalnız noktalama','Yalnız harf ayrımı','Standart'],['Plain text','Punctuation only','Capitals only','Standard']);
@@ -38,28 +38,29 @@ function paceStats(){
 function paceInfo(){
   const r=paceConfig(), sample=paceTransform(PACE_BANK[r.lang][0].split('?')[0]+'?',r);
   v5Open(pt('Test kuralları','Test rules'),`
-    <p>${pt('İlk karakteri yazınca iki dakika başlar. Kelimeler arasında bir boşluk bırak. Yanlışlarını Backspace ile düzeltebilirsin.','The first character starts the two-minute timer. Leave one space between words. Use Backspace to correct mistakes.')}</p>
+    <p>${pt('İlk karakterle iki dakika başlar. Her tuş bir karakter ilerletir. Boşluk yerine harf yazarsan bir hata sayılır ve sonraki kelimeye geçersin. Backspace ile geri dönebilirsin.','The first character starts the two-minute timer. Each character advances one position. A letter in place of a space counts as one error and moves you to the next word. Use Backspace to go back.')}</p>
     <details><summary>${pt('Örnek metin ve puanlama','Sample text and scoring')}</summary>
     <p class="pace-rules">${paceLabel(r)} · ${paceRules(r)}</p>
     <blockquote class="pace-sample">${sample}</blockquote>
     <p>${pt('Satırlar kendiliğinden ilerler. Duraklatma ve yapıştırma kapalıdır.','Lines wrap automatically. Pausing and pasting are disabled.')}</p>
     <p>${pt('Cümle başları ve özel adlar doğal biçimde yazılır. Kullanılan işaretler nokta, virgül, soru işareti ve düz kesmedir. Her ayar ve dil için ayrı rekor tutulur.','Sentences and proper names use natural capitalization. Texts may contain periods, commas, question marks and straight apostrophes. Each language and rule combination has its own record.')}</p>
-    <p>${pt('Boşluk ve noktalama dahil beş karakter bir standart kelimedir. Yanlış kalan her kelime için beş karakter düşülür. Fazladan karakterler hız kazandırmaz. Son yarım kelime hesaba katılmaz. Doğruluk, net hızın brüt hıza oranıdır.','Five characters including spaces and punctuation equal one standard word. Each incorrect word costs five characters. Extra characters earn no credit. The last unfinished word is ignored. Accuracy is net speed divided by gross speed.')}</p></details>`);
+    <p>${pt('Boşluk ve noktalama dahil her beş karakter bir standart kelimedir. Brüt hız yazdığın tüm karakterleri, net hız yalnızca doğru karakterleri sayar. Son kelimenin yazdığın kısmı da sayılır.','Five characters, including spaces and punctuation, equal one standard word. Gross speed counts all remaining characters, net speed counts correct characters only. The part of the final word you typed counts too.')}</p>
+    <p>${pt('Doğruluk, doğru karakterlerin yazdığın karakterlere oranıdır. Düzelttiğin hatalar ayrıca gösterilir. Örneğin iki dakikada 600 karakter ve 4 hata, 59,6 net WPM ve %99,3 doğruluk verir.','Accuracy is the percentage of characters that match. Corrected errors are shown separately. For example, 600 characters with 4 errors in two minutes give 59.6 net WPM and 99.3% accuracy.')}</p></details>`);
 }
 function paceHistory(){
   const rows=v5State.tests.slice().reverse();
   v5Open(pt('Test geçmişi','Speed test history'),`
-    <p>${pt('Her dil ve yazım ayarı için son 40 test ve kişisel rekor saklanır. Bir sonucu seçerek ayrıntılarını görebilirsin.','The last 40 tests and best score are kept for each language and rule set. Select a result to inspect it.')}</p>
+    <p>${pt('Her dil ve yazım ayarı için son 40 test ve kişisel rekor saklanır. Eski puanlamayla alınan sonuçlar ayrı tutulur. Bir sonucu seçerek ayrıntılarını görebilirsin.','The last 40 tests and best score are kept for each language and rule set. Legacy scores are kept separately. Select a result to inspect it.')}</p>
     <div class="v5-list">${rows.map((r,i)=>{
       const s=paceScore(r);
-      return `<button class="v5-pick" data-pace-row="${i}"><span>${paceLabel(r)}<small>${fmtHistDate(r.date)}</small></span><span>${paceNumber(s.net)} WPM<small>${pacePercent(s.accuracy)}</small></span></button>`;
+      return `<button class="v5-pick" data-pace-row="${i}"><span>${paceLabel(r)}<small>${fmtHistDate(r.date)}${r.v===1?pt(' · Eski puanlama',' · Legacy score'):''}</small></span><span class="pace-history-score">${paceNumber(s.net)} WPM<small>${pacePercent(s.accuracy)}</small></span></button>`;
     }).join('') || pt('Henüz bir hız testi tamamlamadın.','No completed speed tests yet.')}</div>`);
   for(const el of v5El('v5DialogBody').querySelectorAll('[data-pace-row]')){
     el.onclick=()=>{v5Close();paceResult(rows[+el.dataset.paceRow],null);};
   }
 }
 function paceInvite(){
-  const latest=v5State.tests.at(-1);
+  const latest=v5State.tests.filter(r=>r.v===PACE_VERSION).at(-1);
   const el=v5El('paceInvite');
   el.innerHTML=`<button class="v5-button primary">${latest?pt('Son hız testimin kodunu al','Get my latest test code'):pt('Hız testine başla','Start speed test')}</button>`;
   el.firstChild.onclick=()=>latest?paceShareCode(latest):paceStart();
@@ -67,7 +68,7 @@ function paceInvite(){
 function paceShareCode(r){
   const code=paceEncode(r);
   v5Open(pt('Aynı metinde yarışın','Race on the same text'),`
-    <p>${paceLabel(r)} · ${paceNumber(paceScore(r).net)} WPM</p>
+    <p>${paceLabel(r)} · <strong class="pace-code-score">${paceNumber(paceScore(r).net)} WPM</strong></p>
     <p>${pt('Arkadaşın ana sayfada “Arkadaşla yarış” bölümüne bu kodu yapıştırsın. Kod yalnızca metin numarası, test kuralları ve puan bilgisi içerir. Çevrimdışı yarış sonuçları doğrulanmaz.','Your friend can paste this under “Challenge a friend” on the home screen. The code contains only the text ID, rules and score data. Offline results are unverified.')}</p>
     <textarea id="v5Outgoing" rows="2" readonly aria-label="${pt('Yarış kodu','Race code')}">${code}</textarea>
     <div class="v5-row"><button id="v5CopyCode" class="v5-button primary">${pt('Kodu kopyala','Copy code')}</button>
@@ -80,6 +81,13 @@ function paceShareCode(r){
 }
 function paceJoin(code){
   const opponent=paceDecode(code);
+  if(opponent.v===1){
+    v5Open(pt('Eski yarış kodu','Legacy challenge code'),`
+      <p>${pt('Bu kod kelime başına ceza uygulayan eski bir testten geliyor. Aynı metni yeni kurallarla yazıp yeni bir kod paylaşabilirsin. İki farklı puan karşılaştırılmayacak.','This code uses the old word penalty. You can type the same text under the new rules and share a new code. The two scoring methods are kept separate.')}</p>
+      <button class="v5-button primary" id="paceLegacyPlay">${pt('Aynı metni yaz','Type the same text')}</button>`);
+    v5El('paceLegacyPlay').onclick=()=>paceStart(null,opponent);
+    return;
+  }
   paceStart(opponent);
 }
 function paceHome(){
@@ -113,8 +121,9 @@ function paceContainer(){
 // Show one locked test. Only the two switches on the home screen can change a solo ruleset.
 function paceStart(opponent=null,config=paceConfig(),personal=false){
   const {lang,flags}=opponent||config;
-  const spec={v:1,lang,flags,seed:opponent?.seed??crypto.getRandomValues(new Uint32Array(1))[0]};
-  const r=paceRun={spec,opponent,personal,start:0,done:[],input:'',edits:0,splits:[],words:paceWords(spec)};
+  const seed=opponent?.seed??(config.v===1?config.seed:undefined)??crypto.getRandomValues(new Uint32Array(1))[0];
+  const spec={v:PACE_VERSION,lang,flags,seed};
+  const r=paceRun={spec,opponent,personal,start:0,splits:[],...paceBuffer(paceWords(spec))};
   const body=paceContainer();
   body.innerHTML=`<section class="pace-round">
     <div class="pace-eyebrow">${opponent?personal?pt('KİŞİSEL REKOR','PERSONAL BEST'):pt('ARKADAŞ YARIŞI','FRIEND CHALLENGE'):pt('HIZ TESTİ','SPEED TEST')}</div>
@@ -168,10 +177,31 @@ function paceStart(opponent=null,config=paceConfig(),personal=false){
   field.focus({preventScroll:true});
   r.timer=setInterval(paceTick,100);
 }
+// Completed words stay in place. Only the previous and active word need
+// repainting when the cursor crosses a space, in either direction.
+function pacePaintWord(node,word,start,active){
+  const r=paceRun, length=r.typed.length-start;
+  const frag=document.createDocumentFragment();
+  for(let i=0;i<word.length;i++){
+    if(active && i===length)frag.append(document.createElement('b'));
+    const ch=document.createElement('span');
+    ch.textContent=word[i];
+    if(i<length)ch.className=word[i]===r.typed[start+i]?'hit':'miss';
+    frag.append(ch);
+  }
+  if(active && length===word.length)frag.append(document.createElement('b'));
+  if(!active && r.typed[start+word.length]!==' '){
+    const space=document.createElement('i');
+    space.className='pace-space-error';
+    space.setAttribute('aria-label',pt('Hatalı boşluk','Incorrect space'));
+    frag.append(space);
+  }
+  node.replaceChildren(frag);
+}
+
 function pacePaint(){
-  const r=paceRun, index=r.done.length;
+  const r=paceRun, index=r.index;
   const area=v5El('paceWords');
-  // Append in batches without shifting previously laid-out words between lines.
   if(area.children.length<index+65){
     const frag=document.createDocumentFragment();
     for(let i=area.children.length;i<Math.min(index+150,r.words.length);i++){
@@ -186,25 +216,14 @@ function pacePaint(){
     if(old){
       const i=r.pageIndex;
       old.removeAttribute('id');
-      old.textContent=r.words[i];
-      old.className=i>=index?'':r.done[i]===r.words[i]?'hit':'miss';
+      if(i<index)pacePaintWord(old,r.words[i],r.offset-r.words[i].length-1,false);
+      else old.textContent=r.words[i];
     }
     r.pageIndex=index;
-    const current=area.children[index];
-    current.id='paceCurrent';
-    current.className='';
+    area.children[index].id='paceCurrent';
   }
-  const word=r.words[index],curr=v5El('paceCurrent');
-  const chars=document.createDocumentFragment();
-  for(let i=0;i<Math.max(r.input.length,word.length);i++){
-    const c=document.createElement('span');
-    c.textContent=word[i]||r.input[i];
-    if(i<r.input.length)c.className=word[i]===r.input[i]?'hit':'miss';
-    chars.appendChild(c);
-    if(i===r.input.length-1)c.after(document.createElement('b'));
-  }
-  if(!r.input.length)chars.prepend(document.createElement('b'));
-  curr.replaceChildren(chars);
+  const curr=v5El('paceCurrent');
+  pacePaintWord(curr,r.words[index],r.offset,true);
   const line=parseFloat(getComputedStyle(area).lineHeight);
   const y=curr.querySelector('b').offsetTop;
   area.style.transform='translateY('+(-Math.max(0,Math.floor(y/line)-1)*line)+'px)';
@@ -219,7 +238,7 @@ function paceTick(){
     clearInterval(r.timer);
     paceRun=null;
     const row={...r.spec,...counts,date:Date.now(),edits:r.edits,splits:r.splits};
-    if(!row.chars){paceHome();v5Toast(pt('Tamamlanmış kelime yok. Test kaydedilmedi.','No completed words. Test not saved.'));return;}
+    if(!row.chars){paceHome();v5Toast(pt('Yazılan karakter kalmadı. Test kaydedilmedi.','No characters left. Test not saved.'));return;}
     const best=paceBest(paceGroupRows(row)),record=!best||paceCompare(row,best)>0;
     const saved=paceStore(row);
     paceResult(row,r.opponent,record,r.personal,saved);
@@ -228,30 +247,19 @@ function paceTick(){
   const remain=Math.ceil(PACE_DURATION-elapsed);
   v5El('paceTime').textContent=String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0');
   v5El('paceProgress').style.width=(100-elapsed*100/PACE_DURATION)+'%';
-  v5El('paceLive').textContent=Math.round(s.net);
+  v5El('paceLive').textContent=paceNumber(s.net);
   v5El('paceAcc').textContent=counts.chars?pacePercent(s.accuracy):'—';
 }
 function paceKey(key){
   const r=paceRun;
   if(!r)return;
   if(r.start&&Date.now()-r.start>=PACE_DURATION*1000){paceTick();return;}
-  if(key==='Backspace'){
-    if(!r.input&&!r.done.length)return;
-    r.input=r.input?r.input.slice(0,-1):r.done.pop();
-    r.edits++;
-  }else if(key===' '){
-    if(!r.input)return;
-    r.done.push(r.input);
-    r.input='';
-    if(r.done.length===r.words.length)r.words.push(...paceWords(r.spec));
-  }else{
-    if(!r.start){
-      r.start=Date.now();
-      v5El('paceHelp').textContent=pt('Backspace ile düzeltebilirsin.','Use Backspace to correct mistakes.');
-    }
-    if(r.input.length>=r.words[r.done.length].length+5)return;
-    r.input+=key==='’'?"'":key;
+  if(!r.start){
+    if(key===' '||key==='Backspace')return;
+    r.start=Date.now();
+    v5El('paceHelp').textContent=pt('Backspace ile düzeltebilirsin.','Use Backspace to correct mistakes.');
   }
+  paceType(r,key);
   pacePaint();
 }
 window.addEventListener('resize',()=>{if(paceRun)pacePaint();});
@@ -264,7 +272,7 @@ document.addEventListener('visibilitychange',paceTick);
 
 function paceResult(row,opponent,record=false,personal=false,saved=true){
   const body=paceContainer();
-  const s=paceScore(row), best=paceBest(paceGroupRows(row));
+  const legacy=row.v===1, s=paceScore(row), best=paceBest(paceGroupRows(row));
   const metric=(name,value,unit='')=>`<div><small>${name}</small><strong>${value}<em>${unit}</em></strong></div>`;
   const other=opponent&&paceScore(opponent);
   let compare='';
@@ -277,14 +285,14 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
   body.innerHTML=`<section class="pace-report">
     <div class="pace-eyebrow">${paceLabel(row)} · 120 ${pt('sn','s')}</div>
     <div class="tf-row"><h1>${pt('Test sonucu','Test result')}</h1>${record?`<span class="pace-new">${tfIcon('cup')} ${pt('Kişisel rekor','Personal best')}</span>`:fmtHistDate(row.date)}</div>
-    <p>${paceRules(row)}</p>
+    <p>${paceRules(row)}${legacy?pt(' · Eski puanlama (hatalı kelime başına 5 karakter)',' · Legacy score (5 characters per incorrect word)'):''}</p>
     ${saved?'':`<p class="miss">${pt('Depolama alanı dolu. Bu sonucu kaydetmek için kartını indir.','Storage full. Download a card to keep this result.')}</p>`}
     ${compare}
     <div class="pace-numbers">
       ${metric(pt('Net hız','Net speed'),paceNumber(s.net),'WPM')}
       ${metric(pt('Doğruluk','Accuracy'),pacePercent(s.accuracy))}
       ${metric(pt('Brüt hız','Gross speed'),paceNumber(s.gross),'WPM')}
-      ${metric(pt('Hatalı kelime','Incorrect words'),row.bad)}
+      ${metric(legacy?pt('Hatalı kelime','Incorrect words'):pt('Hatalı karakter','Incorrect characters'),row.bad)}
     </div>
     <div class="pace-plot">
      <div class="tf-row"><h2>${tfIcon('trend')} ${pt('Net hız','Net speed')} · WPM</h2><span>${pt('En yüksek','Peak')} ${paceNumber(Math.max(...row.splits))}</span></div>
@@ -293,23 +301,25 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
     </div>
     <div class="pace-details">
       <span>${paceNumber(row.chars/2)} ${pt('karakter/dk','chars/min')}</span>
+      ${legacy?'':`<span>${row.chars-row.bad} / ${row.chars} ${pt('doğru karakter','correct characters')}</span>
+      <span>${row.fixed} ${pt('düzeltilen hata','corrected errors')}</span>`}
       <span>${row.edits} ${pt('silme','deletions')}</span>
       <span>${pt('Rekor','Best')} ${paceNumber(paceScore(best||row).net)} WPM</span>
     </div>
     <div class="tf-actions">
-     <button class="tf-btn action" id="paceAgain">${tfIcon('repeat')}${opponent?pt('Tekrar yarış','Race again'):pt('Yeni test','New test')}</button>
+     <button class="tf-btn action" id="paceAgain">${tfIcon('repeat')}${legacy?pt('Yeni kurallarla yaz','Try new rules'):opponent?pt('Tekrar yarış','Race again'):pt('Yeni test','New test')}</button>
      <button class="tf-btn" id="paceCard">${tfIcon('download')}${pt('Sonuç kartı','Result card')}</button>
-     <button class="tf-btn" id="paceChallenge">${tfIcon('friends')}${pt('Arkadaşına meydan oku','Challenge a friend')}</button>
+     ${legacy?'':`<button class="tf-btn" id="paceChallenge">${tfIcon('friends')}${pt('Arkadaşına meydan oku','Challenge a friend')}</button>`}
     </div>
     <div class="pace-links">
-      ${best?`<button class="tf-link" id="paceBest">${tfIcon('cup')}${pt('Rekorunla yarış','Race your best')}</button>`:''}
+      ${best&&!legacy?`<button class="tf-link" id="paceBest">${tfIcon('cup')}${pt('Rekorunla yarış','Race your best')}</button>`:''}
       <button class="tf-link" id="pacePast">${tfIcon('history')}${pt('Test geçmişi','Test history')}</button>
     </div>
    </section>`;
   v5El('paceAgain').onclick=()=>paceStart(opponent,row,personal);
   v5El('paceCard').onclick=()=>v5ShareCard({pace:row});
-  v5El('paceChallenge').onclick=()=>paceShareCode(row);
-  if(best)v5El('paceBest').onclick=()=>paceStart(best,row,true);
+  if(!legacy)v5El('paceChallenge').onclick=()=>paceShareCode(row);
+  if(best&&!legacy)v5El('paceBest').onclick=()=>paceStart(best,row,true);
   v5El('pacePast').onclick=()=>{paceHome();paceHistory();};
   const heading=body.querySelector('h1');
   heading.tabIndex=-1;
@@ -329,11 +339,11 @@ function paceDrawCard(canvas,r,includeName){
   c.textAlign='right';label(pt('HIZ TESTİ','SPEED TEST')+'    /    120 '+pt('SN','SEC'),1138,86,20,dim,630);
   c.textAlign='left';label(paceLabel(r),60,184,27,accent,620);
   label(pt('Net hız','Net speed'),58,264,22,dim);
-  label(paceNumber(s.net),50,403,145,white,650,460);
+  label(paceNumber(s.net),50,403,156,white,650,540);
   label('WPM',61,458,28,dim);
   label(pt('Doğruluk','Accuracy'),692,264,22,dim);
-  label(pacePercent(s.accuracy),685,400,104,accent,650,448);
-  label(r.bad+' '+pt('hatalı kelime','incorrect words'),695,458,25,dim);
+  label(pacePercent(s.accuracy),685,400,114,accent,650,454);
+  label(r.bad+' '+(r.v===1?pt('hatalı kelime','incorrect words'):pt('hatalı karakter','incorrect characters')),695,458,25,dim);
   const max=Math.max(...r.splits,1);
   r.splits.forEach((n,i)=>{
     const h=4+91*n/max;
@@ -341,7 +351,7 @@ function paceDrawCard(canvas,r,includeName){
     c.beginPath();c.roundRect(60+i*91,604-h,79,h,4);c.fill();
   });
   label(paceRules(r),60,662,23,white);
-  label(new Date(r.date).toLocaleDateString(pt('tr-TR','en-GB'))+'    /    TF6',60,704,18,dim);
+  label(new Date(r.date).toLocaleDateString(pt('tr-TR','en-GB'))+'    /    TF6.'+r.v,60,704,18,dim);
   c.textAlign='right';
   if(includeName&&v5State.name)label(v5State.name,1140,701,24,white,600,570);
   c.textAlign='left';
