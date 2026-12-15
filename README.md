@@ -12,6 +12,7 @@ TypeForge ile yazma hızınızı ölçün, belirli tuşları çalışın veya hi
 - **Puanlama değişti.** Her tuş metindeki tek bir konuma karşılık gelir. Hatalar birbirinden bağımsız sayılır. Bir harf hatası artık tüm kelimenin puanını götürmez. Süre dolduğunda son kelimenin yazılmış kısmı da sayılır. Silinen karakterler puana girmez.
 - **Sonuçlar ayrıntılandı.** Doğru ve toplam karakter sayısını, kalan hataları, düzeltilen hataları ve silme sayısını görebilirsiniz. Aynı konumda birden fazla denemeden sonra doğru yazarsanız tek düzeltme sayılır. Düzeltmeler ek puan kaybettirmez.
 - **Göstergeler büyüdü.** Canlı WPM ve doğruluk değerleri, ana sayfadaki istatistikler, sonuçlar, geçmiş, yarış karşılaştırmaları ve PNG kartları daha büyük yazıyla gösterilir. Antrenman ve hikâyede de göstergeler büyüdü. Bu iki bölümün puanlaması korundu.
+- **Tek dosyalık dağıtım** artık gömülü Inter yazı tipinin telif bildirimini ve SIL Open Font License 1.1 metnini de içerir. Bu lisans yazı tipini kapsar.
 - **Eski kayıtlar korundu.** Önceki sonuçlar geçmişte “Eski puanlama” etiketiyle açılır. Yeni rekorlar ve yarışlar karakter bazlı **TF6.2** kurallarını kullanır. Eski bir TF6.1 kodu aynı metni açar. Arkadaşınızla yeni puanları karşılaştırmak için tur sonunda yeni kodu paylaşın.
 
 ### İki dakikalık testte puanlama
