@@ -30,6 +30,14 @@ const sections = {
   ].join('\n'),
 };
 
+// Ship the repository terms with every offline copy.
+sections.PROJECT_LICENSE = read('LICENSE').trim();
+// Older standalone templates have no separate font notice.
+if (!sections.FONT_LICENSE) {
+  sections.PROJECT_LICENSE += '\n\nInter (embedded WOFF2)\nCopyright 2016 The Inter Project Authors (https://github.com/rsms/inter)\n' +
+    read('src/fonts/OFL.txt').trim().replace(/[ \t]+$/gm, '');
+}
+assert(!sections.PROJECT_LICENSE.includes('-->'), 'Invalid license comment');
 const remaining = new Set(Object.keys(sections));
 const html = read('src/app.template.html').replace(/@@TYPEFORGE:(\w+)@@/g, (_, key) => {
   assert(remaining.delete(key), 'Unknown or repeated template section: ' + key);
