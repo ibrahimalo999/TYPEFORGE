@@ -1,4 +1,4 @@
-[**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site) · Yalnızca erişim izni olan hesaplar açabilir.
+[**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site/) · Yalnızca erişim izni olan hesaplar açabilir.
 
 # TypeForge 6.2.0
 
