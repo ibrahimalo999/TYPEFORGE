@@ -5,7 +5,7 @@ const cardLooks = [
   {tr:'Alev',en:'Flare',accent:'#ffdb76',glow:'#ff5226',base:'#200e13'}
 ];
 
-function v5DrawCard(canvas, result, includeName = false, look = cardLooks[0]) {
+function v5DrawCard(canvas, result, cardName = '', look = cardLooks[0]) {
   const c=canvas.getContext('2d'), {accent,glow,base}=look;
   const r=result.pace, score=r && paceScore(r);
   const speed=r?paceNumber(score.net):String(result.wpm);
@@ -94,7 +94,7 @@ function v5DrawCard(canvas, result, includeName = false, look = cardLooks[0]) {
   const stamp=new Date((r||result).date??Date.now()).toLocaleDateString(pt('tr-TR','en-GB'));
   label(stamp,60,703,23,muted);
   if(hasRaw)label(mode,242,703,23,muted,600,355);
-  if(includeName&&v5State.name)label(v5State.name,1140,703,27,accent,680,515,'right');
+  if(cardName)label(cardName,1140,703,27,accent,680,515,'right');
   else {
     c.fillStyle=accent;
     c.translate(1056,681);c.transform(1,0,-.46,1,0,0);
@@ -119,13 +119,24 @@ function v5ShareCard(result = v5LastResult) {
       ${cardLooks.map((l,i)=>`<button type="button" aria-pressed="${i===0}" style="--swatch:linear-gradient(125deg,${l.accent},${l.glow})">${pt(l.tr,l.en)}</button>`).join('')}
     </div>
     <div class="v5-card-options">
-      <label><input id="v5CardName" type="checkbox" ${v5State.name ? '' : 'disabled'}> Profil adımı ekle</label>
+      <div class="tf-card-identity">
+        <label><input id="v5CardName" type="checkbox" aria-controls="v5CardEditor"> ${v5State.name ? pt('Profil adımı ekle','Include my profile name') : pt('Karta adımı ekle','Add my name to the card')}</label>
+        <form id="v5CardEditor" hidden>
+          <input type="text" id="v5CardAlias" autocomplete="off" spellcheck="false" maxlength="24" enterkeyhint="done"
+            placeholder="${pt('Adın veya takma adın','Name or nickname')}" aria-label="${pt('Kartta görünecek ad','Name on the card')}" aria-describedby="v5CardHint">
+          <small id="v5CardHint">${pt('Yalnızca bu kartta görünür. En fazla 24 karakter.','Only shown on this card. Up to 24 characters.')}</small>
+        </form>
+      </div>
       <button class="v5-button primary" id="v5PNG">PNG olarak indir</button>
     </div>`
   );
-  const canvas=v5El('v5CardCanvas'), name=v5El('v5CardName');
+  const canvas=v5El('v5CardCanvas'), toggle=v5El('v5CardName');
+  const editor=v5El('v5CardEditor'), alias=v5El('v5CardAlias');
+  // Keep the draft inside this dialog. The saved profile is never modified.
+  alias.value=v5State.name;
   let look=cardLooks[0];
-  const draw=()=>v5DrawCard(canvas,result,name.checked,look);
+  const cardName=()=>toggle.checked ? alias.value.trim() : '';
+  const draw=()=>v5DrawCard(canvas,result,cardName(),look);
   const buttons=v5El('v5DialogBody').querySelectorAll('.tf-looks button');
   buttons.forEach((button,i)=>button.onclick=()=>{
     look=cardLooks[i];
@@ -137,8 +148,26 @@ function v5ShareCard(result = v5LastResult) {
   fonts.then(() => {
     if (canvas.isConnected) draw();
   });
-  name.onchange = draw;
+  toggle.onchange=()=>{
+    editor.hidden=!toggle.checked;
+    alias.setCustomValidity('');
+    if(toggle.checked && !alias.value.trim())alias.focus();
+    draw();
+  };
+  alias.oninput=()=>{
+    alias.setCustomValidity('');
+    draw();
+  };
+  editor.onsubmit=e=>{
+    e.preventDefault();
+    alias.blur();
+  };
   v5El('v5PNG').onclick = async () => {
+    if(toggle.checked && !cardName()){
+      alias.setCustomValidity(pt('Bir ad yaz veya kutunun işaretini kaldır.','Enter a name or uncheck the box.'));
+      alias.reportValidity();
+      return;
+    }
     await fonts;
     draw();
     canvas.toBlob((blob) => {

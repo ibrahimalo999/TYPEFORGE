@@ -266,7 +266,11 @@ async function check(name, run) {
         assert.equal(await page.evaluate(() => state.status), 'finished');
         assert(await page.locator('#graph').isVisible());
         await page.locator('[data-v5="share"]').click();
-        assert(await page.locator('#v5CardName').isDisabled());
+        assert(await page.locator('#v5CardName').isEnabled());
+        assert(await page.locator('#v5CardAlias').isHidden());
+        await page.locator('#v5CardName').check();
+        await page.locator('#v5CardAlias').fill('İpek');
+        assert.equal(await page.evaluate(()=>v5State.name),'');
         const download = page.waitForEvent('download');
         await page.locator('#v5PNG').click();
         const d = await download;

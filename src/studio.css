@@ -521,8 +521,12 @@ body[data-v5-motion=lively] .tf-print:after{content:'';position:absolute;inset:0
 .tf-looks button:before{content:'';width:17px;height:17px;border-radius:50%;background:var(--swatch)}
 .tf-looks button[aria-pressed=true]{background:var(--raised);border-color:var(--hot)}
 .v5-card-options{flex-wrap:wrap;justify-content:space-between;margin-top:19px;font-size:14px}
-.v5-card-options label{min-height:40px}
-.v5-card-options input{width:17px;height:17px;accent-color:var(--hot)}
+.tf-card-identity{flex:1 1 230px;min-width:0}
+.v5-card-options label{min-height:44px;cursor:pointer;width:fit-content}
+#v5CardName{width:19px;height:19px;accent-color:var(--hot);cursor:pointer}
+#v5Dialog #v5CardAlias{box-sizing:border-box;font:16px Inter,system-ui;min-height:44px;margin:3px 0 6px}
+#v5CardHint{display:block;font-size:13px;line-height:1.4;color:var(--dim)}
+.v5-card-options:has(#v5CardName:checked){align-items:flex-start}
 #v5PNG{font-size:14px}
 @media(max-width:500px){
   #v5Dialog:has(.tf-print){padding:16px;width:calc(100% - 18px)}

@@ -1,6 +1,6 @@
 [**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site/) · Herkese açık · Giriş veya kurulum gerekmez.
 
-# TypeForge 6.3.1
+# TypeForge 6.3.2
 
 **Deneme sürümü** · [Güncel HTML dosyası](https://github.com/ibrahimalo999/TYPEFORGE/blob/feat/typeforge-6/TypeForge.html) · [Son kararlı sürüm](https://github.com/ibrahimalo999/TYPEFORGE/releases/latest)
 
@@ -15,6 +15,11 @@ Dosyaları inceleyebilir, resmî sitede uygulamayı deneyebilir ve değiştirilm
 Yazılı izin olmadan değiştirme, dağıtma ve yeniden yayımlama yasaktır. Uygulamayı kendi adınızla veya başka bir adla Google Play’e, App Store’a, bir web sitesine ya da başka bir platforma yükleyemezsiniz. Ücretsiz sunmak veya kaynak göstermek bu kuralları değiştirmez.
 
 Kanuni istisnalar, [GitHub Hizmet Koşulları](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) kapsamındaki platform hakları ve [Inter yazı tipinin lisansı](src/fonts/OFL.txt) saklıdır.
+
+## 6.3.2 — Sonuç kartına ad ekleme
+
+- Profilinizde ad yoksa **Karta adımı ekle** kutusuna dokunup adınızı veya takma adınızı yazabilirsiniz. Kayıtlı bir adınız varsa **Profil adımı ekle** seçeneği bu adı getirir.
+- Yazdığınız ad önizlemede ve indirdiğiniz PNG’de görünür. Karttaki değişiklikler profilinizi etkilemez. İşareti kaldırarak adı gizleyebilirsiniz. Her kart başlangıçta adsız açılır.
 
 ## 6.3.1 — Sabit kelime sayacı ve daha okunaklı sonuç kartları
 
