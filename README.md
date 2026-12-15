@@ -1,8 +1,8 @@
-[**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site) · Şimdilik yalnızca site sahibi erişebilir.
+[**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site) · Yalnızca erişim izni olan hesaplar açabilir.
 
 # TypeForge 6.2.0
 
-**Deneme sürümü** · [Güncel HTML dosyası](https://github.com/ibrahimalo999/codex_ile_typeforge/blob/feat/typeforge-6/TypeForge.html) · [Son kararlı sürüm](https://github.com/ibrahimalo999/codex_ile_typeforge/releases/latest)
+**Deneme sürümü** · [Güncel HTML dosyası](https://github.com/ibrahimalo999/TYPEFORGE/blob/feat/typeforge-6/TypeForge.html) · [Son kararlı sürüm](https://github.com/ibrahimalo999/TYPEFORGE/releases/latest)
 
 TypeForge ile yazma hızınızı ölçün, belirli tuşları çalışın veya hikâye yazarak akıcılığınızı geliştirin. Deneme sitesinde geliştirme dalındaki sürüm çalışır. Ana daldaki `TypeForge.html` dosyası bu değişiklikler birleşene kadar önceki sürümdür. Çevrimdışı kullanmak için istediğiniz sürümün HTML dosyasını indirip tarayıcıda açın.
 
