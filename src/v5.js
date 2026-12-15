@@ -3,13 +3,13 @@ const V5_KEY = 'tf_v5';
 const V5_SKINS = [
   {
     id: 'orbit',
-    name: 'Orbit',
-    bg: '#141322',
-    surface: '#201e32',
-    ink: '#f4f1ff',
-    muted: '#aaa6c3',
-    accent: '#d8fc71',
-    purple: '#b7a0ff',
+    name: 'Graphite',
+    bg: '#101113',
+    surface: '#1b1d20',
+    ink: '#f6f6f7',
+    muted: '#a9acb4',
+    accent: '#ff7846',
+    purple: '#ff9263',
     sound: 'pop',
     caret: 'line',
   },
@@ -89,6 +89,7 @@ function v5Default() {
     adventures: {},
     chats: [],
     practice: {},
+    tests: [],
     frame: 'plain',
   };
 }
@@ -256,6 +257,7 @@ function v5Validate(raw) {
     throw Error('Sohbet kaydı geçersiz.');
   p.chats = [...new Set(raw.chats)];
   p.practice = v5ValidatePractice(raw.practice);
+  p.tests = paceValidateHistory(raw.tests);
   p.frame = ['plain', 'spark', 'nova'].includes(raw.frame)
     ? raw.frame
     : 'plain';
@@ -362,14 +364,15 @@ function v5RefreshHome() {
     day = p.days[v5Day()] || { done: [] },
     level = 1 + Math.floor(p.xp / 100);
   v5El('v5Avatar').textContent = p.avatar;
+  v5El('v5Avatar').hidden = p.avatar === '✦';
   v5El('v5Level').textContent = 'Seviye ' + level;
   v5El('v5XP').textContent = p.xp + ' XP';
   v5El('v5XPBar').style.width = (p.xp % 100) + '%';
   v5El('v5NextLevel').textContent =
     'Sonraki seviyeye ' + (100 - (p.xp % 100)) + ' XP';
   v5El('v5Greeting').textContent = p.name
-    ? `${p.name}, bugün senin ritmin nasıl? Bir hikâyeye dal ya da kendi rekorunun peşine düş.`
-    : 'Bir hikâyeye dal. Tuşlarla akışa geç. Her turda kendinin bir adım önüne geç.';
+    ? p.name
+    : 'Günlük hedefler';
   v5El('v5QuestDate').textContent = new Date().toLocaleDateString(
     LANG === 'tr' ? 'tr-TR' : 'en-US',
     { day: 'numeric', month: 'long' }
@@ -389,7 +392,7 @@ function v5RefreshHome() {
     .sort((a, b) => b.wpm - a.wpm)[0];
   v5El('v5GhostHint').textContent = best
     ? `${best.wpm} WPM · %${best.acc} doğruluk. Sıradaki hamle senin.`
-    : 'İlk turunu tamamla, izin burada kalsın.';
+    : '';
 }
 function v5Open(title, body) {
   const d = v5El('v5Dialog');
@@ -866,13 +869,16 @@ function v5Decode(code) {
 function v5Friends() {
   const run = v5LastRun || v5State.runs[v5State.runs.length - 1];
   v5Open(
-    'Aynı metinde buluşun.',
-    `<p>Bir kod gönder, arkadaşın aynı metni aynı kurallarla yazsın. Sonuç ekranında hız ve doğruluk yan yana görünür. Ayrı zamanlarda oynanır; hesap veya sunucu gerekmez. Süre veya paylaşılan metin bitince tur tamamlanır.</p>${run ? '<button class="v5-button primary" id="v5MakeCode">Son turumdan meydan okuma oluştur</button>' : '<p class="v5-message">Kod oluşturmak için önce en az 25 doğru karakterle bir tur bitir.</p>'}<label class="v5-field" for="v5Code">Arkadaşından gelen kod</label><textarea id="v5Code" placeholder="TF5.…" spellcheck="false" maxlength="200000"></textarea><p id="v5CodeError" class="v5-error" role="alert"></p><div class="v5-row"><button class="v5-button primary" id="v5Join">Meydan okumayı aç</button><button class="v5-button" id="v5ImportCode">Kod dosyası seç</button><input type="file" accept=".txt,text/plain" id="v5CodeFile" hidden></div>`
+    'Arkadaşla yarış',
+    `<p>Bir test bitirip kodunu gönder veya arkadaşının koduyla aynı metni aynı kurallarla yaz. İkiniz de kendi zamanınızda yarışabilirsiniz.</p><div id="paceInvite"></div>${run ? '<button class="v5-button primary" id="v5MakeCode">Son antrenmanımı paylaş</button>' : ''}<label class="v5-field" for="v5Code">Arkadaşından gelen kod</label><textarea id="v5Code" placeholder="TF6.… / TF5.…" spellcheck="false" maxlength="200000"></textarea><p id="v5CodeError" class="v5-error" role="alert"></p><div class="v5-row"><button class="v5-button primary" id="v5Join">Meydan okumayı aç</button><button class="v5-button" id="v5ImportCode">Kod dosyası seç</button><input type="file" accept=".txt,text/plain" id="v5CodeFile" hidden></div>`
   );
+  paceInvite();
   if (v5El('v5MakeCode')) v5El('v5MakeCode').onclick = () => v5ShareCode(run);
   v5El('v5Join').onclick = () => {
     try {
-      const r = v5Decode(v5El('v5Code').value);
+      const code = v5El('v5Code').value.trim();
+      if (code.startsWith('TF6.')) return paceJoin(code);
+      const r = v5Decode(code);
       v5Start({
         ...r,
         kind: 'friend',
@@ -928,7 +934,7 @@ function v5Celebrate() {
     el.className = 'v5-confetti';
     el.style.setProperty(
       '--c',
-      ['#d8fc71', '#b7a0ff', '#ff9fcb', '#ffb58d'][i % 4]
+      ['#ff7846', '#ff9263', '#ff9fcb', '#ffb58d'][i % 4]
     );
     el.style.setProperty('--x', 12 + Math.random() * 76 + 'vw');
     el.style.setProperty('--delay', Math.random() * 0.3 + 's');
@@ -1303,14 +1309,6 @@ document.querySelectorAll('.theme-sw').forEach((b) =>
     true
   )
 );
-document.querySelectorAll('.v5-card').forEach((c) =>
-  c.addEventListener('pointermove', (e) => {
-    if (v5State.motion === 'calm') return;
-    const r = c.getBoundingClientRect();
-    c.style.setProperty('--mx', e.clientX - r.left + 'px');
-    c.style.setProperty('--my', e.clientY - r.top + 'px');
-  })
-);
 v5El('v5Dialog').addEventListener('cancel', (e) => {
   e.preventDefault();
   v5Close();
@@ -1370,7 +1368,7 @@ document.addEventListener(
   true
 );
 
-document.querySelector('.v5-brand').onclick = (e) => {
+document.querySelector('.v5-nav .tf-brand').onclick = (e) => {
   e.preventDefault();
   resetStoryLibrary();
   v5El('enterTraining').focus();

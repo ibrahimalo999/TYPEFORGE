@@ -54,7 +54,7 @@ async function test(name, fn) {
         };
       });
     }
-    await test('Colorful home has real empty states and no horizontal overflow at desktop or phone widths', async () => {
+    await test('Studio home has real empty states and no horizontal overflow at desktop or phone widths', async () => {
       assert.equal(
         await page.locator('.preview-tag').textContent(),
         JSON.parse(fs.readFileSync('package.json')).version
@@ -120,7 +120,7 @@ async function test(name, fn) {
       await page.locator('#v5Motion').selectOption('calm');
       assert.equal(
         await page
-          .locator('.v5-mascot')
+          .locator('.tf-hero .tf-board')
           .evaluate((e) => getComputedStyle(e).animationName),
         'none'
       );
@@ -571,7 +571,7 @@ async function test(name, fn) {
       });
       assert.equal(
         await page
-          .locator('.v5-mascot')
+          .locator('.tf-hero .tf-board')
           .evaluate((e) => getComputedStyle(e).animationName),
         'none'
       );

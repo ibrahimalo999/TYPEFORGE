@@ -83,7 +83,7 @@ async function check(name, fn) {
         assert.match(await p.title(), /Stories and Letter Training/);
         assert.match(
           await p.locator('#welcomeTitle').textContent(),
-          /Own the keys/
+          /Speed test/
         );
         for (const action of [
           'looks',

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TypeForge 5.3.0 — Hikâye ve Harf Antrenmanı</title>
+<title>TypeForge 6.0 — Hız Testi, Hikâye ve Harf Antrenmanı</title>
 <style>
 :root{
   --bg:#323437; --sub:#646669; --sub-alt:#2c2e31; --text:#d1d0c5;
@@ -348,21 +348,21 @@ body.workspace-training{overflow-y:auto;}
 <body>
 <div id="langGate" class="lang-gate">
   <div class="lang-gate-inner" role="group" aria-label="Dil seçimi / Language choice">
-    <div class="lang-gate-logo">Type<span>Forge</span></div>
-    <div class="lang-gate-q">Hangi dili kullanacaksın?<br><span class="lang-gate-q-sub">Which language will you use?</span></div>
+    <div class="lang-gate-logo tf-brand"><i data-icon="brand"></i>TypeForge</div><div class="tf-board" aria-hidden="true"></div>
+    <div class="lang-gate-q">Dilini seç<br><span class="lang-gate-q-sub">Choose your language</span></div>
     <div class="lang-gate-opts">
       <button class="lang-opt" data-lang="tr">
-        <span class="lf">🇹🇷</span>
+        <span class="lf">TR</span>
         <span class="ln">Türkçe</span>
-        <span class="ld">Türkçe kelimeler ve klavye (ğ ö ç ü ı ş)</span>
+        <i data-icon="arrow"></i>
       </button>
       <button class="lang-opt" data-lang="en">
-        <span class="lf">🇬🇧</span>
+        <span class="lf">EN</span>
         <span class="ln">English</span>
-        <span class="ld">English words and keyboard</span>
+        <i data-icon="arrow"></i>
       </button>
     </div>
-    <button class="lang-restore" id="gateRestore">↺ Yedekten geri yükle</button>
+    <button class="lang-restore" id="gateRestore">Yedekten geri yükle · Restore backup</button>
     <div class="lang-gate-status" id="gateStatus"></div>
   </div>
 </div>
@@ -375,13 +375,13 @@ body.workspace-training{overflow-y:auto;}
 <main id="appWorkspace" hidden inert>
 
 <div class="top">
-  <div class="workspace-nav"><button class="cfg-btn" id="homeBtn" title="Çalışmayı bitir ve bölüm seçimine dön">← Bölümler</button><div class="logo">Type<span>Forge</span></div><span class="section-badge" id="sectionBadge">Hikâye</span></div>
+  <div class="workspace-nav"><button class="cfg-btn" id="homeBtn" title="Çalışmayı bitir ve bölüm seçimine dön">← Bölümler</button><div class="tf-brand"><i data-icon="brand"></i>TypeForge</div><span class="section-badge" id="sectionBadge">Hikâye</span></div>
   <div class="streak" id="streakBadge" title="Günlük hikâye hedefi ve seri"></div>
   <div class="top-btns">
     <button class="icon-btn" id="soundBtn" title="Ses efektleri">🔊</button>
-    <button class="icon-btn" id="historyBtn" title="Geçmiş">📊</button>
-    <button class="icon-btn" id="restartBtn" title="Yeniden başlat (Tab)">🔄</button>
-    <button class="icon-btn" id="settingsBtn" title="Ayarlar">⚙</button>
+    <button class="icon-btn" id="historyBtn" title="Geçmiş"><i data-icon="history"></i></button>
+    <button class="icon-btn" id="restartBtn" title="Yeniden başlat (Tab)"><i data-icon="repeat"></i></button>
+    <button class="icon-btn" id="settingsBtn" title="Ayarlar"><i data-icon="settings"></i></button>
   </div>
 </div>
 
@@ -390,7 +390,7 @@ body.workspace-training{overflow-y:auto;}
   <div class="cfg-group" id="trainingCharacters">
     <button class="cfg-btn" data-punct>@ noktalama</button>
     <button class="cfg-btn" data-numbers>1 2 3 rakam</button>
-    <button class="cfg-btn" data-hardmode title="Hata yaparsan sonraki harfe geçemezsin">🔒 zor mod</button>
+    <button class="cfg-btn" data-hardmode title="Hata yaparsan sonraki harfe geçemezsin">Zor mod</button>
   </div>
   <div class="cfg-group">
     <button class="cfg-btn on" data-mode="time">zaman</button>
@@ -562,12 +562,13 @@ body.workspace-training{overflow-y:auto;}
     <div class="cp-row"><label>Harfleri seç</label><span style="color:#54565a;font-size:11px;">tıkladığın harfler kullanılır — hiçbiri seçili değilse tüm alfabe kullanılır</span></div>
     <div class="mk-wrap" id="manualKeyboard"></div>
     <div class="cp-row" style="margin-top:14px;">
+      <button class="chip" id="leftHand">Sol el</button><button class="chip" id="rightHand">Sağ el</button>
       <button class="chip" id="mkAllToggle">tümünü seç</button>
       <button class="chip" id="mkTrOnly" style="display:none;">sadece Türkçe harfler</button>
     </div>
     <details id="trainingAdvanced"><summary>Ayrıntılı ayarlar</summary>
     <div class="cp-row">
-      <button class="chip" id="mkNumbers" aria-expanded="false" aria-controls="mkDigitPanel">🔢 rakam ekle ▾</button>
+      <button class="chip" id="mkNumbers" aria-expanded="false" aria-controls="mkDigitPanel">Rakam ekle ▾</button>
       <button class="chip" id="mkSymbolsToggle">＃ özel semboller ▾</button>
     </div>
     <div id="mkDigitPanel" hidden><div class="chip-row" id="mkDigitChips" style="margin-top:8px;"></div><p class="practice-note" id="mkDigitHint">Yalnızca seçtiğin rakamlar kullanılır. Üstteki rakam düğmesi rastgele modu açar.</p></div>
@@ -607,7 +608,7 @@ body.workspace-training{overflow-y:auto;}
     </div>
     </details><div id="trainingPlan" class="practice-note"></div>
     <div class="cp-row" style="justify-content:flex-end;">
-      <button id="mkStart" class="start-btn">▶ Başlat</button>
+      <button id="mkStart" class="start-btn">Başlat<i data-icon="arrow"></i></button>
     </div>
   </div>
 </div>
@@ -622,7 +623,7 @@ body.workspace-training{overflow-y:auto;}
   <div id="word-wrap" tabindex="0" aria-label="Yazma alanı"></div>
   <div id="coverageStatus" class="coverage-status" hidden></div>
   <div id="trainingStatus" class="training-status" role="status" aria-live="polite" hidden></div>
-  <div class="hint">restart: <kbd>tab</kbd> &nbsp; bitir: <kbd>esc</kbd></div>
+  <div class="hint">Yeniden başlat <kbd>Tab</kbd> &nbsp; Bitir <kbd>Esc</kbd></div>
   <div class="keymap show" id="keymap"></div>
 </div>
 
@@ -2108,7 +2109,7 @@ function modeLabel(){
   else if(isTraining()) m = 'özel harfler';
   else m = cfg.mode;
   if(state.hardModeActive) m += ' · zor mod';
-  return (isTraining()?'Harf Antrenmanı':'Hikâye')+' · '+m;
+  return (isTraining()?'Tuş antrenmanı':'Hikâye')+' · '+m;
 }
 function addHistoryEntry(r){
   const arr = loadHistory();
@@ -2548,7 +2549,7 @@ function buildManualKeyboard(){
   MK_ROWS.forEach(row=>{
     const r=document.createElement('div'); r.className='mk-row';
     row.forEach(ch=>{
-      const b=document.createElement('div'); b.className='mk-key'+(manualState.letters.has(ch)?' sel':''); b.textContent=ch; b.dataset.ch=ch;
+      const b=document.createElement('button'); b.className='mk-key'+(manualState.letters.has(ch)?' sel':''); b.textContent=ch; b.dataset.ch=ch;
       b.addEventListener('click',()=>{
         if(manualState.letters.has(ch)){ manualState.letters.delete(ch); b.classList.remove('sel'); }
         else { manualState.letters.add(ch); b.classList.add('sel'); }
@@ -2560,6 +2561,15 @@ function buildManualKeyboard(){
   });
 }
 function updateMkInfo(){
+  document.querySelectorAll('.mk-key').forEach(k=>k.setAttribute('aria-pressed',String(manualState.letters.has(k.dataset.ch))));
+  for(const hand of ['left','right']){
+    const selected=handKeys(hand);
+    const active=selected.length===manualState.letters.size&&selected.every(k=>manualState.letters.has(k));
+    const btn=document.getElementById(hand+'Hand');
+    btn.setAttribute('aria-pressed',String(active));
+    btn.classList.toggle('on',active);
+  }
+
   try{ if(aiTrainer.on){ aiTrainer.on = false; aiRefreshWeak(); } }catch(e){}
   const n=manualState.letters.size;
   document.getElementById('mkModeInfo').innerHTML = n===0
@@ -2585,6 +2595,13 @@ function setLetterSelection(set){
   const t = document.getElementById('mkAllToggle');
   if(t) t.textContent = manualState.letters.size===document.querySelectorAll('.mk-key').length ? 'tümünü kaldır' : 'tümünü seç';
   updateMkInfo(); saveManual();
+}
+function handKeys(hand){
+  const keys=(LANG==='tr'?MK_ROWS_TR:MK_ROWS_EN).flat();
+  return keys.filter(k=>'qwertasdfgzxcvb'.includes(k)===(hand==='left'));
+}
+for (const hand of ['left','right']){
+  document.getElementById(hand+'Hand').onclick=()=>setLetterSelection(handKeys(hand));
 }
 document.getElementById('mkTrOnly').addEventListener('click', ()=>setLetterSelection(ALPHA_SET_TR));
 document.getElementById('mkNumbers').addEventListener('click', function(){
@@ -2715,7 +2732,7 @@ function updateSoundIcon(){
   const btn=document.getElementById('soundBtn');
   const on = cfg.soundClick||cfg.soundError;
   btn.classList.toggle('active',on);
-  btn.textContent = on?'🔊':'🔇';
+  btn.innerHTML = tfIcon(on?'sound':'mute');
 }
 document.getElementById('soundBtn').addEventListener('click',()=>{
   const on = !(cfg.soundClick||cfg.soundError);
@@ -2928,7 +2945,7 @@ document.getElementById('bgDim').addEventListener('change',e=>e.target.blur());
 function hideLangGate(){
   const gate = document.getElementById('langGate');
   gate.classList.add('hide');
-  setTimeout(()=>{ gate.style.display='none'; if(!document.getElementById('welcome').hidden)document.getElementById('enterStory').focus(); }, 380);
+  setTimeout(()=>{ gate.style.display='none'; if(!document.getElementById('welcome').hidden)document.getElementById('enterTest').focus({preventScroll:true}); }, 380);
 }
 document.querySelectorAll('.lang-opt').forEach(btn=>{
   btn.addEventListener('click', ()=>{
@@ -3191,6 +3208,7 @@ loadCfg();
 if(cfg.mode==='custom'){cfg.section='training';cfg.mode='time';}
 if(!['story','training'].includes(cfg.section))cfg.section='story';
 try{ importManual(JSON.parse(localStorage.getItem('tf_manual')||'null')); }catch(e){}
+@@TYPEFORGE:ICONS@@
 syncUIFromCfg();
 
 
@@ -3201,7 +3219,7 @@ function syncSectionUI(){
   if(training)closeStoryOptions();
   document.getElementById('restartBtn').title=training?'Yeniden başlat (Tab)':'Yeni metin (Tab)';
   document.body.classList.toggle('workspace-training',training && !document.getElementById('appWorkspace').hidden);
-  document.getElementById('sectionBadge').textContent=training?'Harf Antrenmanı':'Hikâye';
+  document.getElementById('sectionBadge').textContent=training?'Tuş antrenmanı':'Hikâye';
   document.getElementById('sectionNote').textContent=training
     ? 'Seçili karakterler · Ölçülen satır hedefleri · İlk 40 kelimede harf kapsamı'
     : '';

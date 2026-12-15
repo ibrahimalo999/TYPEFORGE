@@ -1,6 +1,16 @@
-# TypeForge 5.4.0
+# TypeForge 6.0.0
 
 Tek dosyalık yazma pratiği uygulaması. `TypeForge.html` dosyasını indirip tarayıcıda açın. Kullanım için Node.js, API anahtarı veya kaynak klasörlerinin kurulumu gerekmez.
+
+## 6.0 — Hız testi, tuş antrenmanı ve hikâye kütüphanesi
+
+- **Hız testi** ilk karakterle başlar ve 120 saniye sürer. Büyük harf ve noktalama başlangıçta açıktır. İki ayarın dört birleşimi ve her dil için ayrı rekor tutulur. **Test performansı** seçili koşulları, **Tüm testler** ise her grupta son 40 testi ve kişisel rekoru gösterir. **Geçmiş** antrenman ve hikâye turlarına ayrılmıştır.
+- **Tuş antrenmanı** içinde Türkçe Q ve İngilizce QWERTY düzeni için sağ ve sol el kısayolları bulunur. **Hikâye kütüphanesi** klasik öykülere, seçimli Yol ayrımı maceralarına ve Yazışmalar bölümüne açılır.
+- İlk sürümdeki 14 Türkçe paragrafta 610 kelime, 70 büyük harf ve 87 noktalama işareti var. Rakamlar ve özel semboller tuş antrenmanında çalışılır. Metin havuzunda her dil için 14 özgün paragraf bulunur.
+- Testte kelimeler arasına bir boşluk yazın. Backspace ile önceki kelimeye de dönebilirsiniz. Fazla karakterler hız kazandırmaz. Süre bitince yarım kalan son kelime sayılmaz. Esc ile yarıda bırakılan testler kaydedilmez.
+- **Net hız** hesabında boşluklar ve noktalama dahil beş karakter bir standart kelimedir. Hatalı kalan her kelime için beş karakter düşülür. Kalan karakter sayısı beşe ve süreye (dakika) bölünür. Doğruluk net hızın brüt hıza oranıdır. Antrenmanın önceki puanlama yöntemi korunur.
+- **Arkadaşla yarış** için sonuç kartından TF6 kodunu paylaşın. Kod, metin sırasını belirleyen sayı, dil, sürüm, yazım ayarları, karakter ve hatalı kelime sayılarını taşır. İki oyuncu aynı metni ayrı zamanlarda yazar. Net hız eşitse doğruluk belirleyicidir. Kodun sağlama toplamı kopyalama hatalarını yakalar. Çevrimdışı skorlar kimlik veya sınav doğrulaması sunmaz. TF5 antrenman kodları hâlâ açılır.
+- `src/passages.json` ve `src/pace-model.js` birlikte TF6.1 metnini ve puanını belirler. Metin havuzunu, sıralama algoritmasını veya puanlamayı değiştirirken yeni bir kod sürümü kullanın. Uygulamanın görselleri ve Inter yazı tipi tek HTML içinde gömülüdür.
 
 ## 5.4 — Hikâyede devam, boşluk ve okuma konforu
 
@@ -95,7 +105,7 @@ npm test
 npm run audit:content
 ```
 
-`npm test` önce uygulamayı derler. On bir test takımı klavye girişini, içerik seçeneklerini, eski yedekleri, hata istatistiklerini ve diğer kullanıcı akışlarını yerel HTTP üzerinden sınar. İndirilen dosyadan çevrimdışı açılış, yazma ve dil kaydını da denemek için `node tests/standalone.cjs` çalıştırılır. Bu kontrol tarayıcının yerel HTML açılışına izin verdiği bir ortam gerektirir.
+`npm test` önce uygulamayı derler. On üç test takımı klavye girişini, içerik seçeneklerini, eski yedekleri, hata istatistiklerini ve diğer kullanıcı akışlarını yerel HTTP üzerinden sınar. İndirilen dosyadan çevrimdışı açılış, yazma ve dil kaydını da denemek için `node tests/standalone.cjs` çalıştırılır. Bu kontrol tarayıcının yerel HTML açılışına izin verdiği bir ortam gerektirir.
 
 ### Çalışma ve kesintiden devam
 

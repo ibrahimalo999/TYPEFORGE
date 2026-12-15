@@ -1,10 +1,11 @@
 function v5DrawCard(canvas, result, includeName = false) {
+  if (result.pace) return paceDrawCard(canvas,result.pace,includeName);
   const x = canvas.getContext('2d');
   const english = interfaceLang() === 'en';
-  const ink = '#202337',
+  const ink = '#191b1e',
     muted = '#646779',
     paper = '#f7f5f0',
-    accent = '#cbc3f5';
+    accent = '#ff8651';
   const text = (value, left, top, size, weight = 500, color = ink, width) => {
     x.fillStyle = color;
     x.font = `${weight} ${size}px Inter, sans-serif`;
@@ -20,7 +21,7 @@ function v5DrawCard(canvas, result, includeName = false) {
   x.fillRect(0, 0, 1200, 750);
   box(48, 48, 47, 47, 14, ink);
   text('tf', 59, 81, 27, 750, paper);
-  text('typeforge', 109, 80, 27, 750);
+  text('TypeForge', 109, 80, 27, 750);
   x.textAlign = 'right';
   text(
     english ? 'TYPING PRACTICE' : 'YAZMA ÇALIŞMASI',
@@ -69,7 +70,7 @@ function v5DrawCard(canvas, result, includeName = false) {
     446,
     18,
     500,
-    '#434356'
+    '#322016'
   );
   text(english ? 'DURATION' : 'SÜRE', 54, 566, 14, 600, muted);
   text(

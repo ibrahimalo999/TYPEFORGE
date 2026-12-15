@@ -33,12 +33,13 @@ async function check(name, run) {
     await page.locator('[data-lang="tr"]').click();
     await page.locator('#langGate').waitFor({ state: 'hidden' });
     await check(
-      'Home has two primary choices; story formats share a keyboard-accessible library',
+      'Home has a speed test and two practice choices; story formats share a keyboard-accessible library',
       async () => {
         assert.equal(
           await page.locator('#homeChoices .v5-primary-grid>button').count(),
           2
         );
+        assert(await page.locator('#enterTest').isVisible());
         assert.equal(await page.locator('#settingsPanel').isVisible(), false);
         await page.locator('#enterStory').click();
         assert(await page.locator('#storyLibrary').isVisible());

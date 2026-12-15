@@ -1,40 +1,70 @@
 <section id="welcome" class="welcome" aria-labelledby="welcomeTitle">
  <div class="v5-shell">
   <header class="v5-nav">
-   <a class="v5-brand" href="#" aria-label="TypeForge ana sayfa"><span class="v5-mark">tf<span>✦</span></span>typeforge<span class="preview-badge"><span class="preview-tag">5.4.0</span> · TR deneme</span></a>
-   <nav><button data-v5="history">Geçmiş</button><button data-v5="looks">Ayarlar</button><button data-v5="profile" class="v5-profile"><span id="v5Avatar">✦</span><span id="v5Level">Seviye 1</span><span class="v5-online" aria-label="Bu cihazda kayıtlı"></span></button></nav>
+   <a class="tf-brand" href="#" aria-label="TypeForge ana sayfa"><i data-icon="brand"></i>TypeForge</a>
+   <nav>
+    <button data-v5="history" aria-label="Geçmiş"><i data-icon="history"></i><span>Geçmiş</span></button>
+    <button data-v5="looks" aria-label="Ayarlar"><i data-icon="settings"></i><span>Ayarlar</span></button>
+    <button data-v5="profile" class="v5-profile" aria-label="Profil"><span id="v5Avatar"></span><i data-icon="user"></i></button>
+   </nav>
   </header>
   <div id="homeChoices">
-   <div class="v5-hero">
-    <div class="v5-hero-copy"><div class="v5-eyebrow">KENDİ RİTMİNDE GELİŞ</div><h1 id="welcomeTitle">Klavye sende.<br><span>Ritmi yakala.</span></h1><p id="v5Greeting"></p></div>
-   <div class="v5-playground" aria-hidden="true"><div class="v5-orbit"></div><div class="v5-sticker s1">make some <br><b>KEY NOISE!</b></div><span class="v5-spark a">✳</span><span class="v5-spark b">✦</span><div class="v5-mascot"><div class="v5-eyes"><i></i><i></i></div><div class="v5-smile"></div><span class="v5-cheek"></span></div><div class="v5-key k1">A</div><div class="v5-key k2">↵</div><div class="v5-key k3">Ş</div><div class="v5-sticker s2">%100 sen ✶</div><div class="v5-floor"></div></div>
+   <div class="tf-hero">
+    <div class="tf-board" aria-hidden="true"></div>
+    <div class="tf-meta"><i data-icon="clock"></i><span>2 DAKİKA</span><b></b><span id="testLanguage"></span></div>
+    <h1 id="welcomeTitle">Hız testi</h1>
+    <p>Yazma hızını ölç, doğruluğunu gör.</p>
+    <div class="tf-switches">
+     <label><input type="checkbox" role="switch" id="testCase" checked><i></i>Büyük harf</label>
+     <label><input type="checkbox" role="switch" id="testPunctuation" checked><i></i>Noktalama</label>
+     <button id="testInfo" aria-label="Test kuralları" title="Test kuralları"><i data-icon="info"></i></button>
+    </div>
+    <div class="tf-actions">
+     <button id="enterTest" class="tf-btn action">Teste başla<i data-icon="arrow"></i></button>
+     <button data-v5="friends" class="tf-btn"><i data-icon="friends"></i>Arkadaşla yarış</button>
+    </div>
    </div>
    <div class="v5-primary-grid">
-    <button class="v5-card v5-training" id="enterTraining"><span class="v5-pill">HEDEFLİ ÇALIŞMA</span><h2>Harf Antrenmanı</h2><p>Belirli harfleri, rakamları ve sembolleri çalış.</p><span class="v5-card-foot">Harflerini seç <span aria-hidden="true">→</span></span></button>
-    <button class="v5-card v5-story" id="enterStory"><span class="v5-pill">OKU, YAZ, KEŞFET</span><h2>Hikâye</h2><p>Hikâye okuyarak yazma hızını geliştir.</p><span class="v5-card-foot">Hikâyeleri keşfet <span aria-hidden="true">→</span></span></button>
+    <button class="tf-tile tf-keys" id="enterTraining">
+     <i data-icon="keyboard"></i><h2>Tuş antrenmanı</h2>
+     <p>Harfleri, rakamları veya çalışmak istediğin eli seç.</p>
+     <span>Antrenmanı ayarla<i data-icon="arrow"></i></span>
+    </button>
+    <button class="tf-tile tf-books" id="enterStory">
+     <i data-icon="book"></i><h2>Hikâye kütüphanesi</h2>
+     <p>Öyküler, seçimli maceralar ve mesajlarla akıcılık kazan.</p>
+     <span>Kütüphaneyi aç<i data-icon="arrow"></i></span>
+    </button>
    </div>
-   <div class="v52-tools">
-    <button data-v5="ghost"><strong>Kendi rekorunla yarış</strong><small id="v5GhostHint"></small></button>
-    <button data-v5="friends"><strong>Arkadaşına meydan oku</strong><small>Kodunu paylaş, aynı metinde çalış.</small></button>
-   </div>
-   <section class="v5-bottom">
-    <div class="v5-quests"><div class="v5-section-title"><h2>Günlük hedeflerin</h2><span id="v5QuestDate"></span></div><div id="v5Quests"></div></div>
-    <button class="v5-level-card" data-v5="profile"><span>GELİŞİMİN</span><strong id="v5XP">0 XP</strong><div class="v5-progress"><i id="v5XPBar"></i></div><small id="v5NextLevel"></small></button>
+   <section class="tf-track">
+    <div class="tf-row"><h2><i data-icon="trend"></i>Test performansı</h2><button id="testHistory">Tüm testler<i data-icon="arrow"></i></button></div>
+    <div id="testStats"></div>
    </section>
+   <div class="tf-shortcuts">
+    <button data-v5="ghost"><i data-icon="repeat"></i>Antrenman rekorunla yarış<i data-icon="diagonal"></i></button>
+    <span id="v5GhostHint"></span>
+    <details id="goals"><summary>Günlük hedefler</summary>
+     <div class="v5-bottom">
+      <div><div class="v5-section-title"><span id="v5Greeting"></span><span id="v5QuestDate"></span></div><div id="v5Quests"></div></div>
+      <button class="v5-level-card" data-v5="profile"><span id="v5Level"></span><strong id="v5XP"></strong><div class="v5-progress"><i id="v5XPBar"></i></div><small id="v5NextLevel"></small></button>
+     </div>
+    </details>
+   </div>
   </div>
   <section id="storyLibrary" hidden aria-labelledby="storyLibraryTitle">
-   <button class="v52-back" id="libraryBack">← Ana sayfa</button>
-   <h1 id="storyLibraryTitle">Bir sonraki hikâyen.</h1>
-   <p class="v52-intro">Bir metne dal, yolunu seç ya da konuşmanın devamını keşfet.</p>
+   <button class="v52-back" id="libraryBack"><i data-icon="back"></i>Ana sayfa</button>
+   <h1 id="storyLibraryTitle">Hikâye kütüphanesi</h1>
+   <p class="v52-intro">Okumak ve yazmak için bir anlatım biçimi seç.</p>
    <button class="v52-resume" id="libraryResume" hidden><span>Hikâyeye devam et</span><strong id="libraryResumeTitle"></strong></button>
    <div class="v52-story-grid">
-    <button class="v5-card v5-story" id="enterClassic"><span class="v5-pill">24 TÜR</span><h2>Klasik hikâyeler</h2><p>Gizemden bilim kurguya, kendi hızında yaz.</p><span class="v5-card-foot">Türünü seç, başla <span aria-hidden="true">→</span></span></button>
-    <button class="v5-card v5-adventure" data-v5="adventures"><span class="v5-pill">SEÇİMLİ MACERALAR</span><h2>Yolunu sen seç</h2><p>Bölümü tamamla, sonraki adımı seç. Her karar farklı bir son.</p><span class="v5-card-foot">Maceraları gör <span aria-hidden="true">→</span></span></button>
-    <button class="v5-card v52-chat-card" data-v5="chats"><span class="v5-pill">MESAJ HİKÂYELERİ</span><h2>Bir mesajın var</h2><p>Mesajı yaz, konuşmanın devamı açılsın.</p><span class="v5-card-foot">Sohbetleri gör <span aria-hidden="true">→</span></span></button>
+    <button class="tf-tile" id="enterClassic"><i data-icon="book"></i><h2>Klasik öyküler</h2><p>Gizemden bilim kurguya, 24 tür arasından bir metin seç.</p><span>Türleri keşfet<i data-icon="arrow"></i></span></button>
+    <button class="tf-tile" data-v5="adventures"><i data-icon="path"></i><h2>Yol ayrımı</h2><p>Her bölümün sonunda bir karar ver, hikâyenin sonunu belirle.</p><span>Maceraları gör<i data-icon="arrow"></i></span></button>
+    <button class="tf-tile" data-v5="chats"><i data-icon="chat"></i><h2>Yazışmalar</h2><p>Mesajı yaz, konuşmanın devamı açılsın.</p><span>Sohbetleri gör<i data-icon="arrow"></i></span></button>
    </div>
   </section>
-  <footer class="v5-footer"><span>Fiziksel klavyeyle çalışmak için tasarlandı.</span><div><button data-v5="backup">Yedeğimi indir</button><button id="homeRestore">Yedekten geri yükle</button></div></footer>
+  <footer class="v5-footer"><span>TypeForge <span class="preview-tag">6.0.0</span></span><div><button data-v5="backup">Yedeğimi indir</button><button id="homeRestore">Yedekten geri yükle</button></div></footer>
  </div>
 </section>
+<main id="pace" hidden></main>
 <dialog id="v5Dialog" aria-labelledby="v5DialogTitle"><div class="v5-dialog-top"><span class="v5-kicker">TYPEFORGE</span><button id="v5Close" aria-label="Kapat">✕</button></div><h2 id="v5DialogTitle"></h2><div id="v5DialogBody"></div></dialog>
 <div id="v5Toast" role="status" aria-live="polite"></div>

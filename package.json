@@ -1,10 +1,10 @@
 {
   "name": "typeforge",
-  "version": "5.4.0",
+  "version": "6.0.0",
   "private": true,
   "scripts": {
     "build:training": "npm run build",
-    "test": "node tests/smoke.cjs && node tests/training.cjs && node tests/refinements.cjs && node tests/story-options.cjs && node tests/library.cjs && node tests/story-case.cjs && node tests/typing-boundaries.cjs && node tests/v5.cjs && node tests/language-save.cjs && node tests/ux52.cjs && node tests/features53.cjs && node tests/features54.cjs",
+    "test": "node tests/smoke.cjs && node tests/training.cjs && node tests/refinements.cjs && node tests/story-options.cjs && node tests/library.cjs && node tests/story-case.cjs && node tests/typing-boundaries.cjs && node tests/v5.cjs && node tests/language-save.cjs && node tests/ux52.cjs && node tests/features53.cjs && node tests/features54.cjs && node tests/pace.cjs",
     "build": "node scripts/build-library.cjs && node scripts/build-english.cjs && node scripts/embed-training.cjs",
     "audit:content": "python3 scripts/audit-content.py",
     "pretest": "npm run build"

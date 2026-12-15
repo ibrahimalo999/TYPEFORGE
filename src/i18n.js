@@ -2,7 +2,7 @@
 let UI_LANG=LANG,tfHoldLocale=0;
 const tfOriginalTitle=document.title;
 const tfTextSources=new WeakMap(),tfAttributeSources=new WeakMap();
-const tfUiExcluded='script,style,#word-wrap,#manualKeyboard,#keymap,#langGate';
+const tfUiExcluded='script,style,#word-wrap,#manualKeyboard,#keymap,#langGate,#pace';
 const tfUiTextExcluded=tfUiExcluded+',#v5Name,#v5Code,#v5Outgoing';
 function interfaceLang(){try{return UI_LANG;}catch(e){return LANG;}}
 function tfText(value){
@@ -66,7 +66,7 @@ function tfLocalize(root=document.body){
  if(root.nodeType===Node.TEXT_NODE){tfTranslateNode(root);return;}
  if(!(root instanceof Element)||root.closest(tfUiExcluded))return;
  tfTranslateElement(root);for(const el of root.querySelectorAll('[title],[placeholder],[aria-label]'))tfTranslateElement(el);const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode(n){return n.nodeType===1&&n.matches(tfUiExcluded)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});let node;while(node=walk.nextNode()){if(node.nodeType===3)tfTranslateNode(node);else tfTranslateElement(node);}
- document.documentElement.lang=interfaceLang();document.title=interfaceLang()==='en'?tfOriginalTitle.replace('Hikâye ve Harf Antrenmanı','Stories and Letter Training'):tfOriginalTitle;
+ document.documentElement.lang=interfaceLang();document.title=interfaceLang()==='en'?tfOriginalTitle.replace('Hız Testi, Hikâye ve Harf Antrenmanı','Speed Test, Stories and Letter Training'):tfOriginalTitle;
 }
 const tfObserver=new MutationObserver(records=>{const roots=new Set();for(const r of records){const n=r.target,el=n.nodeType===1?n:n.parentElement;if(el&&!el.closest(tfUiExcluded))roots.add(n);}for(const root of roots)tfLocalize(root);});
 tfObserver.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['title','placeholder','aria-label']});
@@ -80,7 +80,7 @@ const tfOriginalHome=openHome;openHome=function(){tfOriginalHome();tfRestorePrac
 const tfOriginalStart=startNewTest;startNewTest=function(replay){tfHoldLocale++;try{return tfOriginalStart(replay);}finally{tfHoldLocale--;tfLocalize();}};
 const tfOriginalRestore=applySnapshot;applySnapshot=function(raw){const before=UI_LANG;try{const result=tfOriginalRestore(raw);tfLocalize();return result;}catch(e){UI_LANG=before;tfLocalize();throw e;}};
 const tfOriginalV5Open=v5Open;v5Open=function(title,body){tfOriginalV5Open(title,body);tfLocalize(v5El('v5Dialog'));};
-const tfOriginalV5Refresh=v5RefreshHome;v5RefreshHome=function(){tfOriginalV5Refresh();v5El('welcome').querySelector('.v5-key.k3').textContent=interfaceLang()==='en'?'S':'Ş';v5El('v5QuestDate').textContent=new Date().toLocaleDateString(interfaceLang()==='en'?'en-US':'tr-TR',{day:'numeric',month:'long'});tfLocalize(v5El('welcome'));};
+const tfOriginalV5Refresh=v5RefreshHome;v5RefreshHome=function(){tfOriginalV5Refresh();if(typeof paceStats==='function')paceStats();v5El('v5QuestDate').textContent=new Date().toLocaleDateString(interfaceLang()==='en'?'en-US':'tr-TR',{day:'numeric',month:'long'});tfLocalize(v5El('welcome'));};
 const tfOriginalDownload=v5Download;v5Download=function(blob,name){if(interfaceLang()==='en')name=name.replace('sonuc','result').replace('yedek','backup').replace('meydan-okuma','challenge');return tfOriginalDownload(blob,name);};
 const tfOriginalSettingsValues=settingsValues;settingsValues=function(){return {...tfOriginalSettingsValues(),play:v5Snapshot()};};
 const tfOriginalSnapshot=buildSnapshot;buildSnapshot=function(){const s=tfOriginalSnapshot();if(!settingsDirty||!settingsBaseline)s.lang=interfaceLang();if(settingsDirty&&settingsBaseline?.play){s.play.skin=settingsBaseline.play.skin;s.play.motion=settingsBaseline.play.motion;};return s;};

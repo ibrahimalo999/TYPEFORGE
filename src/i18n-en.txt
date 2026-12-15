@@ -522,3 +522,39 @@ Geniş|||Wide
 Uygula, değişiklikleri kalan metne uygular. Tamamlanan kısım korunur.|||Apply changes to the remaining text. Completed progress stays saved.
 Üç seçimli macera, her birinde dört farklı son. Bölümü yazarak tamamla, sonra yolunu seç. Yazım seçeneklerini ve çalışma süresini kendin belirle.|||Three branching stories, each with four endings. Type the chapter, then choose your path. Set your own typing options and session length.
 Yaklaşık 3 bölüm · seçim sana ait|||About 3 chapters · the choice is yours
+Profil|||Profile
+2 DAKİKA|||2 MINUTES
+Hız testi|||Speed test
+Yazma hızını ölç, doğruluğunu gör.|||Measure your typing speed and accuracy.
+Büyük harf|||Capitals
+Noktalama|||Punctuation
+Test kuralları|||Test rules
+Teste başla|||Start test
+Arkadaşla yarış|||Challenge a friend
+Tuş antrenmanı|||Key practice
+Harfleri, rakamları veya çalışmak istediğin eli seç.|||Focus on specific letters, numbers or one hand.
+Antrenmanı ayarla|||Set up practice
+Hikâye kütüphanesi|||Story library
+Öyküler, seçimli maceralar ve mesajlarla akıcılık kazan.|||Build fluency with stories, branching adventures and chats.
+Kütüphaneyi aç|||Open library
+Test performansı|||Test performance
+Tüm testler|||All tests
+Antrenman rekorunla yarış|||Race your best practice round
+Günlük hedefler|||Daily goals
+Okumak ve yazmak için bir anlatım biçimi seç.|||Choose a format to read and type.
+Klasik öyküler|||Classic stories
+Gizemden bilim kurguya, 24 tür arasından bir metin seç.|||Pick from 24 genres, from mysteries to science fiction.
+Türleri keşfet|||Explore genres
+Yol ayrımı|||Crossroads
+Her bölümün sonunda bir karar ver, hikâyenin sonunu belirle.|||Make a decision at the end of each chapter to shape your ending.
+Yazışmalar|||Conversations
+Sol el|||Left hand
+Sağ el|||Right hand
+Bir test bitirip kodunu gönder veya arkadaşının koduyla aynı metni aynı kurallarla yaz. İkiniz de kendi zamanınızda yarışabilirsiniz.|||Finish a test and send your code or use a friend's code to type the same text with the same rules. You can take the test at different times.
+Son antrenmanımı paylaş|||Share my last practice round
+Test geçmişi geçersiz.|||Invalid test history.
+Başlat|||Start
+Rakam ekle ▾|||Add digits ▾
+Zor mod|||Hard mode
+Yeniden başlat|||Restart
+Bitir|||End
