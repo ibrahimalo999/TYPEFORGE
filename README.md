@@ -1,8 +1,43 @@
 [**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site) · Şimdilik yalnızca site sahibi erişebilir.
 
-# TypeForge 5.4.0
+# TypeForge 6.2.0
 
-Tek dosyalık yazma pratiği uygulaması. `TypeForge.html` dosyasını indirip tarayıcıda açın. Kullanım için Node.js, API anahtarı veya kaynak klasörlerinin kurulumu gerekmez.
+**Deneme sürümü** · [Güncel HTML dosyası](https://github.com/ibrahimalo999/codex_ile_typeforge/blob/feat/typeforge-6/TypeForge.html) · [Son kararlı sürüm](https://github.com/ibrahimalo999/codex_ile_typeforge/releases/latest)
+
+TypeForge ile yazma hızınızı ölçün, belirli tuşları çalışın veya hikâye yazarak akıcılığınızı geliştirin. Deneme sitesinde geliştirme dalındaki sürüm çalışır. Ana daldaki `TypeForge.html` dosyası bu değişiklikler birleşene kadar önceki sürümdür. Çevrimdışı kullanmak için istediğiniz sürümün HTML dosyasını indirip tarayıcıda açın.
+
+## 6.2.0 — Karakter bazlı hız testi ve daha büyük göstergeler
+
+- **Boşlukta takılma düzeltildi.** Hız testinde boşluk yerine bir harf yazarsanız o konum tek hata sayılır. Küçük kırmızı işaret hatalı boşluğu gösterir. Sonraki tuş doğrudan yeni kelimenin ilk harfine gider. Arka arkaya yanlış yazsanız bile imleç ilerler. **Backspace** ile önceki kelimeye dönebilirsiniz.
+- **Puanlama değişti.** Her tuş metindeki tek bir konuma karşılık gelir. Hatalar birbirinden bağımsız sayılır. Bir harf hatası artık tüm kelimenin puanını götürmez. Süre dolduğunda son kelimenin yazılmış kısmı da sayılır. Silinen karakterler puana girmez.
+- **Sonuçlar ayrıntılandı.** Doğru ve toplam karakter sayısını, kalan hataları, düzeltilen hataları ve silme sayısını görebilirsiniz. Aynı konumda birden fazla denemeden sonra doğru yazarsanız tek düzeltme sayılır. Düzeltmeler ek puan kaybettirmez.
+- **Göstergeler büyüdü.** Canlı WPM ve doğruluk değerleri, ana sayfadaki istatistikler, sonuçlar, geçmiş, yarış karşılaştırmaları ve PNG kartları daha büyük yazıyla gösterilir. Antrenman ve hikâyede de göstergeler büyüdü. Bu iki bölümün puanlaması korundu.
+- **Eski kayıtlar korundu.** Önceki sonuçlar geçmişte “Eski puanlama” etiketiyle açılır. Yeni rekorlar ve yarışlar karakter bazlı **TF6.2** kurallarını kullanır. Eski bir TF6.1 kodu aynı metni açar. Arkadaşınızla yeni puanları karşılaştırmak için tur sonunda yeni kodu paylaşın.
+
+### İki dakikalık testte puanlama
+
+Boşluk ve noktalama dahil beş karakter bir standart kelimedir. WPM dakikadaki standart kelime sayısını gösterir. Örneğin iki dakikada 600 karakter yazıp dört hata bıraktığınızda 596 doğru karakteriniz olur.
+
+| Gösterge | Hesap | Örnek sonuç |
+| --- | --- | --- |
+| Brüt hız | Yazılı kalan karakter sayısı ÷ 5 ÷ dakika | 60 WPM |
+| Net hız | Doğru karakter sayısı ÷ 5 ÷ dakika | 59,6 WPM |
+| Doğruluk | Doğru karakter sayısı ÷ yazılı kalan karakter sayısı × 100 | %99,3 |
+
+## 6.1.0 — Kısa açıklamalar
+
+- Ana sayfa, hikâye kütüphanesi, antrenman ve ayarlara 15 bilgi simgesi eklendi. Daire içindeki **i** simgesi küçük bir açıklama açar. Kapatmak için dışarı dokunun, kapatma düğmesini kullanın veya **Esc** tuşuna basın.
+- **Yol ayrımı** ve **Yazışmalar** kendi örnekleriyle açıklanır. **Hız testi** açıklamasında puanlamayı ve mevcut ayarlarınıza göre biçimlenen örnek metni açabilirsiniz.
+- Deneme adresi README’nin ilk satırına eklendi. Derleme bu bağlantıyı korur ve başlıktaki sürümü `package.json` ile eşitler.
+
+## 6.0.0 — Hız testi, tuş antrenmanı ve hikâye kütüphanesi
+
+- **Hız testi** ilk karakterle başlar ve 120 saniye sürer. Büyük harf ve noktalama başlangıçta açıktır. İki ayarın dört birleşimi ve her dil için ayrı rekor tutulur. **Test performansı** seçili koşulları, **Tüm testler** ise her grupta son 40 testi ve kişisel rekoru gösterir. **Geçmiş** bölümünden antrenman, hikâye ve hız testi kayıtlarına ulaşabilirsiniz.
+- Ana sayfa, dil seçimi ve hikâye kütüphanesi yenilendi. Klavye, kitap görselleri ve Inter yazı tipi tek HTML dosyasına gömüldü. Ana sayfadan açılan geçmiş paneli ve klavye odağı düzeltildi.
+- **Tuş antrenmanı** Türkçe Q ve İngilizce QWERTY için sağ ve sol el kısayolları kazandı. **Hikâye kütüphanesi** klasik öyküleri, seçimli **Yol ayrımı** maceralarını ve **Yazışmalar** bölümünü bir araya getirdi. Türkçe deneme hikâyeleri genişletildi.
+- Hız testi için her dilde 14 özgün paragraf eklendi. İlk Türkçe havuzda 610 kelime, 70 büyük harf ve 87 noktalama işareti bulunur. Rakam ve özel sembol çalışmaları tuş antrenmanındadır.
+- **Arkadaşla yarış** ve **Rekorunla yarış** aynı metni aynı ayarlarla tekrar açar. Sonuçlar PNG olarak indirilebilir. Arkadaşlar farklı zamanlarda yarışabilir. Net hız eşitse doğruluk belirleyicidir. Çevrimdışı yarış kodları kopyalama hatalarını denetler, kimlik doğrulaması yapmaz. TF5 antrenman kodları desteklenir.
+- **Eski hesaplama** 6.0 ve 6.1 sürümlerinde her hatalı kelime için beş karakter düşüyor, sürenin sonunda tamamlanmamış kelimeyi saymıyordu. Bu yöntem 6.2.0 ile değişti.
 
 ## 5.4 — Hikâyede devam, boşluk ve okuma konforu
 
@@ -97,7 +132,7 @@ npm test
 npm run audit:content
 ```
 
-`npm test` önce uygulamayı derler. On bir test takımı klavye girişini, içerik seçeneklerini, eski yedekleri, hata istatistiklerini ve diğer kullanıcı akışlarını yerel HTTP üzerinden sınar. İndirilen dosyadan çevrimdışı açılış, yazma ve dil kaydını da denemek için `node tests/standalone.cjs` çalıştırılır. Bu kontrol tarayıcının yerel HTML açılışına izin verdiği bir ortam gerektirir.
+`npm test` önce uygulamayı derler. Test takımları klavye girişini, içerik seçeneklerini, eski yedekleri, hata istatistiklerini ve diğer kullanıcı akışlarını yerel HTTP üzerinden sınar. İndirilen dosyadan çevrimdışı açılış, yazma ve dil kaydını da denemek için `node tests/standalone.cjs` çalıştırılır. Bu kontrol tarayıcının yerel HTML açılışına izin verdiği bir ortam gerektirir.
 
 ### Çalışma ve kesintiden devam
 
@@ -107,6 +142,8 @@ npm run audit:content
 4. Pull request’te değişikliği ve sınama sonucunu özetle. GitHub’ın ilgili commit için başarılı bir doğrulama gösterdiğini kontrol et. Bir dal gönderiminden sonra çalışma oluşmadıysa `gh workflow run verify.yml --ref DAL_ADI` ile başlat, sonuçtaki commit kimliğini doğrula ve başarılı olunca birleştir.
 
 ### Doğrulanmış paket ve sürüm
+
+Her yeni sürümde deneme bağlantısını ilk satırda tutun. Yeni özellikleri, değişen kuralları ve düzeltilen hataları sürüm numarasıyla en üste ekleyin. Önceki notları koruyun ve ana README ile geliştirme dalındaki README’yi birlikte güncelleyin. Metin havuzu, sıralama veya puanlama değişirse yarış kodu sürümünü de güncelleyin.
 
 `python3 scripts/release.py --check-file` mevcut commit’i geçici, temiz bir klasöre açar. Bağımlılıkları kilit dosyasından kurar, HTML’yi sıfırdan üretir ve sürüm kontrolündeki kopyayla karşılaştırır. Testleri, içerik incelemesini ve envanteri o kopyada çalıştırır. `dist/` altında sürümlü HTML, kaynak ZIP’i, SHA-256 listesi ve kaynak commit’i belirten `verification.json` oluşur. Yerel dosya açılışını engelleyen ortamlarda `python3 scripts/release.py` HTTP kontrollerini çalıştırır ve atlanan dosya kontrolünü manifeste yazar.
 
