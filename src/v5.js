@@ -1323,7 +1323,7 @@ applyTheme();
 v5RefreshHome();
 
 // The shared settings panel is available on the home screen as well as in practice.
-document.body.append(v5El('overlay'), v5El('settingsPanel'));
+document.body.append(v5El('overlay'), v5El('historyPanel'), v5El('historyDetailPanel'), v5El('settingsPanel'));
 v5El('settingsPanel').setAttribute('role', 'dialog');
 v5El('settingsPanel').setAttribute('aria-modal', 'true');
 v5El('settingsPanel').setAttribute('aria-label', 'Ayarlar');
