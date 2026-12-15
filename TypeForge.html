@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
+<!-- TypeForge localizes the UI itself. Translation would change the typing targets. -->
+<meta name="google" content="notranslate">
 <!--
 TypeForge Kişisel Kullanım Lisansı 1.0
 Copyright © 2026 ibrahimalo999
@@ -60,7 +62,7 @@ Bu lisans, kullanıcıların kendi özgün içerikleri veya kişisel ölçüm
 verileri üzerinde hak iddiasında bulunmaz.
 -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TypeForge 6.3.0 — Hız Testi, Hikâye ve Harf Antrenmanı</title>
+<title>TypeForge 6.3.1 — Hız Testi, Hikâye ve Harf Antrenmanı</title>
 <!--
 Inter (embedded WOFF2)
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
@@ -606,7 +608,8 @@ body:not(.workspace-training) #trainingCharacters [data-punct],body:not(.workspa
 body.v5-narrative #configBar{display:flex!important}body.v5-narrative #storyActions:not([hidden]){display:flex!important}
 body.v5-narrative:has(#results.show) #configBar{display:none!important}
 body.v5-narrative #genreGrp{display:none!important}
-#v5NarrativeProgress{display:block;margin-top:6px}
+#v5NarrativeProgress{display:block;margin-top:6px;font-variant-numeric:tabular-nums;font-size:13px}
+#v5WordCount{color:var(--text);font-weight:630}
 
 
 .lang-opt{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
@@ -1276,7 +1279,7 @@ body[data-v5-motion=lively] .tf-print:after{content:'';position:absolute;inset:0
     </div>
    </div>
   </section>
-  <footer class="v5-footer"><span>TypeForge <span class="preview-tag">6.3.0</span></span><div><button data-v5="backup">Yedeğimi indir</button><button id="homeRestore">Yedekten geri yükle</button></div></footer>
+  <footer class="v5-footer"><span>TypeForge <span class="preview-tag">6.3.1</span></span><div><button data-v5="backup">Yedeğimi indir</button><button id="homeRestore">Yedekten geri yükle</button></div></footer>
  </div>
 </section>
 <main id="pace" hidden></main>
@@ -3407,6 +3410,7 @@ function commitWord(separator=false){
   state.separators.push(separator);
   state.currentIndex++;
   state.currentInput='';
+  if(v5IsNarrative()) v5UpdateWordCount();
   updateCoverage();
 }
 function handleSpace(){
@@ -5586,14 +5590,9 @@ function v5Start(run) {
       cfg.hardMode = run.hardMode;
       cfg.blindMode = false;
     }
+    // enterSection starts the round and builds the header once.
     enterSection('story');
-    document.body.classList.add('v5-run');
     v5El('settingsBtn').disabled = !narrative;
-    v5NarrativeUI();
-    v5UpdateRunHead();
-    v5MaskChat();
-    positionCaret();
-    autoScroll();
   } finally {
     v5Starting = false;
   }
@@ -5612,11 +5611,14 @@ function v5UpdateRunHead() {
           ? 'Mesaj hikâyesi'
           : 'Seçimli macera';
   el.innerHTML = `<strong>${v5Safe(r.title)}</strong><span>${r.kind === 'adventure' ? 'Bölümü bitir, yolunu seç.' : r.kind === 'chat' ? 'Mesajı yaz, konuşma ilerlesin.' : `Aynı metin · ${r.mode === 'time' && r.timeVal ? r.timeVal + ' saniye' : r.words.length + ' kelime'} · ${r.hardMode ? 'zor mod' : 'normal mod'}`}</span>${r.kind === 'ghost' ? '<div class="v5-race-track"><i id="v5Me"></i><b id="v5Ghost"></b></div><div class="v5-race-label"><span>● Sen</span><span id="v5RaceLabel">● Önceki turun</span></div>' : ''}${r.kind === 'chat' ? '<div id="v5ChatStrip" class="v5-chat-strip" aria-label="Konuşma"></div>' : ''}`;
-  if (v5IsNarrative())
+  if (v5IsNarrative()) {
+    const unit = interfaceLang() === 'en' ? 'words' : 'kelime';
     el.insertAdjacentHTML(
       'beforeend',
-      '<small id="v5NarrativeProgress" class="practice-note"></small>'
+      `<small id="v5NarrativeProgress" class="practice-note" translate="no"><span id="v5WordCount"></span> / ${r.words.length} ${unit}</small>`
     );
+    v5UpdateWordCount();
+  }
   v5Tick();
 }
 function v5Capture() {
@@ -5635,13 +5637,6 @@ function v5Tick() {
   v5Capture();
   const r = v5Run;
   if (!r) return;
-  if (v5IsNarrative() && v5El('v5NarrativeProgress')) {
-    const n = Math.min(r.words.length, (r.offset || 0) + state.currentIndex);
-    v5El('v5NarrativeProgress').textContent =
-      interfaceLang() === 'en'
-        ? n + ' / ' + r.words.length + ' words in this chapter'
-        : n + ' / ' + r.words.length + ' bölüm kelimesi';
-  }
   if (r.kind === 'ghost' && v5El('v5Me')) {
     const trace = r.opponent.trace,
       ms = state.startTime ? Date.now() - state.startTime : 0,
@@ -6263,7 +6258,8 @@ function v5DrawCard(canvas, result, includeName = false, look = cardLooks[0]) {
   const c=canvas.getContext('2d'), {accent,glow,base}=look;
   const r=result.pace, score=r && paceScore(r);
   const speed=r?paceNumber(score.net):String(result.wpm);
-  const accuracy=r?pacePercent(score.accuracy):result.acc+'%';
+  const accuracy=pacePercent(r?score.accuracy:result.acc);
+  const raw=r?score.gross:result.rawWpm;
   const samples=r?r.splits:result.wpmSamples;
   const white='#f9fcff',muted='#c4ccdc';
   c.save();
@@ -6299,15 +6295,16 @@ function v5DrawCard(canvas, result, includeName = false, look = cardLooks[0]) {
   label('TypeForge',118,85,36,white,740);
   const heading=r?pt('HIZ TESTİ','SPEED TEST'):pt('YAZMA ÇALIŞMASI','TYPING PRACTICE');
   label(heading,60,154,21,accent,730);
-  label(r?pt('NET HIZ','NET SPEED'):pt('YAZMA HIZI','TYPING SPEED'),60,236,21,muted);
-  label(pt('DOĞRULUK','ACCURACY'),710,236,21,muted);
-  c.letterSpacing='-7px';
-  label(speed,49,393,176,white,770,467);
-  const speedWidth=Math.min(467,c.measureText(speed).width);
-  c.letterSpacing='-4px';
-  label(accuracy,705,390,111,accent,720,435);
+  label('NET WPM',60,231,34,white,730);
+  label(pt('DOĞRULUK ORANI','ACCURACY'),630,231,34,white,730);
+  // Fit both columns together so one score never shrinks relative to the other.
+  c.letterSpacing='-5px';
+  c.font='760 158px Inter, sans-serif';
+  const widest=Math.max(c.measureText(speed).width,c.measureText(accuracy).width);
+  const size=Math.floor(158*Math.min(1,510/widest));
+  label(speed,53,388,size,white,760);
+  label(accuracy,623,388,size,accent,760);
   c.letterSpacing='0px';
-  label('WPM',72+speedWidth,389,31,muted,640);
   if(Array.isArray(samples)&&samples.length>1&&samples.every(Number.isFinite)){
     const high=Math.max(...samples)+2, low=Math.max(0,Math.min(...samples)-2);
     const plot=new Path2D();
@@ -6327,23 +6324,26 @@ function v5DrawCard(canvas, result, includeName = false, look = cardLooks[0]) {
     c.beginPath();c.arc(1140,lastY,8,0,Math.PI*2);c.fillStyle=accent;c.fill();
     c.restore();
   }
-  const duration=r?'120':Number(result.elapsed).toFixed(1);
+  const duration=r?PACE_DURATION:result.elapsed;
   const status=result.completed==null?pt('Geçmiş tur','Past session'):
     result.completed?pt('Tamamlandı','Completed'):pt('Erken bitirildi','Ended early');
-  label(r?paceLabel(r):status,60,608,28,white,630,525);
-  label(duration+pt(' sn',' sec'),606,608,26,white,630,186);
+  const mode=r?paceLabel(r):status;
+  const hasRaw=Number.isFinite(raw);
+  label(hasRaw?pt('Ham WPM','Raw WPM')+'  '+paceNumber(raw):mode,60,608,29,white,630,442);
+  if(Number.isFinite(duration))
+    label(paceNumber(duration)+pt(' sn',' sec'),600,608,28,white,630,210,'center');
   if(r){
     const errors=r.v===1?pt('hatalı kelime','incorrect words'):pt('hatalı karakter','incorrect characters');
-    label(r.bad+' '+errors,1140,608,26,white,630,335,'right');
+    label(r.bad+' '+errors,1140,608,28,white,630,390,'right');
   }else{
-    label(result.correctChars??'—',873,608,26,white,630,95,'right');
-    label(pt('doğru karakter','correct characters'),885,608,24,muted,550,255);
+    label(result.correctChars??'—',856,608,28,white,630,110,'right');
+    label(pt('doğru karakter','correct characters'),868,608,26,white,630,272);
   }
   c.fillStyle='#ffffff36';c.fillRect(60,644,1080,1);
   const stamp=new Date((r||result).date??Date.now()).toLocaleDateString(pt('tr-TR','en-GB'));
   label(stamp,60,703,23,muted);
-  if(r)label(pt('Puanlama','Scoring')+' · TF6.'+r.v,237,703,20,muted);
-  if(includeName&&v5State.name)label(v5State.name,1140,703,27,accent,680,645,'right');
+  if(hasRaw)label(mode,242,703,23,muted,600,355);
+  if(includeName&&v5State.name)label(v5State.name,1140,703,27,accent,680,515,'right');
   else {
     c.fillStyle=accent;
     c.translate(1056,681);c.transform(1,0,-.46,1,0,0);
@@ -6400,9 +6400,10 @@ function v5ShareCard(result = v5LastResult) {
 function v5HistoryCard(entry) {
   v5El('hdShareCard').onclick = () => v5ShareCard({
     wpm: entry.wpm,
+    rawWpm: entry.raw,
     acc: entry.acc,
     wpmSamples: entry.wpmSamples,
-    elapsed: Number(entry.elapsed) || 0,
+    elapsed: entry.elapsed,
     correctChars: entry.correctChars,
     completed: typeof entry.completed === 'boolean' ? entry.completed : null,
     date: entry.date,
@@ -6491,6 +6492,11 @@ function changeLanguageImmediately() {
 function v5IsNarrative() {
   return v5Run?.kind === 'adventure' || v5Run?.kind === 'chat';
 }
+// Update the numeric part on word boundaries, never on a timer.
+function v5UpdateWordCount() {
+  const count = v5El('v5WordCount');
+  if (count) count.textContent = Math.min(v5Run.words.length, (v5Run.offset || 0) + state.currentIndex);
+}
 function v5PracticeKey() {
   return [LANG, v5Run.kind, v5Run.id, v5Run.node || 'chat'].join('|');
 }
@@ -6554,7 +6560,9 @@ function v5NarrativeWords() {
   r.lang = LANG;
   const signature = v5Hash(JSON.stringify([storyProfile(), r.words]));
   const saved = v5State.practice[v5PracticeKey()];
-  const restart = storyStartAction === 'restart' || storyStartAction === 'new';
+  // Older completed saves pointed to the last token while their offset was at the end.
+  const completed = saved?.signature === signature && saved.offset >= r.words.length;
+  const restart = completed || storyStartAction === 'restart' || storyStartAction === 'new';
   const offset = restart ? 0 : saved?.source !== undefined
     ? r.anchors.findIndex((token) => token >= saved.source)
     : saved?.signature === signature ? saved.offset : 0;
@@ -6567,14 +6575,14 @@ function v5NarrativeWords() {
 }
 function v5CommitNarrative() {
   if (!v5IsNarrative() || state.replay) return;
-  v5State.practice[v5PracticeKey()] = {
-    offset: Math.min(
-      v5Run.words.length,
-      (v5Run.offset || 0) + state.currentIndex
-    ),
-    signature: v5Run.signature,
-    source: v5Run.anchors[Math.min(v5Run.anchors.length - 1, (v5Run.offset || 0) + state.currentIndex)] ?? 0,
-  };
+  const key = v5PracticeKey();
+  const offset = (v5Run.offset || 0) + state.currentIndex;
+  if (offset >= v5Run.words.length) {
+    // Completion and unlocked choices live separately from the resume position.
+    delete v5State.practice[key];
+    return;
+  }
+  v5State.practice[key] = { offset, signature: v5Run.signature, source: v5Run.anchors[offset] };
 }
 function v5NarrativeUI() {
   const narrative = v5IsNarrative();
@@ -6671,7 +6679,10 @@ function tfLocalize(root=document.body){
  if(root.nodeType===Node.TEXT_NODE){tfTranslateNode(root);return;}
  if(!(root instanceof Element)||root.closest(tfUiExcluded))return;
  tfTranslateElement(root);for(const el of root.querySelectorAll('[title],[placeholder],[aria-label]'))tfTranslateElement(el);const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode(n){return n.nodeType===1&&n.matches(tfUiExcluded)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});let node;while(node=walk.nextNode()){if(node.nodeType===3)tfTranslateNode(node);else tfTranslateElement(node);}
- document.documentElement.lang=interfaceLang();document.title=interfaceLang()==='en'?tfOriginalTitle.replace('Hız Testi, Hikâye ve Harf Antrenmanı','Speed Test, Stories and Letter Training'):tfOriginalTitle;
+ const lang=interfaceLang();
+ if(document.documentElement.lang!==lang)document.documentElement.lang=lang;
+ const title=lang==='en'?tfOriginalTitle.replace('Hız Testi, Hikâye ve Harf Antrenmanı','Speed Test, Stories and Letter Training'):tfOriginalTitle;
+ if(document.title!==title)document.title=title;
 }
 const tfObserver=new MutationObserver(records=>{const roots=new Set();for(const r of records){const n=r.target,el=n.nodeType===1?n:n.parentElement;if(el&&!el.closest(tfUiExcluded))roots.add(n);}for(const root of roots)tfLocalize(root);});
 tfObserver.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['title','placeholder','aria-label']});

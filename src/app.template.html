@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
+<!-- TypeForge localizes the UI itself. Translation would change the typing targets. -->
+<meta name="google" content="notranslate">
 <!--
 @@TYPEFORGE:PROJECT_LICENSE@@
 -->
@@ -1965,6 +1967,7 @@ function commitWord(separator=false){
   state.separators.push(separator);
   state.currentIndex++;
   state.currentInput='';
+  if(v5IsNarrative()) v5UpdateWordCount();
   updateCoverage();
 }
 function handleSpace(){

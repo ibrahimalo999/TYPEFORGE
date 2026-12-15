@@ -9,7 +9,8 @@ function v5DrawCard(canvas, result, includeName = false, look = cardLooks[0]) {
   const c=canvas.getContext('2d'), {accent,glow,base}=look;
   const r=result.pace, score=r && paceScore(r);
   const speed=r?paceNumber(score.net):String(result.wpm);
-  const accuracy=r?pacePercent(score.accuracy):result.acc+'%';
+  const accuracy=pacePercent(r?score.accuracy:result.acc);
+  const raw=r?score.gross:result.rawWpm;
   const samples=r?r.splits:result.wpmSamples;
   const white='#f9fcff',muted='#c4ccdc';
   c.save();
@@ -45,15 +46,16 @@ function v5DrawCard(canvas, result, includeName = false, look = cardLooks[0]) {
   label('TypeForge',118,85,36,white,740);
   const heading=r?pt('HIZ TESTİ','SPEED TEST'):pt('YAZMA ÇALIŞMASI','TYPING PRACTICE');
   label(heading,60,154,21,accent,730);
-  label(r?pt('NET HIZ','NET SPEED'):pt('YAZMA HIZI','TYPING SPEED'),60,236,21,muted);
-  label(pt('DOĞRULUK','ACCURACY'),710,236,21,muted);
-  c.letterSpacing='-7px';
-  label(speed,49,393,176,white,770,467);
-  const speedWidth=Math.min(467,c.measureText(speed).width);
-  c.letterSpacing='-4px';
-  label(accuracy,705,390,111,accent,720,435);
+  label('NET WPM',60,231,34,white,730);
+  label(pt('DOĞRULUK ORANI','ACCURACY'),630,231,34,white,730);
+  // Fit both columns together so one score never shrinks relative to the other.
+  c.letterSpacing='-5px';
+  c.font='760 158px Inter, sans-serif';
+  const widest=Math.max(c.measureText(speed).width,c.measureText(accuracy).width);
+  const size=Math.floor(158*Math.min(1,510/widest));
+  label(speed,53,388,size,white,760);
+  label(accuracy,623,388,size,accent,760);
   c.letterSpacing='0px';
-  label('WPM',72+speedWidth,389,31,muted,640);
   if(Array.isArray(samples)&&samples.length>1&&samples.every(Number.isFinite)){
     const high=Math.max(...samples)+2, low=Math.max(0,Math.min(...samples)-2);
     const plot=new Path2D();
@@ -73,23 +75,26 @@ function v5DrawCard(canvas, result, includeName = false, look = cardLooks[0]) {
     c.beginPath();c.arc(1140,lastY,8,0,Math.PI*2);c.fillStyle=accent;c.fill();
     c.restore();
   }
-  const duration=r?'120':Number(result.elapsed).toFixed(1);
+  const duration=r?PACE_DURATION:result.elapsed;
   const status=result.completed==null?pt('Geçmiş tur','Past session'):
     result.completed?pt('Tamamlandı','Completed'):pt('Erken bitirildi','Ended early');
-  label(r?paceLabel(r):status,60,608,28,white,630,525);
-  label(duration+pt(' sn',' sec'),606,608,26,white,630,186);
+  const mode=r?paceLabel(r):status;
+  const hasRaw=Number.isFinite(raw);
+  label(hasRaw?pt('Ham WPM','Raw WPM')+'  '+paceNumber(raw):mode,60,608,29,white,630,442);
+  if(Number.isFinite(duration))
+    label(paceNumber(duration)+pt(' sn',' sec'),600,608,28,white,630,210,'center');
   if(r){
     const errors=r.v===1?pt('hatalı kelime','incorrect words'):pt('hatalı karakter','incorrect characters');
-    label(r.bad+' '+errors,1140,608,26,white,630,335,'right');
+    label(r.bad+' '+errors,1140,608,28,white,630,390,'right');
   }else{
-    label(result.correctChars??'—',873,608,26,white,630,95,'right');
-    label(pt('doğru karakter','correct characters'),885,608,24,muted,550,255);
+    label(result.correctChars??'—',856,608,28,white,630,110,'right');
+    label(pt('doğru karakter','correct characters'),868,608,26,white,630,272);
   }
   c.fillStyle='#ffffff36';c.fillRect(60,644,1080,1);
   const stamp=new Date((r||result).date??Date.now()).toLocaleDateString(pt('tr-TR','en-GB'));
   label(stamp,60,703,23,muted);
-  if(r)label(pt('Puanlama','Scoring')+' · TF6.'+r.v,237,703,20,muted);
-  if(includeName&&v5State.name)label(v5State.name,1140,703,27,accent,680,645,'right');
+  if(hasRaw)label(mode,242,703,23,muted,600,355);
+  if(includeName&&v5State.name)label(v5State.name,1140,703,27,accent,680,515,'right');
   else {
     c.fillStyle=accent;
     c.translate(1056,681);c.transform(1,0,-.46,1,0,0);
@@ -146,9 +151,10 @@ function v5ShareCard(result = v5LastResult) {
 function v5HistoryCard(entry) {
   v5El('hdShareCard').onclick = () => v5ShareCard({
     wpm: entry.wpm,
+    rawWpm: entry.raw,
     acc: entry.acc,
     wpmSamples: entry.wpmSamples,
-    elapsed: Number(entry.elapsed) || 0,
+    elapsed: entry.elapsed,
     correctChars: entry.correctChars,
     completed: typeof entry.completed === 'boolean' ? entry.completed : null,
     date: entry.date,

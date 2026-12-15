@@ -66,7 +66,10 @@ function tfLocalize(root=document.body){
  if(root.nodeType===Node.TEXT_NODE){tfTranslateNode(root);return;}
  if(!(root instanceof Element)||root.closest(tfUiExcluded))return;
  tfTranslateElement(root);for(const el of root.querySelectorAll('[title],[placeholder],[aria-label]'))tfTranslateElement(el);const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode(n){return n.nodeType===1&&n.matches(tfUiExcluded)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});let node;while(node=walk.nextNode()){if(node.nodeType===3)tfTranslateNode(node);else tfTranslateElement(node);}
- document.documentElement.lang=interfaceLang();document.title=interfaceLang()==='en'?tfOriginalTitle.replace('Hız Testi, Hikâye ve Harf Antrenmanı','Speed Test, Stories and Letter Training'):tfOriginalTitle;
+ const lang=interfaceLang();
+ if(document.documentElement.lang!==lang)document.documentElement.lang=lang;
+ const title=lang==='en'?tfOriginalTitle.replace('Hız Testi, Hikâye ve Harf Antrenmanı','Speed Test, Stories and Letter Training'):tfOriginalTitle;
+ if(document.title!==title)document.title=title;
 }
 const tfObserver=new MutationObserver(records=>{const roots=new Set();for(const r of records){const n=r.target,el=n.nodeType===1?n:n.parentElement;if(el&&!el.closest(tfUiExcluded))roots.add(n);}for(const root of roots)tfLocalize(root);});
 tfObserver.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['title','placeholder','aria-label']});

@@ -2,6 +2,11 @@
 function v5IsNarrative() {
   return v5Run?.kind === 'adventure' || v5Run?.kind === 'chat';
 }
+// Update the numeric part on word boundaries, never on a timer.
+function v5UpdateWordCount() {
+  const count = v5El('v5WordCount');
+  if (count) count.textContent = Math.min(v5Run.words.length, (v5Run.offset || 0) + state.currentIndex);
+}
 function v5PracticeKey() {
   return [LANG, v5Run.kind, v5Run.id, v5Run.node || 'chat'].join('|');
 }
@@ -65,7 +70,9 @@ function v5NarrativeWords() {
   r.lang = LANG;
   const signature = v5Hash(JSON.stringify([storyProfile(), r.words]));
   const saved = v5State.practice[v5PracticeKey()];
-  const restart = storyStartAction === 'restart' || storyStartAction === 'new';
+  // Older completed saves pointed to the last token while their offset was at the end.
+  const completed = saved?.signature === signature && saved.offset >= r.words.length;
+  const restart = completed || storyStartAction === 'restart' || storyStartAction === 'new';
   const offset = restart ? 0 : saved?.source !== undefined
     ? r.anchors.findIndex((token) => token >= saved.source)
     : saved?.signature === signature ? saved.offset : 0;
@@ -78,14 +85,14 @@ function v5NarrativeWords() {
 }
 function v5CommitNarrative() {
   if (!v5IsNarrative() || state.replay) return;
-  v5State.practice[v5PracticeKey()] = {
-    offset: Math.min(
-      v5Run.words.length,
-      (v5Run.offset || 0) + state.currentIndex
-    ),
-    signature: v5Run.signature,
-    source: v5Run.anchors[Math.min(v5Run.anchors.length - 1, (v5Run.offset || 0) + state.currentIndex)] ?? 0,
-  };
+  const key = v5PracticeKey();
+  const offset = (v5Run.offset || 0) + state.currentIndex;
+  if (offset >= v5Run.words.length) {
+    // Completion and unlocked choices live separately from the resume position.
+    delete v5State.practice[key];
+    return;
+  }
+  v5State.practice[key] = { offset, signature: v5Run.signature, source: v5Run.anchors[offset] };
 }
 function v5NarrativeUI() {
   const narrative = v5IsNarrative();

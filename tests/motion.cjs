@@ -25,12 +25,40 @@ const launch = require('../scripts/launch-chromium.cjs');
         getComputedStyle(document.querySelector('.pace-plot .tf-sweep')).animationName];
     },row);
     assert.deepEqual(start,[['0','%0','0','0'],'tfTrace']);
-    await p.waitForFunction(()=>document.querySelectorAll('.pace-value')[0].textContent==='93,3');
+    // The net value can round to its final decimal before the gross value.
+    await p.waitForFunction(()=>Array.from(document.querySelectorAll('.pace-value'))
+      .every(el=>!scoreFrames.has(el)));
     assert.deepEqual(await p.locator('.pace-value').allTextContents(),['93,3','%98,7','94,5','12']);
     assert(await p.evaluate(()=>!document.querySelector('.pace-report canvas') &&
       v5El('paceCard')===document.querySelector('.pace-report').lastElementChild));
     await p.click('#paceCard');
     assert.equal(await p.isChecked('#v5CardName'),false);
+    const labels = await p.evaluate(async row=>{
+      await v5CardFonts();
+      const canvas=document.createElement('canvas');
+      canvas.width=1200;
+      canvas.height=750;
+      const ctx=canvas.getContext('2d');
+      const draw=result=>{
+        const labels={};
+        ctx.fillText=function(value,x,y){
+          labels[value]={font:this.font,x,y,width:this.measureText(value).width};
+        };
+        v5DrawCard(canvas,result);
+        return labels;
+      };
+      return [draw({pace:row}),draw({wpm:87,acc:100,rawWpm:91,elapsed:60}),draw({wpm:87,acc:99})];
+    },row);
+    for(const [card,speed,accuracy] of [[labels[0],'93,3','%98,7'],[labels[1],'87','%100']]){
+      assert(card['NET WPM'] && card['DOĞRULUK ORANI']);
+      assert.equal(card[speed].font,card[accuracy].font);
+      assert.equal(card[speed].y,card[accuracy].y);
+      assert(card[accuracy].x+card[accuracy].width<=1140);
+      assert(!Object.keys(card).some(key=>/TF6|Puanlama/.test(key)));
+    }
+    assert(Object.keys(labels[0]).some(key=>/^Ham WPM\s+94,5$/.test(key)));
+    assert(Object.keys(labels[1]).some(key=>/^Ham WPM\s+91$/.test(key)));
+    assert(!Object.keys(labels[2]).some(key=>/^Ham WPM/.test(key)));
     const pictures = new Set();
     for (const [i,button] of (await p.locator('.tf-looks button').all()).entries()) {
       await button.click();

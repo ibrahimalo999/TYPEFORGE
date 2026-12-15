@@ -698,14 +698,9 @@ function v5Start(run) {
       cfg.hardMode = run.hardMode;
       cfg.blindMode = false;
     }
+    // enterSection starts the round and builds the header once.
     enterSection('story');
-    document.body.classList.add('v5-run');
     v5El('settingsBtn').disabled = !narrative;
-    v5NarrativeUI();
-    v5UpdateRunHead();
-    v5MaskChat();
-    positionCaret();
-    autoScroll();
   } finally {
     v5Starting = false;
   }
@@ -724,11 +719,14 @@ function v5UpdateRunHead() {
           ? 'Mesaj hikâyesi'
           : 'Seçimli macera';
   el.innerHTML = `<strong>${v5Safe(r.title)}</strong><span>${r.kind === 'adventure' ? 'Bölümü bitir, yolunu seç.' : r.kind === 'chat' ? 'Mesajı yaz, konuşma ilerlesin.' : `Aynı metin · ${r.mode === 'time' && r.timeVal ? r.timeVal + ' saniye' : r.words.length + ' kelime'} · ${r.hardMode ? 'zor mod' : 'normal mod'}`}</span>${r.kind === 'ghost' ? '<div class="v5-race-track"><i id="v5Me"></i><b id="v5Ghost"></b></div><div class="v5-race-label"><span>● Sen</span><span id="v5RaceLabel">● Önceki turun</span></div>' : ''}${r.kind === 'chat' ? '<div id="v5ChatStrip" class="v5-chat-strip" aria-label="Konuşma"></div>' : ''}`;
-  if (v5IsNarrative())
+  if (v5IsNarrative()) {
+    const unit = interfaceLang() === 'en' ? 'words' : 'kelime';
     el.insertAdjacentHTML(
       'beforeend',
-      '<small id="v5NarrativeProgress" class="practice-note"></small>'
+      `<small id="v5NarrativeProgress" class="practice-note" translate="no"><span id="v5WordCount"></span> / ${r.words.length} ${unit}</small>`
     );
+    v5UpdateWordCount();
+  }
   v5Tick();
 }
 function v5Capture() {
@@ -747,13 +745,6 @@ function v5Tick() {
   v5Capture();
   const r = v5Run;
   if (!r) return;
-  if (v5IsNarrative() && v5El('v5NarrativeProgress')) {
-    const n = Math.min(r.words.length, (r.offset || 0) + state.currentIndex);
-    v5El('v5NarrativeProgress').textContent =
-      interfaceLang() === 'en'
-        ? n + ' / ' + r.words.length + ' words in this chapter'
-        : n + ' / ' + r.words.length + ' bölüm kelimesi';
-  }
   if (r.kind === 'ghost' && v5El('v5Me')) {
     const trace = r.opponent.trace,
       ms = state.startTime ? Date.now() - state.startTime : 0,

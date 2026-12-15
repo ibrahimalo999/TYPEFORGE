@@ -92,7 +92,8 @@ body:not(.workspace-training) #trainingCharacters [data-punct],body:not(.workspa
 body.v5-narrative #configBar{display:flex!important}body.v5-narrative #storyActions:not([hidden]){display:flex!important}
 body.v5-narrative:has(#results.show) #configBar{display:none!important}
 body.v5-narrative #genreGrp{display:none!important}
-#v5NarrativeProgress{display:block;margin-top:6px}
+#v5NarrativeProgress{display:block;margin-top:6px;font-variant-numeric:tabular-nums;font-size:13px}
+#v5WordCount{color:var(--text);font-weight:630}
 
 
 .lang-opt{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}

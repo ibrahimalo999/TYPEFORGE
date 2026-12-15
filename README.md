@@ -1,6 +1,6 @@
 [**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site/) · Herkese açık · Giriş veya kurulum gerekmez.
 
-# TypeForge 6.3.0
+# TypeForge 6.3.1
 
 **Deneme sürümü** · [Güncel HTML dosyası](https://github.com/ibrahimalo999/TYPEFORGE/blob/feat/typeforge-6/TypeForge.html) · [Son kararlı sürüm](https://github.com/ibrahimalo999/TYPEFORGE/releases/latest)
 
@@ -15,6 +15,12 @@ Dosyaları inceleyebilir, resmî sitede uygulamayı deneyebilir ve değiştirilm
 Yazılı izin olmadan değiştirme, dağıtma ve yeniden yayımlama yasaktır. Uygulamayı kendi adınızla veya başka bir adla Google Play’e, App Store’a, bir web sitesine ya da başka bir platforma yükleyemezsiniz. Ücretsiz sunmak veya kaynak göstermek bu kuralları değiştirmez.
 
 Kanuni istisnalar, [GitHub Hizmet Koşulları](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) kapsamındaki platform hakları ve [Inter yazı tipinin lisansı](src/fonts/OFL.txt) saklıdır.
+
+## 6.3.1 — Sabit kelime sayacı ve daha okunaklı sonuç kartları
+
+- **Kelime sayacı.** Yol ayrımı ve Yazışmalar bölümlerinde sayaç yalnızca kelime tamamlandığında ilerler. Uygulama, tarayıcıdan metni otomatik çevirmemesini ister. Böylece yazma hedefleri, süreler ve klavye harfleri seçtiğiniz dilde kalır. Dili Ayarlar bölümünden değiştirebilirsiniz.
+- **Kaldığınız yer.** Yarım kalan bölümlerde ilerlemeniz korunur. Bitirdiğiniz bir bölümü veya yazışmayı yeniden başlattığınızda ilk kelimeden başlarsınız.
+- **Sonuç kartı.** Net WPM ve doğruluk oranı aynı büyüklükte görünür. Başlıklar daha belirgin, ham WPM ise grafiğin altında daha küçük yazıyla gösterilir. Eski kayıtlarda ham hız bilgisi yoksa bu değer gösterilmez. Karttan puanlama sürümü kaldırıldı. Puan hesabı ve kart arka planları korundu.
 
 ## 6.3.0 — Hareketli sonuçlar ve yeni paylaşım kartları
 
