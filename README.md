@@ -1,3 +1,5 @@
+[**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site) · Şimdilik yalnızca site sahibi erişebilir.
+
 # TypeForge 6.0.0
 
 Tek dosyalık yazma pratiği uygulaması. `TypeForge.html` dosyasını indirip tarayıcıda açın. Kullanım için Node.js, API anahtarı veya kaynak klasörlerinin kurulumu gerekmez.
