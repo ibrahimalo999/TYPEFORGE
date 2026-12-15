@@ -18,6 +18,8 @@ const translations = Object.fromEntries(
 );
 
 const sections = {
+  FONT_LICENSE: 'Inter (embedded WOFF2)\nCopyright 2016 The Inter Project Authors (https://github.com/rsms/inter)\n' +
+    read('src/fonts/OFL.txt').trim(),
   ICONS: read('src/icons.js'),
   HOME: read('src/v5-home.html'),
   V5_STYLE: read('src/fonts.css').replace(/url\(fonts\/(.*?)\)/g, (_, name) => 'url(data:font/woff2;base64,' + fs.readFileSync('src/fonts/' + name).toString('base64') + ')') + '\n' + read('src/v5.css') + '\n' +

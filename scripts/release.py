@@ -30,6 +30,8 @@ def verify(work, check_file):
         subprocess.run(command, cwd=work, check=True)
     if (work / "README.md").read_bytes() != readme:
         raise ValueError("README link or version is out of date. Run npm run build and commit the result.")
+    if (work / "src/fonts/OFL.txt").read_bytes().strip() not in html.read_bytes():
+        raise ValueError("The standalone file must include the bundled Inter font license.")
     if html.read_bytes() != expected:
         raise ValueError("Built HTML differs from the committed TypeForge.html. Run npm run build and commit the result.")
     if check_file:
