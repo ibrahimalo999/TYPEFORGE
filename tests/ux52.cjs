@@ -36,14 +36,14 @@ async function check(name, run) {
       'Home has a speed test and two practice choices; story formats share a keyboard-accessible library',
       async () => {
         assert.equal(
-          await page.locator('#homeChoices .v5-primary-grid>button').count(),
+          await page.locator('#homeChoices .v5-primary-grid .tf-tile').count(),
           2
         );
         assert(await page.locator('#enterTest').isVisible());
         assert.equal(await page.locator('#settingsPanel').isVisible(), false);
         await page.locator('#enterStory').click();
         assert(await page.locator('#storyLibrary').isVisible());
-        assert.equal(await page.locator('.v52-story-grid>button').count(), 3);
+        assert.equal(await page.locator('.v52-story-grid .tf-tile').count(), 3);
         assert.equal(await page.locator('#libraryResume').isVisible(), false);
         await page.locator('#libraryBack').focus();
         await page.keyboard.press('Enter');

@@ -11,37 +11,49 @@
   <div id="homeChoices">
    <div class="tf-hero">
     <div class="tf-board" aria-hidden="true"></div>
+    <button type="button" id="testInfo" data-help="test"></button>
     <div class="tf-meta"><i data-icon="clock"></i><span>2 DAKİKA</span><b></b><span id="testLanguage"></span></div>
     <h1 id="welcomeTitle">Hız testi</h1>
     <p>Yazma hızını ölç, doğruluğunu gör.</p>
     <div class="tf-switches">
      <label><input type="checkbox" role="switch" id="testCase" checked><i></i>Büyük harf</label>
      <label><input type="checkbox" role="switch" id="testPunctuation" checked><i></i>Noktalama</label>
-     <button id="testInfo" aria-label="Test kuralları" title="Test kuralları"><i data-icon="info"></i></button>
     </div>
     <div class="tf-actions">
      <button id="enterTest" class="tf-btn action">Teste başla<i data-icon="arrow"></i></button>
-     <button data-v5="friends" class="tf-btn"><i data-icon="friends"></i>Arkadaşla yarış</button>
+     <div class="tf-friend-slot">
+      <button data-v5="friends" class="tf-btn"><i data-icon="friends"></i>Arkadaşla yarış</button>
+      <button type="button" data-help="friends"></button>
+     </div>
     </div>
    </div>
    <div class="v5-primary-grid">
-    <button class="tf-tile tf-keys" id="enterTraining">
-     <i data-icon="keyboard"></i><h2>Tuş antrenmanı</h2>
-     <p>Harfleri, rakamları veya çalışmak istediğin eli seç.</p>
-     <span>Antrenmanı ayarla<i data-icon="arrow"></i></span>
-    </button>
-    <button class="tf-tile tf-books" id="enterStory">
-     <i data-icon="book"></i><h2>Hikâye kütüphanesi</h2>
-     <p>Öyküler, seçimli maceralar ve mesajlarla akıcılık kazan.</p>
-     <span>Kütüphaneyi aç<i data-icon="arrow"></i></span>
-    </button>
+    <div class="tf-tile-slot">
+     <button class="tf-tile tf-keys" id="enterTraining">
+      <i data-icon="keyboard"></i><h2>Tuş antrenmanı</h2>
+      <p>Harfleri, rakamları veya çalışmak istediğin eli seç.</p>
+      <span>Antrenmanı ayarla<i data-icon="arrow"></i></span>
+     </button>
+     <button type="button" data-help="practice"></button>
+    </div>
+    <div class="tf-tile-slot">
+     <button class="tf-tile tf-books" id="enterStory">
+      <i data-icon="book"></i><h2>Hikâye kütüphanesi</h2>
+      <p>Öyküler, seçimli maceralar ve mesajlarla akıcılık kazan.</p>
+      <span>Kütüphaneyi aç<i data-icon="arrow"></i></span>
+     </button>
+     <button type="button" data-help="library"></button>
+    </div>
    </div>
    <section class="tf-track">
-    <div class="tf-row"><h2><i data-icon="trend"></i>Test performansı</h2><button id="testHistory">Tüm testler<i data-icon="arrow"></i></button></div>
+    <div class="tf-row"><div class="tf-help-inline"><h2><i data-icon="trend"></i>Test performansı</h2><button type="button" data-help="stats"></button></div><button id="testHistory">Tüm testler<i data-icon="arrow"></i></button></div>
     <div id="testStats"></div>
    </section>
    <div class="tf-shortcuts">
-    <button data-v5="ghost"><i data-icon="repeat"></i>Antrenman rekorunla yarış<i data-icon="diagonal"></i></button>
+    <div class="tf-help-inline">
+     <button data-v5="ghost"><i data-icon="repeat"></i>Antrenman rekorunla yarış<i data-icon="diagonal"></i></button>
+     <button type="button" data-help="ghost"></button>
+    </div>
     <span id="v5GhostHint"></span>
     <details id="goals"><summary>Günlük hedefler</summary>
      <div class="v5-bottom">
@@ -57,12 +69,21 @@
    <p class="v52-intro">Okumak ve yazmak için bir anlatım biçimi seç.</p>
    <button class="v52-resume" id="libraryResume" hidden><span>Hikâyeye devam et</span><strong id="libraryResumeTitle"></strong></button>
    <div class="v52-story-grid">
-    <button class="tf-tile" id="enterClassic"><i data-icon="book"></i><h2>Klasik öyküler</h2><p>Gizemden bilim kurguya, 24 tür arasından bir metin seç.</p><span>Türleri keşfet<i data-icon="arrow"></i></span></button>
-    <button class="tf-tile" data-v5="adventures"><i data-icon="path"></i><h2>Yol ayrımı</h2><p>Her bölümün sonunda bir karar ver, hikâyenin sonunu belirle.</p><span>Maceraları gör<i data-icon="arrow"></i></span></button>
-    <button class="tf-tile" data-v5="chats"><i data-icon="chat"></i><h2>Yazışmalar</h2><p>Mesajı yaz, konuşmanın devamı açılsın.</p><span>Sohbetleri gör<i data-icon="arrow"></i></span></button>
+    <div class="tf-tile-slot">
+     <button class="tf-tile" id="enterClassic"><i data-icon="book"></i><h2>Klasik öyküler</h2><p>Gizemden bilim kurguya, 24 tür arasından bir metin seç.</p><span>Türleri keşfet<i data-icon="arrow"></i></span></button>
+     <button type="button" data-help="classic"></button>
+    </div>
+    <div class="tf-tile-slot">
+     <button class="tf-tile" data-v5="adventures"><i data-icon="path"></i><h2>Yol ayrımı</h2><p>Her bölümün sonunda bir karar ver, hikâyenin sonunu belirle.</p><span>Maceraları gör<i data-icon="arrow"></i></span></button>
+     <button type="button" data-help="choice"></button>
+    </div>
+    <div class="tf-tile-slot">
+     <button class="tf-tile" data-v5="chats"><i data-icon="chat"></i><h2>Yazışmalar</h2><p>Mesajı yaz, konuşmanın devamı açılsın.</p><span>Sohbetleri gör<i data-icon="arrow"></i></span></button>
+     <button type="button" data-help="chat"></button>
+    </div>
    </div>
   </section>
-  <footer class="v5-footer"><span>TypeForge <span class="preview-tag">6.0.0</span></span><div><button data-v5="backup">Yedeğimi indir</button><button id="homeRestore">Yedekten geri yükle</button></div></footer>
+  <footer class="v5-footer"><span>TypeForge <span class="preview-tag">{{VERSION}}</span></span><div><button data-v5="backup">Yedeğimi indir</button><button id="homeRestore">Yedekten geri yükle</button></div></footer>
  </div>
 </section>
 <main id="pace" hidden></main>

@@ -1,8 +1,14 @@
 [**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site) · Şimdilik yalnızca site sahibi erişebilir.
 
-# TypeForge 6.0.0
+# TypeForge 6.1.0
 
 Tek dosyalık yazma pratiği uygulaması. `TypeForge.html` dosyasını indirip tarayıcıda açın. Kullanım için Node.js, API anahtarı veya kaynak klasörlerinin kurulumu gerekmez.
+
+## 6.1 — Kısa açıklamalar
+
+- Bir kartın sağ üstündeki daire içindeki **i** simgesine dokunarak nasıl çalıştığını öğrenin. Açıklamayı okumak tur başlatmaz ve ayarları değiştirmez. Dışarı dokunarak, kapatma düğmesiyle veya **Esc** ile geri dönün.
+- **Yol ayrımı** ve **Yazışmalar** kendi örnekleriyle açıklanır. **Hız testi** açıklamasında puanlamayı ve mevcut ayarlarınıza göre biçimlenen örnek metni açabilirsiniz.
+- Deneme adresi tüm sürümler için sabittir. Derleme, README’nin ilk satırındaki bağlantıyı korur ve başlıktaki sürümü `package.json` ile eşitler. Siteye erişim şimdilik sahibine aittir.
 
 ## 6.0 — Hız testi, tuş antrenmanı ve hikâye kütüphanesi
 

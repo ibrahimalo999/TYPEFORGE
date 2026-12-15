@@ -560,3 +560,4 @@ Yeniden başlat|||Restart
 Bitir|||End
 Antrenman ve hikâye|||Practice and stories
 Test geçmişi|||Test history
+Süresiz çalışma|||Unlimited practice

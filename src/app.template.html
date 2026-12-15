@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TypeForge 6.0 — Hız Testi, Hikâye ve Harf Antrenmanı</title>
+<title>TypeForge {{VERSION}} — Hız Testi, Hikâye ve Harf Antrenmanı</title>
 <style>
 :root{
   --bg:#323437; --sub:#646669; --sub-alt:#2c2e31; --text:#d1d0c5;
@@ -390,12 +390,12 @@ body.workspace-training{overflow-y:auto;}
   <div class="cfg-group" id="trainingCharacters">
     <button class="cfg-btn" data-punct>@ noktalama</button>
     <button class="cfg-btn" data-numbers>1 2 3 rakam</button>
-    <button class="cfg-btn" data-hardmode title="Hata yaparsan sonraki harfe geçemezsin">Zor mod</button>
+    <button class="cfg-btn" data-hardmode title="Hata yaparsan sonraki harfe geçemezsin">Zor mod</button><button type="button" data-help="hard"></button>
   </div>
   <div class="cfg-group">
     <button class="cfg-btn on" data-mode="time">zaman</button>
     <button class="cfg-btn" data-mode="words">kelime</button>
-    <button class="cfg-btn" data-mode="zen">süresiz</button>
+    <button class="cfg-btn" data-mode="zen">süresiz</button><button type="button" data-help="unlimited"></button>
   </div>
   <div class="cfg-group" id="genreGrp" style="display:none;">
     <button class="cfg-btn" id="genreBtn" title="Metin türünü seç">tür: karışık ▾</button>
@@ -419,7 +419,7 @@ body.workspace-training{overflow-y:auto;}
 
 <div id="storyActions" class="story-actions" hidden>
   <button class="chip" id="storyNew">Yeni metin</button><button class="chip" id="storyResume">Kaldığım yerden devam</button>
-  <button class="chip" id="storyOptionsToggle" aria-expanded="false">Yazım seçenekleri</button>
+  <button class="chip" id="storyOptionsToggle" aria-expanded="false">Yazım seçenekleri</button><button type="button" data-help="options"></button>
 
 </div>
 <section id="storyOptionsPanel" class="story-options" aria-label="Hikâye karakter seçenekleri" hidden>
@@ -468,7 +468,7 @@ body.workspace-training{overflow-y:auto;}
   <div class="set-row">Canlı WPM <button class="cfg-btn on" id="liveWpm">açık</button></div>
   <div class="set-row">Canlı doğruluk <button class="cfg-btn" id="liveAcc">kapalı</button></div>
   <div class="set-row">Klavye göster <button class="cfg-btn on" id="showKeymap">açık</button></div>
-  <div class="set-row">Kör mod <button class="cfg-btn" id="blindMode">kapalı</button></div>
+  <div class="set-row"><span class="tf-help-inline">Kör mod<button type="button" data-help="blind"></button></span> <button class="cfg-btn" id="blindMode">kapalı</button></div>
   <h3>Arka plan</h3>
   <div class="set-row bg-row"><span>Ana ekran</span>
     <div class="opts">
@@ -590,7 +590,7 @@ body.workspace-training{overflow-y:auto;}
     </div>
     <div id="mkLengthHint" class="practice-note"></div>
     <div class="cp-row" style="align-items:flex-start;">
-      <label>Harf/sembol vurgulama<br><span style="color:#54565a;font-size:11px;">xN = her gerçek satırda en az N<br>Harf, seçili sembol veya etkin rakam</span></label>
+      <div class="tf-weight-heading"><span class="tf-help-inline">Harf/sembol vurgulama<button type="button" data-help="emphasis"></button></span><br><span style="color:#54565a;font-size:11px;">xN = her gerçek satırda en az N<br>Harf, seçili sembol veya etkin rakam</span></div>
       <div style="flex:1;">
         <div id="weightList"></div>
         <div style="display:flex; gap:6px; margin-top:4px;">
@@ -603,7 +603,7 @@ body.workspace-training{overflow-y:auto;}
     </details>
     <div class="cp-row" id="mkModeInfo"><span style="color:#54565a;font-size:12px;">0 harf seçili — anlamlı kelime modu için birden fazla harf (özellikle sesli harf) seç</span></div>
     <details class="v52-weak"><summary>Zorlandığım karakterler</summary><div class="cp-row weak-row" id="weakRow">
-      <label>En çok zorlandığın 5 karakter</label>
+      <span class="tf-help-inline">En çok zorlandığın 5 karakter<button type="button" data-help="weak"></button></span>
       <span id="weakList" class="weak-list">—</span>
       <button class="cfg-btn" id="weakBtn">seçili karakterleri çalış</button><span class="practice-note">Son 40 antrenman · 10’dan az karşılaşma: az veri. Düzeltmek, ilk yanlışı silmez.</span>
     </div>

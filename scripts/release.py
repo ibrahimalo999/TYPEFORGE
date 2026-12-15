@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def verify(work, check_file):
     html = work / "TypeForge.html"
     expected = html.read_bytes()
+    readme = (work / "README.md").read_bytes()
     html.unlink()
     for command in [
         ["npm", "ci", "--no-fund", "--no-audit"],
@@ -24,6 +25,8 @@ def verify(work, check_file):
         ["node", "tests/inventory.cjs", "TypeForge.html", "test-results/inventory.json"],
     ]:
         subprocess.run(command, cwd=work, check=True)
+    if (work / "README.md").read_bytes() != readme:
+        raise ValueError("README link or version is out of date. Run npm run build and commit the result.")
     if html.read_bytes() != expected:
         raise ValueError("Built HTML differs from the committed TypeForge.html. Run npm run build and commit the result.")
     if check_file:

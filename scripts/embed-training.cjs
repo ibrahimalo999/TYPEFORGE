@@ -5,6 +5,10 @@ const read = (path) => fs.readFileSync(path, 'utf8');
 const embedded = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
 const json = (path) => embedded(JSON.parse(read(path)));
 
+const { version } = JSON.parse(read('package.json'));
+assert.match(version, /^\d+\.\d+\.\d+$/);
+const tryLink = '[**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site) · Şimdilik yalnızca site sahibi erişebilir.';
+
 const translations = Object.fromEntries(
   read('src/i18n-en.txt').trim().split('\n').map((line) => {
     const separator = line.indexOf('|||');
@@ -23,7 +27,7 @@ const sections = {
   STORY_OPTIONS: read('src/story-options.js'),
   STORY_LIBRARY: 'const TF_STORY_EXPANSION = ' + json('build/story-library.json') + ';',
   ENGLISH_STORIES: 'const TF_EN_STORIES = ' + json('build/english-stories.json') + ';\n' + read('src/english-engine.js'),
-  UI_LANGUAGES: 'const I18N_EN = ' + embedded(translations) + ';\n' + read('src/i18n.js') + '\n' + read('src/pace.js'),
+  UI_LANGUAGES: 'const I18N_EN = ' + embedded(translations) + ';\n' + read('src/i18n.js') + '\n' + read('src/pace.js') + '\n' + read('src/help.js'),
   V5_PLAY: [
     'const V5_CONTENT_TR = ' + json('src/v5-content.json') + ';',
     'const V5_CONTENT_EN = ' + json('src/v5-content-en.json') + ';',
@@ -39,6 +43,13 @@ const remaining = new Set(Object.keys(sections));
 const html = read('src/app.template.html').replace(/@@TYPEFORGE:(\w+)@@/g, (_, key) => {
   assert(remaining.delete(key), 'Unknown or repeated template section: ' + key);
   return sections[key];
-});
+}).replaceAll('{{VERSION}}', version);
 assert.equal(remaining.size, 0, 'Missing template sections: ' + [...remaining].join(', '));
 fs.writeFileSync('TypeForge.html', html);
+
+// Keep the entry point stable across releases. Only replace our own link and heading.
+const previous = read('README.md');
+const body = previous.replace(/^\[\*\*TypeForge’u tarayıcıda dene ↗\*\*\]\(.*?\).*\r?\n(?:\r?\n)?/, '')
+  .replace(/^# TypeForge [\d.]+$/m, '# TypeForge ' + version);
+const readme = tryLink + '\n\n' + body;
+if (previous !== readme) fs.writeFileSync('README.md', readme);

@@ -12,10 +12,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible,label:has(input[role=
 .v5-shell{max-width:1192px;padding:0 36px;margin:auto}
 .v5-nav{width:100%;height:90px;justify-content:space-between}
 .v5-nav nav{gap:27px}
-.v5-nav button,.tf-shortcuts button,.tf-row button,.tf-link,#testInfo{cursor:pointer;background:none;color:var(--dim);border:0;font-weight:500;font-size:14px;padding:5px 0;transition:color .15s}
+.v5-nav button,.tf-shortcuts button,.tf-row button,.tf-link{cursor:pointer;background:none;color:var(--dim);border:0;font-weight:500;font-size:14px;padding:5px 0;transition:color .15s}
 .v5-nav .v5-profile{background:var(--surface);border:1px solid var(--edge);border-radius:50%;width:38px;height:38px;color:var(--fg)}
 #v5Avatar:not([hidden]) + i{display:none}
-.v5-nav button:hover,.tf-link:hover,.tf-row button:hover,.tf-shortcuts button:hover,#testInfo:hover{color:var(--hot)}
+.v5-nav button:hover,.tf-link:hover,.tf-row button:hover,.tf-shortcuts button:hover{color:var(--hot)}
 .tf-hero,.lang-gate-inner{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 75% 40%,color-mix(in srgb,var(--dim) 14%,transparent),transparent 61%),linear-gradient(112deg,var(--surface),var(--panel));border:1px solid var(--edge);border-radius:20px}
 .tf-hero{padding:clamp(32px,3.25vw,46px) clamp(28px,4vw,56px)}
 .tf-hero:before,.lang-gate-inner:before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--dim) .8px,transparent .9px);background-size:17px 17px;opacity:.21;mask-image:linear-gradient(90deg,transparent 29%,black 65%);z-index:-2}
@@ -33,8 +33,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible,label:has(input[role=
 .tf-switches label i:before{display:block;content:"";border-radius:50%;width:13px;height:13px;background:var(--fg);transition:transform .18s}
 .tf-switches input:checked+i{background:var(--hot)}
 .tf-switches input:checked+i:before{background:var(--paper);transform:translateX(13px)}
-#testInfo{padding:3px;margin-left:-11px;display:flex}
-#testInfo i{font-size:16px}
 .tf-actions{gap:12px;flex-wrap:wrap;justify-content:start}
 .tf-btn{background:color-mix(in srgb,var(--surface) 80%,transparent);border:1px solid color-mix(in srgb,var(--fg) 19%,transparent);border-radius:10px;padding:0 21px;min-height:47px;color:var(--fg);cursor:pointer;font:580 14px Inter,system-ui;letter-spacing:-.015em;transition:background .18s,border-color .18s,transform .18s}
 .tf-btn:hover{background:var(--raised);border-color:var(--dim);transform:translateY(-1px)}
@@ -174,7 +172,6 @@ body[data-v5-motion=calm] .tf-tile:hover{transform:none}
  .tf-hero p{font-size:14px;max-width:60%}
  .tf-switches{margin:22px 0;gap:16px}
  .tf-switches label{font-size:13px;gap:6px}
- #testInfo{margin-left:-6px}
  .tf-actions{display:grid;grid-template-columns:auto auto}
  .tf-btn,#enterTest{gap:8px;font-size:13px;padding:0 10px;min-height:45px}
  .tf-btn i{font-size:16px}
@@ -340,3 +337,59 @@ body[data-v5-motion=calm] .tf-tile:hover{transform:none}
  .tf-hero .tf-switches label{min-height:32px}
  .tf-hero .tf-switches{margin:17px 0}
 }
+
+/* Keep the small icon and the primary action separate, including on touchscreens. */
+.tf-tile-slot,.tf-friend-slot{position:relative;min-width:0}
+.tf-tile-slot>.tf-tile,.tf-friend-slot>.tf-btn{width:100%;height:100%}
+.tf-help-inline{display:inline-flex;align-items:center;gap:2px}
+.tf-weight-heading{font-size:13px;color:var(--sub)}
+button[data-help]{
+ display:inline-grid;place-items:center;flex:none;box-sizing:border-box;vertical-align:middle;cursor:pointer;
+ width:32px;height:32px;padding:0;margin:0;border:0;border-radius:50%;background:transparent;
+ color:var(--dim);transition:color .15s,background .15s
+}
+button[data-help] svg{width:17px;height:17px}
+.tf-tile-slot>button[data-help],.tf-hero>button[data-help]{
+ position:absolute;top:8px;right:8px;width:38px;height:38px;z-index:1
+}
+.tf-hero>button[data-help] svg{background:var(--surface);border-radius:50%;box-shadow:0 0 0 3px var(--surface)}
+.tf-friend-slot>button[data-help]{position:absolute;top:50%;right:3px;transform:translateY(-50%);width:34px;height:34px}
+.tf-hero .tf-friend-slot>.tf-btn{padding-right:41px;white-space:nowrap}
+button[data-help]:hover,button[data-help]:focus-visible,button[data-help][aria-expanded=true]{
+ color:var(--hot);background:color-mix(in srgb,var(--hot) 10%,transparent)
+}
+@media(min-width:651px) and (max-width:870px){.tf-tile-slot .tf-tile:after{right:41px}}
+@media(max-width:650px){
+ .tf-tile-slot>button[data-help],.tf-hero>button[data-help]{top:3px;right:3px}
+ .tf-hero .tf-actions{grid-template-columns:1fr auto}
+ .tf-hero .tf-friend-slot>.tf-btn{padding-right:37px}
+ .tf-track .tf-row{gap:4px;flex-wrap:wrap}
+}
+@media(max-width:409px){.tf-friend-slot>.tf-btn>i{display:none}}
+@media(max-width:365px){.tf-hero .tf-actions{grid-template-columns:1fr}}
+@media(max-width:360px){
+ .cfg-group{flex-wrap:wrap}
+ #manualPanel .cp-row{min-width:0;flex-wrap:wrap}
+ #manualPanel .cp-row>*{min-width:0;max-width:100%}
+ #manualPanel .mk-row{gap:2px}
+}
+
+/* Anchor the native dialog near the trigger without obscuring the page. */
+body:has(#v5Dialog.tf-info-pop[open]) .welcome{overflow:hidden}
+#v5Dialog.tf-info-pop{
+ position:fixed;inset:auto;margin:0;box-sizing:border-box;width:min(354px,calc(100% - 24px));
+ max-width:none;max-height:min(68dvh,480px);padding:20px 21px;overscroll-behavior:contain;
+ border-radius:16px;border:1px solid color-mix(in srgb,var(--dim) 30%,var(--surface));background:var(--panel);
+ color:var(--fg);box-shadow:0 14px 44px #0004,0 2px 7px #0002;font:14px/1.58 Inter,system-ui,sans-serif
+}
+#v5Dialog.tf-info-pop::backdrop{background:#080a101f;backdrop-filter:none}
+.tf-info-pop .v5-kicker{display:none}
+.tf-info-pop #v5Close{position:absolute;top:10px;right:10px;background:transparent;color:var(--dim);width:36px;height:36px}
+.tf-info-pop #v5Close:focus-visible{outline-offset:-3px}
+.tf-info-pop #v5Close:hover{background:var(--raised);color:var(--fg)}
+.tf-info-pop #v5DialogTitle{margin:0 30px 9px 0;letter-spacing:-.5px;font-size:17px;font-weight:620;line-height:1.3}
+.tf-info-pop #v5DialogBody p{color:color-mix(in srgb,var(--dim) 65%,var(--fg));font:inherit;margin:0}
+.tf-info-pop #v5DialogBody details{margin-top:13px;font-size:13px}
+.tf-info-pop #v5DialogBody summary{cursor:pointer;color:var(--hot);font-weight:570}
+.tf-info-pop #v5DialogBody details p{margin-top:12px}
+.tf-info-pop .pace-sample{margin:12px 0;padding:10px 13px;font:14px/1.6 monospace}

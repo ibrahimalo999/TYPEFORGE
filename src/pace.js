@@ -38,11 +38,13 @@ function paceStats(){
 function paceInfo(){
   const r=paceConfig(), sample=paceTransform(PACE_BANK[r.lang][0].split('?')[0]+'?',r);
   v5Open(pt('Test kuralları','Test rules'),`
+    <p>${pt('İlk karakteri yazınca iki dakika başlar. Kelimeler arasında bir boşluk bırak. Yanlışlarını Backspace ile düzeltebilirsin.','The first character starts the two-minute timer. Leave one space between words. Use Backspace to correct mistakes.')}</p>
+    <details><summary>${pt('Örnek metin ve puanlama','Sample text and scoring')}</summary>
     <p class="pace-rules">${paceLabel(r)} · ${paceRules(r)}</p>
     <blockquote class="pace-sample">${sample}</blockquote>
-    <p>${pt('İlk tuşla iki dakika başlar. Metni gördüğün gibi yaz. Satırlar kendiliğinden ilerler. Her kelimeden sonra bir boşluk bırak. Backspace ile hatalarını düzeltebilirsin. Duraklatma ve yapıştırma kapalıdır.','The first keystroke starts the two minutes. Copy the text exactly, using one space after each word. Lines wrap automatically. Use Backspace for corrections. Pausing and pasting are disabled.')}</p>
+    <p>${pt('Satırlar kendiliğinden ilerler. Duraklatma ve yapıştırma kapalıdır.','Lines wrap automatically. Pausing and pasting are disabled.')}</p>
     <p>${pt('Cümle başları ve özel adlar doğal biçimde yazılır. Kullanılan işaretler nokta, virgül, soru işareti ve düz kesmedir. Her ayar ve dil için ayrı rekor tutulur.','Sentences and proper names use natural capitalization. Texts may contain periods, commas, question marks and straight apostrophes. Each language and rule combination has its own record.')}</p>
-    <p>${pt('Boşluk ve noktalama dahil beş karakter bir standart kelimedir. Yanlış kalan her kelime için beş karakter düşülür. Fazladan karakterler hız kazandırmaz. Son yarım kelime hesaba katılmaz. Doğruluk, net hızın brüt hıza oranıdır.','Five characters including spaces and punctuation equal one standard word. Each incorrect word costs five characters. Extra characters earn no credit. The last unfinished word is ignored. Accuracy is net speed divided by gross speed.')}</p>`);
+    <p>${pt('Boşluk ve noktalama dahil beş karakter bir standart kelimedir. Yanlış kalan her kelime için beş karakter düşülür. Fazladan karakterler hız kazandırmaz. Son yarım kelime hesaba katılmaz. Doğruluk, net hızın brüt hıza oranıdır.','Five characters including spaces and punctuation equal one standard word. Each incorrect word costs five characters. Extra characters earn no credit. The last unfinished word is ignored. Accuracy is net speed divided by gross speed.')}</p></details>`);
 }
 function paceHistory(){
   const rows=v5State.tests.slice().reverse();
@@ -345,7 +347,6 @@ function paceDrawCard(canvas,r,includeName){
   c.textAlign='left';
 }
 v5El('enterTest').onclick=()=>paceStart();
-v5El('testInfo').onclick=paceInfo;
 v5El('testHistory').onclick=paceHistory;
 v5El('historyTests').onclick=()=>{
   closeHistory();
