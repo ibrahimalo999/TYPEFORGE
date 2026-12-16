@@ -16,7 +16,7 @@ function v5ValidatePractice(raw) {
     !raw ||
     typeof raw !== 'object' ||
     Array.isArray(raw) ||
-    Object.keys(raw).length > 128
+    Object.keys(raw).length > 512
   )
     throw Error('Hikâye çalışma konumu geçersiz.');
   const clean = {};

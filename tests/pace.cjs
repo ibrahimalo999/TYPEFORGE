@@ -44,7 +44,7 @@ async function load(browser, lang) {
           assert(info[0]>1000);
           assert.equal(/[A-ZÇĞİÖŞÜ]/.test(info[1]),Boolean(flags&2));
           assert.equal(/[.,?']/.test(info[1]),Boolean(flags&1));
-          assert.equal(info[2],['2',lang,flags].join('.'));
+          assert.equal(info[2],['2',lang,flags,120].join('.'));
         }
       }
       await p.click('#testInfo');

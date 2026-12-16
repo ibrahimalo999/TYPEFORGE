@@ -75,10 +75,10 @@ function v5DrawCard(canvas, result, cardName = '', look = cardLooks[0]) {
     c.beginPath();c.arc(1140,lastY,8,0,Math.PI*2);c.fillStyle=accent;c.fill();
     c.restore();
   }
-  const duration=r?PACE_DURATION:result.elapsed;
+  const duration=r?paceSeconds(r):result.elapsed;
   const status=result.completed==null?pt('Geçmiş tur','Past session'):
     result.completed?pt('Tamamlandı','Completed'):pt('Erken bitirildi','Ended early');
-  const mode=r?paceLabel(r):status;
+  const mode=r?paceLabel(r,false):status;
   const hasRaw=Number.isFinite(raw);
   label(hasRaw?pt('Ham WPM','Raw WPM')+'  '+paceNumber(raw):mode,60,608,29,white,630,442);
   if(Number.isFinite(duration))

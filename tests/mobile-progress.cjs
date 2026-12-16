@@ -97,7 +97,7 @@ const launch = require('../scripts/launch-chromium.cjs');
       handleSpace();
     });
     assert.match(await progress.textContent(),/^1 \/ \d+ kelime$/);
-    await page.evaluate(()=>{openHome();applyLanguage('en');v5Adventure('gece');});
+    await page.evaluate(()=>{openHome();changeLanguageImmediately();changeTextLanguage('en');v5Adventure('gece');});
     assert.match(await progress.textContent(),/^0 \/ \d+ words$/);
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     await page.evaluate(()=>{

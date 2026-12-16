@@ -257,11 +257,10 @@ body[data-v5-motion=calm] .tf-tile:hover{transform:none}
 .pace-numbers div:first-child strong{color:var(--hot)}
 .pace-plot{padding-bottom:16px}
 .pace-plot>.tf-row h2{font-size:15px;letter-spacing:-.25px}
-.pace-plot>.tf-row:last-child{display:grid;grid-template-columns:repeat(12,1fr);gap:0;font-size:11px}
-.pace-plot>.tf-row:last-child span:nth-child(2){grid-column:3}
-.pace-plot>.tf-row:last-child span:nth-child(3){grid-column:6}
-.pace-plot>.tf-row:last-child span:nth-child(4){grid-column:9}
-.pace-plot>.tf-row:last-child span:last-child{grid-column:12;text-align:right}
+.pace-axis{position:relative;height:1.5em;font-size:11px;color:var(--dim)}
+.pace-axis span{position:absolute;white-space:nowrap;transform:translateX(-50%)}
+.pace-axis span:first-child{transform:none}
+.pace-axis span:last-child{transform:translateX(-100%)}
 .pace-plot>svg{width:100%;height:clamp(88px,14vh,154px);margin:13px 0 7px;color:var(--hot);background:repeating-linear-gradient(0deg,var(--edge) 0 1px,transparent 1px 25%);overflow:visible}
 .pace-details{font-size:14px;gap:12px 20px;padding:19px 0 29px}
 .pace-links{margin-top:20px}
@@ -544,4 +543,34 @@ body[data-v5-motion=lively] .tf-print:after{content:'';position:absolute;inset:0
 }
 @media(max-width:480px){
  .pace-numbers>div:nth-child(2) strong{font-size:clamp(25px,7.3vw,33px)}
+}
+
+/* Keep the typing target still when the first key locks the language. */
+#practiceText[inert]{position:relative}
+#practiceText[inert] label{visibility:hidden}
+#practiceText[inert]:after{position:absolute;inset:0;display:grid;place-items:center;font:550 13px Inter,system-ui;color:var(--dim);content:attr(data-language)}
+#v5Dialog .story-filters select{min-width:0;width:auto;max-width:60%;padding:0 4px;min-height:40px;border:none;background:transparent;color:var(--hot);font:620 14px Inter,system-ui}
+[data-text-picker] label{display:inline-flex;align-items:center;gap:10px;padding:0 10px 0 13px;border:1px solid var(--edge);border-radius:10px;font:520 13px Inter,system-ui;color:var(--dim);background:var(--panel);cursor:pointer}
+[data-text-picker] label:hover,[data-text-picker] label:focus-within{border-color:var(--hot)}
+[data-text-picker] label select{font:650 14px Inter,system-ui;cursor:pointer;min-height:39px;padding:0 3px;border:0;outline:none;background:transparent;color:var(--hot);width:auto}
+[data-text-picker] option{background:var(--paper);color:var(--fg)}
+#libraryText{margin-bottom:20px}
+.story-filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+.story-filters input[type=search]{flex:1 0 165px;min-width:0;padding:10px 14px;font:500 14px Inter,system-ui;color:var(--fg);background:var(--surface);border:1px solid var(--edge);border-radius:10px;height:41px}
+.story-filters input:focus-visible{outline:1px solid var(--hot)}
+#v5Dialog .v5-pick[hidden],#v5Dialog #storyEmpty[hidden]{display:none}
+.tf-duration{position:relative;margin:20px 0 0;padding:0;border:none;min-width:0;width:min(340px,100%)}
+.tf-duration legend{font:550 13px Inter,system-ui;color:var(--dim);padding:0;margin:0 0 8px}
+.tf-duration>div{display:grid;grid-template-columns:repeat(4,1fr);padding:4px;gap:3px;background:var(--paper);border:1px solid var(--edge);border-radius:12px}
+.tf-duration label{position:relative;cursor:pointer;font:620 14px Inter,system-ui;font-variant-numeric:tabular-nums}
+.tf-duration input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.tf-duration span{display:grid;place-items:center;border-radius:8px;min-height:37px;color:var(--dim);transition:background .18s,color .18s}
+.tf-duration label:hover span{background:var(--raised);color:var(--fg)}
+.tf-duration input:focus-visible+span{outline:2px solid var(--hot);outline-offset:2px}
+.tf-duration input:checked+span{background:var(--hot);color:var(--paper)}
+@media(max-width:480px){
+  .tf-duration label{font-size:13px}
+  .story-filters [data-text-picker],.story-filters label{width:100%;justify-content:space-between}
+  .story-filters input[type=search]{font-size:16px}
+  #homeText label{font-size:12px;gap:5px}
 }

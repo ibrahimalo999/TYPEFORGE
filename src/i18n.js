@@ -1,8 +1,12 @@
 // Text-only UI localization: target words, identifiers, user input and event handlers are untouched.
-let UI_LANG=LANG,tfHoldLocale=0;
+let UI_LANG=LANG;
+try{
+ const saved=localStorage.getItem('tf_lang');
+ if(['tr','en'].includes(saved))UI_LANG=saved;
+}catch(e){}
 const tfOriginalTitle=document.title;
 const tfTextSources=new WeakMap(),tfAttributeSources=new WeakMap();
-const tfUiExcluded='script,style,#word-wrap,#manualKeyboard,#keymap,#langGate,#pace';
+const tfUiExcluded='script,style,#word-wrap,#manualKeyboard,#keymap,#langGate,#pace,[data-text-picker],[data-story-copy]';
 const tfUiTextExcluded=tfUiExcluded+',#v5Name,#v5Code,#v5Outgoing';
 function interfaceLang(){try{return UI_LANG;}catch(e){return LANG;}}
 function tfText(value){
@@ -74,19 +78,25 @@ function tfLocalize(root=document.body){
 const tfObserver=new MutationObserver(records=>{const roots=new Set();for(const r of records){const n=r.target,el=n.nodeType===1?n:n.parentElement;if(el&&!el.closest(tfUiExcluded))roots.add(n);}for(const root of roots)tfLocalize(root);});
 tfObserver.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['title','placeholder','aria-label']});
 const tfOriginalLanguage=applyLanguage;applyLanguage=function(lang,preserveManual=false,persist=true){
- const changeUI=persist&&!v5Starting&&!tfHoldLocale;tfOriginalLanguage(lang,preserveManual,persist);if(changeUI)UI_LANG=LANG;else if(persist&&!settingsDirty&&!restoringSnapshot){try{localStorage.setItem('tf_lang',UI_LANG);}catch(e){}}
+ tfOriginalLanguage(lang,preserveManual,persist);
  aiGenreSig='';aiRefreshGenreUI();v5RefreshHome();tfLocalize();
 };
-const tfOriginalEnter=enterSection;enterSection=function(section){if(!v5Starting&&LANG!==UI_LANG)applyLanguage(UI_LANG,false,false);return tfOriginalEnter(section);};
-function tfRestorePracticeLanguage(){if(!v5Run&&LANG!==UI_LANG)applyLanguage(UI_LANG,false,false);}
-const tfOriginalHome=openHome;openHome=function(){tfOriginalHome();tfRestorePracticeLanguage();};v5El('homeBtn').addEventListener('click',tfRestorePracticeLanguage);
-const tfOriginalStart=startNewTest;startNewTest=function(replay){tfHoldLocale++;try{return tfOriginalStart(replay);}finally{tfHoldLocale--;tfLocalize();}};
-const tfOriginalRestore=applySnapshot;applySnapshot=function(raw){const before=UI_LANG;try{const result=tfOriginalRestore(raw);tfLocalize();return result;}catch(e){UI_LANG=before;tfLocalize();throw e;}};
+const tfOriginalStart=startNewTest;startNewTest=function(replay){
+ const result=tfOriginalStart(replay);
+ const picker=v5El('practiceText');
+ picker.hidden=!!replay || !!v5Return;
+ picker.inert=false;
+ wordWrap.lang=LANG;
+ syncTextLanguage();
+ tfLocalize();
+ return result;
+};
+const tfOriginalRestore=applySnapshot;applySnapshot=function(raw){const before=UI_LANG;try{const result=tfOriginalRestore(raw);tfLocalize();return result;}catch(e){UI_LANG=before;v5RefreshHome();tfLocalize();throw e;}};
 const tfOriginalV5Open=v5Open;v5Open=function(title,body){tfOriginalV5Open(title,body);tfLocalize(v5El('v5Dialog'));};
-const tfOriginalV5Refresh=v5RefreshHome;v5RefreshHome=function(){tfOriginalV5Refresh();if(typeof paceStats==='function')paceStats();v5El('v5QuestDate').textContent=new Date().toLocaleDateString(interfaceLang()==='en'?'en-US':'tr-TR',{day:'numeric',month:'long'});tfLocalize(v5El('welcome'));};
+const tfOriginalV5Refresh=v5RefreshHome;v5RefreshHome=function(){tfOriginalV5Refresh();if(typeof paceStats==='function')paceStats();tfLocalize(v5El('welcome'));};
 const tfOriginalDownload=v5Download;v5Download=function(blob,name){if(interfaceLang()==='en')name=name.replace('sonuc','result').replace('yedek','backup').replace('meydan-okuma','challenge');return tfOriginalDownload(blob,name);};
 const tfOriginalSettingsValues=settingsValues;settingsValues=function(){return {...tfOriginalSettingsValues(),play:v5Snapshot()};};
-const tfOriginalSnapshot=buildSnapshot;buildSnapshot=function(){const s=tfOriginalSnapshot();if(!settingsDirty||!settingsBaseline)s.lang=interfaceLang();if(settingsDirty&&settingsBaseline?.play){s.play.skin=settingsBaseline.play.skin;s.play.motion=settingsBaseline.play.motion;};return s;};
+const tfOriginalSnapshot=buildSnapshot;buildSnapshot=function(){const s=tfOriginalSnapshot();s.lang=interfaceLang();s.textLang=v5Return?.lang||LANG;if(settingsDirty&&settingsBaseline?.play){s.play.skin=settingsBaseline.play.skin;s.play.motion=settingsBaseline.play.motion;};return s;};
 const tfOriginalConfirm=window.confirm.bind(window);window.confirm=message=>tfOriginalConfirm(tfText(message));
 const tfOriginalAlert=window.alert.bind(window);window.alert=message=>tfOriginalAlert(tfText(message));
 fmtHistDate=function(d){return new Date(d).toLocaleString(interfaceLang()==='en'?'en-US':'tr-TR',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});};

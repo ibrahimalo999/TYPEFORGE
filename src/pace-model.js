@@ -2,9 +2,13 @@
 // Never reinterpret or rank a historical score against a new scoring method.
 const PACE_VERSION = 2;
 const PACE_DURATION = 120;
+const PACE_DURATIONS = [30,60,90,120];
+// Older TF6 scores and invitations always ran for two minutes.
+function paceSeconds(r){return r.duration===undefined ? PACE_DURATION : r.duration;}
 const PACE_LIMIT = 40; // recent runs per language and ruleset, plus the best if older
-function paceGroup(r) { return [r.v,r.lang,r.flags].join('.'); }
-function paceScore({v = PACE_VERSION, chars, bad}, seconds = PACE_DURATION) {
+function paceGroup(r) { return [r.v,r.lang,r.flags,paceSeconds(r)].join('.'); }
+function paceScore(r, seconds = paceSeconds(r)) {
+  const {v = PACE_VERSION, chars, bad}=r;
   const net = Math.max(0, chars - (v === 1 ? 5 : 1) * bad);
   return {
     gross: chars * 12 / seconds, net: net * 12 / seconds,
@@ -31,18 +35,20 @@ function paceStore(r) {
 }
 function paceValidateHistory(rows=[]) {
   const fail=()=>{throw Error('Test geçmişi geçersiz.');};
-  if(!Array.isArray(rows)||rows.length>16*(PACE_LIMIT+1))fail();
+  if(!Array.isArray(rows)||rows.length>8*(1+PACE_DURATIONS.length)*(PACE_LIMIT+1))fail();
   const whole=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
   return rows.map(r=>{
     if (!r || ![1,PACE_VERSION].includes(r.v) ||
         (r.v===PACE_VERSION && (!whole(r.fixed,r.chars-r.bad)||r.fixed>r.edits)) || !['tr','en'].includes(r.lang) || !whole(r.flags,3) ||
         !whole(r.seed,0xffffffff) || !whole(r.chars,50000) || !whole(r.bad,r.chars) ||
         !whole(r.date,8640000000000000) || !whole(r.edits,100000) ||
-        !Array.isArray(r.splits) || r.splits.length!==12 ||
+        !Array.isArray(r.splits) || !PACE_DURATIONS.includes(paceSeconds(r)) ||
+        (r.v===1 && paceSeconds(r)!==PACE_DURATION) || r.splits.length!==paceSeconds(r)/10 ||
         r.splits.some(n=>!Number.isFinite(n)||n<0||n>60000))fail();
     const {v,lang,flags,seed,chars,bad,date,edits,splits}=r;
     const row={v,lang,flags,seed,chars,bad,date,edits,splits:[...splits]};
     if(v===PACE_VERSION)row.fixed=r.fixed;
+    if(r.duration!==undefined)row.duration=r.duration;
     return row;
   });
 }
@@ -67,18 +73,22 @@ function paceWords(r) {
 }
 // The checksum catches accidental edits. This is a friendly, unverified offline result.
 function paceEncode(r) {
-  const body=[r.v,r.lang,r.flags,r.seed,r.chars,r.bad].join('.');
+  const values=[r.v,r.lang,r.flags,r.seed,r.chars,r.bad];
+  if(paceSeconds(r)!==PACE_DURATION)values.push(r.duration);
+  const body=values.join('.');
   return 'TF6.'+body+'.'+v5Hash(body);
 }
 function paceDecode(code) {
   const parts=code.split('.');
-  if(parts.length===8 && parts.shift()==='TF6') {
+  if([8,9].includes(parts.length) && parts.shift()==='TF6') {
     const check=parts.pop();
-    const [version,lang,flags,seed,chars,bad]=parts;
-    if(check===v5Hash(parts.join('.')) && (version==='1'||version===String(PACE_VERSION)) && ['tr','en'].includes(lang) &&
+    const [version,lang,flags,seed,chars,bad,seconds]=parts;
+    const duration=seconds===undefined?PACE_DURATION:Number(seconds);
+    if((seconds===undefined || (version!=='1' && String(duration)===seconds && PACE_DURATIONS.includes(duration))) &&
+      check===v5Hash(parts.join('.')) && (version==='1'||version===String(PACE_VERSION)) && ['tr','en'].includes(lang) &&
       [flags,seed,chars,bad].every(n=>/^(0|[1-9]\d{0,9})$/.test(n)) &&
       +flags<=3 && +seed<=0xffffffff && +chars>0 && +chars<=50000 && +bad<=+chars){
-      return {v:+version,lang,flags:+flags,seed:+seed,chars:+chars,bad:+bad};
+      return {v:+version,lang,flags:+flags,seed:+seed,chars:+chars,bad:+bad,...(seconds===undefined?{}:{duration})};
     }
   }
   throw Error(interfaceLang()==='en'?'Invalid test code. Copy the complete code.':'Test kodu geçersiz. Kodun tamamını kopyala.');

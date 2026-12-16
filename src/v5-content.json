@@ -194,6 +194,1111 @@
           "choices": []
         }
       }
+    },
+    {
+      "id": "negatif",
+      "title": "Otuz Yedinci Kare",
+      "genre": "Gizem",
+      "icon": "◉",
+      "description": "Biten filmin ucunda henüz çekmediğin bir fotoğraf var.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Babandan kalan makinenin filmini karanlık odada yıkadın. Son karede yarın yıkılacak sinema göründü. Kapısında sen duruyordun. Fotoğraftaki ceket hâlâ terzideydi. Cebinden bir bilet taşıyordu.",
+          "choices": [
+            {
+              "label": "Terziye uğra",
+              "next": "a"
+            },
+            {
+              "label": "Sinemaya git",
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Terzi ceketi çoktan hazırlamıştı. Astarın içinde iki kişilik biletle babanın el yazısını buldun. Yanına kimi alacağını sen bilirsin, yazmıştı.",
+          "choices": [
+            {
+              "label": "Terziyi davet et",
+              "next": "aa"
+            },
+            {
+              "label": "Kardeşini ara",
+              "next": "ab"
+            }
+          ]
+        },
+        "b": {
+          "text": "Fuayede bir projektör tıkırdıyordu. Beyaz perdede çocukluğunun geçtiği sokağı gördün. Makinist kabininin kapısında kırmızı ışık yanıyordu.",
+          "choices": [
+            {
+              "label": "Filmi izle",
+              "next": "ba"
+            },
+            {
+              "label": "Kabine çık",
+              "next": "bb"
+            }
+          ]
+        },
+        "aa": {
+          "text": "Terzi perdede kendi diktiği ilk elbiseyi tanıdı. Filmin sonunda sahneye çıktı. O gece kasaba, kostümleri hazırlayan kadının adını ilk kez alkışladı.",
+          "choices": []
+        },
+        "ab": {
+          "text": "Kardeşin yanında bir tripod getirdi. Kapının önünde babanın en sevdiği pozu verdiniz. Bu kez kareye ikiniz de sığdınız.",
+          "choices": []
+        },
+        "ba": {
+          "text": "Sokaktan geçen herkes kameraya adını söyledi. Ertesi sabah filmi belediyeye verdin. Yıkılan sinemanın yerine yapılan parkın yolları artık o isimleri taşıyor.",
+          "choices": []
+        },
+        "bb": {
+          "text": "Kabin boştu. Makinenin yanında bir kutu boş film ve adın yazılı bir koltuk duruyordu. Yeni belgeseline ertesi sabah, son duvar düşerken başladın.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "gelgit",
+      "title": "Denizin Ödünç Aldıkları",
+      "genre": "Fantastik",
+      "icon": "≈",
+      "description": "Gelgit çekilirken kıyıda bir emanet masası beliriyor.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Dalgaların arasında çalışan memur, çocukken denize düşürdüğün şeyleri bir deftere kaydetmiş. Güneş batmadan yalnızca birini geri alabilirsin. Listede bir pusula ve sesin var.",
+          "choices": [
+            {
+              "label": "Pusulayı al",
+              "next": "a"
+            },
+            {
+              "label": "Sesini geri iste",
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "İbre kuzeyi göstermiyor. Sen döndükçe ya kıyıdaki küçük tekneye ya da eski bir kum tepesine dönüyor.",
+          "choices": [
+            {
+              "label": "Tekneye bin",
+              "next": "aa"
+            },
+            {
+              "label": "Kumu kaz",
+              "next": "ab"
+            }
+          ]
+        },
+        "b": {
+          "text": "Memur sana mavi bir şişe uzatıyor. İçinden çocukluğunun kahkahası taşıyor. Tıpayı gevşetince martılar bile susuyor.",
+          "choices": [
+            {
+              "label": "Şişeyi aç",
+              "next": "ba"
+            },
+            {
+              "label": "Kulağına götür",
+              "next": "bb"
+            }
+          ]
+        },
+        "aa": {
+          "text": "Tekne seni komşu koya götürüyor. Kayıp kürekler orada ağaç gibi kök salmış. Bir dal kesip yıllar sonra ilk kez evine kürek çekiyorsun.",
+          "choices": []
+        },
+        "ab": {
+          "text": "Kumdan babanın çocukken yaptığı oyuncak gemi çıkıyor. Pusulayı güvertesine koyunca gemi büyüyor. İlk yolcunun kim olacağını biliyorsun.",
+          "choices": []
+        },
+        "ba": {
+          "text": "Kahkahan rüzgâra karışıyor. O günden sonra iskelede en somurtkan balıkçının bile yüzü, dalgalar tahtalara vurdukça gülüyor.",
+          "choices": []
+        },
+        "bb": {
+          "text": "Şişedeki çocuk sana unuttuğun bir ninni öğretiyor. Akşam kızın gözlerini kapatırken son dizeyi senden önce söylüyor.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "perde",
+      "title": "Dublörün Gecesi",
+      "genre": "Sahne",
+      "icon": "◇",
+      "description": "Başrol gelemiyor ve seyirci çoktan yerini aldı.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Perdenin açılmasına dört dakika var. Başrol oyuncusunun treni durmuş. Rolü ezbere biliyorsun ama dekor dönmüyor ve kralın tacını biri çaydanlık olarak kullanmış.",
+          "choices": [
+            {
+              "label": "Kralı kendin oyna",
+              "next": "a"
+            },
+            {
+              "label": "Oyunu seyirciye aç",
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Sahnede ilk adımını atınca tacın ucundan çay damlıyor. Ön sıradaki bir çocuk kahkahayı basıyor. Orkestra senden işaret bekliyor.",
+          "choices": [
+            {
+              "label": "Komediye çevir",
+              "next": "aa"
+            },
+            {
+              "label": "Ciddiyetini koru",
+              "next": "ab"
+            }
+          ]
+        },
+        "b": {
+          "text": "İki gönüllü sahneye koşuyor. Biri emekli bir hâkim, diğeri mahallenin postacısı. Elinde yalnızca bir pelerin var.",
+          "choices": [
+            {
+              "label": "Hâkimi seç",
+              "next": "ba"
+            },
+            {
+              "label": "Postacıyı seç",
+              "next": "bb"
+            }
+          ]
+        },
+        "aa": {
+          "text": "Krallığın ilk çay vergisini ilan ediyorsun. Seyircinin ıslıkları öyle ritmik ki besteci ertesi gün açılış müziğini değiştiriyor.",
+          "choices": []
+        },
+        "ab": {
+          "text": "Gözünü kırpmadan tahtı bırakıyorsun. Son eleştirmen de kalkıp alkışlıyor. Gazete sabah tacından yaş döken kralı manşete taşıyor.",
+          "choices": []
+        },
+        "ba": {
+          "text": "Hâkim iki düşman kardeşi dinleyip sarayı ortadan bölüyor. Döner dekor sonunda hareket ediyor. Meğer tam ortasında bir sandalye sıkışmış.",
+          "choices": []
+        },
+        "bb": {
+          "text": "Postacı mektupları doğru kişilere teslim edince bütün yanlış anlaşılmalar çözülüyor. Oyun erken bitiyor ve herkes son trene yetişiyor.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "yadigar",
+      "title": "Mayadaki İmza",
+      "genre": "Aile",
+      "icon": "✧",
+      "description": "Bir fırın, iki tarif ve ilk kez sana kalan bir sabah.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Büyükannen fırının anahtarını masaya bırakıp tatile çıktı. Şafakta sıraya girenler onun meşhur ekmeğini bekliyor. Defterde aynı ekmek için iki ayrı tarif var.",
+          "choices": [
+            {
+              "label": "Sol sayfadaki ölçüleri kullan",
+              "next": "a"
+            },
+            {
+              "label": "Kenardaki notları izle",
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Hamur tam vaktinde kabardı. Yalnız komşu masadaki çocuk, ekmeklerin eskiden ortasında bir işaret olduğunu hatırlattı.",
+          "choices": [
+            {
+              "label": "Parmak izinle imzala",
+              "next": "aa"
+            },
+            {
+              "label": "Çocuğa şekil verdir",
+              "next": "ab"
+            }
+          ]
+        },
+        "b": {
+          "text": "Notların sonunda hamuru bir saat daha bekletmen isteniyor. Kuyruk köşeyi döndü bile. Fırının üstünde sıcak bir tepsi var.",
+          "choices": [
+            {
+              "label": "Bekleyenlere simit ver",
+              "next": "ba"
+            },
+            {
+              "label": "Hamuru küçük parçalara böl",
+              "next": "bb"
+            }
+          ]
+        },
+        "aa": {
+          "text": "Her somunda küçük bir çukur kaldı. Akşam büyükannen arayıp o çukura zeytinyağı doldurmayı nasıl akıl ettiğini sordu.",
+          "choices": []
+        },
+        "ab": {
+          "text": "Çocuk unlu parmaklarıyla güneş çizdi. Ertesi sabah bütün sınıf kendi ekmeğine bir gökyüzü çizmeye geldi.",
+          "choices": []
+        },
+        "ba": {
+          "text": "Simitleri paylaşırken sıra bir kahvaltı sofrasına dönüştü. Ekmek piştiğinde kimsenin acelesi kalmamıştı. Masayı kaldırımda bıraktın.",
+          "choices": []
+        },
+        "bb": {
+          "text": "Küçük ekmekler tam okul zili çalarken pişti. Büyükannen döndüğünde vitrinde yeni bir etiket buldu. Teneffüs ekmeği.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "uydu",
+      "title": "On Bir Dakika",
+      "genre": "Bilim kurgu",
+      "icon": "✦",
+      "description": "Ay üssü Dünya ile son bağlantısına hazırlanıyor.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Yörüngedeki aktarıcı ufkun arkasına geçmeden tek bir dosya gönderebilirsin. Biri ekibin bir yıldır yaptığı ölçümler. Diğeri doğum günlerini kaçırdığınız çocuklar için çektiğiniz film.",
+          "choices": [
+            {
+              "label": "Ölçümleri gönder",
+              "next": "a"
+            },
+            {
+              "label": "Filmi gönder",
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Sıkıştırma programı sana birkaç saniye kazandırdı. Kalan yere bir cümle ya da bir avuç ses sığabilir.",
+          "choices": [
+            {
+              "label": "Cümle yaz",
+              "next": "aa"
+            },
+            {
+              "label": "Mikrofonu aç",
+              "next": "ab"
+            }
+          ]
+        },
+        "b": {
+          "text": "Filmin son sahnesinde laboratuvar ekranı görünüyor. Sayılar titriyor. Görüntüyü durdurursan vedaya vakit kalmayacak.",
+          "choices": [
+            {
+              "label": "Görüntüyü dondur",
+              "next": "ba"
+            },
+            {
+              "label": "El salla",
+              "next": "bb"
+            }
+          ]
+        },
+        "aa": {
+          "text": "Gökyüzündeki en küçük ışığı bulun, yazdın. O akşam yüzlerce aile teleskoplarını aynı noktaya çevirdi. Üssün artık bir seyirci kulübü var.",
+          "choices": []
+        },
+        "ab": {
+          "text": "Eldivenlerinle masada tuttuğun ritim Dünya'ya ulaştı. Oğlun ilk davul dersinde aynı ritmi çaldı. Öğretmeni buna ay yürüyüşü adını verdi.",
+          "choices": []
+        },
+        "ba": {
+          "text": "Bir kız çocuğu duran karedeki sayıların her gün değiştiğini fark etti. Bilim fuarında birinciliği, Ay'da yetişen ilk fasulyenin büyüme grafiğiyle kazandı.",
+          "choices": []
+        },
+        "bb": {
+          "text": "Altı astronot aynı anda el sallayınca kamera havalandı. Çocukların en sevdiği bölüm, komutanın tavana doğru sıçrayarak kamerayı yakaladığı an oldu.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "oniki",
+      "title": "On İkinci Tur",
+      "genre": "Spor",
+      "icon": "♢",
+      "description": "Son turda bir rakip ve bir takım arkadaşı sana bakıyor.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Velodromun son zili çaldı. Takım arkadaşın Efe önde ama yoruldu. Dış kulvarda yıllardır yenemediğin rakibin hızlanıyor. Tribünde kardeşin adını haykırıyor.",
+          "choices": [
+            {
+              "label": "Efe'ye tempo ver",
+              "next": "a"
+            },
+            {
+              "label": "Dış kulvara çık",
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Efe rüzgârından yararlanıp kendine geldi. Son virajda arkanızdaki teker sesi kesildi. Antrenör iki parmağını kaldırdı.",
+          "choices": [
+            {
+              "label": "Yer değiştir",
+              "next": "aa"
+            },
+            {
+              "label": "Önde kal",
+              "next": "ab"
+            }
+          ]
+        },
+        "b": {
+          "text": "Rakibinle yan yana geldiniz. O gidonuna eğilirken sen iç tarafta açılan boşluğu gördün. Kalabalığın sesi bir anlığına kayboldu.",
+          "choices": [
+            {
+              "label": "Düzlüğü bekle",
+              "next": "ba"
+            },
+            {
+              "label": "Boşluğu değerlendir",
+              "next": "bb"
+            }
+          ]
+        },
+        "aa": {
+          "text": "Efe son metrelerde fırladı. Birincilik kupasını kaldırırken sana kendi madalyasını uzattı. Söz verdiğiniz gibi kürsüye aynı anda çıktınız.",
+          "choices": []
+        },
+        "ab": {
+          "text": "Öndeki tur süren pist rekorunu kırdı. Efe ikinci oldu. Günün fotoğrafında ikiniz de kronometreye inanamayarak bakıyorsunuz.",
+          "choices": []
+        },
+        "ba": {
+          "text": "Son atak için sakladığın güç beraberliğe yetti. Hakemler görüntüyü tekrar izlerken rakibin sana gelecek yıl birlikte çalışma teklif etti.",
+          "choices": []
+        },
+        "bb": {
+          "text": "Kısa yolu seçtin ama bitişte yarım teker geride kaldın. Kardeşinin çizdiği yarış resminde ise ikiniz de uçuyorsunuz.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "muzayede",
+      "title": "Satılmayan Saat",
+      "genre": "Tarihî kurgu",
+      "icon": "◈",
+      "description": "Müzayedede kimse durmuş bir saate el kaldırmıyor.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Müzayedeci son kez salona bakıyor. Saatin camındaki çizik dedenin defterindeki işarete benziyor. Cebindeki para ya saate ya da eve dönüş biletine yeter.",
+          "choices": [
+            {
+              "label": "Saati al",
+              "next": "a"
+            },
+            {
+              "label": "Defteri göster",
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Saati kolunun altına sıkıştırıp yürümeye başladın. Köprüde içinden bir kâğıt düştü. Bir tersane adresi ve eski bir valsin notaları var.",
+          "choices": [
+            {
+              "label": "Tersaneyi bul",
+              "next": "aa"
+            },
+            {
+              "label": "Valsi ıslıkla çal",
+              "next": "ab"
+            }
+          ]
+        },
+        "b": {
+          "text": "Salondaki koleksiyoncu defteri satın almak istiyor. Yanında duran genç tarihçi ise iki sayfanın kopyasını rica ediyor.",
+          "choices": [
+            {
+              "label": "Pazarlık et",
+              "next": "ba"
+            },
+            {
+              "label": "Tarihçiye yardım et",
+              "next": "bb"
+            }
+          ]
+        },
+        "aa": {
+          "text": "Ustabaşı saati görür görmez duvardaki boş çiviyi gösterdi. Dedenin ilk vardiyasının başladığı yerde saat yeniden çalışıyor.",
+          "choices": []
+        },
+        "ab": {
+          "text": "Köprünün altında bir keman sana eşlik etti. Kemanın sahibiyle sabaha kadar dedenin yarım bıraktığı valsi tamamladınız.",
+          "choices": []
+        },
+        "ba": {
+          "text": "Defteri bir aylığına ödünç vermeyi kabul ettin. Karşılığında eve bir bilet ve ailene ait olduğunu bilmediğin altı portreyle döndün.",
+          "choices": []
+        },
+        "bb": {
+          "text": "Tarihçi çiziği eski saatçiler loncasının damgası olarak tanıdı. Bir sonraki müzayedenin kataloğunda dedenin adı artık ustalar arasında yazıyor.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "dublaj",
+      "title": "Sessiz Sahne",
+      "genre": "Komedi",
+      "icon": "♫",
+      "description": "Çizgi filmin son dakikasında bütün sesler siliniyor.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Festival gösterimine yetiştirdiğiniz çizgi filmde dev bir balina hapşırmak üzere. Tam o anda hoparlörler sustu. Yönetmen sana bir mikrofon ve içi eşyayla dolu bir çanta verdi.",
+          "choices": [
+            {
+              "label": "Seslendirmeyi üstlen",
+              "next": "a"
+            },
+            {
+              "label": "Çantayı karıştır",
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Balina için hazırladığın kalın ses heyecandan incecik çıktı. Salondan bir kıkırdama yükseldi. Ekranda balinanın annesi yaklaşıyor.",
+          "choices": [
+            {
+              "label": "Anneyi de seslendir",
+              "next": "aa"
+            },
+            {
+              "label": "Yönetmeni çağır",
+              "next": "ab"
+            }
+          ]
+        },
+        "b": {
+          "text": "Çantada iki plastik şişe ve bir avuç kuru bezelye buldun. Balina burnunu buruşturdu. Ön sıradakiler nefeslerini tuttu.",
+          "choices": [
+            {
+              "label": "Şişeleri sık",
+              "next": "ba"
+            },
+            {
+              "label": "Bezelyeleri dök",
+              "next": "bb"
+            }
+          ]
+        },
+        "aa": {
+          "text": "Annenin sesi yavrusundan bile ince oldu. Ertesi gün festivalin en büyük ödülünü okyanusun en küçük seslerine verdiler.",
+          "choices": []
+        },
+        "ab": {
+          "text": "Yönetmen kendi annesini taklit edip balinaya atkı örmesini söyledi. Ailesi salondaymış. En çok gülen de annesi oldu.",
+          "choices": []
+        },
+        "ba": {
+          "text": "Şişelerden çıkan ses öyle inandırıcıydı ki salon görevlisi çatıya bakmaya koştu. Film bittiğinde herkes yağmur bekliyordu.",
+          "choices": []
+        },
+        "bb": {
+          "text": "Bezelyeler tahta zeminde yuvarlanırken balina hapşırdı. Seyirciler ayaklarıyla ritim tuttu. Kapanış müziğini o gece birlikte kaydettiniz.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "sayfa",
+      "title": "Kenar Notları",
+      "genre": "Romantik",
+      "icon": "✶",
+      "description": "Kütüphane kitabında yıllardır süren bir sohbet buldun.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Her cuma aldığın şiir kitabında yeni bir ayraç var. Geçen hafta bıraktığın soruya biri cevap yazmış. Son dizedeki vapur bugün beşte kalkıyor. Gelir misin?",
+          "choices": [
+            {
+              "label": "İskeleye git",
+              "next": "a"
+            },
+            {
+              "label": "Bir şiirle cevap ver",
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Elinde aynı kitabı tutan iki kişi gördün. Biri vapura biniyor, diğeri kıyıdaki banka bir defter bırakıyor.",
+          "choices": [
+            {
+              "label": "Vapura yetiş",
+              "next": "aa"
+            },
+            {
+              "label": "Bankta bekle",
+              "next": "ab"
+            }
+          ]
+        },
+        "b": {
+          "text": "Cevabını yazınca kalemin mürekkebi bitti. Adını yazacak yer kaldı. Kütüphaneci masasına küçük bir çiçek bırakmış.",
+          "choices": [
+            {
+              "label": "Adını kurşun kalemle yaz",
+              "next": "ba"
+            },
+            {
+              "label": "Çiçeği sayfaya koy",
+              "next": "bb"
+            }
+          ]
+        },
+        "aa": {
+          "text": "Kitabını açan yolcunun elinden senin ayracın düştü. Tanışma cümlesi ararken vapur karşıya vardı bile. Birer dönüş bileti aldınız.",
+          "choices": []
+        },
+        "ab": {
+          "text": "Defter bir okuma grubuna aitmiş. Herkes gidince seni davet eden kişi kaldı. İlk kez birbirinizin sesinden birer şiir dinlediniz.",
+          "choices": []
+        },
+        "ba": {
+          "text": "Ertesi cuma kitabın içinde sana yazılmış ilk mektubu buldun. Köşesinde aynı kalemle çizilmiş bir vapur vardı.",
+          "choices": []
+        },
+        "bb": {
+          "text": "Aylar içinde kitap küçük bir bahçeye dönüştü. Baharda kütüphaneci iki sadık okura bahçenin anahtarını verdi.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "rotasiz",
+      "title": "Yürüyen Ada",
+      "genre": "Keşif",
+      "icon": "⌖",
+      "description": "Her sabah haritanın başka bir köşesinde uyanıyorsun.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Sabah çadırdan çıktığında karşıdaki dağın yerini bir şehir almıştı. Kıyıya bıraktığın ayakkabılar hâlâ oradaydı. Adanın altından düzenli bir uğultu yükseliyordu.",
+          "choices": [
+            {
+              "label": "Kıyıyı incele",
+              "next": "a"
+            },
+            {
+              "label": "Tepeden şehri izle",
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Suda yosun tutmuş dev bir çark gördün. Her dönüşünde kumsala bir avuç renkli taş bırakıyordu.",
+          "choices": [
+            {
+              "label": "Taşları sırala",
+              "next": "aa"
+            },
+            {
+              "label": "Çarkın izini sür",
+              "next": "ab"
+            }
+          ]
+        },
+        "b": {
+          "text": "Şehrin bütün çatıları maviye boyanmış. Yalnız bir çatıda beyaz bir ok ve sana el sallayan bir çocuk var.",
+          "choices": [
+            {
+              "label": "El salla",
+              "next": "ba"
+            },
+            {
+              "label": "Oku takip et",
+              "next": "bb"
+            }
+          ]
+        },
+        "aa": {
+          "text": "Taşlar yan yana gelince kıyıların şekli ortaya çıktı. Haritanın son parçası cebindeymiş. Onu koyar koymaz ada eve döndü.",
+          "choices": []
+        },
+        "ab": {
+          "text": "Çarkın arkasında kocaman bir kütüphane buldun. Ada her ay başka bir limana kitap taşıyor. İlk seyir defterini sana ayırmışlar.",
+          "choices": []
+        },
+        "ba": {
+          "text": "Çocuk bir uçurtma saldı. İpindeki zarf adanın her yıl beklenen bahar şenliğinin davetiyesiydi. Bu kez konuk sensin.",
+          "choices": []
+        },
+        "bb": {
+          "text": "Ok seni adanın dümenine götürdü. Bir günlüğüne kaptan seçildin. Rotayı dün kaybettiğin dağın eteklerine çevirdin.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "yankilar",
+      "title": "Kayıp Frekans",
+      "genre": "Müzik",
+      "icon": "♪",
+      "description": "Bir konser kaydında kimsenin çalmadığı bir solo var.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Grubun ilk albümünü hazırlarken kaydın ortasında uzun bir klarnet solosu buldun. Konserde klarnet yoktu. Teknisyen sahnenin arkasındaki pencereyi açık tuttuğunu hatırlıyor.",
+          "choices": [
+            {
+              "label": "Sokağa çık",
+              "next": "a"
+            },
+            {
+              "label": "Kaydı yavaşlat",
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Karşı binanın balkonunda boş bir nota sehpası duruyor. Alt kattaki lokantanın sahibi aynı melodiyi mırıldanıyor.",
+          "choices": [
+            {
+              "label": "Kapıyı çal",
+              "next": "aa"
+            },
+            {
+              "label": "Lokantaya gir",
+              "next": "ab"
+            }
+          ]
+        },
+        "b": {
+          "text": "Her notanın arasında kısa bir metal sesi var. Davulcun sesin bir bisiklet zilinden geldiğini düşünüyor.",
+          "choices": [
+            {
+              "label": "Zili örnekle",
+              "next": "ba"
+            },
+            {
+              "label": "Davulcuyu dinle",
+              "next": "bb"
+            }
+          ]
+        },
+        "aa": {
+          "text": "Balkondaki müzisyen sizi her hafta dinliyormuş. İkinci albümde penceresini kapattı. Artık aranızda kendi mikrofonu vardı.",
+          "choices": []
+        },
+        "ab": {
+          "text": "Aşçı eski radyosunu gösterdi. Soloyu yıllar önce kendi kaydetmiş. Albüm kapağında artık lokantanın tarifi de var.",
+          "choices": []
+        },
+        "ba": {
+          "text": "Melodiyi kayıttan ayırıp ritmi zil sesiyle yeniden kurdun. Şehir bisiklet turunun açılış parçasını böyle yazdınız.",
+          "choices": []
+        },
+        "bb": {
+          "text": "Köşedeki kurye molasında klarnet çalışıyordu. Albümde adını görünce ilk kopyayı teslim etmek istedi. Adres annesinin eviydi.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "cam",
+      "title": "Kış Bahçesi",
+      "genre": "Doğa",
+      "icon": "❄",
+      "description": "Bir kar gecesinde seranın yalnız bir bölümü sıcak kalacak.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Kar hızlandı. Seranın küçük sobası tek bir rafı ısıtacak kadar yanıyor. Bir rafta nadir dağ çiçekleri, ötekinde mahallenin bahara hazırladığı fidanlar var.",
+          "choices": [
+            {
+              "label": "Çiçekleri seç",
+              "next": "a"
+            },
+            {
+              "label": "Fidanları seç",
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Çiçekler sıcağa kavuştu. Dışarıda komşular battaniyeler ve boş kasalarla bekliyor. Fidanlar için bir fikir istiyorlar.",
+          "choices": [
+            {
+              "label": "Kasaları evlere dağıt",
+              "next": "aa"
+            },
+            {
+              "label": "Birlikte örtü dik",
+              "next": "ab"
+            }
+          ]
+        },
+        "b": {
+          "text": "Dağ çiçekleri camın yanında yapraklarını kapadı. Botanikçi iki çeşit çiçeğin de kışın dağda kaldığını söylüyor.",
+          "choices": [
+            {
+              "label": "Karla yalıt",
+              "next": "ba"
+            },
+            {
+              "label": "Tohumları topla",
+              "next": "bb"
+            }
+          ]
+        },
+        "aa": {
+          "text": "Her eve bir kasa gitti. Baharda hepsi geri döndü. Kasalardan birinde, bir çocuğun büyümesini gün gün çizdiği küçük bir orman vardı.",
+          "choices": []
+        },
+        "ab": {
+          "text": "Renkli battaniyelerden dev bir yorgan diktiniz. Mahalle artık ilk kar düştüğünde o yorganı seranın üstüne birlikte seriyor.",
+          "choices": []
+        },
+        "ba": {
+          "text": "Karın altındaki hava cepleri saksıları korudu. Günler sonra ilk tomurcuğu görünce kış bahçesinin adını Kar Evi koydunuz.",
+          "choices": []
+        },
+        "bb": {
+          "text": "Tohumları dağ köylerindeki okullara gönderdin. Yazın gelen fotoğraflarda aynı çiçeğin yedi ayrı tonunu saydın.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "pazar",
+      "title": "Pazarın Son Tezgâhı",
+      "genre": "Büyülü gerçekçilik",
+      "icon": "☼",
+      "description": "Burada para geçmiyor, yalnızca anılar kabul ediliyor.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Akşam pazarında tek tezgâh açık. Satıcı bir saatlik cesaret karşılığında senden en utanç verici anını istiyor. Bir şişe sabrın bedeli ise ilk zaferin.",
+          "choices": [
+            {
+              "label": "Cesareti seç",
+              "next": "a"
+            },
+            {
+              "label": "Sabrı al",
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Yüzün kızarmadan konuşabildiğini fark ettin. Meydanda açık bir mikrofon var. Yıllardır aramadığın dostunun numarası cebinde.",
+          "choices": [
+            {
+              "label": "Sahneye çık",
+              "next": "aa"
+            },
+            {
+              "label": "Dostunu ara",
+              "next": "ab"
+            }
+          ]
+        },
+        "b": {
+          "text": "Dünyanın sesi yavaşladı. Satıcının her müşteri gittikten sonra defterine bir resim çizdiğini fark ettin.",
+          "choices": [
+            {
+              "label": "Resimleri incele",
+              "next": "ba"
+            },
+            {
+              "label": "Son müşteriyi bekle",
+              "next": "bb"
+            }
+          ]
+        },
+        "aa": {
+          "text": "Utanç anını unutunca en komik fıkranı da unuttun. Seyirci bunu anlatmana güldü. Artık gösteriyi hep bu hikâyeyle açıyorsun.",
+          "choices": []
+        },
+        "ab": {
+          "text": "Dostun o günü hâlâ hatırlıyormuş. Birlikte gülerken anın sana geri döndü. Cesareti kullanmana gerek kalmadı.",
+          "choices": []
+        },
+        "ba": {
+          "text": "Çizimlerin arasında ilk kupanı gördün. Yarışı unuttun ama bitiş çizgisinde seni bekleyen yüzleri tek tek tanıdın.",
+          "choices": []
+        },
+        "bb": {
+          "text": "Son müşteri satıcının kendisiydi. Bir gün dinlenebilmek için tezgâhı sana bıraktı. İlk iş olarak fiyatları yarıya indirdin.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "karar",
+      "title": "Baskıya Beş Kala",
+      "genre": "Gazetecilik",
+      "icon": "▣",
+      "description": "Bir fotoğraf manşetin bütün anlamını değiştiriyor.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Matbaa bekliyor. Yarın kapanacak fabrika hakkında hazırladığın haberin son fotoğrafında işçiler gülümsüyor. Ellerinde boyayla yazılmış yeni bir tabela var. Yazı ters çıkmış.",
+          "choices": [
+            {
+              "label": "Fotoğrafçıyı ara",
+              "next": "a"
+            },
+            {
+              "label": "Fabrikaya git",
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Fotoğrafçı tabelayı bir aynadan çekmiş. Görüntüyü çevirince kooperatif yazısı beliriyor. Resmî evrak henüz ortada yok.",
+          "choices": [
+            {
+              "label": "Haberi beklet",
+              "next": "aa"
+            },
+            {
+              "label": "İşçilerle konuş",
+              "next": "ab"
+            }
+          ]
+        },
+        "b": {
+          "text": "Bahçede bir veda yemeği kurulmuş. Kapıda emekli ustalarla genç çıraklar ayrı masalarda oturuyor. Bir sandalye boş.",
+          "choices": [
+            {
+              "label": "Ustaların yanına otur",
+              "next": "ba"
+            },
+            {
+              "label": "Çırakları dinle",
+              "next": "bb"
+            }
+          ]
+        },
+        "aa": {
+          "text": "Ertesi sabah imzalar atıldı. Bir gün geç çıkan haberin ilk nüshası fabrikanın yeni toplantı odasında çerçevelendi.",
+          "choices": []
+        },
+        "ab": {
+          "text": "Planı çalışanların kendi sözleriyle aktardın. Sabah ilk destek telefonu kasabanın yıllar önce taşınan muhasebecisinden geldi.",
+          "choices": []
+        },
+        "ba": {
+          "text": "Ustalar ilk makineleri nasıl kurduklarını anlattı. Gazetenin pazar ekinde yayımlanan söyleşi kasabanın ilk sözlü tarih arşivine dönüştü.",
+          "choices": []
+        },
+        "bb": {
+          "text": "Çıraklar tabelayı gece okulunda hazırlamış. Ertesi gün manşette atölye arayan on iki genç ve telefon numarası yerine okulun adresi vardı.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "atlas",
+      "title": "Yıldız Terzisi",
+      "genre": "Masal",
+      "icon": "✷",
+      "description": "Gece göğünün dikişi söküldü.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Gece yarısı dükkânına solgun bir ay ışığı süzüldü. Gökyüzündeki yırtıktan gündüz görünüyordu. Elinde iki makara kalmıştı. Biri altın iplik, diğeri örümcek ağı.",
+          "choices": [
+            {
+              "label": "Altınla dik",
+              "next": "a"
+            },
+            {
+              "label": "Ağla ör",
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Her dikiş gökte parlak bir nokta bıraktı. Ay işini beğendi ama son düğüm için bir şekil seçmeni istedi.",
+          "choices": [
+            {
+              "label": "Bir balık çiz",
+              "next": "aa"
+            },
+            {
+              "label": "Bir anahtar işle",
+              "next": "ab"
+            }
+          ]
+        },
+        "b": {
+          "text": "Ağ görünmez oldu. Şimdi gündüzle gece arasında ince bir perde var. Rüzgâr kenarındaki ipi hafifçe çekiyor.",
+          "choices": [
+            {
+              "label": "İpi rüzgâra ver",
+              "next": "ba"
+            },
+            {
+              "label": "Perdeyi topla",
+              "next": "bb"
+            }
+          ]
+        },
+        "aa": {
+          "text": "Altın balık gökyüzünde yüzmeye başladı. Geceleri kıyıya dönen balıkçılar artık onun kuyruğunu izleyerek limanı buluyor.",
+          "choices": []
+        },
+        "ab": {
+          "text": "Anahtar ayın unuttuğu sandığı açtı. İçinden dökülen yıldızlar kasabanın sokak lambalarına birer birer yerleşti.",
+          "choices": []
+        },
+        "ba": {
+          "text": "Rüzgâr her sabah perdeyi biraz daha erken açtı. İlk yaz gündönümünde köylüler sana en uzun günün terzisi dediler.",
+          "choices": []
+        },
+        "bb": {
+          "text": "Perdenin kıvrımlarında şafak birikti. Artan kumaştan diktiğin atkılar kış sabahlarını gün doğmadan ısıtmaya başladı.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "yarisma",
+      "title": "Son Malzeme",
+      "genre": "Yemek",
+      "icon": "✺",
+      "description": "Bir tatlı finalinde mutfaktan şeker kayboldu.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Yarışmanın son turunda kutudan un, yoğurt ve bir avuç ceviz çıktı. Şeker yok. Jüri çocukluğunu hatırlatan bir tatlı istiyor. Pazarda tek malzeme hakkın var.",
+          "choices": [
+            {
+              "label": "Olgun incir al",
+              "next": "a"
+            },
+            {
+              "label": "Pekmez seç",
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "İncirlerin yarısı eve dönerken ezilmiş. Suları kese kâğıdına mor bir harita çizmiş. Sürenin bitmesine on dakika kaldı.",
+          "choices": [
+            {
+              "label": "Sos yap",
+              "next": "aa"
+            },
+            {
+              "label": "Hamura kat",
+              "next": "ab"
+            }
+          ]
+        },
+        "b": {
+          "text": "Pekmezin kokusu dedenle bağda geçirdiğin sabahları hatırlattı. Tezgâhın altında eski bir bakır tava buldun.",
+          "choices": [
+            {
+              "label": "Tavayı ısıt",
+              "next": "ba"
+            },
+            {
+              "label": "Soğuk servis et",
+              "next": "bb"
+            }
+          ]
+        },
+        "aa": {
+          "text": "Sosu tabakta çocukluğunun mahallesi gibi gezdirdin. Jüri başkanı kaşığıyla kendi evinin yerini gösterdi. Meğer komşuymuşsunuz.",
+          "choices": []
+        },
+        "ab": {
+          "text": "İncirli çöreklerin kokusu stüdyoyu sardı. Kupanın sahibi başkasıydı ama tarifini yayın bitmeden yüz kişi istedi.",
+          "choices": []
+        },
+        "ba": {
+          "text": "Cevizler pekmezde çıtırdadı. Jüri sessizce ikinci tabak istedi. Büyük ödülle aldığın ilk şey deden için yeni bir tava oldu.",
+          "choices": []
+        },
+        "bb": {
+          "text": "Yoğurdun üstüne bir bağ yolu çizdin. Sunucu adını sorunca dedenin köyünü söyledin. Ertesi yıl yarışma o köyde yapıldı.",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "istasyon",
+      "title": "Son Kar Küreyici",
+      "genre": "Macera",
+      "icon": "◌",
+      "description": "Kapanan dağ yolunun iki ucunda da seni bekleyenler var.",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Yağış dindi. Sabahın ilk ışığında tek bir yolu açmaya yetecek yakıtın kaldı. Doğuda düğün konvoyu bekliyor. Batıda bir gezici sinema aracı kara saplanmış.",
+          "choices": [
+            {
+              "label": "Doğuya dön",
+              "next": "a"
+            },
+            {
+              "label": "Batıya git",
+              "next": "b"
+            }
+          ]
+        },
+        "a": {
+          "text": "Düğün konvoyuna ulaştın. Gelin elinde iki harita tutuyor. Düğün salonu uzakta, köy meydanı ise hemen arkadaki yokuşun sonunda.",
+          "choices": [
+            {
+              "label": "Salona yol aç",
+              "next": "aa"
+            },
+            {
+              "label": "Meydanı temizle",
+              "next": "ab"
+            }
+          ]
+        },
+        "b": {
+          "text": "Sinema aracını bulduğunda makinist projektörü çoktan çıkarmıştı. Çocuklar karın üstünde oturuyor. İleride terk edilmiş bir gar var.",
+          "choices": [
+            {
+              "label": "Kardan perde yap",
+              "next": "ba"
+            },
+            {
+              "label": "Garı aç",
+              "next": "bb"
+            }
+          ]
+        },
+        "aa": {
+          "text": "Salona vardığınızda müzisyenler yolda kalmıştı. Konvoyun kornaları ilk dansa eşlik etti. Yıllar sonra bile o melodiyi hatırlıyorsun.",
+          "choices": []
+        },
+        "ab": {
+          "text": "Meydanda açtığın daire köyün ilk açık hava dans pisti oldu. Gelin buketini sana değil, küreyicinin aynasına astı.",
+          "choices": []
+        },
+        "ba": {
+          "text": "Film boyunca kardan duvar ışıkla renklendi. Son sahnede gerçek bir tilki perdenin üstünden geçti. En büyük alkışı o aldı.",
+          "choices": []
+        },
+        "bb": {
+          "text": "Bekleme salonunun akustiği o kadar güzeldi ki makinist her kış geri geldi. Garın bilet gişesi yıllar sonra yeniden açıldı.",
+          "choices": []
+        }
+      }
     }
   ],
   "chats": [
@@ -349,6 +1454,703 @@
         [
           "Mira",
           "O zaman yarın aynı yerde buluşalım. Bu kez güldüğümüz kısmı da kayıtta bırakalım."
+        ]
+      ]
+    },
+    {
+      "id": "fis",
+      "title": "Fişteki Not",
+      "genre": "Gizem",
+      "icon": "◈",
+      "description": "Kasada bıraktığın fiş bir saat sonra geri dönüyor.",
+      "messages": [
+        [
+          "Ada",
+          "Cebimde senin market fişini buldum. Arkasına bir adres yazmışsın."
+        ],
+        [
+          "Can",
+          "Ben fişi kasada bıraktım. Hangi adres?"
+        ],
+        [
+          "Ada",
+          "Eski evimizin adresi. Altında da cumartesi yazıyor."
+        ],
+        [
+          "Can",
+          "Kasiyer hâlâ bizim alt kattaki komşu mu?"
+        ],
+        [
+          "Ada",
+          "Evet, hatta bana iki tane de sandalye getirin dedi."
+        ],
+        [
+          "Can",
+          "Bahçedeki yaz sinemasını hatırlıyor musun?"
+        ],
+        [
+          "Ada",
+          "Beyaz çarşafı gerdiğimiz dut ağacı hâlâ duruyor mu?"
+        ],
+        [
+          "Can",
+          "Şimdi fotoğraf attı. Bu sefer perdeyi bizim balkona asmışlar."
+        ]
+      ]
+    },
+    {
+      "id": "bavul",
+      "title": "Aynı Sarı Bavul",
+      "genre": "Yolculuk",
+      "icon": "✧",
+      "description": "Otelde bavulunu açınca otuz çift çorap buluyorsun.",
+      "messages": [
+        [
+          "Ece",
+          "Benim bavulda neden otuz çift çizgili çorap var?"
+        ],
+        [
+          "Deniz",
+          "Kamp için biraz fazla eşya aldım demiştin."
+        ],
+        [
+          "Ece",
+          "Hepsinin üstünde ayrı bir şehir adı yazıyor."
+        ],
+        [
+          "Deniz",
+          "Bavulun sapına bağladığın kırmızı kurdele duruyor mu?"
+        ],
+        [
+          "Ece",
+          "Kurdele sandığım şey de çorapmış."
+        ],
+        [
+          "Deniz",
+          "Resepsiyonda sarı bavullu biri seni soruyor."
+        ],
+        [
+          "Ece",
+          "Ne iş yapıyormuş, sorsana."
+        ],
+        [
+          "Deniz",
+          "Kuklacıymış. Bu akşam bütün oyuncuları senin odada."
+        ]
+      ]
+    },
+    {
+      "id": "koro",
+      "title": "Mikrofon Açık",
+      "genre": "Komedi",
+      "icon": "♫",
+      "description": "Toplantının ortasında beklenmedik bir düet başlıyor.",
+      "messages": [
+        [
+          "Mert",
+          "Lara, mikrofonun açık. Kahve yaparken söylediğin her şeyi duyduk."
+        ],
+        [
+          "Lara",
+          "Şekerle ilgili kısmı da mı?"
+        ],
+        [
+          "Mert",
+          "Özellikle o kısmı. Müdür sözlerini yazıyor."
+        ],
+        [
+          "Lara",
+          "Ben bugün işi bırakıp dağa yerleşiyorum."
+        ],
+        [
+          "Mert",
+          "Dur, biri ikinci ses girdi."
+        ],
+        [
+          "Lara",
+          "Yan odada kardeşim var. Kulaklığımı da almış."
+        ],
+        [
+          "Mert",
+          "Müdür reklam müziği için yarın ikinizi de çağırıyor."
+        ],
+        [
+          "Lara",
+          "Kardeşim ücretini kahvaltı olarak ister. Ben nakit alırım."
+        ]
+      ]
+    },
+    {
+      "id": "orbit",
+      "title": "Yörüngede Salı",
+      "genre": "Bilim kurgu",
+      "icon": "☾",
+      "description": "Dünya ile uzay istasyonu arasında bir doğum günü.",
+      "messages": [
+        [
+          "Mina",
+          "Burada gün on altı kez doğdu. Hangisinde doğum günümü kutlayacağız?"
+        ],
+        [
+          "Atlas",
+          "Pastayı bitirdiğimizde haber vereceğim."
+        ],
+        [
+          "Mina",
+          "Pastamı bensiz mi yiyorsunuz?"
+        ],
+        [
+          "Atlas",
+          "Sana geçen ay gönderdiğimiz kutunun altındaki küçük gözü aç."
+        ],
+        [
+          "Mina",
+          "Bir mum ve paketlenmiş bir dilim kek buldum."
+        ],
+        [
+          "Atlas",
+          "Mumun altındaki düğmeye bas. Alevi küçük bir lamba."
+        ],
+        [
+          "Mina",
+          "Üfleyince bile sönüyor. Bunu kim yaptı?"
+        ],
+        [
+          "Atlas",
+          "Deden. Seninle aynı anda dilek tutabilmek için bir tane de kendine yaptı."
+        ]
+      ]
+    },
+    {
+      "id": "pati",
+      "title": "Gece Vardiyası",
+      "genre": "Hayvanlar",
+      "icon": "✿",
+      "description": "Kitapçıdaki kedinin iş çıkışı planları var.",
+      "messages": [
+        [
+          "Oya",
+          "Kepengi indirirken Pamuk patiyle durdurdu. Birini bekliyor galiba."
+        ],
+        [
+          "Bora",
+          "Her gece dokuzda karşı kaldırıma bakar. Biraz bekle."
+        ],
+        [
+          "Oya",
+          "Bir köpek geldi. Ağzında gazete var."
+        ],
+        [
+          "Bora",
+          "Pamuk ona ne verdi?"
+        ],
+        [
+          "Oya",
+          "Tezgâhın altından kırmızı bir top çıkardı. Sen nereden biliyorsun?"
+        ],
+        [
+          "Bora",
+          "Geçen hafta dükkândaki bütün toplar kayboldu."
+        ],
+        [
+          "Oya",
+          "Gazetenin içinde bisküvi varmış. Paylaşıyorlar."
+        ],
+        [
+          "Bora",
+          "Yarın kasaya iki isim daha yazalım. Gece ekibi iyi çalışıyor."
+        ]
+      ]
+    },
+    {
+      "id": "oda",
+      "title": "On Üçüncü Kat",
+      "genre": "Gerilim",
+      "icon": "◇",
+      "description": "Otel haritasında görünmeyen odadan bir ses geliyor.",
+      "messages": [
+        [
+          "Ali",
+          "Üst katta yine piyano çalıyor. Burası son kat değil miydi?"
+        ],
+        [
+          "Selin",
+          "Resepsiyon çatıdan başka bir şey yok diyor."
+        ],
+        [
+          "Ali",
+          "Üç nota çalıyor, duruyor. Sonra aynı üç nota."
+        ],
+        [
+          "Selin",
+          "Ben de duyuyorum. Pencereye yakınken ses artıyor mu?"
+        ],
+        [
+          "Ali",
+          "Evet. Bir de yağmur durunca müzik kesildi."
+        ],
+        [
+          "Selin",
+          "Görevli şimdi çatıdan bir fotoğraf gönderdi."
+        ],
+        [
+          "Ali",
+          "Yağmur oluğunda ne işi var o küçük piyanonun?"
+        ],
+        [
+          "Selin",
+          "Otelin eski sahibi besteciymiş. Son eserini yağmur çalsın istemiş."
+        ]
+      ]
+    },
+    {
+      "id": "pota",
+      "title": "Tribündeki Pankart",
+      "genre": "Spor",
+      "icon": "◎",
+      "description": "Finalden önce takıma bir fotoğraf geliyor.",
+      "messages": [
+        [
+          "Emre",
+          "Tribünün ortasındaki pankartı gördün mü? İsmim yanlış yazılmış."
+        ],
+        [
+          "Duru",
+          "Yazıyı sağdan sola okumayı dene."
+        ],
+        [
+          "Emre",
+          "Yine olmadı. Niye herkes telefonu ters tutuyor?"
+        ],
+        [
+          "Duru",
+          "Isınma turunda karşı potaya geçtiğinde bir daha bak."
+        ],
+        [
+          "Emre",
+          "Şimdi anladım. Zemindeki yansımada düzgün görünüyor."
+        ],
+        [
+          "Duru",
+          "Alt satırı da okuyabildin mi?"
+        ],
+        [
+          "Emre",
+          "Babamın her maçtan önce söylediği cümle. Bunu sen mi yaptın?"
+        ],
+        [
+          "Duru",
+          "Ben sadece boyadım. El yazısını eski bir defterinden kopyaladık."
+        ]
+      ]
+    },
+    {
+      "id": "pencere",
+      "title": "Pencere Önü",
+      "genre": "Gündelik",
+      "icon": "☀",
+      "description": "Küçük bir fesleğen komşular arasında geziyor.",
+      "messages": [
+        [
+          "Ela",
+          "Tatile giderken sana bıraktığım fesleğen nasıl?"
+        ],
+        [
+          "Umut",
+          "Şu an üçüncü katta güneşleniyor."
+        ],
+        [
+          "Ela",
+          "Sen zemin katta oturuyorsun."
+        ],
+        [
+          "Umut",
+          "Sabah güneşi bende, öğlen güneşi komşuda. Bir çizelge yaptık."
+        ],
+        [
+          "Ela",
+          "Akşamları nereye gidiyor peki?"
+        ],
+        [
+          "Umut",
+          "Terasa. Orada iki domatesle tanıştı."
+        ],
+        [
+          "Ela",
+          "Dönüşte hepinize makarna yapayım mı?"
+        ],
+        [
+          "Umut",
+          "Olur ama malzemeleri seçerken biraz hassas davran. Artık arkadaşlar."
+        ]
+      ]
+    },
+    {
+      "id": "zaman",
+      "title": "Sekiz Yıl Sonra",
+      "genre": "Dostluk",
+      "icon": "◷",
+      "description": "Eski bir hatırlatıcı iki arkadaşı yeniden buluşturuyor.",
+      "messages": [
+        [
+          "Ekin",
+          "Takvimimde bugün su kulesine git yazıyor. Bunu sen mi ekledin?"
+        ],
+        [
+          "Eren",
+          "Sekiz yıl önce ikimizin telefonuna kurduk. Hatırlamadın mı?"
+        ],
+        [
+          "Ekin",
+          "Zaman kapsülü mü? Ben taşındıktan sonra kule yıkıldı."
+        ],
+        [
+          "Eren",
+          "Kapsülü kuleye değil, yanındaki berbere bırakmıştık."
+        ],
+        [
+          "Ekin",
+          "Berber hâlâ orada mı?"
+        ],
+        [
+          "Eren",
+          "Dükkân şimdi kızının. Kutuyu benim için açtı."
+        ],
+        [
+          "Ekin",
+          "İçinden ne çıktı? Lütfen eski saçımın fotoğrafı olmasın."
+        ],
+        [
+          "Eren",
+          "İki ücretsiz tıraş kuponu. Fotoğrafı da örnek olsun diye saklamış."
+        ]
+      ]
+    },
+    {
+      "id": "cati",
+      "title": "Çatıdaki Harfler",
+      "genre": "Komşuluk",
+      "icon": "△",
+      "description": "Karşı apartmanın çatısında kocaman bir kelime beliriyor.",
+      "messages": [
+        [
+          "Cem",
+          "Karşı çatıda sandalyelerle bir şey yazıyorlar. Senden okunuyor mu?"
+        ],
+        [
+          "Nil",
+          "İlk harf galiba bir M. Sonuncusu da A."
+        ],
+        [
+          "Cem",
+          "Aradaki iki adam sürekli yer değiştiriyor."
+        ],
+        [
+          "Nil",
+          "Şimdi gördüm. Merhaba yazıyor."
+        ],
+        [
+          "Cem",
+          "Kime selam veriyorlar acaba?"
+        ],
+        [
+          "Nil",
+          "Bizim binaya yeni taşınan teyzeme. Eski komşularıymış."
+        ],
+        [
+          "Cem",
+          "Cevap için kaç sandalye gerekiyor?"
+        ],
+        [
+          "Nil",
+          "Hiç. Teyzem kocaman bir sofra kurdu. Hepsini çağırdı."
+        ]
+      ]
+    },
+    {
+      "id": "golge",
+      "title": "Kayıp Gölge",
+      "genre": "Fantastik",
+      "icon": "◐",
+      "description": "Bir sabah gölgen senden önce işe gidiyor.",
+      "messages": [
+        [
+          "Asya",
+          "Ben evdeyim ama gölgem ortada yok. Ofise baktın mı?"
+        ],
+        [
+          "Kerem",
+          "Masanda oturuyor. Kahveni de çoktan sipariş verdi."
+        ],
+        [
+          "Asya",
+          "Güneş çıkmadan nasıl gitti oraya?"
+        ],
+        [
+          "Kerem",
+          "Sokak lambalarının altından koşarak geldi. Çok acele ediyordu."
+        ],
+        [
+          "Asya",
+          "Toplantıda sunumu o mu yapacak?"
+        ],
+        [
+          "Kerem",
+          "Şu an duvarda elleriyle tavşan yapıyor."
+        ],
+        [
+          "Asya",
+          "Lütfen perdeyi çek de dinlensin biraz."
+        ],
+        [
+          "Kerem",
+          "Geç kaldın. Çocuk tiyatrosundan iş teklifi aldı."
+        ]
+      ]
+    },
+    {
+      "id": "durak",
+      "title": "Ters Yön",
+      "genre": "Şehir",
+      "icon": "↟",
+      "description": "İki arkadaş aynı otobüsten birbirini arıyor.",
+      "messages": [
+        [
+          "Eda",
+          "En arkadayım, sen neredesin? Durakta bindiğini gördüm."
+        ],
+        [
+          "Arda",
+          "Ön kapının yanındayım. Kırmızı çantamı görmüyor musun?"
+        ],
+        [
+          "Eda",
+          "Önde sadece mavi şemsiyeli bir amca var."
+        ],
+        [
+          "Arda",
+          "Camdan bak. Şu an deniz hangi tarafında?"
+        ],
+        [
+          "Eda",
+          "Solumda. Bir dakika, senin otobüs yanımdan geçti."
+        ],
+        [
+          "Arda",
+          "İkimiz de aynı numaraya binmeyi başarmışız."
+        ],
+        [
+          "Eda",
+          "İskelede inelim. İki yönün de orada durağı var."
+        ],
+        [
+          "Arda",
+          "Tamam. Bu sefer vapura birlikte bineceğiz."
+        ]
+      ]
+    },
+    {
+      "id": "buz",
+      "title": "Buzun Altından",
+      "genre": "Keşif",
+      "icon": "❖",
+      "description": "Gölün dibindeki bir ışık araştırma ekibini şaşırtıyor.",
+      "messages": [
+        [
+          "Nora",
+          "Göldeki kameradan gelen görüntüyü açabilir misin?"
+        ],
+        [
+          "Baran",
+          "Açtım. Sol köşedeki yeşil ışık bizim cihaz mı?"
+        ],
+        [
+          "Nora",
+          "Bizimki turuncu. Bir de bizim cihaz yüzemez."
+        ],
+        [
+          "Baran",
+          "Işık suyun akışına ters gidiyor. Balık olabilir mi?"
+        ],
+        [
+          "Nora",
+          "Dün bıraktığımız işaretlerden biri kayıptı."
+        ],
+        [
+          "Baran",
+          "Yakınlaştırdım. Şu kuyruğa bak, kocaman bir su samuru."
+        ],
+        [
+          "Nora",
+          "İşareti yuvasına mı götürüyor?"
+        ],
+        [
+          "Baran",
+          "Hayır, kameranın önüne bıraktı. Sanırım kayıp eşya servisi kurmuş."
+        ]
+      ]
+    },
+    {
+      "id": "sifre",
+      "title": "Bulmacanın Son Kutusu",
+      "genre": "Bilmece",
+      "icon": "✎",
+      "description": "Gazetenin son cevabı iki kişilik bir planı açığa çıkarıyor.",
+      "messages": [
+        [
+          "Naz",
+          "Son soru kaldı. Dört harfli bir buluşma yeri."
+        ],
+        [
+          "Kaan",
+          "İkinci harfi ne?"
+        ],
+        [
+          "Naz",
+          "A. Son harfi de K. Park olabilir mi?"
+        ],
+        [
+          "Kaan",
+          "Bence olabilir. Peki sağ alttaki küçük saat kaç?"
+        ],
+        [
+          "Naz",
+          "Altı. Bu gazetenin tarihi neden yarın?"
+        ],
+        [
+          "Kaan",
+          "Çünkü tek nüsha bastırdım. Arka sayfaya da bak."
+        ],
+        [
+          "Naz",
+          "İki konser bileti mi bunlar?"
+        ],
+        [
+          "Kaan",
+          "Evet. Yarın altıda parkta son kutuyu birlikte doldururuz."
+        ]
+      ]
+    },
+    {
+      "id": "tuz",
+      "title": "Tarif Defteri",
+      "genre": "Aile",
+      "icon": "♧",
+      "description": "Annenin ölçüleri görüntülü aramaya ihtiyaç duyuyor.",
+      "messages": [
+        [
+          "Suna",
+          "Annem deftere aldığı kadar un yazmış. Ne kadar alıyor bu?"
+        ],
+        [
+          "Gaye",
+          "Hamurun fotoğrafını at. Önce elini yıka."
+        ],
+        [
+          "Suna",
+          "Telefonu dirseğimle tutuyorum. Kâseyi görebiliyor musun?"
+        ],
+        [
+          "Gaye",
+          "Kâse güzel de bu neden pembe?"
+        ],
+        [
+          "Suna",
+          "Renk versin diye biraz pancar koydum."
+        ],
+        [
+          "Gaye",
+          "Sen mantı yapmıyor muydun?"
+        ],
+        [
+          "Suna",
+          "Yapıyorum. Yeğenin bugün sadece pembe yemek yiyormuş."
+        ],
+        [
+          "Gaye",
+          "O zaman yoğurda da biraz koy. Pazarlık kabul etmiyor."
+        ]
+      ]
+    },
+    {
+      "id": "yayin",
+      "title": "Açık Radyo Hattı",
+      "genre": "Dram",
+      "icon": "◉",
+      "description": "Son yayında yıllardır aramayan bir dinleyici hatta.",
+      "messages": [
+        [
+          "Can",
+          "Son şarkıdan önce bir arama var. Bağlayayım mı?"
+        ],
+        [
+          "Defne",
+          "İsmini sormayı unutma. Bu gece herkese tek tek teşekkür edeceğim."
+        ],
+        [
+          "Can",
+          "Adını söylemiyor. Her perşembe gece otobüsünü kullanırmış."
+        ],
+        [
+          "Defne",
+          "Yıllarca yolcularıyla birlikte bize şarkı seçen adam mı?"
+        ],
+        [
+          "Can",
+          "Evet. Bugün emekli olmuş. Bir isteği var."
+        ],
+        [
+          "Defne",
+          "En sevdiği plağı çıkardım bile."
+        ],
+        [
+          "Can",
+          "Bu sefer senin ne dinlemek istediğini soruyor."
+        ],
+        [
+          "Defne",
+          "Bağla onu. Son durağın anonsunu bir kez daha duymak istiyorum."
+        ]
+      ]
+    },
+    {
+      "id": "tohum",
+      "title": "Mars'ta İlk Hasat",
+      "genre": "Bilim kurgu",
+      "icon": "✳",
+      "description": "Serada yetişen tek çileğin kime ait olduğu tartışılıyor.",
+      "messages": [
+        [
+          "Leo",
+          "Seranın ilk çileği kızarmış. Komutan bir tören istiyor."
+        ],
+        [
+          "Maya",
+          "Bir çileği altı kişiye bölebilecek misin?"
+        ],
+        [
+          "Leo",
+          "Ölçüm aletini mutfağa taşıdım. Herkes eşit pay alacak."
+        ],
+        [
+          "Maya",
+          "Dünya'dan canlı yayına bağlanıyorlar. Çilek nerede?"
+        ],
+        [
+          "Leo",
+          "Daldan düşmüş. Saksının arkasına bakıyorum."
+        ],
+        [
+          "Maya",
+          "Yüzün niye öyle oldu? Ezilmiş mi?"
+        ],
+        [
+          "Leo",
+          "Hayır. Arkada beş tane daha var."
+        ],
+        [
+          "Maya",
+          "Ölçüm aletini geri götür. Bugün herkesin kendi çileği var."
         ]
       ]
     }

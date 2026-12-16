@@ -12,9 +12,18 @@
    <div class="tf-hero">
     <div class="tf-board" aria-hidden="true"></div>
     <button type="button" id="testInfo" data-help="test"></button>
-    <div class="tf-meta"><i data-icon="clock"></i><span>2 DAKİKA</span><b></b><span id="testLanguage"></span></div>
+    <div data-text-picker id="homeText"></div>
     <h1 id="welcomeTitle">Hız testi</h1>
     <p>Yazma hızını ölç, doğruluğunu gör.</p>
+    <fieldset class="tf-duration">
+     <legend>Test süresi</legend>
+     <div>
+      <label><input type="radio" name="testDuration" value="30"><span>30 sn</span></label>
+      <label><input type="radio" name="testDuration" value="60"><span>60 sn</span></label>
+      <label><input type="radio" name="testDuration" value="90"><span>90 sn</span></label>
+      <label><input type="radio" name="testDuration" value="120" checked><span>120 sn</span></label>
+     </div>
+    </fieldset>
     <div class="tf-switches">
      <label><input type="checkbox" role="switch" id="testCase" checked><i></i>Büyük harf</label>
      <label><input type="checkbox" role="switch" id="testPunctuation" checked><i></i>Noktalama</label>
@@ -67,6 +76,7 @@
    <button class="v52-back" id="libraryBack"><i data-icon="back"></i>Ana sayfa</button>
    <h1 id="storyLibraryTitle">Hikâye kütüphanesi</h1>
    <p class="v52-intro">Okumak ve yazmak için bir anlatım biçimi seç.</p>
+   <div data-text-picker id="libraryText"></div>
    <button class="v52-resume" id="libraryResume" hidden><span>Hikâyeye devam et</span><strong id="libraryResumeTitle"></strong></button>
    <div class="v52-story-grid">
     <div class="tf-tile-slot">
