@@ -29,7 +29,7 @@ const sections = {
   STORY_OPTIONS: read('src/story-options.js'),
   STORY_LIBRARY: 'const TF_STORY_EXPANSION = ' + json('build/story-library.json') + ';',
   ENGLISH_STORIES: 'const TF_EN_STORIES = ' + json('build/english-stories.json') + ';\n' + read('src/english-engine.js'),
-  UI_LANGUAGES: 'const I18N_EN = ' + embedded(translations) + ';\n' + read('src/i18n.js') + '\n' + read('src/pace.js') + '\n' + read('src/help.js') + '\n' + read('src/challenges.js') + '\n' + read('src/insights.js'),
+  UI_LANGUAGES: 'const I18N_EN = ' + embedded(translations) + ';\n' + read('src/i18n.js') + '\n' + read('src/pace.js') + '\n' + read('src/help.js') + '\n' + read('src/challenges.js') + '\n' + read('src/insights.js') + '\n' + read('src/mobile.js'),
   V5_PLAY: [
     'const V5_CONTENT_TR = ' + json('src/v5-content.json') + ';',
     'const V5_CONTENT_EN = ' + json('src/v5-content-en.json') + ';',

@@ -26,6 +26,8 @@ Kanuni istisnalar, [GitHub Hizmet Koşulları](https://docs.github.com/en/site-p
 - **Arkadaşına meydan oku** ile sonucu WhatsApp’ta paylaşabilir veya yarış bağlantısını kopyalayabilirsiniz. Arkadaşınız aynı metni aynı ayarlarla yazar. İkinizin on saniye aralıklarla ölçülen net hızları tek grafikte görünür. Bağlantı metin numarasını, kuralları, sonucu ve hız örneklerini içerir. Adınız ve yazdığınız karakterler eklenmez. Puanlar cihazda hesaplanır ve doğrulanmaz.
 - **Gelişimim** seçili dil, süre ve yazım ayarındaki hız testlerini son 7 veya 30 gün için gösterir. Günlük hız testlerin ortalamasıdır. Doğruluk hesabı karakter sayısına göre ağırlıklıdır.
 - **Tuş haritası** seçili dilde harf verisi bulunan son 40 turdan yararlanır. Bir tuşa dokunarak o tuşun ve standart Q düzeninde önerilen parmağın hata oranını görün. Parmak kullanımı doğrudan ölçülmez. En çok zorlandığınız üç harfle 30 saniyelik antrenman başlatabilirsiniz.
+- **Mobil kullanım** için metne veya **Klavyeyi aç** düğmesine dokunun. Hikâye ve tuş alıştırmalarını **Turu bitir** ile sonlandırabilirsiniz.
+- **Telefona kurma** için [TypeForge’u açın](https://typeforge.kendi-m-3436.chatgpt.site/) ve alttaki **Uygulamayı yükle** seçeneğini kullanın. Android Chrome’da menüden **Ana ekrana ekle**, iPhone’da Safari’den **Paylaş → Ana Ekrana Ekle** seçilebilir. İlk açılışta internet gerekir. Çevrimdışı kopya hazır olduğunda yerleşik metinleri ve testleri internetsiz kullanabilirsiniz. Paylaşım ve isteğe bağlı çevrimiçi hizmetler için bağlantı gerekir.
 
 ## 6.4.0 — Test süresi, bağımsız dil seçimi ve yeni hikâyeler
 
@@ -180,7 +182,7 @@ npm test
 npm run audit:content
 ```
 
-`npm test` önce uygulamayı derler. Test takımları klavye girişini, içerik seçeneklerini, eski yedekleri, hata istatistiklerini ve diğer kullanıcı akışlarını yerel HTTP üzerinden sınar. İndirilen dosyadan çevrimdışı açılış, yazma ve dil kaydını da denemek için `node tests/standalone.cjs` çalıştırılır. Bu kontrol tarayıcının yerel HTML açılışına izin verdiği bir ortam gerektirir.
+`npm test` önce uygulamayı derler. Test takımları klavye girişini, içerik seçeneklerini, eski yedekleri, hata istatistiklerini ve diğer kullanıcı akışlarını yerel HTTP üzerinden sınar. Tarayıcıya kurulabilen sürüm `npm run build` ile `build/web/` altına yazılır. Kurulum ve çevrimdışı önbellek için HTTPS veya localhost gerekir. Yarış bağlantıları herkese açık TypeForge sitesini açar. İndirilen dosyadan çevrimdışı açılış, yazma ve dil kaydını da denemek için `node tests/standalone.cjs` çalıştırılır. Bu kontrol tarayıcının yerel HTML açılışına izin verdiği bir ortam gerektirir.
 
 ### Çalışma ve kesintiden devam
 
