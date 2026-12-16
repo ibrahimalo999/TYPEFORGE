@@ -73,3 +73,30 @@
   #v5Dialog:has(.insights){padding:14px}
   .heat-legend{font-size:11px}
 }
+
+#phoneControls,#installApp[hidden]{display:none}
+#practiceInput,#pace #paceInput{position:absolute;font-size:16px;width:1px;height:1px;padding:0;margin:0;opacity:0;pointer-events:none}
+#stage{position:relative}
+#practiceInput{bottom:30%}
+.v5-footer>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.v5-footer #installApp{color:var(--hot)}
+@media(pointer:coarse),(max-width:720px){
+  #phoneControls{display:flex;justify-content:center;align-items:center;gap:10px;margin:16px auto 10px;width:100%}
+  #phoneControls button{gap:6px;padding:0 13px;min-height:43px;font-size:13px}
+  #stage .hint{display:none}
+  #stage:has(#practiceInput:focus) .keymap{display:none}
+  #stage:has(#practiceInput:focus) #openKeyboard{color:var(--hot);border-color:var(--hot)}
+  #stage:has(#practiceInput:focus) .story-cap{display:none}
+  #stage:has(#practiceInput:focus) #word-wrap{scroll-margin-block:70px}
+  .v5-footer>div{gap:4px}
+  .v5-footer>div button{min-height:40px}
+  #pace:has(#paceInput:focus) .pace-round{padding-top:12px}
+  #pace:has(#paceInput:focus) .pace-monitor{margin-top:12px}
+}
+@media(pointer:coarse) and (max-height:540px){
+  #pace #paceView{height:5.49em}
+  #stage .live-stats{margin:5px auto}
+}
+@media(display-mode:standalone){
+  .v5-shell,.pace-shell,#appWorkspace{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+}

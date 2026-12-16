@@ -166,30 +166,7 @@ function paceStart(opponent=null,config=paceConfig(),personal=false){
   v5El('paceLive').onanimationend=e=>e.target.classList.remove('pace-boost');
   v5El('paceStop').onclick=paceLeave;
   v5El('paceView').onclick=()=>field.focus({preventScroll:true});
-  field.onpaste=field.ondrop=e=>e.preventDefault();
-  field.onkeydown=e=>{
-    if(e.key==='Escape'){e.preventDefault();paceLeave();return;}
-    if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||e.keyCode===229)return;
-    if(e.key.length===1||e.key==='Backspace'){
-      e.preventDefault();
-      if(!e.repeat||e.key==='Backspace')paceKey(e.key);
-    }
-  };
-  field.onbeforeinput=e=>{
-    if(e.inputType==='deleteContentBackward'){e.preventDefault();paceKey('Backspace');}
-    else if(!['insertText','insertCompositionText','insertFromComposition'].includes(e.inputType))e.preventDefault();
-  };
-  field.oninput=e=>{
-    if(e.isComposing)return;
-    const data=field.value.normalize('NFC');
-    field.value='';
-    if(data.length===1)paceKey(data);
-  };
-  field.oncompositionend=()=>{
-    const data=field.value.normalize('NFC');
-    field.value='';
-    if(data.length===1)paceKey(data);
-  };
+  bindTypingInput(field,paceKey,paceLeave);
   pacePaint();
   field.focus({preventScroll:true});
   r.timer=setInterval(paceTick,100);
