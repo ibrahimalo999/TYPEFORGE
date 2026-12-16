@@ -2,9 +2,13 @@
 
 # TypeForge 6.4.0
 
-**Deneme sürümü** · [Güncel HTML dosyası](https://github.com/ibrahimalo999/TYPEFORGE/blob/feat/typeforge-6/TypeForge.html) · [Son kararlı sürüm](https://github.com/ibrahimalo999/TYPEFORGE/releases/latest)
+[HTML dosyasını indir](https://github.com/ibrahimalo999/TYPEFORGE/raw/refs/heads/main/TypeForge.html) · [Sürüm paketleri](https://github.com/ibrahimalo999/TYPEFORGE/releases) · [Kullanım lisansı](LICENSE)
 
-TypeForge ile yazma hızınızı ölçün, belirli tuşları çalışın veya hikâye yazarak akıcılığınızı geliştirin. Deneme sitesinde geliştirme dalındaki sürüm çalışır. Ana daldaki `TypeForge.html` dosyası bu değişiklikler birleşene kadar önceki sürümdür. Çevrimdışı kullanmak için istediğiniz sürümün HTML dosyasını indirip tarayıcıda açın.
+TypeForge ile Türkçe veya İngilizce yazma hızınızı ölçün, belirli tuşları çalışın ya da bir hikâyeyi yazarak ilerleyin. Tarayıcıda hemen başlayabilir veya `TypeForge.html` dosyasını indirip çevrimdışı açabilirsiniz. Sonuçlarınız kullandığınız tarayıcıda saklanır.
+
+| Hız testi | Örnek sonuç |
+| --- | --- |
+| ![Ana sayfada dil ve süre seçimi](docs/screenshots/typeforge-home.png) | ![Doğruluk, net hız ve zaman grafiği](docs/screenshots/typeforge-result.png) |
 
 ## Kullanım ve lisans
 
