@@ -22,7 +22,7 @@ Kanuni istisnalar, [GitHub Hizmet Koşulları](https://docs.github.com/en/site-p
 - Rekorlar her süre, metin dili ve yazım ayarı için ayrı tutulur. Arkadaşınız yarış kodunu açtığında aynı metni aynı sürede yazar. Eski kayıtlar ve kodlar 120 saniye olarak açılır.
 - **Ayarlar → Uygulama dili** menülerin ve düğmelerin dilini değiştirir. **Metin dili** yazacağınız içeriği ve antrenman klavyesini belirler. Örneğin İngilizce arayüzde Türkçe hikâye yazabilirsiniz. İlk açılışta iki dil aynı seçilir. Sonraki tercihleriniz ayrı ayrı kaydedilir.
 - Ana sayfada, kütüphanede, hikâye listelerinde ve yazmaya başlamadan önce çalışma ekranında metin dilini seçebilirsiniz. Hız testine girince veya alıştırmaya ilk karakteri yazınca seçim gizlenir. Arkadaş ve rekor yarışlarında metin dili sabittir.
-- **Yol ayrımı** ve **Yazışmalar** bölümlerine 17’şer yeni kısa hikâye eklendi. Türkçe ve İngilizcede ayrı ayrı 20 macera, 80 farklı son ve 160 mesajdan oluşan 20 yazışma var. Başlığa veya türe göre arayabilirsiniz. Kaldığınız yer ve keşfettiğiniz sonlar her dilde ayrı saklanır.
+- **Yol ayrımı** ve **Yazışmalar** bölümlerine 17’şer yeni kısa hikâye eklendi. Her dilde 20 macera, 80 farklı son ve 20 yazışma var. Yazışmalarda toplam 168 Türkçe ve 160 İngilizce mesaj bulunuyor. Başlığa veya türe göre arayabilirsiniz. Kaldığınız yer ve keşfettiğiniz sonlar her dilde ayrı saklanır.
 
 ## 6.3.2 — Sonuç kartına ad ekleme
 
