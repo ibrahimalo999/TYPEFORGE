@@ -395,6 +395,7 @@ body.workspace-training{overflow-y:auto;}
 
 <p class="section-note" id="sectionNote"></p>
 <div class="config-bar" id="configBar">
+  <div data-text-picker id="practiceText"></div>
   <div class="cfg-group" id="trainingCharacters">
     <button class="cfg-btn" data-punct>@ noktalama</button>
     <button class="cfg-btn" data-numbers>1 2 3 rakam</button>
@@ -453,7 +454,7 @@ body.workspace-training{overflow-y:auto;}
   <div class="set-head"><b>Ayarlar</b><button type="button" class="save-badge" id="saveBadge" disabled title="Ayarları kaydet">Kaydedildi ✓</button><button id="settingsCancel" class="chip">Vazgeç</button><button id="settingsClose" class="chip" aria-label="Ayarları kapat">✕</button><span id="settingsSaveStatus" role="status" aria-live="polite">Ayarlar kaydedildi.</span></div>
   <div class="settings-body" id="settingsBody">
   <h3>Dil</h3>
-  <div class="set-row">Klavye / kelimeler <button class="cfg-btn" id="langToggleBtn">English</button></div>
+  <div class="set-row">Uygulama dili <button type="button" class="cfg-btn" id="langToggleBtn" title="Uygulama dilini değiştir">English</button></div>
   <h3>Görünüm ve ses</h3><div id="appearanceChoices" class="v5-theme-grid"></div><label for="v5Motion">Hareket yoğunluğu</label><select id="v5Motion"><option value="lively">Canlı</option><option value="balanced">Dengeli</option><option value="calm">Sakin</option></select>
   <h3>Özel görünüm</h3>
   <div class="set-row">Tema
@@ -494,7 +495,7 @@ body.workspace-training{overflow-y:auto;}
   <input type="file" id="bgFile" accept="image/*" style="display:none;">
   <div id="bgStatus" style="font-size:11px; min-height:14px; color:var(--main);"></div>
   <h3>Hikâye kütüphanesi</h3>
-  <div style="font-size:12px;line-height:1.6;margin-bottom:12px;">24 türde 720 aktif Türkçe hikâye bu dosyada hazır. İnternet ve API anahtarı gerekmez. Haber ve tarih metinleri de kurmacadır.</div>
+  <div style="font-size:12px;line-height:1.6;margin-bottom:12px;">24 türde 720 Türkçe ve 240 İngilizce hikâye bu dosyada hazır. İnternet ve API anahtarı gerekmez. Haber ve tarih metinleri de kurmacadır.</div>
   <h3>Yapay zekâ · isteğe bağlı</h3>
   <div class="set-row" style="flex-direction:column;align-items:stretch;gap:4px;">API adresi<input class="ai-in" id="aiEp" type="text" spellcheck="false" autocomplete="off"></div>
   <div class="set-row" style="flex-direction:column;align-items:stretch;gap:4px;">API anahtarı<input class="ai-in" id="aiKey" type="password" autocomplete="off" placeholder="Gemini API anahtarı"></div>
@@ -769,7 +770,7 @@ function setBackgroundValue(key,value){
   beginSettingsEdit();settingsDraftBg[key]=value;applyBackgrounds();
 }
 function commitSettings(){
-  const writes={tf_cfg:JSON.stringify(Object.fromEntries(CFG_KEYS.map(k=>[k,cfg[k]]))),tf_manual:JSON.stringify(exportManual()),tf_lang:LANG,tf_saved_at:String(Date.now()),...(typeof v5Snapshot==='function'?{tf_v5:JSON.stringify(v5Snapshot())}:{}),...settingsDraftBg};
+  const writes={tf_cfg:JSON.stringify(Object.fromEntries(CFG_KEYS.map(k=>[k,cfg[k]]))),tf_manual:JSON.stringify(exportManual()),tf_text_lang:LANG,tf_saved_at:String(Date.now()),...(typeof v5Snapshot==='function'?{tf_v5:JSON.stringify(v5Snapshot())}:{}),...settingsDraftBg};
   if(aiDirty){const o=aiCfg();o.ep=document.getElementById('aiEp').value.trim()||AI_DEF_EP;o.key=document.getElementById('aiKey').value.trim();o.model=document.getElementById('aiModel').value.trim()||AI_DEF_MODEL;writes.tf_ai=JSON.stringify(o);}
   let old={};
   try{
@@ -837,6 +838,9 @@ function syncManualUI(){
   document.querySelector('[data-punct]').classList.toggle('on',isTraining()?manualState.symbols.length>0:cfg.storyPunctuation!=='off');
   document.getElementById('mkAllToggle').textContent=manualState.letters.size===document.querySelectorAll('.mk-key').length?'tümünü kaldır':'tümünü seç';
   updateMkInfo();
+  updateTrainingPlan();
+}
+function updateTrainingPlan(){
   const count=manualState.letters.size||ALPHA_SET.size||[...ALPHA_SET].length;
   document.getElementById('trainingPlan').textContent=interfaceLang()==='en'?count+' letters · '+(cfg.mode==='time'?cfg.timeVal+' seconds':cfg.mode==='words'?cfg.wordVal+' words':'unlimited'):count+' harf · '+(cfg.mode==='time'?cfg.timeVal+' saniye':cfg.mode==='words'?cfg.wordVal+' kelime':'süresiz');
 }
@@ -1516,7 +1520,7 @@ function aiNextGenre(){              // her türe önce ilk metin: en az metni o
 async function aiFetchTexts(c){
   const language=LANG,genre = aiNextGenre(), series = language==='tr'&&Math.random()<0.5;
   const place = pick(AI_PLACES), hero = pick(AI_HEROES);
-  const prompt = language==='en' ? 'Write three original English short stories in the genre '+tfText(genre)+'. Each must be 110 to 160 words with a clear beginning, middle and ending. Use normal English grammar, sentence case and punctuation. Write numbers as words. Every plot must naturally involve a note, message or document. Put the literal marker {{details}} after mentioning that document and before the ending, so optional reference details can be inserted there. Separate stories with a line containing only ###. Do not include titles, explanations or markdown.' : 'Türkçe yaz. Metin türü: '+genre+'. '+
+  const prompt = language==='en' ? 'Write three original English short stories in the genre '+(I18N_EN[genre]||genre)+'. Each must be 110 to 160 words with a clear beginning, middle and ending. Use normal English grammar, sentence case and punctuation. Write numbers as words. Every plot must naturally involve a note, message or document. Put the literal marker {{details}} after mentioning that document and before the ending, so optional reference details can be inserted there. Separate stories with a line containing only ###. Do not include titles, explanations or markdown.' : 'Türkçe yaz. Metin türü: '+genre+'. '+
     (series ? 'Aynı karakterlerin geçtiği 4 bölümlük bir dizi hikâye yaz: her bölüm kendi içinde okunabilsin ama sonraki bölüme merak bıraksın, son bölüm tatmin edici bir finalle bitsin. Bölümleri sırayla yaz. '
             : 'Birbirinden bağımsız 3 ayrı kısa hikâye yaz. ')+
     'Her hikâye 110-160 kelime olsun. İlk cümle dikkat çekici ve merak uyandırıcı olsun; "bir zamanlar", "bir gün" gibi klişe açılışlardan ve "sonsuza dek mutlu yaşadılar" gibi klişe sonlardan kaçın. '+
@@ -1574,7 +1578,7 @@ function flashSaved(){
 function aiShowStatus(){
   const el=document.getElementById('aiStatus');if(!el)return;
   const extra=aiLib().length;
-  el.textContent='Çevrim dışı hazır · 24 tür · 720 aktif hikâye'+(extra?' · '+extra+' ek metin':'')+(aiBusy?' · metin isteniyor…':'')+(aiMsg?' · '+aiMsg:'');
+  el.textContent='Çevrim dışı hazır · 24 tür · 720 Türkçe ve 240 İngilizce hikâye'+(extra?' · '+extra+' ek metin':'')+(aiBusy?' · metin isteniyor…':'')+(aiMsg?' · '+aiMsg:'');
   el.style.color=/hata|sınır|meşgul|kurulamadı|uygun değil/.test(aiMsg)?'var(--error)':'';
 }
 function aiTick(force){
@@ -1846,6 +1850,7 @@ function startTimerIfNeeded(){
   if(state.startTime) return;
   state.startTime = Date.now();
   state.status='running';
+  document.getElementById('practiceText').inert=true;
   updateLive();
   if((cfg.mode==='time') && cfg.timeVal>0){
     document.getElementById('timerbar').style.width='0%';
@@ -2380,7 +2385,7 @@ function startNewTest(replay){
   if(!isTraining())storyAnchorEntry=aiSQ.segs.find(s=>state.currentIndex>=s.q&&state.currentIndex<s.q+s.len)?.e||aiSQ.lastEntry;
   if(!replay || replay.replay!==true) replay=null;
   clearInterval(state.timerInterval);
-  if(replay){ applyLanguage(replay.lang,true); Object.assign(cfg,JSON.parse(JSON.stringify(replay.cfg))); if(!replay.cfg.storyCase)cfg.storyCase='lower'; importManual(replay.manual); aiTrainer=JSON.parse(JSON.stringify(replay.trainer)); syncUIFromCfg(); }
+  if(replay){ applyLanguage(replay.lang,true,false); Object.assign(cfg,JSON.parse(JSON.stringify(replay.cfg))); if(!replay.cfg.storyCase)cfg.storyCase='lower'; importManual(replay.manual); aiTrainer=JSON.parse(JSON.stringify(replay.trainer)); syncUIFromCfg(); }
   syncSectionUI();
   resetState(); lastSampleT=0;
   state.replay=!!replay;
@@ -2759,7 +2764,7 @@ THEMES.forEach((t,i)=>{
 function applyLanguage(lang,preserveManual=false,persist=true){
   const previous=LANG;
   LANG = (lang==='tr') ? 'tr' : 'en';
-  if(persist&&(!settingsDirty||restoringSnapshot)){try{localStorage.setItem('tf_lang',LANG);}catch(e){}}
+  if(persist&&(!settingsDirty||restoringSnapshot)){try{localStorage.setItem('tf_text_lang',LANG);}catch(e){}}
   if(LANG==='tr'){ ALLW=ALLW_TR; DICTIONARY=DICTIONARY_TR; ALPHA_SET=ALPHA_SET_TR; }
   else { ALLW=ALLW_EN; DICTIONARY=DICTIONARY_EN; ALPHA_SET=ALPHA_SET_EN; }
   // iki klavye düzeni farklı olduğu için önceki harf/sembol seçimini sıfırla
@@ -2779,7 +2784,7 @@ function applyLanguage(lang,preserveManual=false,persist=true){
   if(document.getElementById('keymap')){ buildKeymap(); }
   if(document.getElementById('weightList')){ renderWeights(); }
   const toggleBtn = document.getElementById('langToggleBtn');
-  if(toggleBtn) toggleBtn.textContent = LANG==='tr' ? 'Türkçe' : 'English';
+  if(toggleBtn) toggleBtn.textContent = interfaceLang()==='tr' ? 'Türkçe' : 'English';
 }
 
 function applyTheme(){
@@ -2948,7 +2953,9 @@ function hideLangGate(){
 }
 document.querySelectorAll('.lang-opt').forEach(btn=>{
   btn.addEventListener('click', ()=>{
-    applyLanguage(btn.dataset.lang); saveCfg();
+    UI_LANG=btn.dataset.lang;
+    try{localStorage.setItem('tf_lang',UI_LANG);}catch(e){}
+    applyLanguage(UI_LANG); saveCfg();
     userTouched=true; touchSaved(); scheduleBackups();
     startNewTest();
     hideLangGate();
@@ -2983,7 +2990,7 @@ function validateSnapshot(input){
   if(!input || typeof input!=='object' || input.app!=='TypeForge' || ![2,3].includes(input.v) || !input.cfg || !Array.isArray(input.history))throw new Error('TypeForge yedek dosyası değil.');
   const s=JSON.parse(JSON.stringify(input)),c=s.cfg;
   validateStorySettings(c);
-  if(!['en','tr'].includes(s.lang))throw new Error('Dil bilgisi geçersiz.');
+  if(!['en','tr'].includes(s.lang) || (s.textLang!==undefined && !['tr','en'].includes(s.textLang)))throw new Error('Dil bilgisi geçersiz.');
   if(c.section!==undefined && !['story','training'].includes(c.section))throw new Error('Bölüm geçersiz.');
   if(c.mode!==undefined && !['time','words','custom','zen'].includes(c.mode))throw new Error('Test modu geçersiz.');
   for(const k of ['timeVal','wordVal'])if(c[k]!==undefined && (!Number.isInteger(c[k])||c[k]<0||c[k]>99999))throw new Error('Test sınırı geçersiz.');
@@ -3008,12 +3015,17 @@ function mergeHistory(a,b){
 }
 function applySnapshot(input){
   const s=validateSnapshot(input);
-  const keys=['tf_lang',CFG_KEY,'tf_manual',HISTORY_KEY,'tf_story','tf_ailib','tf_bg_main','tf_bg_hist','tf_bg_dim','tf_saved_at','tf_v5'];
+  const keys=['tf_lang','tf_text_lang',CFG_KEY,'tf_manual',HISTORY_KEY,'tf_story','tf_ailib','tf_bg_main','tf_bg_hist','tf_bg_dim','tf_saved_at','tf_v5'];
   const previous=Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)]));
   const memory={cfg:JSON.parse(JSON.stringify(cfg)),manual:exportManual(),lang:LANG,library:aiLibCache,progress:aiProgCache};
   restoringSnapshot=true;
   try{
-    if(s.lang) applyLanguage(s.lang,true);
+    if(s.lang){
+      UI_LANG=s.lang;
+      localStorage.setItem('tf_lang',UI_LANG);
+      applyLanguage(s.textLang||s.lang,true,false);
+      localStorage.setItem('tf_text_lang',LANG);
+    }
     if(s.cfg){CFG_KEYS.forEach(k=>{if(k in s.cfg)cfg[k]=s.cfg[k];});migrateStoryOptions(s.cfg);}
     if(s.cfg && !s.cfg.section)cfg.section=s.cfg.mode==='custom'?'training':'story';
     if(cfg.mode==='custom'){cfg.section='training';cfg.mode='time';}
@@ -3269,7 +3281,9 @@ startNewTest();
   let saved=null;
   try{ saved = localStorage.getItem('tf_lang'); }catch(e){}
   if(saved==='tr' || saved==='en'){
-    applyLanguage(saved,true);
+    let textLang;
+    try{ textLang=localStorage.getItem('tf_text_lang'); }catch(e){}
+    applyLanguage(['en','tr'].includes(textLang)?textLang:saved,true,false);
     startNewTest();
     document.getElementById('langGate').style.display='none';
   }

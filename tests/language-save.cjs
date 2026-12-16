@@ -442,8 +442,8 @@ async function check(name, fn) {
           ),
         }));
         assert(result.same);
-        assert.equal(result.scenes.length, 21);
-        assert.equal(result.messages.length, 24);
+        assert.equal(result.scenes.length, 140);
+        assert.equal(result.messages.length, 160);
         assert(
           result.scenes.concat(result.messages).every((t) => !/[ğışİ]/.test(t))
         );

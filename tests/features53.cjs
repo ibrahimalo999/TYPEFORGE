@@ -117,7 +117,7 @@ async function check(name, fn) {
           window.oldSet = Storage.prototype.setItem;
           let once = true;
           Storage.prototype.setItem = function (k, v) {
-            if (k === 'tf_manual' && once) {
+            if (k === 'tf_lang' && once) {
               once = false;
               throw new DOMException('Full', 'QuotaExceededError');
             }
@@ -224,13 +224,14 @@ async function check(name, fn) {
       }
     );
     await check(
-      'Changing language inside an adventure saves instantly, switches content and retains the new language on exit',
+      'Changing app language preserves the adventure text and persists on exit',
       async () => {
+        const before = await p.evaluate(() => state.words);
         await p.locator('#settingsBtn').click();
         await p.locator('#langToggleBtn').click();
-        assert.equal(await p.evaluate(() => v5Run.lang), 'en');
-        assert.match(await p.locator('#v5RunHead').textContent(), /Midnight/);
-        assert(!/[ğışİ]/.test(await p.evaluate(() => state.words.join(' '))));
+        assert.equal(await p.evaluate(() => v5Run.lang), 'tr');
+        assert.deepEqual(await p.evaluate(() => state.words),before);
+        assert.equal(await p.evaluate(() => buildSnapshot().textLang), 'tr');
         await p.locator('#settingsClose').click();
         await p.locator('#homeBtn').click();
         assert.equal(await p.locator('html').getAttribute('lang'), 'en');
@@ -242,6 +243,7 @@ async function check(name, fn) {
       async () => {
         await p.locator('#enterStory').click();
         await p.locator('[data-v5="chats"]').click();
+        await p.locator('#v5Dialog [data-text-picker] select').selectOption('en');
         await p.locator('[data-chat="asansor"]').click();
         await p.locator('[data-mode="words"]').click();
         await p.locator('[data-val="10"]').click();
@@ -261,14 +263,14 @@ async function check(name, fn) {
         );
         await complete();
         assert.equal(
-          await p.evaluate(() => v5State.chats.includes('asansor')),
+          await p.evaluate(() => v5State.chats.includes('en|asansor')),
           false
         );
         await p.locator('#nextTest').click();
         assert.equal(await p.evaluate(() => v5Run.offset), 10);
         await p.locator('[data-mode="zen"]').click();
         await complete();
-        assert(await p.evaluate(() => v5State.chats.includes('asansor')));
+        assert(await p.evaluate(() => v5State.chats.includes('en|asansor')));
       }
     );
     await check(

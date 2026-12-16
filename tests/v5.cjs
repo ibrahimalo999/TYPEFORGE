@@ -144,7 +144,7 @@ async function test(name, fn) {
         false
       );
     });
-    await test('Three branching stories have twelve reachable distinct endings and choices are locked before completion', async () => {
+    await test('All branching stories have four reachable distinct endings each and choices are locked before completion', async () => {
       const data = await page.evaluate(() => V5_CONTENT.adventures);
       const endings = [];
       for (const s of data) {
@@ -153,7 +153,8 @@ async function test(name, fn) {
           for (const end of s.nodes[choice.next].choices)
             endings.push(s.nodes[end.next].text);
       }
-      assert.equal(new Set(endings).size, 12);
+      assert.equal(data.length, 20);
+      assert.equal(new Set(endings).size, data.length * 4);
       await page.locator('#enterStory').click();await page.locator('[data-v5="adventures"]').click();
       await page.locator('[data-adventure="gece"]').click();
       assert.equal(await page.locator('#configBar').isVisible(), true);

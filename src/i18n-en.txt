@@ -115,7 +115,8 @@ Kaydedilmemiş değişiklikler var.|||You have unsaved changes.
 Kaydedilemedi. Değişiklikler bekliyor; tekrar deneyebilirsin.|||Could not save. Your changes are still pending; you can try again.
 Değişiklikleri kalıcı olarak kaydet|||Save your changes
 Dil|||Language
-Klavye / kelimeler|||Interface, stories and keyboard
+Uygulama dili|||App language
+Uygulama dilini değiştir|||Change app language
 Görünüm|||Appearance
 Tema|||Theme
 İmleç stili|||Caret style
@@ -143,13 +144,13 @@ varsayılan|||default
 Geçmiş|||History
 Karartma|||Dimming
 Hikâye kütüphanesi|||Story library
-24 türde 720 aktif Türkçe hikâye bu dosyada hazır. İnternet ve API anahtarı gerekmez. Haber ve tarih metinleri de kurmacadır.|||240 English stories across 24 genres are ready in this file. No internet or API key is required. News and historical stories are fictional too.
+24 türde 720 Türkçe ve 240 İngilizce hikâye bu dosyada hazır. İnternet ve API anahtarı gerekmez. Haber ve tarih metinleri de kurmacadır.|||720 Turkish and 240 English stories across 24 genres are ready in this file. No internet or API key is required. News and historical stories are fictional too.
 Yapay zekâ · isteğe bağlı|||AI · optional
 API adresi|||API endpoint
 API anahtarı|||API key
 Metin kütüphanesi|||Text library
 API ile ekle|||Add with API
-Çevrim dışı hazır · 24 tür · 720 aktif hikâye|||Ready offline · 24 genres · 240 English stories
+Çevrim dışı hazır · 24 tür · 720 Türkçe ve 240 İngilizce hikâye|||Ready offline · 24 genres · 720 Turkish and 240 English stories
 Harf Antrenmanı hikâye üretmez; seçili harfler (q, w, x dahil) ilk 40 kelimede kapsanır. Satır hedefleri ekrandaki gerçek yerleşimde doğrulanır. Anahtar yalnızca bu tarayıcıda durur; yedeğe, hesaba ve dışa aktarmaya girmez. Uygulama kendiliğinden API isteği göndermez. Yalnızca “API ile ekle” düğmesi sağlayıcına istek gönderir. Dar veya yoğun seçimlerde yapay kelime kullanımı ayrıca belirtilir.|||Letter Training uses word exercises. Selected letters, including q, w and x, appear within the first 40 words. Targets are checked against the actual displayed lines. Your API key stays in this browser and is excluded from backups and exports. Only the Add with API button contacts your provider. Synthetic words are labeled when needed for restrictive selections.
 Hafıza|||Storage
 Hesap hafızası|||Account storage
@@ -523,7 +524,11 @@ Uygula, değişiklikleri kalan metne uygular. Tamamlanan kısım korunur.|||Appl
 Üç seçimli macera, her birinde dört farklı son. Bölümü yazarak tamamla, sonra yolunu seç. Yazım seçeneklerini ve çalışma süresini kendin belirle.|||Three branching stories, each with four endings. Type the chapter, then choose your path. Set your own typing options and session length.
 Yaklaşık 3 bölüm · seçim sana ait|||About 3 chapters · the choice is yours
 Profil|||Profile
-2 DAKİKA|||2 MINUTES
+Test süresi|||Test duration
+30 sn|||30 s
+60 sn|||60 s
+90 sn|||90 s
+120 sn|||120 s
 Hız testi|||Speed test
 Yazma hızını ölç, doğruluğunu gör.|||Measure your typing speed and accuracy.
 Büyük harf|||Capitals

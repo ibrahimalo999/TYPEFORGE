@@ -86,6 +86,7 @@ function v5Default() {
     days: {},
     awards: [],
     runs: [],
+    languageProgress: true,
     adventures: {},
     chats: [],
     practice: {},
@@ -177,7 +178,10 @@ function v5ValidateRun(r) {
     trace: trace.map((p) => p.slice()),
   };
 }
-function v5Validate(raw) {
+function v5StoryKey(id,lang=LANG) {
+  return lang === 'en' ? 'en|' + id : id;
+}
+function v5Validate(raw, legacyLang=LANG) {
   if (
     !raw ||
     raw.v !== 1 ||
@@ -234,17 +238,17 @@ function v5Validate(raw) {
   )
     throw Error('Macera kaydı geçersiz.');
   for (const [id, a] of Object.entries(raw.adventures)) {
-    const story = V5_CONTENT.adventures.find((s) => s.id === id);
+    const story = V5_CONTENT.adventures.find((s) => s.id === id.replace(/^en[|]/,''));
     if (
       !story ||
       !a ||
-      !story.nodes[a.node] ||
+      !Object.hasOwn(story.nodes,a.node) ||
       typeof a.completed !== 'boolean' ||
       !Array.isArray(a.endings) ||
-      a.endings.some((n) => !story.nodes[n] || story.nodes[n].choices.length)
+      a.endings.some((n) => !Object.hasOwn(story.nodes,n) || story.nodes[n].choices.length)
     )
       throw Error('Macera yolu geçersiz.');
-    p.adventures[id] = {
+    p.adventures[raw.languageProgress ? id : v5StoryKey(id,legacyLang)] = {
       node: a.node,
       completed: a.completed,
       endings: [...new Set(a.endings)],
@@ -252,10 +256,10 @@ function v5Validate(raw) {
   }
   if (
     !Array.isArray(raw.chats) ||
-    raw.chats.some((id) => !V5_CONTENT.chats.some((c) => c.id === id))
+    raw.chats.some((id) => typeof id !== 'string' || !V5_CONTENT.chats.some((c) => c.id === id.replace(/^en[|]/,'')))
   )
     throw Error('Sohbet kaydı geçersiz.');
-  p.chats = [...new Set(raw.chats)];
+  p.chats = [...new Set(raw.languageProgress ? raw.chats : raw.chats.map(id => v5StoryKey(id,legacyLang)))];
   p.practice = v5ValidatePractice(raw.practice);
   p.tests = paceValidateHistory(raw.tests);
   p.frame = ['plain', 'spark', 'nova'].includes(raw.frame)
@@ -265,10 +269,11 @@ function v5Validate(raw) {
     p.frame = 'plain';
   return p;
 }
-let v5State;
+let v5State, legacyPaths = null;
 try {
-  const raw = localStorage.getItem(V5_KEY);
-  v5State = raw ? v5Validate(JSON.parse(raw)) : v5Default();
+  const raw = JSON.parse(localStorage.getItem(V5_KEY));
+  v5State = raw ? v5Validate(raw) : v5Default();
+  if (raw && !raw.languageProgress) legacyPaths = v5Snapshot();
 } catch (e) {
   v5State = v5Default();
 }
@@ -303,6 +308,7 @@ function v5Save() {
       saved.motion = settingsBaseline.play.motion;
     }
     localStorage.setItem(V5_KEY, JSON.stringify(saved));
+    legacyPaths = null;
     localStorage.setItem('tf_saved_at', String(Date.now()));
     scheduleBackups();
     return true;
@@ -312,7 +318,7 @@ function v5Save() {
   }
 }
 function v5Restore(p) {
-  if (p) v5State = v5Validate(p);
+  if (p) { v5State = v5Validate(p); legacyPaths = null; }
   v5ApplyLook();
   v5RefreshHome();
 }
@@ -374,7 +380,7 @@ function v5RefreshHome() {
     ? p.name
     : 'Günlük hedefler';
   v5El('v5QuestDate').textContent = new Date().toLocaleDateString(
-    LANG === 'tr' ? 'tr-TR' : 'en-US',
+    interfaceLang() === 'tr' ? 'tr-TR' : 'en-US',
     { day: 'numeric', month: 'long' }
   );
   v5El('v5Quests').innerHTML = [
@@ -460,7 +466,6 @@ function cancelSettings() {
       v5State.motion = b.play.motion;
     }
     applyLanguage(b.lang, true, false);
-    UI_LANG = b.lang;
     syncUIFromCfg();
     applyTheme();
     applyBackgrounds();
@@ -568,16 +573,43 @@ function v5Profile() {
         })
     );
 }
+function storyPicker(kind) {
+  const count = V5_CONTENT[kind].length;
+  const intro = kind === 'adventures'
+    ? pt(`${count} macera, her birinde dört farklı son. Bölümü yaz, sonra yolunu seç.`,
+         `${count} adventures, each with four endings. Type a chapter, then choose your path.`)
+    : pt(`${count} yazışma. Her mesajı yazdığında sıradaki açılır.`,
+         `${count} conversations. Type each message to reveal the next.`);
+  const hint = pt('Başlık veya tür ara','Search by title or genre');
+  return `<p>${intro}</p><div class="story-filters"><div data-text-picker></div>
+    <input type="search" placeholder="${hint}" aria-label="${hint}"></div>
+    <p id="storyEmpty" hidden>${pt('Eşleşen hikâye yok.','No matching stories.')}</p>`;
+}
+function bindStoryPicker() {
+  syncTextLanguage();
+  const root = v5El('v5DialogBody');
+  root.querySelector('input[type="search"]').oninput = event => {
+    const normalize = s => s.toLocaleLowerCase(LANG).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i');
+    const query = normalize(event.target.value.trim());
+    let found = 0;
+    for (const row of root.querySelectorAll('.v5-pick')) {
+      row.hidden = !normalize(row.querySelector('[data-story-copy]').textContent).includes(query);
+      if (!row.hidden) found++;
+    }
+    v5El('storyEmpty').hidden = found > 0;
+  };
+}
 function v5Adventures() {
   v5Open(
     'Bir karar. Başka bir son.',
-    `<p>Üç seçimli macera, her birinde dört farklı son. Bölümü yazarak tamamla, sonra yolunu seç. Yazım seçeneklerini ve çalışma süresini kendin belirle.</p><div class="v5-list">${V5_CONTENT.adventures
+    `${storyPicker('adventures')}<div class="v5-list">${V5_CONTENT.adventures
       .map((s) => {
-        const p = v5State.adventures[s.id];
-        return `<button class="v5-pick" data-adventure="${s.id}"><span>${s.icon}</span><div><strong>${s.title}</strong><small>${s.genre} · ${s.description}</small><small>${p ? `${p.endings.length}/4 ${LANG === 'en' ? 'endings found · resume chapter' : 'son keşfedildi · kaldığın bölümü aç'}` : (LANG === 'en' ? 'About 3 chapters · choose your path' : 'Yaklaşık 3 bölüm · seçim sana ait')} · ${v5Words(s.nodes[p?.node || s.start].text).length} ${LANG === 'en' ? 'words in chapter' : 'bölüm kelimesi'}${v5State.practice[[LANG, 'adventure', s.id, p?.node || s.start].join('|')] ? (LANG === 'en' ? ' · progress saved' : ' · ilerleme kayıtlı') : ''}</small></div><b>↗</b></button>`;
+        const p = v5State.adventures[v5StoryKey(s.id)];
+        return `<button class="v5-pick" data-adventure="${s.id}"><span>${s.icon}</span><div><div data-story-copy lang="${LANG}"><strong>${s.title}</strong><small>${s.genre} · ${s.description}</small></div><small>${p ? `${p.endings.length}/4 ${interfaceLang() === 'en' ? 'endings found · resume chapter' : 'son keşfedildi · kaldığın bölümü aç'}` : (interfaceLang() === 'en' ? '3 chapters' : '3 bölüm')} · ${v5Words(s.nodes[p?.node || s.start].text).length} ${interfaceLang() === 'en' ? 'words in this chapter' : 'kelimelik bölüm'}${v5State.practice[[LANG, 'adventure', s.id, p?.node || s.start].join('|')] ? (interfaceLang() === 'en' ? ' · progress saved' : ' · ilerleme kayıtlı') : ''}</small></div><b>↗</b></button>`;
       })
       .join('')}</div>`
   );
+  bindStoryPicker();
   v5El('v5DialogBody')
     .querySelectorAll('[data-adventure]')
     .forEach((b) => (b.onclick = () => v5Adventure(b.dataset.adventure)));
@@ -591,7 +623,7 @@ function v5Words(text) {
 function v5Adventure(id, node) {
   const s = V5_CONTENT.adventures.find((s) => s.id === id);
   if (!s) return;
-  let p = v5State.adventures[id] || {
+  let p = v5State.adventures[v5StoryKey(id)] || {
     node: s.start,
     completed: false,
     endings: [],
@@ -603,7 +635,7 @@ function v5Adventure(id, node) {
     v5AdventureChoices(s, p);
     return;
   }
-  v5State.adventures[id] = p;
+  v5State.adventures[v5StoryKey(id)] = p;
   v5Save();
   const scene = s.nodes[p.node];
   v5Start({
@@ -622,7 +654,7 @@ function v5AdventureChoices(s, p) {
   const scene = s.nodes[p.node];
   v5Open(
     scene.choices.length ? 'Hikâye şimdi sana bakıyor.' : 'Bir sona ulaştın. ✦',
-    `<p>${v5Safe(scene.text)}</p><div class="v5-list">${scene.choices.map((c) => `<button class="v5-pick" data-node="${c.next}"><div><strong>${v5Safe(c.label)}</strong><small>Bu seçim bir sonraki bölümü değiştirir.</small></div><b>↗</b></button>`).join('')}</div>${scene.choices.length ? '' : `<p>${p.endings.length}/4 farklı son keşfedildi. Başka bir karar, başka bir hikâye.</p><button class="v5-button primary" id="v5AgainAdventure">Başka bir yol dene</button>`}`
+    `<p data-story-copy lang="${LANG}">${v5Safe(scene.text)}</p><div class="v5-list">${scene.choices.map((c) => `<button class="v5-pick" data-node="${c.next}"><div><strong data-story-copy lang="${LANG}">${v5Safe(c.label)}</strong><small>Bu seçim bir sonraki bölümü değiştirir.</small></div><b>↗</b></button>`).join('')}</div>${scene.choices.length ? '' : `<p>${p.endings.length}/4 farklı son keşfedildi. Başka bir karar, başka bir hikâye.</p><button class="v5-button primary" id="v5AgainAdventure">Başka bir yol dene</button>`}`
   );
   v5El('v5DialogBody')
     .querySelectorAll('[data-node]')
@@ -633,8 +665,9 @@ function v5AdventureChoices(s, p) {
 function v5Chats() {
   v5Open(
     'Sohbetin tam ortasındasın.',
-    `<p>Mesajları sırayla yaz. Tamamladıkça konuşma açılsın. Üç hikâye de çevrim dışı çalışır.</p><div class="v5-list">${V5_CONTENT.chats.map((s) => `<button class="v5-pick" data-chat="${s.id}"><span>${s.icon}</span><div><strong>${s.title}</strong><small>${s.genre} · ${s.description}</small><small>${v5State.chats.includes(s.id) ? '✓ Tamamlandı · yeniden oku' : s.messages.length + (LANG === 'en' ? ' messages · ' : ' mesaj · ') + s.messages.reduce((n,m)=>n+v5Words(m[1]).length,0) + (LANG === 'en' ? ' words' : ' kelime')}</small></div><b>↗</b></button>`).join('')}</div>`
+    `${storyPicker('chats')}<div class="v5-list">${V5_CONTENT.chats.map((s) => `<button class="v5-pick" data-chat="${s.id}"><span>${s.icon}</span><div><div data-story-copy lang="${LANG}"><strong>${s.title}</strong><small>${s.genre} · ${s.description}</small></div><small>${v5State.chats.includes(v5StoryKey(s.id)) ? '✓ Tamamlandı · yeniden oku' : s.messages.length + (interfaceLang() === 'en' ? ' messages · ' : ' mesaj · ') + s.messages.reduce((n,m)=>n+v5Words(m[1]).length,0) + (interfaceLang() === 'en' ? ' words' : ' kelime')}</small></div><b>↗</b></button>`).join('')}</div>`
   );
+  bindStoryPicker();
   v5El('v5DialogBody')
     .querySelectorAll('[data-chat]')
     .forEach(
@@ -718,7 +751,7 @@ function v5UpdateRunHead() {
         : r.kind === 'chat'
           ? 'Mesaj hikâyesi'
           : 'Seçimli macera';
-  el.innerHTML = `<strong>${v5Safe(r.title)}</strong><span>${r.kind === 'adventure' ? 'Bölümü bitir, yolunu seç.' : r.kind === 'chat' ? 'Mesajı yaz, konuşma ilerlesin.' : `Aynı metin · ${r.mode === 'time' && r.timeVal ? r.timeVal + ' saniye' : r.words.length + ' kelime'} · ${r.hardMode ? 'zor mod' : 'normal mod'}`}</span>${r.kind === 'ghost' ? '<div class="v5-race-track"><i id="v5Me"></i><b id="v5Ghost"></b></div><div class="v5-race-label"><span>● Sen</span><span id="v5RaceLabel">● Önceki turun</span></div>' : ''}${r.kind === 'chat' ? '<div id="v5ChatStrip" class="v5-chat-strip" aria-label="Konuşma"></div>' : ''}`;
+  el.innerHTML = `<strong${v5IsNarrative() ? ` data-story-copy lang="${LANG}"` : ''}>${v5Safe(r.title)}</strong><span>${r.kind === 'adventure' ? 'Bölümü bitir, yolunu seç.' : r.kind === 'chat' ? 'Mesajı yaz, konuşma ilerlesin.' : `Aynı metin · ${r.mode === 'time' && r.timeVal ? r.timeVal + ' saniye' : r.words.length + ' kelime'} · ${r.hardMode ? 'zor mod' : 'normal mod'}`}</span>${r.kind === 'ghost' ? '<div class="v5-race-track"><i id="v5Me"></i><b id="v5Ghost"></b></div><div class="v5-race-label"><span>● Sen</span><span id="v5RaceLabel">● Önceki turun</span></div>' : ''}${r.kind === 'chat' ? '<div id="v5ChatStrip" class="v5-chat-strip" data-story-copy lang="${LANG}" aria-label="Konuşma"></div>' : ''}`;
   if (v5IsNarrative()) {
     const unit = interfaceLang() === 'en' ? 'words' : 'kelime';
     el.insertAdjacentHTML(
@@ -1017,7 +1050,7 @@ function v5OnFinish(r) {
     }
   }
   if (v5Run?.kind === 'adventure' && sourceFinished && !state.replay) {
-    const p = v5State.adventures[v5Run.id];
+    const p = v5State.adventures[v5StoryKey(v5Run.id)];
     p.completed = true;
     const s = V5_CONTENT.adventures.find((s) => s.id === v5Run.id);
     if (!s.nodes[p.node].choices.length && !p.endings.includes(p.node))
@@ -1027,9 +1060,9 @@ function v5OnFinish(r) {
     v5Run?.kind === 'chat' &&
     sourceFinished &&
     !state.replay &&
-    !v5State.chats.includes(v5Run.id)
+    !v5State.chats.includes(v5StoryKey(v5Run.id))
   )
-    v5State.chats.push(v5Run.id);
+    v5State.chats.push(v5StoryKey(v5Run.id));
   v5Save();
   v5RefreshHome();
   v5RenderResult({
@@ -1098,7 +1131,7 @@ function v5Action(action) {
   else if (action === 'choose' && v5Run?.kind === 'adventure')
     v5AdventureChoices(
       V5_CONTENT.adventures.find((s) => s.id === v5Run.id),
-      v5State.adventures[v5Run.id]
+      v5State.adventures[v5StoryKey(v5Run.id)]
     );
   else if (action === 'home') openHome();
   else if (action === 'backup')
@@ -1115,7 +1148,7 @@ saveCfg = function () {
   if (v5Return && !restoringSnapshot) {
     try {
       localStorage.setItem(CFG_KEY, JSON.stringify(v5Return.cfg));
-      localStorage.setItem('tf_lang', v5Return.lang);
+      localStorage.setItem('tf_text_lang', v5Return.lang);
     } catch (e) {
       v5Toast('Ayarlar kaydedilemedi. Yedeğini indir.');
       return false;
@@ -1213,7 +1246,7 @@ buildSnapshot = function () {
 const v5OriginalValidate = validateSnapshot;
 validateSnapshot = function (raw) {
   const s = v5OriginalValidate(raw);
-  if (s.play !== undefined) s.play = v5Validate(s.play);
+  if (s.play !== undefined) s.play = v5Validate(s.play,s.textLang||s.lang);
   return s;
 };
 const v5OriginalShow = showResults;
