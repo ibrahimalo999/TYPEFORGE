@@ -566,3 +566,6 @@ Bitir|||End
 Antrenman ve hikâye|||Practice and stories
 Test geçmişi|||Test history
 Süresiz çalışma|||Unlimited practice
+Günün testi|||Daily test
+Gelişimim|||My progress
+Hız grafiği ve tuş analizi|||Speed chart and key analysis

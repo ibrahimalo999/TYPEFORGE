@@ -49,6 +49,12 @@ function paceValidateHistory(rows=[]) {
     const row={v,lang,flags,seed,chars,bad,date,edits,splits:[...splits]};
     if(v===PACE_VERSION)row.fixed=r.fixed;
     if(r.duration!==undefined)row.duration=r.duration;
+    if(r.keys!==undefined)row.keys=validatePaceKeys(r.keys,r.chars);
+    if(r.day!==undefined){
+      if(typeof r.day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(r.day)||r.duration!==60||r.flags!==3||
+         r.seed!==parseInt(v5Hash('typeforge-daily|'+r.day+'|'+r.lang),36))fail();
+      row.day=r.day;
+    }
     return row;
   });
 }
