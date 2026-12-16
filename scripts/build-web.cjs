@@ -6,7 +6,8 @@ const {version}=require('../package.json');
 const out='build/web';
 fs.mkdirSync(out,{recursive:true});
 const html=fs.readFileSync('TypeForge.html','utf8');
-const extras=`<link rel="manifest" href="./manifest.webmanifest">
+const extras=`<meta name="typeforge-api" content="/api/tf/">
+<link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" href="./icon-192.png">
 <meta name="theme-color" content="#101113">

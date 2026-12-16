@@ -120,11 +120,11 @@ function v5ShareCard(result = v5LastResult) {
     </div>
     <div class="v5-card-options">
       <div class="tf-card-identity">
-        <label><input id="v5CardName" type="checkbox" aria-controls="v5CardEditor"> ${v5State.name ? pt('Profil adımı ekle','Include my profile name') : pt('Karta adımı ekle','Add my name to the card')}</label>
+        <label><input id="v5CardName" type="checkbox" aria-controls="v5CardEditor"> ${tfCardName() ? pt('Profil adımı ekle','Include my profile name') : pt('Karta adımı ekle','Add my name to the card')}</label>
         <form id="v5CardEditor" hidden>
-          <input type="text" id="v5CardAlias" autocomplete="off" spellcheck="false" maxlength="24" enterkeyhint="done"
+          <input type="text" id="v5CardAlias" autocomplete="off" spellcheck="false" maxlength="49" enterkeyhint="done"
             placeholder="${pt('Adın veya takma adın','Name or nickname')}" aria-label="${pt('Kartta görünecek ad','Name on the card')}" aria-describedby="v5CardHint">
-          <small id="v5CardHint">${pt('Yalnızca bu kartta görünür. En fazla 24 karakter.','Only shown on this card. Up to 24 characters.')}</small>
+          <small id="v5CardHint">${pt('Yalnızca bu kartta görünür. En fazla 49 karakter.','Only shown on this card. Up to 49 characters.')}</small>
         </form>
       </div>
       <button class="v5-button primary" id="v5PNG">PNG olarak indir</button>
@@ -133,7 +133,7 @@ function v5ShareCard(result = v5LastResult) {
   const canvas=v5El('v5CardCanvas'), toggle=v5El('v5CardName');
   const editor=v5El('v5CardEditor'), alias=v5El('v5CardAlias');
   // Keep the draft inside this dialog. The saved profile is never modified.
-  alias.value=v5State.name;
+  alias.value=tfCardName();
   let look=cardLooks[0];
   const cardName=()=>toggle.checked ? alias.value.trim() : '';
   const draw=()=>v5DrawCard(canvas,result,cardName(),look);

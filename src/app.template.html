@@ -2149,6 +2149,7 @@ function addHistoryEntry(r){
   });
   if(arr.length>300) arr.splice(0, arr.length-300); // keep it from growing forever
   saveHistoryArr(arr);
+  if(!state.replay)window.tfResult?.(arr.at(-1),false);
 }
 function fmtHistDate(iso){
   const d = new Date(iso);

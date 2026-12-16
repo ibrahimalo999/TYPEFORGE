@@ -6,7 +6,7 @@ try{
 }catch(e){}
 const tfOriginalTitle=document.title;
 const tfTextSources=new WeakMap(),tfAttributeSources=new WeakMap();
-const tfUiExcluded='script,style,#word-wrap,#manualKeyboard,#keymap,#langGate,#pace,[data-text-picker],[data-story-copy]';
+const tfUiExcluded='script,style,#word-wrap,#manualKeyboard,#keymap,#langGate,#pace,.tf-person,[data-text-picker],[data-story-copy]';
 const tfUiTextExcluded=tfUiExcluded+',#v5Name,#v5Code,#v5Outgoing';
 function interfaceLang(){try{return UI_LANG;}catch(e){return LANG;}}
 function tfText(value){
