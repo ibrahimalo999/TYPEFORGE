@@ -1491,6 +1491,9 @@ function aiRefreshWeak(){
 }
 function aiToggleTrainer(){
   const selected=aiWeakLetters().map(x=>x.c).filter(c=>weakSelection.has(c));if(!selected.length)return false;
+  return startTargetedTraining(selected);
+}
+function startTargetedTraining(selected){
   manualState.letters=new Set([...ALPHA_SET,...selected.filter(c=>LETTER_RE.test(c))]);
   manualState.symbols=selected.filter(c=>SYMBOLS_LIST.includes(c));
   manualState.digits=selected.filter(c=>/^\d$/.test(c));manualState.numberMode=manualState.digits.length?'selected':'off';manualState.numbers=!!manualState.digits.length;

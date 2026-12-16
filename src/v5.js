@@ -901,7 +901,7 @@ function v5Friends() {
   v5El('v5Join').onclick = () => {
     try {
       const code = v5El('v5Code').value.trim();
-      if (code.startsWith('TF6.')) return paceJoin(code);
+      if (code.startsWith('TF6.') || code.startsWith(RACE_URL)) return paceJoin(code);
       const r = v5Decode(code);
       v5Start({
         ...r,

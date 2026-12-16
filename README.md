@@ -1,6 +1,6 @@
 [**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site/) · Herkese açık · Hesap veya kurulum gerekmez.
 
-# TypeForge 6.4.0
+# TypeForge 7.0.0
 
 [HTML dosyasını indir](https://github.com/ibrahimalo999/TYPEFORGE/raw/refs/heads/main/TypeForge.html) · [Sürüm paketleri](https://github.com/ibrahimalo999/TYPEFORGE/releases) · [Kullanım lisansı](LICENSE)
 
@@ -19,6 +19,13 @@ Dosyaları inceleyebilir, resmî sitede uygulamayı deneyebilir ve değiştirilm
 Yazılı izin olmadan değiştirme, dağıtma ve yeniden yayımlama yasaktır. Uygulamayı kendi adınızla veya başka bir adla Google Play’e, App Store’a, bir web sitesine ya da başka bir platforma yükleyemezsiniz. Ücretsiz sunmak veya kaynak göstermek bu kuralları değiştirmez.
 
 Kanuni istisnalar, [GitHub Hizmet Koşulları](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) kapsamındaki platform hakları ve [Inter yazı tipinin lisansı](src/fonts/OFL.txt) saklıdır.
+
+## 7.0.0 — Günün testi, arkadaş yarışları ve kişisel gelişim
+
+- **Günün testi** her dilde aynı standart metni ve 60 saniyelik süreyi kullanır. Türkiye saatiyle gece yarısında yenilenir.
+- **Arkadaşına meydan oku** ile sonucu WhatsApp’ta paylaşabilir veya yarış bağlantısını kopyalayabilirsiniz. Arkadaşınız aynı metni aynı ayarlarla yazar. İkinizin on saniye aralıklarla ölçülen net hızları tek grafikte görünür. Bağlantı metin numarasını, kuralları, sonucu ve hız örneklerini içerir. Adınız ve yazdığınız karakterler eklenmez. Puanlar cihazda hesaplanır ve doğrulanmaz.
+- **Gelişimim** seçili dil, süre ve yazım ayarındaki hız testlerini son 7 veya 30 gün için gösterir. Günlük hız testlerin ortalamasıdır. Doğruluk hesabı karakter sayısına göre ağırlıklıdır.
+- **Tuş haritası** seçili dilde harf verisi bulunan son 40 turdan yararlanır. Bir tuşa dokunarak o tuşun ve standart Q düzeninde önerilen parmağın hata oranını görün. Parmak kullanımı doğrudan ölçülmez. En çok zorlandığınız üç harfle 30 saniyelik antrenman başlatabilirsiniz.
 
 ## 6.4.0 — Test süresi, bağımsız dil seçimi ve yeni hikâyeler
 
