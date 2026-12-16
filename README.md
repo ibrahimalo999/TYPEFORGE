@@ -1,6 +1,6 @@
 [**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site/) · Herkese açık · Hesap veya kurulum gerekmez.
 
-# TypeForge 8.0.0
+# TypeForge 8.0.1
 
 [HTML dosyasını indir](https://github.com/ibrahimalo999/TYPEFORGE/raw/refs/heads/main/TypeForge.html) · [Sürüm paketleri](https://github.com/ibrahimalo999/TYPEFORGE/releases) · [Kullanım lisansı](LICENSE)
 
@@ -19,6 +19,11 @@ Dosyaları inceleyebilir, resmî sitede uygulamayı deneyebilir ve değiştirilm
 Yazılı izin olmadan değiştirme, dağıtma ve yeniden yayımlama yasaktır. Uygulamayı kendi adınızla veya başka bir adla Google Play’e, App Store’a, bir web sitesine ya da başka bir platforma yükleyemezsiniz. Ücretsiz sunmak veya kaynak göstermek bu kuralları değiştirmez.
 
 Kanuni istisnalar, [GitHub Hizmet Koşulları](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) kapsamındaki platform hakları ve [Inter yazı tipinin lisansı](src/fonts/OFL.txt) saklıdır.
+
+## 8.0.1 — Telefonda turu bitirme
+
+- Dar ekranda klavye kapanırken **Turu bitir** düğmesine yapılan ilk dokunuşun kaybolması düzeltildi. Bitirilen antrenman profilin Geçmiş sekmesinde görünür.
+- Profilin gizli başlaması, farklı cihazlardaki düzenleme çakışmaları ve çevrimiçi profilin silinmesi için ek kontroller eklendi.
 
 ## 8.0.0 — Profil, geçmiş ve arkadaşlar
 

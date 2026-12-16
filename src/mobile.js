@@ -77,7 +77,23 @@ function bindTypingInput(field,send,escape){
     requestAnimationFrame(align);
   }
   v5El('openKeyboard').onclick=start;
-  v5El('stopPractice').onclick=stop;
+  const finish=v5El('stopPractice');
+  finish.onclick=stop;
+  // A touch can blur the input and move the button before the synthesized
+  // mouse click. Finish on an actual tap, never at the start of a scroll.
+  let tap;
+  finish.addEventListener('touchstart',e=>{
+    tap=e.touches.length===1?e.touches[0]:null;
+  },{passive:true});
+  finish.addEventListener('touchcancel',()=>{tap=null;});
+  finish.addEventListener('touchend',e=>{
+    const end=e.changedTouches[0],from=tap;
+    tap=null;
+    if(!from||e.touches.length||!end||from.identifier!==end.identifier||
+       Math.hypot(end.clientX-from.clientX,end.clientY-from.clientY)>12)return;
+    if(e.cancelable)e.preventDefault();
+    stop();
+  },{passive:false});
   wordWrap.addEventListener('click',()=>{
     if(matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints>0)start();
   });

@@ -62,7 +62,7 @@ Bu lisans, kullanıcıların kendi özgün içerikleri veya kişisel ölçüm
 verileri üzerinde hak iddiasında bulunmaz.
 -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TypeForge 8.0.0 — Hız Testi, Hikâye ve Harf Antrenmanı</title>
+<title>TypeForge 8.0.1 — Hız Testi, Hikâye ve Harf Antrenmanı</title>
 <!--
 Inter (embedded WOFF2)
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
@@ -1573,7 +1573,7 @@ body[data-v5-motion=lively] .tf-print:after{content:'';position:absolute;inset:0
     </div>
    </div>
   </section>
-  <footer class="v5-footer"><span>TypeForge <span class="preview-tag">8.0.0</span></span><div><button id="installApp" hidden>Uygulamayı yükle</button><button data-v5="backup">Yedeğimi indir</button><button id="homeRestore">Yedekten geri yükle</button></div></footer>
+  <footer class="v5-footer"><span>TypeForge <span class="preview-tag">8.0.1</span></span><div><button id="installApp" hidden>Uygulamayı yükle</button><button data-v5="backup">Yedeğimi indir</button><button id="homeRestore">Yedekten geri yükle</button></div></footer>
  </div>
 </section>
 <main id="pace" hidden></main>
@@ -7929,7 +7929,23 @@ function bindTypingInput(field,send,escape){
     requestAnimationFrame(align);
   }
   v5El('openKeyboard').onclick=start;
-  v5El('stopPractice').onclick=stop;
+  const finish=v5El('stopPractice');
+  finish.onclick=stop;
+  // A touch can blur the input and move the button before the synthesized
+  // mouse click. Finish on an actual tap, never at the start of a scroll.
+  let tap;
+  finish.addEventListener('touchstart',e=>{
+    tap=e.touches.length===1?e.touches[0]:null;
+  },{passive:true});
+  finish.addEventListener('touchcancel',()=>{tap=null;});
+  finish.addEventListener('touchend',e=>{
+    const end=e.changedTouches[0],from=tap;
+    tap=null;
+    if(!from||e.touches.length||!end||from.identifier!==end.identifier||
+       Math.hypot(end.clientX-from.clientX,end.clientY-from.clientY)>12)return;
+    if(e.cancelable)e.preventDefault();
+    stop();
+  },{passive:false});
   wordWrap.addEventListener('click',()=>{
     if(matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints>0)start();
   });

@@ -116,5 +116,47 @@ const {DB}=require('./profile-db.cjs')();
   await shot(publicPage,'public');
   assert.deepEqual(errors,[]);
   console.log('PASS Handle check, leaderboard, profile link, follow, mutual friends and responsive public profile');
+  for(const page of [p,mobile,other,publicPage])await page.close();
+  await verifyPrivateProfile();
+
+  async function verifyPrivateProfile(){
+    const p=await pageFor('test-a',320,'en');
+    await p.fill('#v5Name','A person');
+    await p.fill('#pfFamily','Smith');
+    await p.fill('#pfHandle','Test_handle_123456789012345678');
+    await p.tap('#v5ProfileSave');
+    await p.waitForSelector('#pfDelete',{state:'attached'});
+    assert.equal(await p.locator('#pfShare').count(),0);
+    assert.equal(await p.evaluate(()=>tfCardName()),'@test_handle_123456789012345678');
+    assert.equal(await p.evaluate(()=>tfCommunity.profile.listed),0);
+    await shot(p,'small-private');
+    await p.tap('#v5Close');
+    await p.tap('#enterTraining');await p.tap('#mkStart');
+    await p.keyboard.insertText(await p.evaluate(()=>state.words[0][0]));
+    await p.tap('#stopPractice');
+    await p.waitForFunction(()=>tfCommunity.rows.length===1);
+    await p.tap('#homeBtn');
+    const q=await pageFor('test-a',390,'en');
+    await q.tap('[data-pftab=history]');
+    assert.match(await q.innerText('#pf-panel-history'),/Key training/);
+    await q.tap('[data-result]');
+    await q.tap('#pfReturn');
+    await q.tap('[data-pftab=edit]');
+    await q.check('#pfListed');await q.tap('#v5ProfileSave');
+    await q.waitForSelector('#pfShare',{state:'attached'});
+    await p.locator('[data-v5=profile]').first().tap();
+    await p.fill('#v5Name','Stale name');
+    await p.tap('#v5ProfileSave');
+    await p.waitForSelector('#pfMsg.pf-error');
+    assert.match(await p.innerText('#pfMsg'),/Reload/);
+    q.on('dialog',dialog=>dialog.accept());
+    await q.tap('#pfDelete');
+    await q.waitForFunction(()=>!tfCommunity.profile);
+    assert.equal(await q.evaluate(()=>tfCommunity.rows.length),0);
+    assert.equal(await q.evaluate(()=>document.getElementById('pfHandle').value),'');
+    assert.equal((await q.evaluate(()=>tfRequest('me'))).profile,null);
+    assert.deepEqual(errors,[]);
+    console.log('PASS 320px English, 30-character user, private by default, cross-device training, concurrent revision edit, delete');
+  }
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.stack?.slice(0,1200));process.exitCode=1;});
