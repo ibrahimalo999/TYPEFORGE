@@ -31,7 +31,9 @@ function paceStore(r) {
     keep.add(paceBest(matches));
     v5State.tests=rows.filter(row=>paceGroup(row)!==paceGroup(r)||keep.has(row));
   }
-  return v5Save();
+  const saved=v5Save();
+  window.tfResult?.(r,true);
+  return saved;
 }
 function paceValidateHistory(rows=[]) {
   const fail=()=>{throw Error('Test geçmişi geçersiz.');};

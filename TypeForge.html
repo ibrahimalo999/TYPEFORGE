@@ -62,7 +62,7 @@ Bu lisans, kullanıcıların kendi özgün içerikleri veya kişisel ölçüm
 verileri üzerinde hak iddiasında bulunmaz.
 -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TypeForge 7.0.0 — Hız Testi, Hikâye ve Harf Antrenmanı</title>
+<title>TypeForge 8.0.0 — Hız Testi, Hikâye ve Harf Antrenmanı</title>
 <!--
 Inter (embedded WOFF2)
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
@@ -620,6 +620,150 @@ body.v5-narrative #genreGrp{display:none!important}
 
 .reading-controls{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.reading-controls label{display:flex;align-items:center;gap:8px;font:12px Inter,system-ui}.reading-controls select{background:var(--sub-alt);color:var(--text);border:1px solid var(--sub);padding:8px;border-radius:8px}
 #word-wrap[data-reading-size=small]{font-size:23px}#word-wrap[data-reading-size=large]{font-size:34px}#word-wrap[data-reading-line=wide]{line-height:2.1em}
+
+/* Shared profile sheet, in the active TypeForge theme. */
+#v5Avatar img,.tf-person img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+#v5Avatar:has(img){width:34px;height:34px}
+#v5Dialog:has(.tf-person){--gutter:clamp(16px,4vw,32px);padding:0;width:min(784px,calc(100vw - 34px));max-height:92dvh;background:var(--paper);font:480 16px/1.5 Inter,system-ui;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
+#v5Dialog:has(.tf-person) .v5-dialog-top{padding:15px var(--gutter);position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--edge)}
+#v5Dialog:has(.tf-person) .v5-kicker{font-size:12px;letter-spacing:2px}
+#v5Dialog:has(.tf-person) #v5Close{width:36px;height:36px;color:var(--fg)}
+#v5Dialog:has(.tf-person) #v5DialogTitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.tf-person{color:var(--fg);text-align:left;overflow-wrap:anywhere}
+.tf-person [hidden]{display:none!important}
+.tf-person button,.tf-person a{cursor:pointer;text-decoration:none;transition:background-color .16s,color .16s,border-color .16s}
+.tf-person button:not(.tf-btn){border:none;background:none;color:inherit;padding:0}
+.tf-person b{font-weight:610}
+.tf-person small,.pf-muted,.pf-how,.pf-note,.pf-account{color:var(--dim);font-size:14px;line-height:1.5}
+.tf-person small{display:block}
+.tf-person .pf-link,.tf-person button.pf-link{color:var(--hot);font-size:14px;font-weight:620}
+.tf-person .pf-link:hover{text-decoration:underline}
+.pf-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:22px;padding:25px var(--gutter);background:radial-gradient(ellipse 70% 210% at 95% 5%,color-mix(in srgb,var(--hot) 20%,transparent),transparent),linear-gradient(112deg,var(--surface),var(--paper))}
+.pf-waves{position:absolute;inset:0 0 0 auto;width:58%;height:100%;z-index:-1;pointer-events:none}
+.pf-face,.pf-mini{display:grid;place-items:center;flex:none;background:linear-gradient(145deg,color-mix(in srgb,var(--hot) 21%,var(--paper)),var(--paper));border-radius:50%;border:1px solid var(--edge);width:82px;height:82px;font-size:28px;font-weight:680;color:var(--hot);letter-spacing:-1px}
+.pf-face svg{width:43%;height:43%}
+.pf-mini{width:42px;height:42px;font-size:16px}
+.pf-face img,.pf-mini img{min-width:0;min-height:0}
+.tf-person [data-ring=spark]{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--v5-purple)}
+.tf-person [data-ring=nova]{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--hot),0 0 22px color-mix(in srgb,var(--hot) 60%,transparent)}
+.pf-identity{min-width:0;max-width:65%}
+.pf-identity h3{font:680 clamp(23px,4.6vw,32px)/1.15 Inter,system-ui;letter-spacing:-1px;margin:0 0 4px;text-wrap:balance}
+.pf-level{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:560;margin-top:12px;font-variant-numeric:tabular-nums}
+.pf-level b{color:var(--hot)}
+.pf-level i{height:5px;width:104px;background:var(--edge);border-radius:6px}
+.pf-level em{display:block;height:100%;border-radius:inherit;background:var(--hot)}
+.pf-tabs,.pf-stats,.pf-frames,.pf-symbols,.pf-names{display:grid;gap:12px}
+.pf-tabs{grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--edge);padding:0 var(--gutter)}
+.tf-person .pf-tabs button{display:flex;justify-content:center;align-items:center;gap:8px;min-height:56px;color:var(--dim);font-size:15px;font-weight:560;box-shadow:inset 0 -2px transparent}
+.tf-person .pf-tabs button[aria-selected=true]{box-shadow:inset 0 -2px var(--hot);color:var(--hot)}
+.tf-person .pf-tabs button:hover,.tf-person .pf-filter button:hover{color:var(--fg)}
+.tf-person [role=tabpanel]{padding:22px var(--gutter) 28px;min-height:280px}
+.tf-person #pf-panel-edit{padding-bottom:0}
+.pf-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 20px}
+.pf-stats>div+div{border-left:1px solid var(--edge);padding-left:clamp(9px,3.5vw,30px)}
+.pf-stats strong{margin-top:5px;display:block;font:640 25px/1.3 Inter,system-ui;letter-spacing:-.7px}
+.pf-stats strong small{display:inline;margin-left:3px;font-weight:520;letter-spacing:0}
+.pf-note,.pf-save,.pf-row,.pf-account,.pf-board-head,.pf-social-counts,.pf-public-actions{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.pf-note{border-radius:14px;background:var(--surface);padding:16px 18px;margin-bottom:18px}
+.pf-note b{font-size:16px;color:var(--fg)}
+.pf-note small,.pf-board-head small,.pf-option small{margin-top:3px}
+.pf-note a{flex:none}
+.pf-connect .tf-btn{background:var(--fg);color:var(--paper);border:none}
+.pf-names{grid-template-columns:1fr 1fr;gap:16px}
+.tf-person label,.pf-row b,.pf-option b{font-size:14px;font-weight:570}
+#v5Dialog .tf-person input:is([type=text],[type=search]){display:block;width:100%;border-radius:10px;border:1px solid var(--edge);background:var(--surface);font:470 16px/1.4 Inter,system-ui;color:var(--fg);margin-top:7px;min-width:0;padding:11px 14px}
+.tf-person input::placeholder{color:var(--dim)}
+.pf-username{display:block;margin-top:16px}
+.pf-username span,.pf-search{position:relative;display:block}
+.pf-username i,.pf-search svg{position:absolute;top:50%;left:14px;transform:translateY(-50%);font-style:normal;color:var(--dim);font-size:18px}
+#v5Dialog .tf-person .pf-username input{padding-left:39px}
+#v5Dialog .tf-person .pf-search input{margin:0 0 16px;padding-left:46px}
+#pfCheck{margin-top:6px;color:var(--dim)}
+#pfCheck.pf-error,.tf-person .pf-error,#pfDelete{color:var(--error)}
+.pf-row{margin:20px 0 9px;flex-wrap:wrap;gap:6px 14px}
+.pf-photobar b{margin-right:auto}
+.pf-symbols{grid-template-columns:repeat(6,1fr);gap:9px}
+.tf-person .pf-symbols button,.tf-person .pf-frames button{border-radius:11px;background:var(--surface);display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid transparent;font-size:22px}
+.tf-person button[aria-pressed=true]:is([data-avatar],[data-frame]){border-color:var(--hot);color:var(--hot);background:color-mix(in srgb,var(--hot) 9%,var(--paper))}
+.tf-person .pf-symbols button:hover,.tf-person .pf-frames button:enabled:hover{border-color:var(--hot)}
+.pf-frames{grid-template-columns:repeat(3,1fr)}
+.tf-person .pf-frames button{min-height:50px;font-size:14px;gap:10px;flex-wrap:wrap;padding:7px;font-weight:590}
+.pf-frames i{width:14px;height:14px;border:1px solid var(--dim);border-radius:50%;margin:3px}
+.pf-frames small{font-size:12px}
+#v5Dialog .tf-person button:disabled{opacity:.65;cursor:default}
+.pf-how{margin:15px 0}
+.pf-how summary{cursor:pointer;list-style-position:inside}
+.pf-how small{margin-top:10px}
+.pf-options{display:grid;gap:16px;border-block:1px solid var(--edge);padding:18px 0}
+.pf-option{display:flex;align-items:flex-start;gap:14px;cursor:pointer}
+.pf-option input{appearance:none;background:color-mix(in srgb,var(--dim) 48%,transparent);transition:background .2s;width:41px;flex:none;height:24px;border:none;border-radius:22px;margin:2px 0 0;cursor:pointer}
+.pf-option input:checked{background:var(--hot)}
+.pf-option input:before{content:'';display:block;border-radius:50%;background:var(--paper);width:18px;height:18px;margin:3px;transition:transform .2s}
+.pf-option input:checked:before{transform:translateX(17px)}
+.pf-option:has(:disabled){opacity:.55;cursor:default}
+.pf-save{box-shadow:0 -8px 12px var(--paper);position:sticky;bottom:0;background:var(--paper);padding:14px 0;border-top:1px solid var(--edge);color:var(--hot);font-size:14px;z-index:2}
+.pf-save button{flex:none}
+.pf-account{flex-wrap:wrap;justify-content:flex-start;padding:10px 0 25px}
+.pf-account #pfDelete{margin-left:auto}
+.pf-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tf-person .pf-filter button{font-size:14px;border-radius:9px;padding:9px 12px;color:var(--dim);background:var(--surface);font-weight:580}
+.tf-person .pf-filter button[aria-pressed=true]{color:var(--paper);background:var(--fg)}
+.pf-board-head{margin-bottom:16px}
+.pf-board-head b{font-size:22px;letter-spacing:-.5px}
+.pf-board-head .pf-filter{margin:0;flex-wrap:nowrap}
+.pf-sync .pf-link{margin:10px 16px 0 0}
+.pf-list{margin:15px 0}
+.tf-person .pf-item{display:flex;width:100%;text-align:left;align-items:center;gap:16px;padding:15px 5px;border-top:1px solid var(--edge);font-size:15px}
+.tf-person .pf-item:hover{background:var(--panel)}
+.pf-item>i{color:var(--hot);border-radius:12px;background:var(--surface);width:42px;height:42px;display:grid;place-items:center;flex:none}
+.pf-item>span:first-of-type{margin-right:auto;min-width:0}
+.pf-item .pf-score{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-weight:640;color:var(--hot)}
+.pf-rank{width:22px;color:var(--dim);text-align:center}
+.pf-item:nth-child(-n+3) .pf-rank{color:var(--hot)}
+.pf-empty{display:flex;flex-direction:column;gap:8px;align-items:center;margin:30px auto;padding:24px;text-align:center;max-width:410px}
+.pf-empty svg{color:var(--hot);width:31px;height:31px;margin-bottom:8px}
+.pf-empty b{font-size:19px}
+.pf-visitor{margin-top:18px}
+.pf-social-counts,.pf-public-actions{margin:22px 0;flex-wrap:wrap;justify-content:flex-start}
+.pf-visitor .pf-hero{border-radius:15px}
+#pfPublic{padding:20px var(--gutter)}
+@media(prefers-reduced-motion:no-preference){
+ body:not([data-v5-motion=calm]) .tf-person [role=tabpanel]{animation:pfEnter .24s ease-out}
+ body:not([data-v5-motion=calm]) .pf-waves{animation:pfFlow 8s ease-in-out infinite alternate}
+}
+@keyframes pfEnter{from{opacity:.3;transform:translateY(5px)}}
+@keyframes pfFlow{to{transform:scaleY(1.18) translateX(3%)}}
+@media(max-width:600px){
+ #v5Dialog:has(.tf-person){width:calc(100vw - 16px);max-width:none;max-height:96dvh;--gutter:16px}
+ #v5Dialog:has(.tf-person) .v5-dialog-top{padding-block:8px}
+ .pf-hero{padding-block:19px;gap:15px}
+ .pf-face{width:61px;height:61px;font-size:21px}
+ .pf-waves{opacity:.43;width:48%}
+ .pf-level{gap:6px;font-size:12px}
+ .pf-level i{width:50px}
+ .pf-tabs{gap:2px;padding:0 4px;grid-template-columns:1fr 1fr 1.28fr 1fr}
+ .tf-person .pf-tabs button{flex-direction:column;gap:4px;font-size:13px;min-height:63px}
+ .tf-person [role=tabpanel]{padding-block:17px}
+ .pf-stats{gap:6px;margin-bottom:16px}
+ .pf-stats strong{font-size:20px}
+ .pf-stats small,.pf-level,.pf-item small{font-size:12px}
+ .pf-stats strong small{font-size:11px}
+ .pf-note{padding:13px;gap:11px}
+ .pf-note small,.pf-item b,.pf-row small{font-size:13px}
+ .pf-names,.pf-symbols,.pf-frames{gap:7px}
+ .pf-frames i{display:none}
+ .tf-person .pf-frames button{gap:2px}
+ .pf-frames small{width:100%}
+ .pf-account #pfDelete{margin:0}
+ .pf-save{padding-bottom:max(14px,env(safe-area-inset-bottom));flex-wrap:wrap;gap:8px}
+ .pf-save span:empty{display:none}
+ .pf-save button{width:100%;font-size:15px}
+ .tf-person .pf-item{gap:10px;font-size:14px}
+ .tf-person .pf-item>i,.pf-mini{width:33px;height:33px}
+ .tf-person .pf-filter button{padding:9px;font-size:13px}
+ .pf-filter{gap:4px}
+ .pf-board-head b{font-size:18px}
+}
 
 /* Shared home and challenge actions */
 .tf-explore{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:-14px 0 32px}
@@ -1429,7 +1573,7 @@ body[data-v5-motion=lively] .tf-print:after{content:'';position:absolute;inset:0
     </div>
    </div>
   </section>
-  <footer class="v5-footer"><span>TypeForge <span class="preview-tag">7.0.0</span></span><div><button id="installApp" hidden>Uygulamayı yükle</button><button data-v5="backup">Yedeğimi indir</button><button id="homeRestore">Yedekten geri yükle</button></div></footer>
+  <footer class="v5-footer"><span>TypeForge <span class="preview-tag">8.0.0</span></span><div><button id="installApp" hidden>Uygulamayı yükle</button><button data-v5="backup">Yedeğimi indir</button><button id="homeRestore">Yedekten geri yükle</button></div></footer>
  </div>
 </section>
 <main id="pace" hidden></main>
@@ -3742,6 +3886,7 @@ function addHistoryEntry(r){
   });
   if(arr.length>300) arr.splice(0, arr.length-300); // keep it from growing forever
   saveHistoryArr(arr);
+  if(!state.replay)window.tfResult?.(arr.at(-1),false);
 }
 function fmtHistDate(iso){
   const d = new Date(iso);
@@ -4966,7 +5111,9 @@ function paceStore(r) {
     keep.add(paceBest(matches));
     v5State.tests=rows.filter(row=>paceGroup(row)!==paceGroup(r)||keep.has(row));
   }
-  return v5Save();
+  const saved=v5Save();
+  window.tfResult?.(r,true);
+  return saved;
 }
 function paceValidateHistory(rows=[]) {
   const fail=()=>{throw Error('Test geçmişi geçersiz.');};
@@ -5157,6 +5304,8 @@ function v5Default() {
   return {
     v: 1,
     name: '',
+    family: '',
+    photo: '',
     avatar: '✦',
     skin: 'orbit',
     motion: 'lively',
@@ -5274,7 +5423,11 @@ function v5Validate(raw, legacyLang=LANG) {
     raw.xp > 100000000
   )
     throw Error('Oyun profili geçersiz.');
+  if (raw.family!==undefined && (typeof raw.family!=='string'||raw.family.length>24||/[\x00-\x1f]/.test(raw.family))) throw Error('Invalid surname');
+  if (raw.photo && (typeof raw.photo!=='string'||raw.photo.length>32000||!/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+=*$/.test(raw.photo))) throw Error('Invalid photo');
   const p = v5Default();
+  p.family=raw.family||'';
+  p.photo=raw.photo||'';
   Object.assign(p, {
     name: raw.name,
     avatar: raw.avatar,
@@ -5457,6 +5610,7 @@ function v5RefreshHome() {
   v5El('v5Greeting').textContent = p.name
     ? p.name
     : 'Günlük hedefler';
+  window.tfProfileNav?.();
   v5El('v5QuestDate').textContent = new Date().toLocaleDateString(
     interfaceLang() === 'tr' ? 'tr-TR' : 'en-US',
     { day: 'numeric', month: 'long' }
@@ -5608,48 +5762,6 @@ function continuePractice() {
   }
   if (!v5Run && !isTraining()) storyStartAction = 'resume';
   startNewTest();
-}
-function v5Profile() {
-  const h = loadHistory().filter((r) => !r.replay),
-    best = h.reduce((m, r) => Math.max(m, r.wpm), 0);
-  v5Open(
-    'Burada kendin ol.',
-    `<div class="v5-stat-grid"><div><b>${1 + Math.floor(v5State.xp / 100)}</b>seviye</div><div><b>${h.length ? best : '—'}</b>en iyi WPM</div><div><b>${h.length}</b>kayıtlı tur</div></div><label class="v5-field" for="v5Name">Sana ne diyelim? <small>İsteğe bağlı · en fazla 24 karakter</small></label><input id="v5Name" type="text" maxlength="24" value="${v5Safe(v5State.name)}" autocomplete="nickname"><p class="v5-field">Profil işaretin</p><div class="v5-avatars">${V5_AVATARS.map((a) => `<button data-avatar="${a}" aria-label="${a} profil işareti" aria-pressed="${a === v5State.avatar}">${a}</button>`).join('')}</div><p class="v5-field">Kazandığın çerçeveler</p><div class="v5-row"><button class="v5-button" data-frame="plain">Sade</button><button class="v5-button" data-frame="spark" ${v5State.xp < 100 ? 'disabled' : ''}>✧ Kıvılcım · 100 XP</button><button class="v5-button" data-frame="nova" ${v5State.xp < 500 ? 'disabled' : ''}>✦ Nova · 500 XP</button></div><p>Seçili: ${v5State.frame === 'plain' ? 'Sade' : v5State.frame === 'spark' ? 'Kıvılcım' : 'Nova'}. XP için turu en az 25 doğru karakter ve 2 saniyeyle tamamla. Doğruluk ve günlük görevler ek XP kazandırır. Aynı metni aynı gün tekrarlamak ek XP vermez.</p><button class="v5-button primary" id="v5ProfileSave">Profili kaydet</button>`
-  );
-  let avatar = v5State.avatar;
-  v5El('v5DialogBody')
-    .querySelectorAll('[data-avatar]')
-    .forEach(
-      (b) =>
-        (b.onclick = () => {
-          avatar = b.dataset.avatar;
-          v5El('v5DialogBody')
-            .querySelectorAll('[data-avatar]')
-            .forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        })
-    );
-  v5El('v5ProfileSave').onclick = () => {
-    v5State.name = v5El('v5Name')
-      .value.trim()
-      .replace(/[\x00-\x1f]/g, '')
-      .slice(0, 24);
-    v5State.avatar = avatar;
-    v5Save();
-    v5RefreshHome();
-    v5Close();
-    v5Toast('Profilin hazır. Tam senlik.');
-  };
-  v5El('v5DialogBody')
-    .querySelectorAll('[data-frame]')
-    .forEach(
-      (b) =>
-        (b.onclick = () => {
-          v5State.frame = b.dataset.frame;
-          v5Save();
-          v5ApplyLook();
-          v5Toast('Çerçeven değişti. Sonuç kartında da görünecek.');
-        })
-    );
 }
 function storyPicker(kind) {
   const count = V5_CONTENT[kind].length;
@@ -6125,6 +6237,7 @@ function v5OnFinish(r) {
       });
       v5State.days[day] = d;
       v5State.xp += earned;
+      window.tfGainXP?.(earned);
     }
   }
   if (v5Run?.kind === 'adventure' && sourceFinished && !state.replay) {
@@ -6588,11 +6701,11 @@ function v5ShareCard(result = v5LastResult) {
     </div>
     <div class="v5-card-options">
       <div class="tf-card-identity">
-        <label><input id="v5CardName" type="checkbox" aria-controls="v5CardEditor"> ${v5State.name ? pt('Profil adımı ekle','Include my profile name') : pt('Karta adımı ekle','Add my name to the card')}</label>
+        <label><input id="v5CardName" type="checkbox" aria-controls="v5CardEditor"> ${tfCardName() ? pt('Profil adımı ekle','Include my profile name') : pt('Karta adımı ekle','Add my name to the card')}</label>
         <form id="v5CardEditor" hidden>
-          <input type="text" id="v5CardAlias" autocomplete="off" spellcheck="false" maxlength="24" enterkeyhint="done"
+          <input type="text" id="v5CardAlias" autocomplete="off" spellcheck="false" maxlength="49" enterkeyhint="done"
             placeholder="${pt('Adın veya takma adın','Name or nickname')}" aria-label="${pt('Kartta görünecek ad','Name on the card')}" aria-describedby="v5CardHint">
-          <small id="v5CardHint">${pt('Yalnızca bu kartta görünür. En fazla 24 karakter.','Only shown on this card. Up to 24 characters.')}</small>
+          <small id="v5CardHint">${pt('Yalnızca bu kartta görünür. En fazla 49 karakter.','Only shown on this card. Up to 49 characters.')}</small>
         </form>
       </div>
       <button class="v5-button primary" id="v5PNG">PNG olarak indir</button>
@@ -6601,7 +6714,7 @@ function v5ShareCard(result = v5LastResult) {
   const canvas=v5El('v5CardCanvas'), toggle=v5El('v5CardName');
   const editor=v5El('v5CardEditor'), alias=v5El('v5CardAlias');
   // Keep the draft inside this dialog. The saved profile is never modified.
-  alias.value=v5State.name;
+  alias.value=tfCardName();
   let look=cardLooks[0];
   const cardName=()=>toggle.checked ? alias.value.trim() : '';
   const draw=()=>v5DrawCard(canvas,result,cardName(),look);
@@ -6916,7 +7029,7 @@ try{
 }catch(e){}
 const tfOriginalTitle=document.title;
 const tfTextSources=new WeakMap(),tfAttributeSources=new WeakMap();
-const tfUiExcluded='script,style,#word-wrap,#manualKeyboard,#keymap,#langGate,#pace,[data-text-picker],[data-story-copy]';
+const tfUiExcluded='script,style,#word-wrap,#manualKeyboard,#keymap,#langGate,#pace,.tf-person,[data-text-picker],[data-story-copy]';
 const tfUiTextExcluded=tfUiExcluded+',#v5Name,#v5Code,#v5Outgoing';
 function interfaceLang(){try{return UI_LANG;}catch(e){return LANG;}}
 function tfText(value){
@@ -7862,6 +7975,578 @@ function bindTypingInput(field,send,escape){
       .catch(()=>{ready=false;showState();});
   }
 })();
+
+// A downloaded copy stays entirely local. Only the web build declares this gateway.
+const tfGateway=document.querySelector('meta[name="typeforge-api"]')?.content;
+const tfCommunity={
+  signed:false,profile:null,rows:[],ready:!tfGateway,offline:false,historyError:false
+};
+const tfSite='https://typeforge.kendi-m-3436.chatgpt.site/';
+const tfHandle=s=>s.trim().replace(/^@/,'').replaceAll('ı','i').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+const tfValidHandle=s=>/^[a-z0-9_][a-z0-9._]{1,28}[a-z0-9_]$/.test(s)&&!s.includes('..');
+const tfGuest=()=>({given:v5State.name,family:v5State.family,avatar:v5State.avatar,photo:v5State.photo,
+  xp:v5State.xp,frame:v5State.frame,handle:'',followers:0,following:0});
+const tfCurrent=()=>tfCommunity.profile||tfGuest();
+const tfFullName=p=>[p.given,p.family].filter(Boolean).join(' ');
+function tfCardName(){
+  const p=tfCurrent();
+  return p.handle?'@'+p.handle:tfFullName(p);
+}
+window.tfProfileNav=function(){
+  const p=tfCurrent(),slot=v5El('v5Avatar');
+  slot.hidden=false;
+  if(p.photo){
+    const image=new Image();
+    image.src=p.photo;image.alt='';slot.replaceChildren(image);
+  }else{
+    slot.textContent=p.avatar;
+    slot.hidden=p.avatar==='✦';
+  }
+  document.body.dataset.v5Frame=p.frame;
+  v5El('v5Greeting').textContent=tfFullName(p)||(p.handle?'@'+p.handle:pt('Günlük hedefler','Daily goals'));
+  v5El('v5Level').textContent=pt('Seviye ','Level ')+(1+Math.floor(p.xp/100));
+  v5El('v5XP').textContent=p.xp+' XP';
+  v5El('v5XPBar').style.width=(p.xp%100)+'%';
+  v5El('v5NextLevel').textContent=pt('Sonraki seviyeye '+(100-p.xp%100)+' XP',(100-p.xp%100)+' XP to the next level');
+}
+async function tfRequest(path,data){
+  if(!tfGateway)throw Error('offline');
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),9000);
+  try{
+    const options={cache:'no-store',credentials:'same-origin',signal:controller.signal,redirect:'error'};
+    if(data)Object.assign(options,{method:'POST',headers:{'Content-Type':'application/json','X-TF-Client':'profile'},
+      body:JSON.stringify({account:tfCommunity.profile?.account||null,...data})});
+    const response=await fetch(tfGateway+path,options);
+    if(!response.headers.get('content-type')?.includes('application/json'))throw Error('offline');
+    const result=await response.json();
+    if(!response.ok)throw Error(result.error);
+    return result;
+  }finally{clearTimeout(timer);}
+}
+function tfSummary(r,test){
+  if(test)return {id:'t-'+r.date+'-'+r.seed,kind:'test',v:r.v,date:r.date,lang:r.lang,seed:r.seed,
+    flags:r.flags,duration:paceSeconds(r),chars:r.chars,bad:r.bad,fixed:r.fixed,edits:r.edits,splits:r.splits};
+  return {id:'p-'+r.id,kind:r.section==='training'?'training':'story',date:Date.parse(r.date),
+    lang:r.language||LANG,wpm:r.wpm,acc:r.acc,elapsed:r.elapsed||0};
+}
+function tfDeviceRows(){
+  return [...loadHistory().filter(h=>!h.replay).map(h=>({...tfSummary(h,false),local:h})),
+    ...v5State.tests.map(t=>({...tfSummary(t,true),local:t}))].sort((a,b)=>b.date-a.date);
+}
+function tfTimeline(){
+  const map=new Map(tfCommunity.rows.map(r=>[r.id,r]));
+  for(const r of tfDeviceRows())map.set(r.id,r);
+  return [...map.values()].sort((a,b)=>b.date-a.date);
+}
+const tfSyncKey=p=>'tf_profile_pending_'+p.account;
+function tfPending(p){
+  try{return JSON.parse(localStorage.getItem(tfSyncKey(p)))||[];}catch{return [];}
+}
+function tfQueue(p,rows){
+  const next=[...new Map([...tfPending(p),...rows].map(r=>[r.id,r])).values()].sort((a,b)=>b.date-a.date).slice(0,300);
+  try{localStorage.setItem(tfSyncKey(p),JSON.stringify(next));}catch{throw Error('storage');}
+}
+async function tfReadHistory(){
+  const data=await tfRequest('history');
+  if(data.account===tfCommunity.profile?.account){
+    tfCommunity.rows=data.rows;
+    tfCommunity.historyError=false;
+  }
+}
+let tfInFlight=null;
+async function tfFlush(){
+  const p=tfCommunity.profile;
+  if(!p)return;
+  if(tfInFlight){
+    await tfInFlight;
+    if(tfPending(p).length&&tfCommunity.profile?.account===p.account)return tfFlush();
+    return;
+  }
+  tfInFlight=(async()=>{
+    try{
+      let rows;
+      while(tfCommunity.profile?.account===p.account && (rows=tfPending(p)).length){
+        const chunk=rows.slice(0,24);
+        await tfRequest('sync',{account:p.account,rows:chunk,xp:tfCommunity.profile.xp});
+        const sent=new Set(chunk.map(r=>r.id));
+        localStorage.setItem(tfSyncKey(p),JSON.stringify(tfPending(p).filter(r=>!sent.has(r.id))));
+      }
+      await tfReadHistory();
+    }catch(e){tfCommunity.historyError=true;throw e;}
+    finally{tfInFlight=null;}
+  })();
+  return tfInFlight;
+}
+function tfGainXP(n){if(tfCommunity.profile)tfCommunity.profile.xp+=n;}
+function tfResult(r,test){
+  const p=tfCommunity.profile;
+  if(!p)return;
+  try{
+    tfQueue(p,[tfSummary(r,test)]);
+    tfFlush().catch(()=>{});
+  }catch{tfCommunity.historyError=true;}
+}
+async function tfLoadAccount(){
+  if(!tfGateway)return;
+  try{
+    const data=await tfRequest('me');
+    if(data.profile?.account!==tfCommunity.profile?.account){
+      tfCommunity.rows=[];tfCommunity.historyError=false;
+      if(v5El('pfForm')&&v5El('v5Dialog').open)v5Close();
+    }
+    Object.assign(tfCommunity,data,{offline:false});
+    tfProfileNav();
+    if(data.profile)await tfFlush().catch(()=>{});
+  }catch{tfCommunity.offline=true;}
+  finally{tfCommunity.ready=true;}
+}
+const tfFirstLoad=tfLoadAccount();
+window.addEventListener('online',()=>tfLoadAccount());
+window.addEventListener('pageshow',e=>{if(e.persisted)tfLoadAccount();});
+tfProfileNav();
+
+// Profile, private timeline and public community views share one keyboard-accessible dialog.
+const pfName=p=>tfFullName(p)||(p.handle?'@'+p.handle:pt('Misafir','Guest'));
+const pfInitials=p=>[p.given,p.family].filter(Boolean).map(n=>[...n][0]).join('').toLocaleUpperCase(interfaceLang());
+const pfXP=n=>pt('Seviye ','Level ')+(1+Math.floor(n/100));
+const pfText=v=>escapeHTML(v).replaceAll('↗','&#8599;');
+const pfActive=root=>root.isConnected&&v5El('v5Dialog').open;
+const pfSignOut='<a class="pf-link" target="_top" href="/signout-with-chatgpt?return_to=%2F">';
+function pfError(e){
+  const tr=pt;
+  return ({
+    handle:tr('3–30 karakter kullan. Harf, rakam, alt çizgi ve arada tek nokta geçerli.','Use 3–30 letters, digits, underscores and single dots between characters.'),
+    taken:tr('Bu kullanıcı adı alınmış. Başka bir ad dene.','This username is taken. Try another.'),
+    refresh:tr('Hesap başka bir pencerede değişti. Sayfayı yenile.','Account changed in another window. Reload the page.'),
+    missing:tr('Bu profil gizli veya bulunamadı.','This profile is private or unavailable.'),
+    photo:tr('En fazla 8 MB boyutunda bir JPG, PNG veya WebP seç.','Choose a JPG, PNG or WebP up to 8 MB.'),
+    storage:tr('Cihazda yeterli alan yok. Yedeğini indir.','Device storage is full. Download a backup.'),
+    signin:tr('Oturum süren doldu. Tekrar giriş yap.','Session expired. Sign in again.'),
+    private:tr('Takip etmek için önce profilini herkese aç.','Make your profile public to follow people.'),
+    name:tr('Ad veya soyad alanını kontrol et.','Check the name fields.'),
+  })[e.message]||tr('Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.','Could not connect. Check your connection and try again.');
+}
+function pfFace(p){
+  if(p.photo)return `<img src="${pfText(p.photo)}" alt="">`;
+  if(p.avatar!=='✦')return pfText(p.avatar);
+  return pfText(pfInitials(p))||tfIcon('user');
+}
+function pfWaves(){
+  return `<svg class="pf-waves" aria-hidden="true" viewBox="0 0 520 180" preserveAspectRatio="none">
+    <defs><linearGradient id="pfGradient"><stop stop-color="var(--hot)" stop-opacity="0"/><stop offset=".55" stop-color="var(--hot)" stop-opacity=".7"/><stop offset="1" stop-color="var(--v5-purple)"/></linearGradient></defs>
+    <g fill="none" stroke="url(#pfGradient)" stroke-width="1.1">${Array.from({length:33},(_,i)=>`<path d="M0 ${80+i*4} C190 ${195+i*2} 216 ${-90+i*8} 368 ${50+i*2} S480 ${200-i*5} 580 ${28-i*4}"/>`).join('')}</g></svg>`;
+}
+function pfHero(p,visitor=false){
+  const subtitle=p.handle?'@'+p.handle:pt('Bu cihazdaki profil','On this device');
+  const scope=visitor?'':p.handle?(p.listed?pt('Herkese açık','Public'):pt('Gizli','Private')):pt('Yerel','Local');
+  return `<div class="pf-hero">${pfWaves()}
+    <div class="pf-face" data-ring="${p.frame}">${pfFace(p)}</div>
+    <div class="pf-identity"><h3 dir="auto">${pfText(pfName(p))}</h3>
+      <div class="pf-muted">${pfText(subtitle)}${scope&&p.handle?' · '+scope:''}</div>
+      <div class="pf-level"><b>${pfXP(p.xp)}</b><i><em style="width:${p.xp%100}%"></em></i><span>${p.xp} XP</span></div>
+    </div>
+  </div>`;
+}
+function pfScore(r){
+  if(r.kind==='test'){const s=paceScore(r);return {wpm:s.net,acc:s.accuracy};}
+  return r;
+}
+function pfMeta(){
+  const all=tfTimeline(),tests=all.filter(r=>r.kind==='test'&&r.v===2);
+  const best=rows=>rows.length?paceNumber(Math.max(...rows.map(r=>pfScore(r).wpm))):'—';
+  const stats=[[best(tests),pt('En iyi test','Best test'),' WPM'],
+    [best(all.filter(r=>r.kind!=='test')),pt('En iyi pratik','Best practice'),' WPM'],
+    [all.length,pt('Kayıtlı tur','Saved rounds'),'']];
+  return `<div class="pf-stats">${stats.map(([n,label,unit])=>`<div><small>${label}</small><strong>${n}<small>${n==='—'?'':unit}</small></strong></div>`).join('')}</div>`;
+}
+function pfPrompt(){
+  if(!tfGateway)return `<section class="pf-note">${pt('Kullanıcı adı, arkadaşlar ve sıralama için çevrimiçi sürümü aç.','Open the website for a username, friends and rankings.')} <a class="pf-link" target="_blank" rel="noopener" href="${tfSite}?tf=profile">TypeForge</a></section>`;
+  if(tfCommunity.offline)return `<section class="pf-note">${pt('Çevrimdışısın. Hesap özellikleri internete bağlanınca açılır.','Offline. Account features require a connection.')} <button class="pf-link" data-retry>${pt('Tekrar dene','Retry')}</button></section>`;
+  if(tfCommunity.signed)return '';
+  return `<div class="pf-note pf-connect"><div><b>${pt('Kullanıcı adını al','Claim your username')}</b>
+    <small>${pt('OpenAI ile giriş yap. E-posta ve Google seçeneklerini giriş ekranında görebilirsin.','Sign in with OpenAI. Look for email and Google options on the sign-in screen.')}</small></div>
+    <a class="tf-btn" href="/signin-with-chatgpt?return_to=%2F%3Ftf%3Dprofile" target="_top">${pt('Giriş yap','Sign in')}</a></div>`;
+}
+function pfNotice(node,text,error=false){
+  node.textContent=text;node.classList.toggle('pf-error',error);
+}
+async function pfPhoto(file){
+  if(!file||!['image/jpeg','image/webp','image/png'].includes(file.type)||file.size>8388608)throw Error('photo');
+  // Re-encode pixels only. This also strips EXIF location and camera metadata.
+  const bitmap=await createImageBitmap(file,{imageOrientation:'from-image'});
+  try{
+    const size=Math.min(bitmap.width,bitmap.height),canvas=document.createElement('canvas');
+    canvas.width=canvas.height=192;
+    const ctx=canvas.getContext('2d');
+    ctx.fillStyle='#181b21';ctx.fillRect(0,0,192,192);
+    ctx.imageSmoothingQuality='high';
+    ctx.drawImage(bitmap,(bitmap.width-size)/2,(bitmap.height-size)/2,size,size,0,0,192,192);
+    for(const quality of [.85,.72,.52,.35]){
+      const data=canvas.toDataURL('image/jpeg',quality);
+      if(data.length<=32000)return data;
+    }
+    throw Error('photo');
+  }finally{bitmap.close();}
+}
+function pfControls(p){
+  const signed=tfCommunity.signed;
+  const toggle=(id,on,title,caption)=>`<label class="pf-option"><input type="checkbox" id="${id}" ${on?'checked':''}>
+    <span><b>${title}</b><small>${caption}</small></span></label>`;
+  return `${pfMeta()}${pfPrompt()}
+    <form id="pfForm" autocomplete="off">
+      <div class="pf-names">
+        <label>${pt('Ad','First name')}<input maxlength="24" type="text" id="v5Name" autocomplete="given-name" value="${pfText(p.given)}" placeholder="${pt('Adın','Your first name')}"></label>
+        <label>${pt('Soyad','Last name')}<input maxlength="24" type="text" id="pfFamily" autocomplete="family-name" value="${pfText(p.family)}" placeholder="${pt('Soyadın','Your last name')}"></label>
+      </div>
+      ${signed?`<label class="pf-username">${pt('Kullanıcı adı','Username')}
+        <span><i>@</i><input type="text" id="pfHandle" value="${pfText(p.handle)}" maxlength="31" placeholder="${pt('kullanici_adi','username')}" autocapitalize="off" spellcheck="false" required aria-describedby="pfCheck"></span></label>
+        <small id="pfCheck" role="status">${pt('3–30 karakter. İngilizce harf, rakam, nokta veya alt çizgi.','3–30 characters. English letters, numbers, dots and underscores.')}</small>`:''}
+      <div class="pf-row pf-photobar"><b>${pt('Profil fotoğrafı','Profile photo')}</b>
+       <input hidden type="file" id="pfFile" accept="image/png,image/jpeg,image/webp">
+       <button class="pf-link" type="button" id="pfUpload">${pt('Fotoğraf yükle','Upload photo')}</button>
+       <button class="pf-link" type="button" id="pfRemove" ${p.photo?'':'hidden'}>${pt('Kaldır','Remove')}</button></div>
+      <div class="pf-symbols">${V5_AVATARS.map((a,i)=>`<button type="button" data-avatar="${a}" aria-label="${i===0?pt('Baş harfler','Initials'):a}" aria-pressed="${!p.photo&&p.avatar===a}">${i===0?tfIcon('user'):a}</button>`).join('')}</div>
+      <div class="pf-row"><b>${pt('Çerçeve','Frame')}</b><small>${pt('Sonraki seviyeye ','Next level in ')}${100-p.xp%100} XP</small></div>
+      <div class="pf-frames">${[['plain',pt('Sade','Plain'),0],['spark',pt('Kıvılcım','Spark'),100],['nova','Nova',500]].map(([key,title,threshold])=>
+        `<button type="button" data-frame="${key}" aria-pressed="${p.frame===key}" ${p.xp<threshold?'disabled':''}><i data-ring="${key}"></i>${title}${p.xp<threshold?`<small>${threshold} XP</small>`:''}</button>`).join('')}</div>
+      <details class="pf-how"><summary>${pt('Nasıl XP kazanırım?','How do I earn XP?')}</summary>
+        <small>${pt('En az 2 saniyelik bir pratik turunda 25 doğru karakter yaz. Doğruluk ve günlük hedefler ek XP kazandırır. Aynı gün aynı metin bir kez puan verir.','Type 25 correct characters in a practice round lasting at least two seconds. Earn more XP for accuracy and daily goals. Each text earns XP once per day.')}</small>
+      </details>
+      ${signed?`<div class="pf-options">
+        ${toggle('pfListed',p.listed,pt('Herkese açık profil','Public profile'),pt('Adın, soyadın, fotoğrafın, kullanıcı adın, seviyen ve takipçi sayın görünür. Geçmişin gizli kalır.','Your name, photo, username, level and follower counts are visible. History stays private.'))}
+        ${toggle('pfRanked',p.ranking,pt('Dünya sıralamasına katıl','Join world rankings'),pt('Herkese açık profil gerekir. Standart 60 saniyelik testlerdeki en iyi puanın paylaşılır.','Requires a public profile. Shares your best standard 60-second result.'))}
+        <small>${pt('Kaydettiğinde profil ve yeni sonuç özetleri hesapla eşitlenir. Yazdığın metin ve kişisel hikâyelerin cihazında kalır.','Saving syncs your profile and new result summaries. Typed text and personal stories stay on this device.')}</small>
+      </div>`:''}
+      <div class="pf-save"><span role="status" id="pfMsg"></span><button class="tf-btn action" id="v5ProfileSave">${pt('Profili kaydet','Save profile')}</button></div>
+    </form>
+    ${signed?`<div class="pf-account">${p.listed?`<button id="pfShare" class="pf-link">${pt('Profil bağlantısını kopyala','Copy profile link')}</button>`:''}
+      ${pfSignOut}${pt('Çıkış yap','Sign out')}</a>
+      ${p.account?`<button id="pfDelete" class="pf-link">${pt('Profili sil','Delete profile')}</button>`:''}</div>`:''}`;
+}
+function pfEditor(root){
+  const p={...tfCurrent()}, signed=tfCommunity.signed;
+  root.innerHTML=pfControls(p);
+  const msg=v5El('pfMsg'),form=v5El('pfForm'),check=v5El('pfCheck');
+  const input=v5El('pfHandle'),listed=v5El('pfListed'),ranked=v5El('pfRanked');
+  const file=v5El('pfFile'), save=v5El('v5ProfileSave');
+  function preview(){
+    const face=root.closest('.tf-person')?.querySelector('.pf-face');
+    if(!face)return;
+    p.given=v5El('v5Name').value.trim();p.family=v5El('pfFamily').value.trim();
+    face.innerHTML=pfFace(p);
+    face.dataset.ring=p.frame;
+    face.nextElementSibling.querySelector('h3').textContent=pfName(p);
+    v5El('pfRemove').hidden=!p.photo;
+    for(const b of form.querySelectorAll('[data-avatar]'))b.setAttribute('aria-pressed',String(!p.photo&&b.dataset.avatar===p.avatar));
+    for(const b of form.querySelectorAll('[data-frame]'))b.setAttribute('aria-pressed',String(b.dataset.frame===p.frame));
+  }
+  for(const b of form.querySelectorAll('[data-avatar]'))b.onclick=()=>{p.avatar=b.dataset.avatar;p.photo='';preview();};
+  for(const b of form.querySelectorAll('[data-frame]'))b.onclick=()=>{p.frame=b.dataset.frame;preview();};
+  v5El('v5Name').oninput=v5El('pfFamily').oninput=preview;
+  v5El('pfUpload').onclick=()=>file.click();
+  v5El('pfRemove').onclick=()=>{p.photo='';preview();};
+  file.onchange=async()=>{
+    if(!file.files[0])return;
+    save.disabled=true;
+    try{
+      p.photo=await pfPhoto(file.files[0]);
+      if(!pfActive(root))return;
+      preview();pfNotice(msg,pt('Önizleme hazır','Preview ready'));
+      root.closest('dialog').scrollTop=0;
+    }catch{pfNotice(msg,pfError(Error('photo')),true);}
+    finally{save.disabled=false;file.value='';}
+  };
+  if(signed){
+    let timer;
+    const privacy=()=>{ranked.disabled=!listed.checked;if(!listed.checked)ranked.checked=false;};
+    privacy();listed.onchange=privacy;
+    input.oninput=()=>{
+      clearTimeout(timer);
+      const name=tfHandle(input.value);
+      if(!tfValidHandle(name))return pfNotice(check,pfError(Error('handle')),true);
+      if(name===p.handle)return pfNotice(check,'@'+name+' · '+pt('Mevcut adın','Current username'));
+      pfNotice(check,pt('Kontrol ediliyor…','Checking…'));
+      timer=setTimeout(async()=>{
+        try{
+          const r=await tfRequest('available?handle='+encodeURIComponent(name));
+          if(name===tfHandle(input.value))pfNotice(check,'@'+name+' · '+(r.available?pt('Kullanılabilir','Available'):pfError(Error('taken'))),!r.available);
+        }catch(e){if(name===tfHandle(input.value))pfNotice(check,pfError(e),true);}
+      },350);
+    };
+    input.onblur=()=>{input.value=tfHandle(input.value);};
+    if(v5El('pfShare'))v5El('pfShare').onclick=()=>pfCopy(p.handle,v5El('pfShare'));
+    if(v5El('pfDelete'))v5El('pfDelete').onclick=async()=>{
+      if(!confirm(pt('TypeForge profilin, eşitlenen sonuçların ve tüm takiplerin silinecek. Cihazındaki kayıtlar kalacak. Devam edilsin mi?','Delete your TypeForge profile, synced results and connections? Device records will remain.')))return;
+      try{
+        await tfRequest('delete',{account:p.account,rev:p.rev});
+        localStorage.removeItem(tfSyncKey(p));
+        tfCommunity.profile=null;tfCommunity.rows=[];tfProfileNav();
+        if(pfActive(root))v5Profile();
+      }catch(e){pfNotice(msg,pfError(e),true);}
+    };
+  }
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    preview();
+    if(signed&&p.listed&&!listed.checked&&!confirm(pt('Gizli profile geçersen tüm takip bağlantıların kaldırılır. Devam edilsin mi?','Going private removes all follow connections. Continue?')))return;
+    save.disabled=true;
+    try{
+      if(signed){
+        if(p.account!==tfCommunity.profile?.account)throw Error('refresh');
+        const handle=tfHandle(input.value);
+        if(!tfValidHandle(handle)){input.focus();throw Error('handle');}
+        const data=await tfRequest('save',{...p,account:p.account||null,handle,listed:listed.checked,ranking:ranked.checked});
+        tfCommunity.profile=data.profile;
+      }else{
+        if(tfCommunity.signed)throw Error('refresh');
+        const before=v5Snapshot();
+        Object.assign(v5State,{name:p.given,family:p.family,photo:p.photo,frame:p.frame,avatar:p.avatar});
+        if(!v5Save()){v5State=before;throw Error('storage');}
+      }
+      v5ApplyLook();v5RefreshHome();
+      if(pfActive(root)){
+        if(signed){v5Profile();pfNotice(v5El('pfMsg'),pt('Kaydedildi','Saved'));}
+        else {v5Close();v5Toast(pt('Profilin bu cihaza kaydedildi.','Profile saved on this device.'));}
+      }
+    }catch(e){
+      pfNotice(msg,pfError(e),true);
+      if(e.message==='taken'){input.focus();pfNotice(check,pfError(e),true);}
+    }finally{save.disabled=false;}
+  };
+}
+const pfCaption=kind=>({
+  test:pt('Hız testi','Speed test'),training:pt('Tuş antrenmanı','Key training'),story:pt('Hikâye','Story')
+})[kind];
+const pfWhen=date=>new Date(date).toLocaleString(pt('tr-TR','en-GB'),{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+function pfGroup(options,active,key){
+  return `<div class="pf-filter">${options.map(([id,name])=>`<button data-${key}="${id}" aria-pressed="${id===active}">${name}</button>`).join('')}</div>`;
+}
+function pfEmpty(icon,title,desc=''){
+  return `<div class="pf-empty">${tfIcon(icon)}<b>${title}</b>${desc?`<small>${desc}</small>`:''}</div>`;
+}
+function pfHistory(root,filter='all',count=12){
+  const me=tfCommunity.profile,all=tfTimeline();
+  const rows=all.filter(r=>filter==='all'||r.kind===filter);
+  const sync=me?`<details class="pf-how pf-sync"><summary>${tfCommunity.historyError?pt('Eşitleme bekliyor','Sync pending'):pt('Hesapla eşitleme','Account sync')} · ${tfCommunity.rows.length} / 300</summary>
+      <small>${pt('Bu liste cihaz ve hesap sonuçlarını birleştirir. Hesabında son 300 özet kalır. Eski cihaz sonuçlarını yalnızca sana aitse ekle.','This combines device and account results. The latest 300 summaries stay in your account. Only import device results if they are yours.')}</small>
+      <button class="pf-link" id="pfRefresh">${pt('Şimdi eşitle','Sync now')}</button>
+      <button class="pf-link" id="pfImport">${pt('Bu cihazdaki sonuçları ekle','Import results from this device')}</button><span role="status"></span></details>`:'';
+  const labels=[['all',pt('Tümü','All')],['test',pfCaption('test')],['story',pfCaption('story')],['training',pfCaption('training')]];
+  root.innerHTML=`${pfGroup(labels,filter,'kind')}${sync}
+    <div class="pf-list">${rows.slice(0,count).map((r,i)=>{
+      const s=pfScore(r),unit=pt(' sn',' s');
+      return `<button class="pf-item" data-result="${i}"><i>${tfIcon(({training:'keyboard',test:'clock',story:'book'})[r.kind])}</i>
+       <span><b>${pfCaption(r.kind)} · ${r.kind==='test'?paceSeconds(r):Math.round(r.elapsed)}${unit}</b>
+       <small>${pfWhen(r.date)} · ${r.lang==='en'?'EN':'TR'}${r.local?'':pt(' · Hesap',' · Account')}</small></span>
+       <span class="pf-score">${paceNumber(s.wpm)} WPM<small>${pacePercent(s.acc)}</small></span></button>`;
+    }).join('')||pfEmpty('history',pt('Henüz sonuç yok','No results yet'),pt('Tamamladığın turları burada görebilirsin.','Completed rounds appear here.'))}</div>
+    ${rows.length>count?`<button id="pfMore" class="tf-btn">${pt('Daha fazla','Show more')}</button>`:''}`;
+  for(const b of root.querySelectorAll('[data-kind]'))b.onclick=()=>pfHistory(root,b.dataset.kind);
+  if(v5El('pfMore'))v5El('pfMore').onclick=()=>pfHistory(root,filter,count+12);
+  for(const b of root.querySelectorAll('[data-result]'))b.onclick=()=>{
+    const r=rows[+b.dataset.result];
+    if(r.kind==='test')return paceResult(r.local||r,null);
+    if(r.local){v5Close();openHistoryDetail(r.local);return;}
+    root.innerHTML=`<button class="pf-link" id="pfReturn">${pt('Geçmişe dön','Back to history')}</button>
+     <h3>${pfCaption(r.kind)}</h3><small>${pfWhen(r.date)}</small>
+     <div class="pf-stats"><div>${pt('Hız','Speed')}<strong>${paceNumber(r.wpm)} WPM</strong></div>
+     <div>${pt('Doğruluk','Accuracy')}<strong>${pacePercent(r.acc)}</strong></div>
+     <div>${pt('Süre','Duration')}<strong>${paceNumber(r.elapsed)} ${pt('sn','s')}</strong></div></div>`;
+    v5El('pfReturn').onclick=()=>pfHistory(root,filter,count);
+  };
+  if(me){
+    for(const id of ['pfImport','pfRefresh'])v5El(id).onclick=async e=>{
+      const note=root.querySelector('[role=status]'),button=e.currentTarget;
+      button.disabled=true;
+      try{
+        if(id==='pfImport'){
+          if(!confirm(pt('Kayıtlı sonuç özetlerini bu hesaba eklemek istiyor musun?','Add device result summaries to this account?')))return;
+          const items=tfDeviceRows().filter(r=>r.v!==1&&r.date>0&&r.date<=Date.now()+300000&&
+            (r.kind==='test'||(/^p-[a-z0-9_-]{1,72}$/i.test(r.id)&&r.wpm<=3000&&r.elapsed<=86400)));
+          tfQueue(me,items.slice(0,300).map(({local,...r})=>r));
+        }
+        await tfFlush();
+        if(pfActive(root)&&note.isConnected){pfHistory(root,filter,count);v5Toast(pt('Geçmiş eşitlendi.','History synced.'));}
+      }catch(e){pfNotice(note,pfError(e),true);}
+      finally{button.disabled=false;}
+    };
+  }
+}
+function pfPeople(rows,rank=false){
+  return rows.map((p,i)=>`<button class="pf-item" data-visit="${pfText(p.handle)}">
+    ${rank?`<b class="pf-rank">${i+1}</b>`:''}<div class="pf-mini" data-ring="${p.frame}">${pfFace(p)}</div>
+    <span><b dir="auto">${pfText(pfName(p))}</b><small>@${pfText(p.handle)}</small></span>
+    ${rank?`<span class="pf-score">${paceNumber(p.correct/5)} WPM<small>${pacePercent(p.correct*100/p.total)}</small></span>`:`<small>${pfXP(p.xp)}</small>`}</button>`).join('');
+}
+function pfCopy(handle,b){
+  const url=tfSite+'#@'+handle;
+  navigator.clipboard?.writeText(url).then(()=>{b.textContent=pt('Kopyalandı','Copied');},()=>prompt(pt('Profil bağlantısı','Profile link'),url))
+    ??prompt(pt('Profil bağlantısı','Profile link'),url);
+}
+async function pfVisit(root,handle,back){
+  const view=document.createElement('div');
+  root.replaceChildren(view);
+  view.innerHTML=`<button class="pf-link" id="pfReturn">${pt('Geri dön','Back')}</button><div class="pf-visitor" role="status">${pt('Profil açılıyor…','Opening profile…')}</div>`;
+  v5El('pfReturn').onclick=back;
+  const target=view.querySelector('.pf-visitor');
+  try{
+    const {profile:p}=await tfRequest('profile?handle='+encodeURIComponent(handle));
+    if(!pfActive(view))return;
+    const me=tfCommunity.profile;
+    target.innerHTML=`${pfHero(p,true)}
+     <div class="pf-social-counts">
+       <b>${p.followers} ${pt('takipçi','followers')}</b><b>${p.following} ${pt('takip','following')}</b>
+       ${p.follows&&p.followed?`<b>${pt('Arkadaş','Friends')}</b>`:p.followed?`<b>${pt('Seni takip ediyor','Follows you')}</b>`:''}
+     </div>
+     <div class="pf-public-actions">
+      ${p.self?'':`<button id="pfFollow" class="tf-btn action">${p.follows?pt('Takibi bırak','Unfollow'):pt('Takip et','Follow')}</button>`}
+      <button class="tf-btn" id="pfCopy">${pt('Bağlantıyı kopyala','Copy link')}</button>
+     </div><div id="pfVisitMsg" role="status"></div>`;
+    v5El('pfCopy').onclick=e=>pfCopy(p.handle,e.currentTarget);
+    if(!p.self)v5El('pfFollow').onclick=async e=>{
+      if(!me?.listed){
+        if(!tfCommunity.signed){v5El('pfVisitMsg').innerHTML=pfPrompt();return;}
+        v5El('pfVisitMsg').textContent=pfError(Error('private'));
+        return;
+      }
+      const b=e.currentTarget;b.disabled=true;
+      try{
+        const r=await tfRequest('follow',{account:me.account,handle:p.handle,follow:!p.follows});
+        tfCommunity.profile=r.profile;
+        if(pfActive(view))pfVisit(root,p.handle,back);
+      }catch(err){if(pfActive(view))pfNotice(v5El('pfVisitMsg'),pfError(err),true);}
+      finally{b.disabled=false;}
+    };
+  }catch(e){target.textContent=pfError(e);}
+}
+function pfFriends(root,mode='friends',search=''){
+  if(!tfGateway){root.innerHTML=pfPrompt();return;}
+  const p=tfCommunity.profile;
+  const options=[['friends',pt('Arkadaşlar','Friends')],['followers',pt('Takipçi','Followers')+' '+(p?.followers||0)],
+    ['following',pt('Takip','Following')+' '+(p?.following||0)]];
+  root.innerHTML=`<label class="pf-search">${tfIcon('friends')}<input type="search" id="pfSearch" maxlength="31" autocomplete="off" autocapitalize="off" value="${pfText(search)}" placeholder="${pt('Kullanıcı adıyla ara','Search by username')}" aria-label="${pt('Kullanıcı adıyla ara','Search by username')}"></label>
+    ${p?.listed?pfGroup(options,mode,'list'):''}
+    <div class="pf-list" role="status"></div>`;
+  const box=root.querySelector('.pf-list'),field=v5El('pfSearch');
+  const buttons=root.querySelectorAll('[data-list]');
+  let request=0,timer;
+  async function load(after=''){
+    const id=++request,term=tfHandle(field.value);
+    for(const b of buttons)b.setAttribute('aria-pressed',String(!term&&mode===b.dataset.list));
+    if(!term&&!p?.listed){
+      box.innerHTML=pfPrompt() + (tfCommunity.signed?`<small>${pfError(Error('private'))}</small>`:'');
+      return;
+    }
+    if(!after)box.textContent=pt('Yükleniyor…','Loading…');
+    try{
+      const data=await tfRequest(term?'search?handle='+encodeURIComponent(term):'connections?list='+mode+'&after='+encodeURIComponent(after));
+      if(id!==request||!pfActive(box))return;
+      if(!after)box.innerHTML='';
+      const {rows,more}=data;
+      box.insertAdjacentHTML('beforeend',pfPeople(rows)||pfEmpty('friends',pt('Sonuç yok','No results'),
+        term?pt('Kullanıcı adını kontrol et. Yalnızca açık profiller görünür.','Check the username. Only public profiles appear.'):
+        pt('Karşılıklı takip ettiğin kişiler arkadaş listende görünür.','People you follow who follow you back appear as friends.')));
+      if(more){
+        const b=document.createElement('button');b.className='tf-btn';b.textContent=pt('Daha fazla','More');
+        b.onclick=()=>{b.remove();load(rows.at(-1).handle);};box.append(b);
+      }
+      for(const b of box.querySelectorAll('[data-visit]'))b.onclick=()=>pfVisit(root,b.dataset.visit,()=>pfFriends(root,mode,field.value));
+    }catch(e){if(id===request)box.textContent=pfError(e);}
+  }
+  field.oninput=()=>{request++;clearTimeout(timer);timer=setTimeout(()=>load(),270);};
+  for(const b of buttons)b.onclick=()=>{mode=b.dataset.list;field.value='';load();};
+  load();
+}
+async function pfBoard(root,lang=LANG,scope='all'){
+  if(!tfGateway){root.innerHTML=pfPrompt();return;}
+  root.innerHTML=`<div class="pf-board-head"><div><b>${pt('Dünya sıralaması','World ranking')}</b><small>${pt('Standart · 60 sn · İlk 50','Standard · 60 s · Top 50')}</small></div>
+    ${pfGroup([['tr','TR'],['en','EN']],lang,'boardlang')}</div>
+    ${tfCommunity.profile?.listed?pfGroup([['all',pt('Herkes','Everyone')],['friends',pt('Arkadaşlarım','My friends')]],scope,'scope'):''}
+    <small>${pt('Katılanların son 300 kaydındaki en iyi net WPM. Eşitlikte doğruluk belirleyici. Sonuçlar cihazda ölçülür ve doğrulanmaz.','Best net WPM in the last 300 synced rounds per participant. Accuracy breaks ties. Results are measured on device and unverified.')}</small>
+    <div class="pf-list" role="status">${pt('Yükleniyor…','Loading…')}</div>`;
+  for(const b of root.querySelectorAll('[data-boardlang]'))b.onclick=()=>pfBoard(root,b.dataset.boardlang,scope);
+  for(const b of root.querySelectorAll('[data-scope]'))b.onclick=()=>pfBoard(root,lang,b.dataset.scope);
+  const list=root.querySelector('.pf-list');
+  try{
+    const {rows}=await tfRequest('board?lang='+lang+'&scope='+scope);
+    if(!pfActive(list))return;
+    list.innerHTML=pfPeople(rows,true)||pfEmpty('cup',pt('Henüz puan yok','No scores yet'),
+      pt('Profilinden sıralamayı açıp 60 saniyelik standart bir test tamamla.','Opt in from your profile and finish a standard 60-second test.'));
+    for(const b of list.querySelectorAll('[data-visit]'))b.onclick=()=>pfVisit(root,b.dataset.visit,()=>pfBoard(root,lang,scope));
+  }catch(e){list.textContent=pfError(e);}
+}
+function v5Profile(initial='edit'){
+  if(!tfCommunity.ready){
+    v5Open(pt('Profilim','My profile'),'<div id="pfLoading">'+pt('Profil açılıyor…','Opening profile…')+'</div>');
+    const node=v5El('pfLoading');
+    tfFirstLoad.then(()=>{if(pfActive(node))v5Profile(initial);});
+    return;
+  }
+  const choices=[['edit','user',pt('Profil','Profile')],['history','history',pt('Geçmiş','History')],
+    ['people','friends',pt('Arkadaşlar','Friends')],['board','cup',pt('Sıralama','Ranking')]];
+  v5Open(pt('Profilim','My profile'),`<div class="tf-person">
+    ${pfHero(tfCurrent())}
+    <div class="pf-tabs" role="tablist" aria-label="${pt('Profil bölümleri','Profile sections')}">
+      ${choices.map(([id,icon,label])=>`<button id="pf-tab-${id}" data-pftab="${id}" role="tab" aria-controls="pf-panel-${id}">${tfIcon(icon)}${label}</button>`).join('')}
+    </div>
+    ${choices.map(([id])=>`<section id="pf-panel-${id}" role="tabpanel" aria-labelledby="pf-tab-${id}" hidden></section>`).join('')}
+  </div>`);
+  const dialog=v5El('v5Dialog'),tabs=[...dialog.querySelectorAll('[data-pftab]')];
+  function activate(id){
+    dialog.scrollTop=0;
+    for(const b of tabs){
+      const selected=b.dataset.pftab===id;
+      b.setAttribute('aria-selected',String(selected));
+      b.tabIndex=selected?0:-1;
+      const panel=v5El(b.getAttribute('aria-controls'));
+      panel.hidden=!selected;
+      if(!selected&&b.dataset.pftab!=='edit')panel.replaceChildren();
+    }
+    const root=v5El('pf-panel-'+id);
+    if(id==='edit'){if(!root.firstChild)pfEditor(root);}
+    else if(id==='history')pfHistory(root);
+    else if(id==='people')pfFriends(root);
+    else pfBoard(root);
+  }
+  tabs.forEach((b,i)=>{
+    b.onclick=()=>activate(b.dataset.pftab);
+    b.onkeydown=e=>{
+      const next={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:3}[e.key];
+      if(!Number.isInteger(next))return;
+      e.preventDefault();
+      const tab=tabs[(next+tabs.length)%tabs.length];tab.focus();tab.click();
+    };
+  });
+  dialog.querySelector('.tf-person').onclick=async e=>{
+    if(!e.target.closest('[data-retry]'))return;
+    await tfLoadAccount();
+    if(pfActive(tabs[0]))v5Profile();
+  };
+  activate(initial);
+}
+async function tfOpenPerson(){
+  if(!tfGateway||!v5El('welcome')||v5El('welcome').hidden||v5El('v5Dialog').open)return;
+  const profile=new URLSearchParams(location.search).get('tf')==='profile', hash=location.hash;
+  if(!profile&&!hash.startsWith('#@'))return;
+  if(getComputedStyle(v5El('langGate')).display!=='none')UI_LANG=navigator.language.startsWith('tr')?'tr':'en';
+  if(profile){
+    history.replaceState(history.state,'',location.pathname);
+    return v5Profile();
+  }
+  const name=tfHandle(hash.slice(2));
+  if(!tfValidHandle(name))return;
+  v5Open(pt('Oyuncu profili','Player profile'),'<div class="tf-person" id="pfPublic"></div>');
+  const root=v5El('pfPublic');
+  const leave=()=>{
+    if(location.hash===hash)history.replaceState(history.state,'',location.pathname+location.search);
+  };
+  v5El('v5Dialog').addEventListener('close',leave,{once:true});
+  await tfFirstLoad;
+  if(pfActive(root))pfVisit(root,name,()=>{leave();v5Close();});
+}
+window.addEventListener('hashchange',tfOpenPerson);
+tfOpenPerson();
 
 // END UI LANGUAGES
 </script>

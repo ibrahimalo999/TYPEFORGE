@@ -1,10 +1,10 @@
 [**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site/) · Herkese açık · Hesap veya kurulum gerekmez.
 
-# TypeForge 7.0.0
+# TypeForge 8.0.0
 
 [HTML dosyasını indir](https://github.com/ibrahimalo999/TYPEFORGE/raw/refs/heads/main/TypeForge.html) · [Sürüm paketleri](https://github.com/ibrahimalo999/TYPEFORGE/releases) · [Kullanım lisansı](LICENSE)
 
-TypeForge ile Türkçe veya İngilizce yazma hızınızı ölçün, belirli tuşları çalışın ya da bir hikâyeyi yazarak ilerleyin. Tarayıcıda hemen başlayabilir veya `TypeForge.html` dosyasını indirip çevrimdışı açabilirsiniz. Sonuçlarınız kullandığınız tarayıcıda saklanır.
+TypeForge ile Türkçe veya İngilizce yazma hızınızı ölçün, belirli tuşları çalışın ya da bir hikâyeyi yazarak ilerleyin. Tarayıcıda hemen başlayabilir veya `TypeForge.html` dosyasını indirip çevrimdışı açabilirsiniz. Misafir sonuçları kullandığınız tarayıcıda saklanır. İsterseniz çevrimiçi bir profil açarak yeni sonuç özetlerinizi eşitleyebilirsiniz.
 
 | Hız testi | Örnek sonuç |
 | --- | --- |
@@ -19,6 +19,23 @@ Dosyaları inceleyebilir, resmî sitede uygulamayı deneyebilir ve değiştirilm
 Yazılı izin olmadan değiştirme, dağıtma ve yeniden yayımlama yasaktır. Uygulamayı kendi adınızla veya başka bir adla Google Play’e, App Store’a, bir web sitesine ya da başka bir platforma yükleyemezsiniz. Ücretsiz sunmak veya kaynak göstermek bu kuralları değiştirmez.
 
 Kanuni istisnalar, [GitHub Hizmet Koşulları](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) kapsamındaki platform hakları ve [Inter yazı tipinin lisansı](src/fonts/OFL.txt) saklıdır.
+
+## 8.0.0 — Profil, geçmiş ve arkadaşlar
+
+Ana sayfanın sağ üstündeki **profil simgesini** açın. Profil, Geçmiş, Arkadaşlar ve Sıralama sekmeleri aynı pencerede.
+
+- **Ad ve soyad** isteğe bağlıdır. Birçok kişi aynı adı taşıyabilir. **@kullanıcı adı** tek bir hesaba aittir. 3–30 karakter kullanın. İngilizce harfler, rakamlar, alt çizgi ve arada tek nokta geçerlidir. Büyük harf ve Türkçe karakterler sadeleştirilir. Örneğin `İpek.42` ve `ipek.42` aynı addır.
+- **Fotoğraf** için JPG, PNG veya WebP seçebilirsiniz. Uygulama en fazla 8 MB boyutundaki dosyayı cihazda kareye kırpar ve 192 × 192 piksel JPEG olarak kaydeder. Baş harflerinizi, bir simgeyi veya XP ile açılan çerçeveleri de kullanabilirsiniz.
+- **Giriş** isteğe bağlıdır. [Çevrimiçi sürümde](https://typeforge.kendi-m-3436.chatgpt.site/?tf=profile) **Giriş yap** seçeneği OpenAI’nin giriş ekranını açar. Kullanılabilir giriş yöntemlerini bu ekran belirler. TypeForge şifrenizi almaz. Kullanıcı adınızı seçip **Profili kaydet** düğmesine basın. Misafir profili ve indirilen HTML cihazda çalışır.
+- **Geçmiş** hız testlerini, hikâyeleri ve tuş antrenmanlarını birlikte gösterir. Kaydedilen çevrimiçi profiliniz ve yeni sonuç özetleriniz cihazlar arasında eşitlenir. Hesap en son 300 özeti saklar. Eski sonuçları taşımak için **Geçmiş → Hesapla eşitleme → Bu cihazdaki sonuçları ekle** seçeneğini kullanın. Tarayıcıdaki yerel kayıtlar çıkış yaptığınızda da cihazda kalır. Ortak cihazlarda yalnızca size ait sonuçları aktarın.
+- **Arkadaşlar** bölümünde kullanıcı adıyla arayın. İki kişi birbirini takip ettiğinde arkadaş olur. Profilinizin bağlantısını paylaşmak ve takip etmek için profilinizi herkese açın. Gizli profile dönmek takip bağlantılarını kaldırır.
+- **Sıralama** yalnızca katılmayı seçen açık profilleri gösterir. Her dilde son 300 kayıttan standart 60 saniyelik en iyi sonuç alınır. Net hız eşitliğinde doğruluk belirleyicidir. Dünya ve arkadaş listelerinde ilk 50 kişi görünür. Puanları cihaz ölçer, bağımsız doğrulama yapılmaz.
+- **Gizlilik** için profil ve sıralama başlangıçta kapalıdır. Açık profilde adınız, soyadınız, kullanıcı adınız, fotoğrafınız, XP ve takip sayılarınız görünür. Geçmişiniz, e-postanız ve yazdığınız metinler yayımlanmaz. Profilin altındaki **Profili sil** seçeneği çevrimiçi profili, takipleri ve eşitlenen sonuçları siler. Yerel kopyalar ayrıca yönetilir.
+
+<p>
+  <img src="docs/screenshots/typeforge-profile.png" width="290" alt="Örnek mobil profil ve kullanıcı adı">
+  <img src="docs/screenshots/typeforge-timeline.png" width="290" alt="Profil içindeki Geçmiş sekmesinde örnek hız testi">
+</p>
 
 ## 7.0.0 — Günün testi, arkadaş yarışları ve kişisel gelişim
 
@@ -173,7 +190,7 @@ Kabul kontrolü ve doğrulama sınırları: [docs/PROGRESS.md](docs/PROGRESS.md)
 | `build/`, `test-results/`, `dist/` | Sırasıyla üretilen ara veriler, güncel test kanıtları ve doğrulanmış teslim dosyaları |
 | `originals/`, `docs/`, `releases/` | İlk HTML dosyaları, geçmiş teslim kayıtları ve 5.1.0’a kadar olan ZIP arşivleri |
 
-Geliştirme ortamında Node.js 22, npm ve Python 3.12 kullanılabilir. Tarayıcı testleri `CHROMIUM_PATH`, Linux sistem Chromium’u veya Playwright Chromium’u ile çalışır. Playwright tarayıcısı gerekirse `npx playwright install chromium` ile kurulur.
+Geliştirme ortamında Node.js 22.16 veya üzeri, npm ve Python 3.12 kullanılabilir. Tarayıcı testleri `CHROMIUM_PATH`, Linux sistem Chromium’u veya Playwright Chromium’u ile çalışır. Playwright tarayıcısı gerekirse `npx playwright install chromium` ile kurulur.
 
 ```sh
 npm ci
@@ -190,6 +207,12 @@ npm run audit:content
 2. Anlamlı bir adım bitince ve aktif çalışmada en geç 15 dakikada bir değişiklikleri bu dala commit edip push et. Uzun bir kontrol öncesinde mevcut ilerlemeyi gönder. Ara commit mesajında tamamlanan işi, kontrol durumunu ve sıradaki adımı belirt.
 3. Gönderimden sonra `git rev-parse HEAD` ile `git ls-remote origin refs/heads/DAL_ADI` çıktısındaki commit kimliğini karşılaştır. Kesinti sonrası uzak dalı ve son commit mesajını okuyarak devam et.
 4. Pull request’te değişikliği ve sınama sonucunu özetle. GitHub’ın ilgili commit için başarılı bir doğrulama gösterdiğini kontrol et. Bir dal gönderiminden sonra çalışma oluşmadıysa `gh workflow run verify.yml --ref DAL_ADI` ile başlat, sonuçtaki commit kimliğini doğrula ve başarılı olunca birleştir.
+
+### Profil hizmeti
+
+`npm run build` ayrıca `build/worker/server/index.js` ve `build/worker/drizzle/` üretir. Web sürümü Sites üzerinde bir Worker ve `DB` adlı D1 veritabanı kullanır. Kimliği barındırma katmanı doğrular. Worker yalnızca bu katmanın sağladığı `oai-authenticated-user-id` başlığını kabul eder. Bu başlığı dışarıdan alan, doğrulanmamış bir sunucuda çalıştırmayın. Kullanıcı adı tekilliğini veritabanı uygular. Özel veriler ve oturum yanıtları çevrimdışı önbelleğe alınmaz.
+
+`node tests/profile-server.cjs` geçici bir SQLite veritabanında erişim, çakışma, sıralama ve silme davranışını sınar. `node tests/profiles.cjs` derlenmiş Worker ve test kimlikleriyle iki tarayıcıda kayıt ve eşitleme akışını denetler. Canlı hesap oluşturmaz.
 
 ### Doğrulanmış paket ve sürüm
 

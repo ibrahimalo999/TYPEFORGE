@@ -79,6 +79,8 @@ function v5Default() {
   return {
     v: 1,
     name: '',
+    family: '',
+    photo: '',
     avatar: '✦',
     skin: 'orbit',
     motion: 'lively',
@@ -196,7 +198,11 @@ function v5Validate(raw, legacyLang=LANG) {
     raw.xp > 100000000
   )
     throw Error('Oyun profili geçersiz.');
+  if (raw.family!==undefined && (typeof raw.family!=='string'||raw.family.length>24||/[\x00-\x1f]/.test(raw.family))) throw Error('Invalid surname');
+  if (raw.photo && (typeof raw.photo!=='string'||raw.photo.length>32000||!/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+=*$/.test(raw.photo))) throw Error('Invalid photo');
   const p = v5Default();
+  p.family=raw.family||'';
+  p.photo=raw.photo||'';
   Object.assign(p, {
     name: raw.name,
     avatar: raw.avatar,
@@ -379,6 +385,7 @@ function v5RefreshHome() {
   v5El('v5Greeting').textContent = p.name
     ? p.name
     : 'Günlük hedefler';
+  window.tfProfileNav?.();
   v5El('v5QuestDate').textContent = new Date().toLocaleDateString(
     interfaceLang() === 'tr' ? 'tr-TR' : 'en-US',
     { day: 'numeric', month: 'long' }
@@ -530,48 +537,6 @@ function continuePractice() {
   }
   if (!v5Run && !isTraining()) storyStartAction = 'resume';
   startNewTest();
-}
-function v5Profile() {
-  const h = loadHistory().filter((r) => !r.replay),
-    best = h.reduce((m, r) => Math.max(m, r.wpm), 0);
-  v5Open(
-    'Burada kendin ol.',
-    `<div class="v5-stat-grid"><div><b>${1 + Math.floor(v5State.xp / 100)}</b>seviye</div><div><b>${h.length ? best : '—'}</b>en iyi WPM</div><div><b>${h.length}</b>kayıtlı tur</div></div><label class="v5-field" for="v5Name">Sana ne diyelim? <small>İsteğe bağlı · en fazla 24 karakter</small></label><input id="v5Name" type="text" maxlength="24" value="${v5Safe(v5State.name)}" autocomplete="nickname"><p class="v5-field">Profil işaretin</p><div class="v5-avatars">${V5_AVATARS.map((a) => `<button data-avatar="${a}" aria-label="${a} profil işareti" aria-pressed="${a === v5State.avatar}">${a}</button>`).join('')}</div><p class="v5-field">Kazandığın çerçeveler</p><div class="v5-row"><button class="v5-button" data-frame="plain">Sade</button><button class="v5-button" data-frame="spark" ${v5State.xp < 100 ? 'disabled' : ''}>✧ Kıvılcım · 100 XP</button><button class="v5-button" data-frame="nova" ${v5State.xp < 500 ? 'disabled' : ''}>✦ Nova · 500 XP</button></div><p>Seçili: ${v5State.frame === 'plain' ? 'Sade' : v5State.frame === 'spark' ? 'Kıvılcım' : 'Nova'}. XP için turu en az 25 doğru karakter ve 2 saniyeyle tamamla. Doğruluk ve günlük görevler ek XP kazandırır. Aynı metni aynı gün tekrarlamak ek XP vermez.</p><button class="v5-button primary" id="v5ProfileSave">Profili kaydet</button>`
-  );
-  let avatar = v5State.avatar;
-  v5El('v5DialogBody')
-    .querySelectorAll('[data-avatar]')
-    .forEach(
-      (b) =>
-        (b.onclick = () => {
-          avatar = b.dataset.avatar;
-          v5El('v5DialogBody')
-            .querySelectorAll('[data-avatar]')
-            .forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        })
-    );
-  v5El('v5ProfileSave').onclick = () => {
-    v5State.name = v5El('v5Name')
-      .value.trim()
-      .replace(/[\x00-\x1f]/g, '')
-      .slice(0, 24);
-    v5State.avatar = avatar;
-    v5Save();
-    v5RefreshHome();
-    v5Close();
-    v5Toast('Profilin hazır. Tam senlik.');
-  };
-  v5El('v5DialogBody')
-    .querySelectorAll('[data-frame]')
-    .forEach(
-      (b) =>
-        (b.onclick = () => {
-          v5State.frame = b.dataset.frame;
-          v5Save();
-          v5ApplyLook();
-          v5Toast('Çerçeven değişti. Sonuç kartında da görünecek.');
-        })
-    );
 }
 function storyPicker(kind) {
   const count = V5_CONTENT[kind].length;
@@ -1047,6 +1012,7 @@ function v5OnFinish(r) {
       });
       v5State.days[day] = d;
       v5State.xp += earned;
+      window.tfGainXP?.(earned);
     }
   }
   if (v5Run?.kind === 'adventure' && sourceFinished && !state.replay) {
