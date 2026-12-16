@@ -1,6 +1,6 @@
 [**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site/) · Yalnızca erişim izni olan hesaplar açabilir.
 
-# TypeForge 6.3.2
+# TypeForge 6.4.0
 
 **Deneme sürümü** · [Güncel HTML dosyası](https://github.com/ibrahimalo999/TYPEFORGE/blob/feat/typeforge-6/TypeForge.html) · [Son kararlı sürüm](https://github.com/ibrahimalo999/TYPEFORGE/releases/latest)
 
@@ -15,6 +15,14 @@ Dosyaları inceleyebilir, resmî sitede uygulamayı deneyebilir ve değiştirilm
 Yazılı izin olmadan değiştirme, dağıtma ve yeniden yayımlama yasaktır. Uygulamayı kendi adınızla veya başka bir adla Google Play’e, App Store’a, bir web sitesine ya da başka bir platforma yükleyemezsiniz. Ücretsiz sunmak veya kaynak göstermek bu kuralları değiştirmez.
 
 Kanuni istisnalar, [GitHub Hizmet Koşulları](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) kapsamındaki platform hakları ve [Inter yazı tipinin lisansı](src/fonts/OFL.txt) saklıdır.
+
+## 6.4.0 — Test süresi, bağımsız dil seçimi ve yeni hikâyeler
+
+- Hız testinde **30, 60, 90 veya 120 saniye** seçebilirsiniz. İlk açılışta 120 saniye seçilidir. Sayaç ilk karakterle başlar. WPM, grafik ve sonuç kartı seçtiğiniz süreyi kullanır.
+- Rekorlar her süre, metin dili ve yazım ayarı için ayrı tutulur. Arkadaşınız yarış kodunu açtığında aynı metni aynı sürede yazar. Eski kayıtlar ve kodlar 120 saniye olarak açılır.
+- **Ayarlar → Uygulama dili** menülerin ve düğmelerin dilini değiştirir. **Metin dili** yazacağınız içeriği ve antrenman klavyesini belirler. Örneğin İngilizce arayüzde Türkçe hikâye yazabilirsiniz. İlk açılışta iki dil aynı seçilir. Sonraki tercihleriniz ayrı ayrı kaydedilir.
+- Ana sayfada, kütüphanede, hikâye listelerinde ve yazmaya başlamadan önce çalışma ekranında metin dilini seçebilirsiniz. Hız testine girince veya alıştırmaya ilk karakteri yazınca seçim gizlenir. Arkadaş ve rekor yarışlarında metin dili sabittir.
+- **Yol ayrımı** ve **Yazışmalar** bölümlerine 17’şer yeni kısa hikâye eklendi. Türkçe ve İngilizcede ayrı ayrı 20 macera, 80 farklı son ve 160 mesajdan oluşan 20 yazışma var. Başlığa veya türe göre arayabilirsiniz. Kaldığınız yer ve keşfettiğiniz sonlar her dilde ayrı saklanır.
 
 ## 6.3.2 — Sonuç kartına ad ekleme
 
@@ -43,9 +51,9 @@ Kanuni istisnalar, [GitHub Hizmet Koşulları](https://docs.github.com/en/site-p
 - **Tek dosyalık dağıtım** artık gömülü Inter yazı tipinin telif bildirimini ve SIL Open Font License 1.1 metnini de içerir. Bu lisans yazı tipini kapsar.
 - **Eski kayıtlar korundu.** Önceki sonuçlar geçmişte “Eski puanlama” etiketiyle açılır. Yeni rekorlar ve yarışlar karakter bazlı **TF6.2** kurallarını kullanır. Eski bir TF6.1 kodu aynı metni açar. Arkadaşınızla yeni puanları karşılaştırmak için tur sonunda yeni kodu paylaşın.
 
-### İki dakikalık testte puanlama
+### Hız testinde puanlama
 
-Boşluk ve noktalama dahil beş karakter bir standart kelimedir. WPM dakikadaki standart kelime sayısını gösterir. Örneğin iki dakikada 600 karakter yazıp dört hata bıraktığınızda 596 doğru karakteriniz olur.
+Boşluk ve noktalama dahil beş karakter bir standart kelimedir. WPM dakikadaki standart kelime sayısını gösterir. Hesapta 30 saniye 0,5 dakika, 60 saniye 1 dakika, 90 saniye 1,5 dakika ve 120 saniye 2 dakika olarak kullanılır. Örneğin iki dakikada 600 karakter yazıp dört hata bıraktığınızda 596 doğru karakteriniz olur.
 
 | Gösterge | Hesap | Örnek sonuç |
 | --- | --- | --- |
@@ -61,7 +69,7 @@ Boşluk ve noktalama dahil beş karakter bir standart kelimedir. WPM dakikadaki 
 
 ## 6.0.0 — Hız testi, tuş antrenmanı ve hikâye kütüphanesi
 
-- **Hız testi** ilk karakterle başlar ve 120 saniye sürer. Büyük harf ve noktalama başlangıçta açıktır. İki ayarın dört birleşimi ve her dil için ayrı rekor tutulur. **Test performansı** seçili koşulları, **Tüm testler** ise her grupta son 40 testi ve kişisel rekoru gösterir. **Geçmiş** bölümünden antrenman, hikâye ve hız testi kayıtlarına ulaşabilirsiniz.
+- **Hız testi** ilk karakterle başlar. Bu sürümde süre 120 saniyeydi. 6.4.0 ile birlikte süreyi seçebilirsiniz. Büyük harf ve noktalama başlangıçta açıktır. İki ayarın dört birleşimi ve her dil için ayrı rekor tutulur. **Test performansı** seçili koşulları, **Tüm testler** ise her grupta son 40 testi ve kişisel rekoru gösterir. **Geçmiş** bölümünden antrenman, hikâye ve hız testi kayıtlarına ulaşabilirsiniz.
 - Ana sayfa, dil seçimi ve hikâye kütüphanesi yenilendi. Klavye, kitap görselleri ve Inter yazı tipi tek HTML dosyasına gömüldü. Ana sayfadan açılan geçmiş paneli ve klavye odağı düzeltildi.
 - **Tuş antrenmanı** Türkçe Q ve İngilizce QWERTY için sağ ve sol el kısayolları kazandı. **Hikâye kütüphanesi** klasik öyküleri, seçimli **Yol ayrımı** maceralarını ve **Yazışmalar** bölümünü bir araya getirdi. Türkçe deneme hikâyeleri genişletildi.
 - Hız testi için her dilde 14 özgün paragraf eklendi. İlk Türkçe havuzda 610 kelime, 70 büyük harf ve 87 noktalama işareti bulunur. Rakam ve özel sembol çalışmaları tuş antrenmanındadır.
