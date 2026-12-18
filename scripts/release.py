@@ -28,6 +28,7 @@ def release_notes(work, version):
         raise ValueError(f"Duplicate changelog entry for {version}.")
     return (
         f"## {heading[len(prefix):].strip()}\n\n{body.strip()}\n\n"
+        f"[HTML dosyasını indir (v{version})](https://github.com/ibrahimalo999/TYPEFORGE/releases/download/v{version}/TypeForge-{version}.html) · "
         "[TypeForge’u tarayıcıda dene](https://typeforge.kendi-m-3436.chatgpt.site/) · "
         f"[Tüm sürüm notları](https://github.com/ibrahimalo999/TYPEFORGE/blob/v{version}/CHANGELOG.md)\n"
     )
@@ -48,7 +49,7 @@ def verify(work, check_file):
     ]:
         subprocess.run(command, cwd=work, check=True)
     if (work / "README.md").read_bytes() != readme:
-        raise ValueError("README link or version is out of date. Run npm run build and commit the result.")
+        raise ValueError("README links, version or highlights are out of date. Run npm run build and commit the result.")
     if (work / "src/fonts/OFL.txt").read_bytes().strip() not in html.read_bytes():
         raise ValueError("The standalone file must include the bundled Inter font license.")
     if html.read_bytes() != expected:

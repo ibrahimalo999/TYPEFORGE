@@ -2,7 +2,7 @@
 
 # TypeForge kullanım kılavuzu
 
-[Kurulum](#kurulum) · [Dil](#dil) · [Puanlama](#puanlama) · [Antrenman](#antrenman) · [Yarış](#yarismak) · [Profil ve yedekler](#kayitlar)
+[Kurulum](#kurulum) · [Dil](#dil) · [Puanlama](#puanlama) · [Antrenman](#antrenman) · [Kişisel çalışma](#kisisel-calisma) · [Yarış](#yarismak) · [Profil ve yedekler](#kayitlar)
 
 ## Kurulum
 
@@ -49,7 +49,9 @@ Aşağıdaki örnekte bir dakikada 250 karakter yazıldı ve 10 hata kaldı.
 
 **Hangi tuşlara çalışacağınıza karar vermek için** birkaç turdan sonra **Gelişimim** bölümünü açın. Tuş haritası son 40 uygun turu inceler. Bir harfi seçince hata oranını ve standart Q klavyede önerilen parmağı görürsünüz. Uygulama hangi parmağınızı kullandığınızı ölçmez. **Çalış** düğmesiyle en çok zorlandığınız harflere odaklanan 30 saniyelik bir tur başlatabilirsiniz.
 
-### Bu dalda kişisel çalışma
+<a name="kisisel-calisma"></a>
+
+### Kişisel çalışma
 
 **Gelişimim** ekranında isteğe bağlı **Tuş geçişlerini analiz et** seçeneğini açın. Aynı metin dili, giriş türü ve çalışma türünde en az üç tur tamamlayın. Sistem yeterli örnek bulursa sonuçta tek bir çalışma önerir. **Süre** sekmesindeki tabloda her harfin ve harf çiftinin ortancasını ve örnek sayısını görebilirsiniz. Süre analizini durdurmak ile cihazdaki ölçümleri silmek ayrı işlemlerdir.
 
@@ -60,6 +62,8 @@ Aşağıdaki örnekte bir dakikada 250 karakter yazıldı ve 10 hata kaldı.
 **Takvim** son 35 yerel günün test özetlerinden 7 veya 30 günü gösterir. **Kısmi geçmiş**, eski veride bazı günlerin eksik olabileceğini bildirir. Takviminiz JSON yedeğine girer. Süre dağılımları, özel çalışma adımları, cihaz hedefi ve isteğe bağlı API anahtarı yedeğe girmez. Yerel geçmişi tamamen silmeniz test ayrıntılarını, takvimi, yerel analizleri, çalışma adımlarını ve hedefinizi de kaldırır. Çevrimiçi hesap silme ayrı bir işlemdir.
 
 [Ayrıntılı kurallar, ölçüm örneği ve test raporu](PERSONAL-PRACTICE.md)
+
+### Hikâye kütüphanesi
 
 **Metin içinde pratik yapmak için** hikâye kütüphanesini açın.
 

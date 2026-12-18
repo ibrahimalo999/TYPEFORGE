@@ -1,10 +1,10 @@
-[Proje](../README.md) · [Kullanım kılavuzu](README.md) · [Teknik kılavuz](DEVELOPMENT.md) · [Bu dalın HTML dosyası](../TypeForge.html)
+[Proje](../README.md) · [Kullanım kılavuzu](README.md) · [Teknik kılavuz](DEVELOPMENT.md) · [8.2.0 HTML dosyasını indir](https://github.com/ibrahimalo999/TYPEFORGE/releases/download/v8.2.0/TypeForge-8.2.0.html)
 
 # Kişisel çalışma ve ölçüm raporu
 
-18 Aralık 2026 · Geliştirme dalı · 8.1.0 tabanı
+18 Aralık 2026 · TypeForge 8.2.0
 
-Bu çalışma, hız testinden sonra neye odaklanabileceğinizi gösterir. Öneriyi atlayabilir, farklı bir hedef seçebilir veya aynı testi tekrar yapabilirsiniz. Hedef kaydı ve süre analizi isteğe bağlıdır. Denemek için bu dalın HTML dosyasını indirin. Canlı site, sürüm etiketi ve lisans değişmedi.
+Bu çalışma, hız testinden sonra neye odaklanabileceğinizi gösterir. Öneriyi atlayabilir, farklı bir hedef seçebilir veya aynı testi tekrar yapabilirsiniz. Hedef kaydı ve süre analizi isteğe bağlıdır. Çevrimdışı denemek için yukarıdaki HTML dosyasını indirip tarayıcınızda açın.
 
 <p>
   <img src="screenshots/typeforge-coach.png" width="255" alt="Örnek mobil sonuç, 40 net WPM ve yüzde 96 doğruluk. Öneri, a ve ş arasındaki geçişe odaklanıyor.">
@@ -75,12 +75,12 @@ Ayrıntı listesi her dil, kural, puan sürümü ve süre grubu için son 40 tes
 
 1. Açık turu bitirin. Tam JSON yedeğini indirin ve eski yedeğinizi saklayın. Tarayıcı verilerini silmeyin. Yerel süre verileri, cihaz hedefi ve ders adımı JSON yedeğinde bulunmaz.
 2. Önceki uygulamayı denemek için [8.1.0 HTML dosyasını](https://github.com/ibrahimalo999/TYPEFORGE/releases/download/v8.1.0/TypeForge-8.1.0.html) ayrı bir dosyada ve tercihen ayrı bir tarayıcı profilinde açın. Yeni yedeğinizin tek kopyasının üzerine kaydetmeyin. Eski sürüm yeni yerel alanları okuyamaz.
-3. Kaynak geri dönüşü gerekirse yalnız geliştirme dalında son düzeltmeden başlayarak ilgili değişiklikleri ters sırayla geri alın. Kaynaklardan yeniden derleyin. Tarayıcı depolamasını veya hesap verilerini sıfırlamak gerekmez. Bu çalışmada sunucu şeması değişmedi.
+3. Önceki sürümü kaynaklardan derlemek için `v8.1.0` etiketini ayrı bir çalışma dizininde açın. Ana dalın geçmişini değiştirmeyin. Tarayıcı depolamasını veya hesap verilerini sıfırlamak gerekmez. Bu çalışmada sunucu şeması değişmedi.
 4. Yeni sürüme dönerken yedeği doğrulayın. Bir kimlik çakışırsa diğer sağlam kopyayı deneyin. Kotada önce yedek alın, ardından yeterli alanı olan bir profilde deneyin. Birleştirme kaybolmuş günleri geri getiremez.
 
 ## Doğrulama ortamı
 
-Yerel araçlar Node.js 24.22, Python 3.12 ve Chromium. Depodaki iş akışı Node.js 22 ve Chrome kullanır. [Geliştirme dalı için doğrulamalar](https://github.com/ibrahimalo999/TYPEFORGE/actions/workflows/verify.yml?query=branch%3Afeat%2Fpersonal-practice) her gönderim için ayrı sonuç üretir.
+Yerel araçlar Node.js 24.22, Python 3.12 ve Chromium. Depodaki iş akışı Node.js 22 ve Chrome kullanır. [GitHub Actions](https://github.com/ibrahimalo999/TYPEFORGE/actions/workflows/verify.yml) her gönderim için ayrı sonuç üretir. [8.2.0 doğrulama kaydı](https://github.com/ibrahimalo999/TYPEFORGE/releases/download/v8.2.0/verification.json) sürüm paketine dahildir.
 
 ```sh
 npm ci

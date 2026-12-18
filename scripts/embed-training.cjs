@@ -7,6 +7,9 @@ const json = (path) => embedded(JSON.parse(read(path)));
 
 const { version } = JSON.parse(read('package.json'));
 assert.match(version, /^\d+\.\d+\.\d+$/);
+const lock = JSON.parse(read('package-lock.json'));
+assert.equal(lock.version, version, 'Update package-lock.json with the release version');
+assert.equal(lock.packages[''].version, version, 'Update the root package in package-lock.json');
 const download = `https://github.com/ibrahimalo999/TYPEFORGE/releases/download/v${version}/TypeForge-${version}.html`;
 const navigation = [
   '[**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site/)',
@@ -59,8 +62,24 @@ const html = read('src/app.template.html').replace(/@@TYPEFORGE:(\w+)@@/g, (_, k
 assert.equal(remaining.size, 0, 'Missing template sections: ' + [...remaining].join(', '));
 fs.writeFileSync('TypeForge.html', html);
 
-// The first line is generated. Keep user-facing copy independent of the version.
+// Keep the public README in sync with the same changelog entry as the release page.
+const entries = read('CHANGELOG.md').split(/^## /m).slice(1);
+const prefix = version + ' — ';
+assert(entries[0]?.startsWith(prefix), 'Start CHANGELOG.md with ## ' + prefix + 'Title');
+assert.equal(entries.filter(entry => entry.startsWith(prefix)).length, 1, 'Duplicate release notes');
+const [heading, ...lines] = entries[0].trim().split(/\r?\n/);
+const highlights = lines.filter(line => line.startsWith('- ')).slice(0, 3);
+assert(heading.slice(prefix.length).trim() && highlights.length, 'Missing release title or bullets');
+
 const previous = read('README.md');
-const body = previous.replace(/^\[\*\*TypeForge’u tarayıcıda dene ↗\*\*\].*\r?\n\s*/, '');
+const section = /<!-- latest-release:start -->[\s\S]*?<!-- latest-release:end -->/g;
+assert.equal(previous.match(section)?.length, 1, 'Expected a single README release section');
+const title = /^# TypeForge[^\n]*$/gm;
+assert.equal(previous.match(title)?.length, 1, 'Expected a single TypeForge heading');
+const body = previous.replace(/^\[\*\*TypeForge’u tarayıcıda dene ↗\*\*\].*\r?\n\s*/, '')
+  .replace(title, '# TypeForge ' + version)
+  .replace(section, () => [
+    '<!-- latest-release:start -->', '## ' + heading, '', ...highlights, '<!-- latest-release:end -->',
+  ].join('\n'));
 const readme = navigation + '\n\n' + body;
 if (previous !== readme) fs.writeFileSync('README.md', readme);

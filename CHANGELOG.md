@@ -4,6 +4,16 @@
 
 Her başlık o sürümle gelen değişiklikleri anlatır. Güncel kurallar için [puanlama kılavuzuna](docs/README.md#puanlama), geçmişteki hesap örnekleri ve tüm eski notlar için [4.0.0–8.1.0 arşivine](https://github.com/ibrahimalo999/TYPEFORGE/blob/v8.1.0/README.md) bakabilirsiniz.
 
+## 8.2.0 — Kişisel çalışma ve tuş analizi
+
+- **Zorlandığınız harf çiftlerini bulun.** İsteğe bağlı süre analizi, hangi iki tuş arasında yavaşladığınızı gösterir. Ölçümler cihazınızda kalır.
+- **Beş dakikalık bir çalışma yapın.** Örneğin `aş` geçişini önce ölçün, ardından kelime ve cümlelerde çalışın. Sonunda farklı bir metinle gelişiminizi karşılaştırın. Ara verirseniz son tamamladığınız adımdan devam edebilirsiniz.
+- **Hız ve doğruluk hedefi belirleyin.** Aynı koşullarda yaptığınız son beş uygun testin ortanca net hızını ve toplam doğruluğunu hedefinizle karşılaştırın.
+- Kendi metninizle çevrimdışı çalışabilirsiniz. Metin kaydedilmez. Bu alıştırmalar sıralamaya girmez ve kalıcı antrenman ayarlarınızı değiştirmez.
+- 7 ve 30 günlük grafiklerde, çok test yaptığınızda eski günlerin kaybolmasına neden olan hata giderildi. Eski yedeklerde eksik günler varsa takvim bunu belirtir.
+- Sonuç ekranı düzeltilen konumları, silme sayısını ve kalan hataları ayrı gösterir. Yerel rekor ile genel sıralamaya katılma koşulları açıklandı. Puanlama değişmedi.
+- Tuş haritasına standart Q klavye için parmak önerileri eklendi. Telefonda yazarken ve uygulama güncellenirken çalışma adımlarının korunması iyileştirildi.
+
 ## 8.1.0 — Net hız ve ilk açılış
 
 - Tüm yazma modlarında düzeltilmemiş her hata toplamdan bir standart kelime düşürüyor. Örneğin Türkçe metinde `ş` yerine `s` yazmak hem telefonda hem bilgisayarda net hızı etkiliyor. Silip düzelttiğiniz hata için kesinti yapılmıyor.

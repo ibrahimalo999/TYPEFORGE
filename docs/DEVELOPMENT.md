@@ -35,7 +35,7 @@ npm run audit:content
 node tests/standalone.cjs
 ```
 
-- `npm run build`, kökteki HTML dosyasını ve README’nin ilk satırındaki bağlantıları günceller. Kurulabilir web uygulaması `build/web/`, sunucu paketi `build/worker/` altında oluşur. Önbellek ve kurulum için HTTPS veya localhost gerekir.
+- `npm run build`, kökteki HTML dosyasını ve README’nin üst bağlantılarını, sürüm başlığını ve yenilik özetini günceller. Kurulabilir web uygulaması `build/web/`, sunucu paketi `build/worker/` altında oluşur. Önbellek ve kurulum için HTTPS veya localhost gerekir.
 - `npm test` önce derlemeyi yineler. Tarayıcı testleri yazmayı, dil seçeneklerini, mobil kullanımı, geçmişi, yedekleri, yarışları ve profilleri kapsar. Test çıktıları `test-results/` altına yazılır.
 - `npm run audit:content` hikâye kaynaklarını denetler. `node tests/standalone.cjs` indirilen HTML’nin yerel dosya olarak açılışını, yazmayı ve dil kaydını kontrol eder.
 
@@ -52,11 +52,11 @@ Web sürümünde Sites, Worker’a doğrulanmış kullanıcı kimliğini iletir.
 | Uygulamanın amacı, ilk kullanım veya temel özellikler | [Ana README](../README.md) |
 | Menü yolları, puanlama, gizlilik veya kullanım adımları | [Kullanım kılavuzu](README.md) ve gerekiyorsa [ekran görüntüleri](screenshots/) |
 | Derleme, sunucu veya dağıtım süreci | Bu teknik kılavuz |
-| Yeni ürün sürümü | [package.json](../package.json) ve [CHANGELOG.md](../CHANGELOG.md) |
+| Yeni ürün sürümü | [package.json](../package.json), [package-lock.json](../package-lock.json) ve [CHANGELOG.md](../CHANGELOG.md) |
 
 1. `main` üzerinden kısa ömürlü bir dal açın. Beklenen davranışı ve kontrol yöntemini belirleyin. Anlamlı adımları kaydedip uzak dala gönderin. Kesinti sonrası `git rev-parse HEAD` ile `git ls-remote origin refs/heads/DAL_ADI` sonuçlarını karşılaştırın.
-2. Yeni sürümde `CHANGELOG.md` içindeki ilk sürüm başlığını `## X.Y.Z — Başlık` biçiminde yazın. Altına kullanıcıyı etkileyen değişiklikleri kısa maddelerle ekleyin. Önceki sürümleri koruyun. Yarış metinleri, sırası veya puanlama değiştiğinde eski yarış kodlarıyla uyumluluğu gözden geçirin.
-3. `npm run build` ile üretilen HTML’yi ve README’yi kontrol edin. İlk satırdaki indirme adresi yeni etiketin HTML dosyasına yönelir. Kaynakları ve üretilen dosyaları aynı commit’e ekleyin. Yalnızca belge değiştiğinde yeni bir uygulama sürümü gerekmez.
+2. `npm version X.Y.Z --no-git-tag-version` ile paket ve kilit dosyalarını birlikte güncelleyin. `CHANGELOG.md` içindeki ilk sürüm başlığını `## X.Y.Z — Başlık` biçiminde yazın. Altına kullanıcıyı etkileyen değişiklikleri kısa, tek satırlık maddelerle ekleyin. İlk üç madde ana README’ye otomatik aktarılır. Önceki sürümleri koruyun. Yarış metinleri, sırası veya puanlama değiştiğinde eski yarış kodlarıyla uyumluluğu gözden geçirin.
+3. `npm run build` ile üretilen HTML’yi ve README’yi kontrol edin. İlk satırdaki indirme adresi yeni etiketin HTML dosyasına yönelir. Ana başlığı ve `latest-release` işaretleri arasındaki özeti elle düzenlemeyin. Kaynakları ve üretilen dosyaları aynı commit’e ekleyin. Yalnızca belge değiştiğinde yeni bir uygulama sürümü gerekmez.
 4. Temiz bir çalışma kopyasında `python3 scripts/release.py --check-file` çalıştırın. [Paketleyici](../scripts/release.py) commit’i geçici dizine açar, kilit dosyasından bağımlılıkları kurar, HTML’yi yeniden üretip karşılaştırır. Testleri, içerik denetimini ve envanteri çalıştırır. Yerel dosya açılışının engellendiği ortamlarda `--check-file` olmadan çalıştırırsanız atlanan kontrol doğrulama kaydında belirtilir.
 5. Değişiklikleri ve testleri özetleyin. [GitHub Actions](../.github/workflows/verify.yml) dal ve pull request gönderimlerini doğrular. Çalışma başlamazsa `gh workflow run verify.yml --ref DAL_ADI` komutunu kullanın. Birleştirmeden önce doğru commit’in doğrulandığını kontrol edin.
 6. Ürün sürümünü yayımlamak için doğrulanmış commit’e `vX.Y.Z` etiketi verin. Etiket sürümü paketle eşleştiğinde iş akışı, değişiklik kaydındaki ilk bölümü GitHub sürüm açıklaması olarak kullanır. `dist/` altından sürümlü HTML, kaynak ZIP’i, `SHA256SUMS.txt` ve `verification.json` yayımlanır. `RELEASE.md` açıklamayı hazırlamak içindir. Son olarak ilk satırdaki indirme bağlantısını ve canlı sitenin sürümünü doğrulayın. Site dağıtımı ayrıca yapılır.
