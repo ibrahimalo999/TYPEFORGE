@@ -58,6 +58,18 @@ const {DB,sqlite}=require('./profile-db.cjs')();
  assert.equal((await call(null,'board?lang=en')).rows.length,0);
  assert.equal((await call('two','board?lang=tr&scope=friends')).rows.length,1);
  await call('one','sync',{...sync,rows:[{...row,chars:40}]},400);
+ // The window includes every synced mode, even when only speed tests rank.
+ const top={...cleaner,date:row.date+1,seed:99,chars:300,splits:Array(6).fill(60)};
+ await call('one','sync',{...sync,rows:[top]});
+ const practice=i=>({kind:'training',id:'p-limit'+i,date:top.date+1+i,lang:'tr',wpm:30,elapsed:30,acc:95});
+ for(let i=0;i<299;i+=20){
+   await call('one','sync',{...sync,rows:Array.from({length:Math.min(20,299-i)},(_,j)=>practice(i+j))});
+ }
+ assert.equal((await call(null,'board?lang=tr')).rows[0].correct,300);
+ await call('one','sync',{...sync,rows:[practice(299)]});
+ assert.equal((await call(null,'board?lang=tr')).rows.length,0);
+ assert.equal((await call('one','history')).rows.length,300);
+ console.log('PASS T09 · best still ranks after 299 practices, expires at 300');
  const hidden=(await call('one','save',{...a,account:p.account,rev:p.rev,listed:false})).profile;
  assert.equal(hidden.xp,160);
  await call(null,'profile?handle=izmir.42',null,404);

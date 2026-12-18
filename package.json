@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build:training": "npm run build",
-    "test": "node tests/smoke.cjs && node tests/training.cjs && node tests/refinements.cjs && node tests/story-options.cjs && node tests/library.cjs && node tests/story-case.cjs && node tests/typing-boundaries.cjs && node tests/v5.cjs && node tests/language-save.cjs && node tests/ux52.cjs && node tests/features53.cjs && node tests/features54.cjs && node tests/pace.cjs && node tests/net-speed.cjs && node tests/help.cjs && node tests/motion.cjs && node tests/mobile-progress.cjs && node tests/languages-duration.cjs && node tests/challenges.cjs && node tests/offline-mobile.cjs && node tests/profile-server.cjs && node tests/profiles.cjs && node tests/calendar.cjs && node tests/temporary.cjs",
+    "test": "node tests/smoke.cjs && node tests/training.cjs && node tests/refinements.cjs && node tests/story-options.cjs && node tests/library.cjs && node tests/story-case.cjs && node tests/typing-boundaries.cjs && node tests/v5.cjs && node tests/language-save.cjs && node tests/ux52.cjs && node tests/features53.cjs && node tests/features54.cjs && node tests/pace.cjs && node tests/net-speed.cjs && node tests/help.cjs && node tests/motion.cjs && node tests/mobile-progress.cjs && node tests/languages-duration.cjs && node tests/challenges.cjs && node tests/offline-mobile.cjs && node tests/profile-server.cjs && node tests/profiles.cjs && node tests/calendar.cjs && node tests/temporary.cjs && node tests/scoring.cjs",
     "build": "node scripts/build-library.cjs && node scripts/build-english.cjs && node scripts/embed-training.cjs && node scripts/build-web.cjs && node server/build.cjs",
     "audit:content": "python3 scripts/audit-content.py",
     "pretest": "npm run build"

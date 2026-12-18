@@ -353,7 +353,7 @@ function pfFriends(root,mode='friends',search=''){
 }
 async function pfBoard(root,lang=LANG,scope='all'){
   if(!tfGateway){root.innerHTML=pfPrompt();return;}
-  root.innerHTML=`<div class="pf-board-head"><div><b>${pt('Dünya sıralaması','World ranking')}</b><small>${pt('Standart · 60 sn · İlk 50','Standard · 60 s · Top 50')}</small></div>
+  root.innerHTML=`${rankingNote()}<div class="pf-board-head"><div><b>${pt('Dünya sıralaması','World ranking')}</b><small>${pt('Standart · 60 sn · İlk 50','Standard · 60 s · Top 50')}</small></div>
     ${pfGroup([['tr','TR'],['en','EN']],lang,'boardlang')}</div>
     ${tfCommunity.profile?.listed?pfGroup([['all',pt('Herkes','Everyone')],['friends',pt('Arkadaşlarım','My friends')]],scope,'scope'):''}
     <small>${pt('Katılanların son 300 kaydındaki en iyi net WPM. Eşitlikte doğruluk belirleyici. Sonuçlar cihazda ölçülür ve doğrulanmaz.','Best net WPM in the last 300 synced rounds per participant. Accuracy breaks ties. Results are measured on device and unverified.')}</small>

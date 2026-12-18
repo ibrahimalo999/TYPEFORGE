@@ -574,3 +574,15 @@ body[data-v5-motion=lively] .tf-print:after{content:'';position:absolute;inset:0
   .story-filters input[type=search]{font-size:16px}
   #homeText label{font-size:12px;gap:5px}
 }
+
+.tf-explain{margin:12px 0;font-size:14px;line-height:1.6;color:var(--dim);overflow-wrap:anywhere}
+.tf-explain summary{cursor:pointer;color:var(--fg);padding:9px 0}
+.tf-explain summary:hover{color:var(--hot)}
+.pace-report .pace-numbers{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tf-formula{order:4;grid-column:1/-1;margin:0}
+.pace-report .rank-reason{margin:0;font-size:14px}
+@media(max-width:600px){
+ .pace-report .pace-numbers{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pace-report .pace-numbers>div:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding-block:8px}
+ .pace-report .pace-numbers>div:last-child strong{font-size:20px;margin:0;letter-spacing:0}
+}

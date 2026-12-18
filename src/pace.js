@@ -36,7 +36,7 @@ function paceStats(){
   v5El('testStats').innerHTML=
     metric(pt('Son hız','Last speed'),score?paceNumber(score.net):null,'WPM')+
     metric(pt('Doğruluk','Accuracy'),score?pacePercent(score.accuracy):null)+
-    metric(pt('Kişisel rekor','Personal best'),best?paceNumber(paceScore(best).net):null,'WPM')+
+    metric(pt('Bu cihazdaki kişisel rekor','Personal best on this device'),best?paceNumber(paceScore(best).net):null,'WPM')+
     `<div class="tf-trace">${spark|| (last?pt('İkinci testten sonra hız grafiğin burada görünecek.','Your speed chart will appear after two tests.'):pt('Bu ayarlarla ilk testini tamamladığında sonuçlarını burada göreceksin.','Finish a test with these settings to see your results here.'))}</div>`;
 }
 function paceInfo(){
@@ -51,10 +51,33 @@ function paceInfo(){
     <p>${pt('Boşluk ve noktalama dahil her beş karakter bir standart kelimedir. Yazdığın son kelimenin bir kısmı da sayılır. Net hız için düzeltilmemiş her hatada toplamdan bir kelime düşülür ve kalan sayı dakikaya bölünür.','Five characters, including spaces and punctuation, equal one standard word. A partial last word counts too. Deduct one word per uncorrected error and divide by the time in minutes to get net WPM.')}</p>
     <p>${pt('Doğruluk, doğru karakterlerin yazdığın karakterlere oranıdır. Örneğin ş yerine s yazarsan bir hata sayılır. Düzeltirsen ceza kalkar. Bir dakikada 250 karakter ve 10 hatayla brüt hız 50 WPM, net hız 40 WPM ve doğruluk %96 olur.','Accuracy is the percentage of characters that match. Typing s for ş counts as an error until corrected. With 250 characters and 10 errors in one minute you get 50 gross WPM, 40 net WPM and 96% accuracy.')}</p></details>`);
 }
+function rankingReason(r){
+  if(r.v!==PACE_VERSION)return pt('Eski puanlama sıralamaya girmez.','Legacy scores are excluded.');
+  if(paceSeconds(r)!==60||r.flags!==3)return pt('Sıralama için 60 saniye, büyük harf ve noktalama açık olmalı.','Choose 60 seconds with capitals and punctuation for rankings.');
+  if(r.chars>1500)return pt('Sıralama sınırı 1.500 karakter.','Ranking limit is 1,500 characters.');
+  if(r.chars<=r.bad)return pt('En az bir doğru karakter gerekli.','At least one correct character is required.');
+  const me=tfCommunity.profile;
+  if(!me)return pt('Test koşulları uygun. Sıralama için çevrimiçi profil gerekir.','Eligible settings. Rankings require an online profile.');
+  if(!me.listed||!me.ranking)return pt('Test koşulları uygun. Profilin veya sıralama iznin kapalı.','Eligible settings. Public profile or ranking is off.');
+  return pt('Test koşulları uygun. Yalnız eşitlenen sonuçlar değerlendirilir.','Eligible settings. Only synced results count.');
+}
+function rankingNote(){
+  return `<details class="tf-explain"><summary>${pt('Sıralamaya uygun en iyi test','Best eligible ranked test')}</summary>
+  <p>${pt('Hesabına eşitlenen son 300 oturum sayılır. Hikâyeler ve antrenmanlar da bu sayıya dahildir. Daha eski bir rekor cihazında kalabilir.','Your last 300 synced sessions include stories and training. An older personal best may remain on this device.')}</p>
+  <p>${pt('Açık profil ve sıralama izni gerekir. Her dilde güncel standart 60 sn testleri arasından en fazla 1.500 karakter ve en az bir doğru karakter içerenler karşılaştırılır. Önce net hız, sonra doğruluk, ardından hesabındaki daha eski test seçilir. İlk 50 gösterilir. Sonuçlar cihazda ölçülür ve doğrulanmaz.','Requires a public profile and opt-in. Current standard 60 s tests in each language need at least one correct character and at most 1,500 characters. Net speed wins, then accuracy, then your earlier test. Only the top 50 are shown. Device scores are unverified.')}</p></details>`;
+}
+function scoreExplanation(r){
+  const clean=r.bad===0?pt('Son metinde hata kalmadı.','No errors remain.'):pt(`${r.bad} hata kaldı.`,`${r.bad} errors remain.`);
+  return `<p>${pt(`${r.fixed} konumu düzelttin. ${r.edits} kez sildin.`,`${r.fixed} positions corrected. ${r.edits} deletions.`)} ${clean}</p>
+    <p>${pt('Düzeltme süre alır. Aynı konumu tekrar silmek ek puan kaybettirmez. Grafikte her 10 saniyede bir, başlangıçtan o ana kadarki net hız gösterilir.','Corrections cost time. Editing the same position again adds no penalty. Each 10-second point shows net speed since the start.')}</p>
+    <p>${pt('Brüt','Gross')} = ${r.chars} × 12 / ${paceSeconds(r)} · Net = max(0, ${r.chars} − 5 × ${r.bad}) × 12 / ${paceSeconds(r)} · ${pt('Doğruluk','Accuracy')} = 100 × ${r.chars-r.bad} / ${r.chars}</p>
+    <p>${pt('Antrenman ve hikâyede ham hız ve doğruluk, silinen girişleri de içerir.','In training and stories, raw speed and accuracy also include deleted keystrokes.')}</p>`;
+}
 function paceHistory(){
   const rows=v5State.tests.slice().reverse();
   v5Open(pt('Test geçmişi','Speed test history'),`
     <p>${pt('Her süre, dil ve yazım ayarı için son 40 test ve kişisel rekor saklanır. Eski puanlamayla alınan sonuçlar ayrı tutulur. Bir sonucu seçerek ayrıntılarını görebilirsin.','The last 40 tests and best score are kept for each duration, language and rule set. Legacy scores are kept separately. Select a result to inspect it.')}</p>
+    ${rankingNote()}
     <div class="v5-list">${rows.map((r,i)=>{
       const s=paceScore(r);
       return `<button class="v5-pick" data-pace-row="${i}"><span>${paceLabel(r)}<small>${r.day?pt('Günün testi · ','Daily test · '):''}${fmtHistDate(r.date)}${r.v!==PACE_VERSION?pt(' · Eski puanlama',' · Legacy score'):''}</small></span><span class="pace-history-score">${paceNumber(s.net)} WPM<small>${pacePercent(s.accuracy)}</small></span></button>`;
@@ -309,7 +332,9 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
     <div class="pace-numbers">
       ${metric(pt('Net hız','Net speed'),'WPM')}
       ${metric(pt('Doğruluk','Accuracy'))}
+      <details class="tf-explain tf-formula"><summary>${pt('Nasıl hesaplandı?','How is this calculated?')}</summary>
       ${metric(pt('Brüt hız','Gross speed'),'WPM')}
+      ${legacy?pt('Bu kayıt özgün puanlamasını korur.','This record retains its original scoring.'):scoreExplanation(row)}</details>
       ${metric(row.v===1?pt('Hatalı kelime','Incorrect words'):pt('Hatalı karakter','Incorrect characters'))}
     </div>
     <div class="pace-plot">
@@ -326,10 +351,12 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
       ${row.v===1?'':`<span>${row.chars-row.bad} / ${row.chars} ${pt('doğru karakter','correct characters')}</span>
       <span>${row.fixed} ${pt('düzeltilen hata','corrected errors')}</span>`}
       <span>${row.edits} ${pt('silme','deletions')}</span>
-      <span>${pt('Rekor','Best')} ${paceNumber(paceScore(best||row).net)} WPM</span>
+      <span>${pt('Bu cihazdaki kişisel rekor','Personal best on this device')} ${best?paceNumber(paceScore(best).net):'—'} WPM</span>
     </div>
+    <p class="rank-reason">${rankingReason(row)}</p>
+    ${rankingNote()}
     <div class="tf-actions">
-     <button class="tf-btn action" id="paceAgain">${tfIcon('repeat')}${row.day?pt('Tekrar dene','Try again'):legacy?pt('Yeni kurallarla yaz','Try new rules'):opponent?pt('Tekrar yarış','Race again'):pt('Yeni test','New test')}</button>
+     <button class="tf-btn action" id="paceAgain" >${tfIcon('repeat')}${row.day?pt('Tekrar dene','Try again'):legacy?pt('Yeni kurallarla yaz','Try new rules'):opponent?pt('Tekrar yarış','Race again'):pt('Yeni test','New test')}</button>
      ${legacy?'':`<button class="tf-btn" id="paceChallenge">${tfIcon('friends')}${pt('Arkadaşına meydan oku','Challenge a friend')}</button>`}
     </div>
     <div class="pace-links">
