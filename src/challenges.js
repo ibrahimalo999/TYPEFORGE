@@ -31,7 +31,7 @@ function raceDecode(input){
   const [code,trace,check,...extra]=raw.split('~');
   if(extra.length||!trace||check!==v5Hash(code+'~'+trace))fail();
   const row=paceDecode(code), parts=trace.split('.');
-  if(row.v!==PACE_VERSION||parts.length!==paceSeconds(row)/10||
+  if(row.v===1||parts.length!==paceSeconds(row)/10||
     parts.some(s=>!/^[a-z0-9]{1,4}$/.test(s)||parseInt(s,36)>600000))fail();
   row.splits=parts.map(s=>parseInt(s,36)/10);
   if(Math.round(row.splits.at(-1)*10)!==Math.round(paceScore(row).net*10))fail();

@@ -1,6 +1,12 @@
 // TF6.1 recorded incorrect words, TF6.2 records incorrect characters.
 // Never reinterpret or rank a historical score against a new scoring method.
-const PACE_VERSION = 2;
+const PACE_VERSION = 3;
+const PRACTICE_VERSION = 4;
+// Five retained characters make one standard word. Each remaining typo
+// deducts one word BEFORE converting to minutes. Editing only costs time.
+function netTypingRate(chars,bad,seconds){
+  return seconds>0 ? Math.max(0,chars-5*bad)*12/seconds : 0;
+}
 const PACE_DURATION = 120;
 const PACE_DURATIONS = [30,60,90,120];
 // Older TF6 scores and invitations always ran for two minutes.
@@ -9,10 +15,10 @@ const PACE_LIMIT = 40; // recent runs per language and ruleset, plus the best if
 function paceGroup(r) { return [r.v,r.lang,r.flags,paceSeconds(r)].join('.'); }
 function paceScore(r, seconds = paceSeconds(r)) {
   const {v = PACE_VERSION, chars, bad}=r;
-  const net = Math.max(0, chars - (v === 1 ? 5 : 1) * bad);
+  const matches=Math.max(0,chars-(v===1?5:1)*bad);
   return {
-    gross: chars * 12 / seconds, net: net * 12 / seconds,
-    accuracy: chars ? net * 100 / chars : 0
+    gross: chars * 12 / seconds, net: v===2 ? matches*12/seconds : netTypingRate(chars,bad,seconds),
+    accuracy: chars ? matches * 100 / chars : 0
   };
 }
 function paceCompare(a,b) {
@@ -37,11 +43,11 @@ function paceStore(r) {
 }
 function paceValidateHistory(rows=[]) {
   const fail=()=>{throw Error('Test geçmişi geçersiz.');};
-  if(!Array.isArray(rows)||rows.length>8*(1+PACE_DURATIONS.length)*(PACE_LIMIT+1))fail();
+  if(!Array.isArray(rows)||rows.length>8*(1+2*PACE_DURATIONS.length)*(PACE_LIMIT+1))fail();
   const whole=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
   return rows.map(r=>{
-    if (!r || ![1,PACE_VERSION].includes(r.v) ||
-        (r.v===PACE_VERSION && (!whole(r.fixed,r.chars-r.bad)||r.fixed>r.edits)) || !['tr','en'].includes(r.lang) || !whole(r.flags,3) ||
+    if (!r || ![1,2,PACE_VERSION].includes(r.v) ||
+        (r.v>=2 && (!whole(r.fixed,r.chars-r.bad)||r.fixed>r.edits)) || !['tr','en'].includes(r.lang) || !whole(r.flags,3) ||
         !whole(r.seed,0xffffffff) || !whole(r.chars,50000) || !whole(r.bad,r.chars) ||
         !whole(r.date,8640000000000000) || !whole(r.edits,100000) ||
         !Array.isArray(r.splits) || !PACE_DURATIONS.includes(paceSeconds(r)) ||
@@ -49,7 +55,7 @@ function paceValidateHistory(rows=[]) {
         r.splits.some(n=>!Number.isFinite(n)||n<0||n>60000))fail();
     const {v,lang,flags,seed,chars,bad,date,edits,splits}=r;
     const row={v,lang,flags,seed,chars,bad,date,edits,splits:[...splits]};
-    if(v===PACE_VERSION)row.fixed=r.fixed;
+    if(v>=2)row.fixed=r.fixed;
     if(r.duration!==undefined)row.duration=r.duration;
     if(r.keys!==undefined)row.keys=validatePaceKeys(r.keys,r.chars);
     if(r.day!==undefined){
@@ -93,7 +99,7 @@ function paceDecode(code) {
     const [version,lang,flags,seed,chars,bad,seconds]=parts;
     const duration=seconds===undefined?PACE_DURATION:Number(seconds);
     if((seconds===undefined || (version!=='1' && String(duration)===seconds && PACE_DURATIONS.includes(duration))) &&
-      check===v5Hash(parts.join('.')) && (version==='1'||version===String(PACE_VERSION)) && ['tr','en'].includes(lang) &&
+      check===v5Hash(parts.join('.')) && (version==='1'||version==='2'||version===String(PACE_VERSION)) && ['tr','en'].includes(lang) &&
       [flags,seed,chars,bad].every(n=>/^(0|[1-9]\d{0,9})$/.test(n)) &&
       +flags<=3 && +seed<=0xffffffff && +chars>0 && +chars<=50000 && +bad<=+chars){
       return {v:+version,lang,flags:+flags,seed:+seed,chars:+chars,bad:+bad,...(seconds===undefined?{}:{duration})};

@@ -26,6 +26,12 @@ const {DB}=require('./profile-db.cjs')();
     });
     await page.goto(base+'/'+hash);
     if(!hash){
+      if(!user){
+        assert(await page.isVisible('#entryGate'));
+        assert(!await page.isVisible('#langGate'));
+        await page.tap('#entryGuest');
+      }
+      await page.waitForSelector('#entryGate',{state:'hidden'});
       await page.tap('[data-lang='+lang+']');
       await page.waitForSelector('#langGate',{state:'hidden'});
       await page.locator('[data-v5=profile]').first().tap();
@@ -58,7 +64,9 @@ const {DB}=require('./profile-db.cjs')();
   await guest.waitForSelector('.pf-face img');
   await guest.fill('#v5Name','Deniz');await guest.fill('#pfFamily','Can');
   await guest.tap('#v5ProfileSave');
-  await guest.reload();await guest.waitForSelector('#v5Avatar img');
+  await guest.reload();
+  assert(!await guest.isVisible('#entryGate'));
+  await guest.waitForSelector('#v5Avatar img');
   assert.equal(await guest.evaluate(()=>v5State.family),'Can');
   await guest.close();
   console.log('PASS Worker assets, guest mode, private local photo with surname and reload');

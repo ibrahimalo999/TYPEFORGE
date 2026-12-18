@@ -37,15 +37,18 @@ function result(r){
     check([30,60,90,120].includes(r.duration)&&count(r.flags,0,3)&&count(r.seed,0,4294967295));
     check(count(r.chars,1,50000)&&count(r.bad,0,r.chars)&&count(r.fixed,0,r.chars-r.bad));
     check(Array.isArray(r.splits)&&r.splits.length===r.duration/10&&r.splits.every(x=>Number.isFinite(x)&&x>=0&&x<=60000));
-    check(Math.abs(r.splits.at(-1)-(r.chars-r.bad)*12/r.duration)<.051);
+    const v=r.v===undefined?2:r.v;
+    check(v===2||v===3);
+    const net=Math.max(0,r.chars-(v===3?5:1)*r.bad)*12/r.duration;
+    check(Math.abs(r.splits.at(-1)-net)<.051);
     return {...base,id:'t-'+r.date+'-'+r.seed,flags:r.flags,seed:r.seed,chars:r.chars,bad:r.bad,
       duration:r.duration,fixed:r.fixed,edits:count(r.edits,r.fixed,100000)?r.edits:r.fixed,
-      splits:r.splits,v:2};
+      splits:r.splits,v};
   }
   check(['training','story'].includes(r.kind)&&typeof r.id==='string'&&/^p-[a-zA-Z0-9_-]{1,72}$/.test(r.id));
   for(const key of ['wpm','acc','elapsed'])check(Number.isFinite(r[key])&&r[key]>=0);
   check(r.wpm<=3000&&r.acc<=100&&r.elapsed<=86400);
-  return {...base,id:r.id,wpm:r.wpm,acc:r.acc,elapsed:r.elapsed};
+  return {...base,id:r.id,metricsVersion:r.metricsVersion===4?4:3,wpm:r.wpm,acc:r.acc,elapsed:r.elapsed};
 }
 const columns='p.handle,p.given,p.family,p.avatar,p.frame,p.xp,p.photo';
 const counters=`(SELECT count(*) FROM tf_edges e JOIN tf_people q ON q.account=e.src WHERE e.dst=p.account AND q.listed=1) followers,
@@ -76,12 +79,15 @@ async function api(request,env,url){
     const filter=friends?`AND (p.owner=? OR EXISTS(SELECT 1 FROM tf_people a JOIN tf_edges e ON e.src=a.account
       JOIN tf_edges b ON b.dst=a.account AND b.src=e.dst WHERE a.owner=? AND e.dst=p.account))`:'';
     // Rank a single best standard 60 s result per person. Ties use accuracy.
-    const rows=await list(`WITH ranks AS (
-      SELECT account,correct,total,row_number() OVER(PARTITION BY account ORDER BY correct DESC,total ASC,stamp ASC) AS n
-      FROM tf_results WHERE lang=? AND correct IS NOT NULL)
+    const rows=await list(`WITH scores AS (
+      SELECT account,correct,total,stamp,max(0,5*correct-4*total) AS net,1.0*correct/total AS accuracy
+      FROM tf_results WHERE lang=? AND correct IS NOT NULL AND json_extract(summary,'$.v')=3),
+      ranks AS (
+      SELECT *,row_number() OVER(PARTITION BY account ORDER BY net DESC,accuracy DESC,stamp ASC) AS n
+      FROM scores)
       SELECT ${columns},r.correct,r.total FROM ranks r JOIN tf_people p USING(account)
       WHERE p.ranking=1 AND p.listed=1 AND r.n=1 ${filter}
-      ORDER BY r.correct DESC,r.total ASC,p.handle LIMIT 50`,lang,...(friends?[owner,owner]:[]));
+      ORDER BY r.net DESC,r.accuracy DESC,p.handle LIMIT 50`,lang,...(friends?[owner,owner]:[]));
     return reply({rows});
   }
   if(get&&path==='search'){

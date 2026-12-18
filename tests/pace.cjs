@@ -40,19 +40,22 @@ async function load(browser, lang) {
           const info=await p.evaluate(spec=>{
             const words=paceWords(spec);
             return [words.length,words.join(' '),paceGroup(spec)];
-          },{lang,flags,v:2,seed:43221});
+          },{lang,flags,v:3,seed:43221});
           assert(info[0]>1000);
           assert.equal(/[A-ZÇĞİÖŞÜ]/.test(info[1]),Boolean(flags&2));
           assert.equal(/[.,?']/.test(info[1]),Boolean(flags&1));
-          assert.equal(info[2],['2',lang,flags,120].join('.'));
+          assert.equal(info[2],['3',lang,flags,120].join('.'));
         }
       }
       await p.click('#testInfo');
       assert.match(await p.locator('.pace-sample').textContent(),/İzmir'deki/);
       await p.click('#v5Close');
     });
-    await check('Character scoring counts spaces, punctuation and the last fragment without a word penalty', async()=>{
+    await check('Versioned scoring counts spaces, punctuation and the last fragment', async()=>{
       const score = await p.evaluate(()=>paceScore({v:2,chars:600,bad:4}));
+      const current=await p.evaluate(()=>paceScore({chars:250,bad:10,duration:60}));
+      assert.deepEqual(current,{gross:50,net:40,accuracy:96});
+      assert.deepEqual(await p.evaluate(()=>[30,60,90,120].map(d=>paceScore({chars:195,bad:3,duration:d}).net)),[72,36,24,18]);
       assert.equal(score.gross,60);
       assert.equal(score.net,59.6);
       assert.equal(score.accuracy.toFixed(1),'99.3');
@@ -103,7 +106,7 @@ async function load(browser, lang) {
         paceTick();
         return v5State.tests.pop();
       });
-      assert.deepEqual([row.v,row.chars,row.bad,row.fixed,row.edits],[2,2,1,1,2]);
+      assert.deepEqual([row.v,row.chars,row.bad,row.fixed,row.edits],[3,2,1,1,2]);
       assert.match(await p.innerText('.pace-details'),/1 düzeltilen hata/);
       await p.waitForFunction(()=>document.querySelectorAll('.pace-value')[1].textContent==='%50');
       assert.match(await p.innerText('.pace-numbers'),/%50/);
@@ -128,9 +131,23 @@ async function load(browser, lang) {
       await p.fill('#v5Code',old.code);
       await p.click('#v5Join');
       await p.click('#paceLegacyPlay');
-      assert.deepEqual(await p.evaluate(()=>[paceRun.spec.v,paceRun.spec.seed,paceRun.opponent]),[2,123,null]);
+      assert.deepEqual(await p.evaluate(()=>[paceRun.spec.v,paceRun.spec.seed,paceRun.opponent]),[3,123,null]);
       await p.click('#paceExit');
       await p.evaluate(()=>{v5State.tests=[];paceStats();});
+    });
+    await check('Previous character scores, backups and timed race links stay readable',async()=>{
+      const old=await p.evaluate(()=>{
+        const row={v:2,lang:'tr',duration:60,flags:3,seed:42,chars:250,bad:10,fixed:1,edits:1,date:Date.now(),splits:Array(6).fill(48)};
+        const [copy]=paceValidateHistory([row]);
+        const link=raceLink(copy);
+        const score=paceScore(raceDecode(link));
+        paceJoin(link);
+        return {score,fixed:copy.fixed};
+      });
+      assert.deepEqual(old,{score:{net:48,gross:50,accuracy:96},fixed:1});
+      await p.click('#paceLegacyPlay');
+      assert.deepEqual(await p.evaluate(()=>[paceRun.spec.v,paceRun.spec.duration,paceRun.spec.seed,paceRun.opponent]),[3,60,42,null]);
+      await p.click('#paceExit');
     });
     await check('A cancelled test cannot write a record and a paste cannot start the clock', async()=>{
       await p.click('#enterTest');
@@ -191,7 +208,7 @@ async function load(browser, lang) {
       await p.click('#v5Close');
       await p.click('#paceChallenge');
       code=await p.inputValue('#v5Outgoing');
-      assert.match(code,/^TF6\.2\.tr\.1\.\d+\.\d+\.0\.[a-z0-9]+$/);
+      assert.match(code,/^TF6\.3\.tr\.1\.\d+\.\d+\.0\.[a-z0-9]+$/);
       await p.click('#v5Close');
       await p.click('#paceExit');
       assert.match(await p.locator('#testStats').textContent(),/%100/);

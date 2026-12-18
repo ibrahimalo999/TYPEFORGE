@@ -6,13 +6,15 @@ const {version}=require('../package.json');
 const out='build/web';
 fs.mkdirSync(out,{recursive:true});
 const html=fs.readFileSync('TypeForge.html','utf8');
-const extras=`<meta name="typeforge-api" content="/api/tf/">
+const entry=fs.readFileSync('pwa/entry.html','utf8');
+const extras=`<style>${fs.readFileSync('pwa/entry.css','utf8')}</style>
+<meta name="typeforge-api" content="/api/tf/">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" href="./icon-192.png">
 <meta name="theme-color" content="#101113">
 <meta name="apple-mobile-web-app-capable" content="yes">`;
-const index=html.replace('</head>',extras+'\n</head>');
+const index=html.replace('<body>','<body>'+entry).replace('</head>',extras+'\n</head>');
 const names=['manifest.webmanifest','icon-192.png','icon-512.png'];
 const worker=fs.readFileSync('pwa/sw.js','utf8').replaceAll('__VERSION__',version);
 const hash=crypto.createHash('sha256').update(index).update(worker);

@@ -6,7 +6,7 @@ try{
 }catch(e){}
 const tfOriginalTitle=document.title;
 const tfTextSources=new WeakMap(),tfAttributeSources=new WeakMap();
-const tfUiExcluded='script,style,#word-wrap,#manualKeyboard,#keymap,#langGate,#pace,.tf-person,[data-text-picker],[data-story-copy]';
+const tfUiExcluded='script,style,#word-wrap,#manualKeyboard,#keymap,#entryGate,#langGate,#pace,.tf-person,[data-text-picker],[data-story-copy]';
 const tfUiTextExcluded=tfUiExcluded+',#v5Name,#v5Code,#v5Outgoing';
 function interfaceLang(){try{return UI_LANG;}catch(e){return LANG;}}
 function tfText(value){
@@ -17,7 +17,7 @@ function tfText(value){
   else if((m=s.match(/^Sonraki seviyeye (\d+) XP$/)))out=m[1]+' XP to the next level';
   else if((m=s.match(/^(.*), bugün senin ritmin nasıl\? Bir hikâyeye dal ya da kendi rekorunun peşine düş\.$/)))out=m[1]+", what's your rhythm today? Dive into a story or chase your own best.";
   else if((m=s.match(/^%([\d.]+) doğruluk$/)))out=m[1]+'% accuracy';
-  else if((m=s.match(/^(\d+) WPM · %(\d+) doğruluk\. Sıradaki hamle senin\.$/)))out=m[1]+' WPM · '+m[2]+'% accuracy. Your move next.';
+  else if((m=s.match(/^([\d.,]+) WPM · %(\d+) doğruluk\. Sıradaki hamle senin\.$/)))out=m[1]+' WPM · '+m[2]+'% accuracy. Your move next.';
   else if((m=s.match(/^Seçili: (.*?)\. XP için turu en az 25 doğru karakter ve 2 saniyeyle tamamla\.(.*)$/)))out='Selected: '+tfText(m[1])+'. Finish a round with at least 25 correct characters and 2 seconds to earn XP. Accuracy and daily quests add more XP. Repeating the same text on the same day gives no extra XP.';
   else if((m=s.match(/^(\d+)\/4 son keşfedildi · kaldığın bölümü aç$/)))out=m[1]+'/4 endings discovered · resume your chapter';
   else if((m=s.match(/^(\d+)\/4 farklı son keşfedildi\. Başka bir karar, başka bir hikâye\.$/)))out=m[1]+'/4 different endings discovered. A different choice, a different story.';
@@ -30,7 +30,7 @@ function tfText(value){
   else if((m=s.match(/^Akış · (\d+)$/)))out='Flow · '+m[1];
   else if((m=s.match(/^(\d+) karakter (öndesin|geridesin)$/)))out=m[1]+' characters '+(m[2]==='öndesin'?'ahead':'behind');
   else if((m=s.match(/^(.*?) ile meydan okuma$/)))out='Challenge with '+m[1];
-  else if((m=s.match(/^Sen: (\d+) WPM · %(\d+) doğruluk\. (.*?): (\d+) WPM · %(\d+) doğruluk\.\s*(.*)$/)))out='You: '+m[1]+' WPM · '+m[2]+'% accuracy. '+tfText(m[3])+': '+m[4]+' WPM · '+m[5]+'% accuracy.'+(m[6]?' This round ended early; the durations may differ.':'');
+  else if((m=s.match(/^Sen: ([\d.,]+) WPM · %(\d+) doğruluk\. (.*?): ([\d.,]+) WPM · %(\d+) doğruluk\.\s*(.*)$/)))out='You: '+m[1]+' WPM · '+m[2]+'% accuracy. '+tfText(m[3])+': '+m[4]+' WPM · '+m[5]+'% accuracy.'+(m[6]?' This round ended early; the durations may differ.':'');
   else if((m=s.match(/^(\d+) gerçek satır doğrulandı · ilk (\d+) kelimede harf kapsamı tamam\.(.*)$/)))out=m[1]+' displayed lines verified · all selected letters appear in the first '+m[2]+' words.'+tfText(m[3]);
   else if((m=s.match(/^Kapsama için (\d+|bazı) yapay kelime kullanıldı\.$/)))out=(m[1]==='bazı'?'Some':m[1])+' synthetic words were needed for coverage.';
   else if((m=s.match(/^İlk 40 kelimede kapsama: (\d+\/\d+) harf · doğru yazdığın (\d+\/\d+)$/)))out='First 40 words: '+m[1]+' letters covered · correctly typed '+m[2];
@@ -62,7 +62,7 @@ function tfTranslateNode(node){
  const output=tfText(source);tfTextSources.set(node,{source,output});if(current!==output)node.nodeValue=output;
 }
 function tfTranslateElement(el){
- if(!(el instanceof Element)||el.closest('script,style,#langGate'))return;
+ if(!(el instanceof Element)||el.closest('script,style,#entryGate,#langGate'))return;
  let records=tfAttributeSources.get(el);if(!records){records={};tfAttributeSources.set(el,records);}
  for(const key of ['title','placeholder','aria-label']){const current=el.getAttribute(key);if(!current)continue;const old=records[key],source=old&&current===old.output?old.source:current,output=tfText(source);records[key]={source,output};if(current!==output)el.setAttribute(key,output);}
 }

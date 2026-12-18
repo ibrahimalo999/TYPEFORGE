@@ -1,0 +1,62 @@
+<dialog id="entryGate" aria-labelledby="entryHeading" aria-describedby="entrySummary">
+  <div class="lang-gate-inner">
+    <div class="tf-brand"><i data-icon="brand"></i>TypeForge</div>
+    <div class="tf-board" aria-hidden="true"></div>
+    <div class="entry-content">
+      <h1 id="entryHeading"></h1>
+      <p id="entrySummary"></p>
+      <button id="entryGoogle" disabled>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="4">
+          <path d="M19 5.3A9.5 9.5 0 0 0 3.5 8" stroke="#ea4335"/>
+          <path d="M3.5 7.9A9.5 9.5 0 0 0 3.5 16.1" stroke="#fbbc05"/>
+          <path d="M3.5 16a9.5 9.5 0 0 0 15 3" stroke="#34a853"/>
+          <path d="M18.4 19.1c2-1.8 3-4 3-7H12" stroke="#4285f4"/>
+        </svg>
+        <span></span><small></small>
+      </button>
+      <button id="entryGuest" autofocus><i data-icon="user"></i><span></span><i data-icon="arrow"></i></button>
+      <p id="entryHint"></p>
+    </div>
+  </div>
+</dialog>
+<script>
+(function entryScreen(){
+  const dialog=document.getElementById('entryGate');
+  const returning=new URLSearchParams(location.search).get('tf')==='profile';
+  if(returning||/^#(@|race=)/.test(location.hash))return;
+  let lang=navigator.language.toLowerCase().startsWith('tr')?'tr':'en';
+  try{
+    if(sessionStorage.getItem('tf_guest')==='1')return;
+    const saved=localStorage.getItem('tf_lang');
+    if(['tr','en'].includes(saved))lang=saved;
+  }catch{}
+  const t=(tr,en)=>lang==='tr'?tr:en;
+  dialog.lang=lang;
+  dialog.querySelector('h1').textContent=t('Hoş geldin','Welcome');
+  dialog.querySelector('#entrySummary').textContent=t('Nasıl devam etmek istersin?','How would you like to continue?');
+  dialog.querySelector('#entryGoogle span').textContent=t('Google ile giriş yap','Sign in with Google');
+  dialog.querySelector('#entryGoogle small').textContent=t('Henüz açık değil','Unavailable');
+  dialog.querySelector('#entryGuest span').textContent=t('Misafir olarak devam et','Continue as guest');
+  dialog.querySelector('#entryHint').textContent=t('Hesap gerekmez. Misafir sonuçların bu tarayıcıda saklanır.','No account needed. Guest results stay in this browser.');
+  dialog.oncancel=e=>e.preventDefault();
+  dialog.showModal();
+  document.addEventListener('DOMContentLoaded',()=>{
+    const close=()=>{
+      dialog.close();
+      const next=document.querySelector('#langGate [data-lang='+lang+']');
+      if(next.getClientRects().length)next.focus({preventScroll:true});
+      else document.getElementById('enterTest').focus({preventScroll:true});
+    };
+    const guest=document.getElementById('entryGuest');
+    guest.focus({preventScroll:true});
+    guest.onclick=()=>{
+      if(tfCommunity.signed)return close();
+      tfGuestOnly=true;
+      tfCommunity.ready=true;
+      try{sessionStorage.setItem('tf_guest','1');}catch{}
+      close();
+    };
+    tfFirstLoad.then(()=>{if(dialog.open&&tfCommunity.signed)close();});
+  },{once:true});
+})();
+</script>

@@ -1,0 +1,26 @@
+html:has(#entryGate[open]){overflow:hidden}
+body:has(#entryGate[open]) #langGate{visibility:hidden}
+#entryGate{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:clamp(12px,3vw,32px);overflow:auto;border:0;background:var(--paper);color:var(--fg);font:500 15px/1.5 Inter,system-ui}
+#entryGate[open]{display:flex}
+#entryGate::backdrop{background:var(--paper)}
+#entryGate .entry-content{width:min(380px,51%);margin-top:clamp(44px,7vw,80px)}
+#entryGate h1{font:650 clamp(34px,5vw,52px)/1.1 Inter,system-ui;letter-spacing:-.05em;margin:0}
+#entrySummary{color:var(--dim);margin:12px 0 30px;font-size:16px}
+#entryGate button{width:100%;min-height:58px;border-radius:12px;display:flex;align-items:center;gap:12px;padding:14px 18px;font-weight:600;letter-spacing:-.02em;text-align:left;border:1px solid var(--edge)}
+#entryGate button small,#entryGate [data-icon=arrow]{margin-left:auto}
+#entryGoogle{background:var(--paper);color:var(--fg)}
+#entryGoogle:disabled{color:var(--dim);cursor:default}
+#entryGoogle small{font-size:11px;letter-spacing:0}
+#entryGuest{margin-top:13px;background:var(--hot);color:var(--paper);cursor:pointer;transition:filter .18s ease}
+#entryGuest:hover{filter:brightness(1.1)}
+#entryHint{margin:18px 0 0;color:var(--dim);font-size:13px;line-height:1.6;text-wrap:pretty}
+@media(max-width:720px){
+  #entryGate .entry-content{width:100%;margin-top:92px}
+  #entryGate .tf-board{width:50%;height:161px;inset:-5px 0 auto auto;mask-image:linear-gradient(black 55%,transparent 99%)}
+  #entryGate button{padding:12px 14px;gap:10px;font-size:14px}
+}
+@media(max-width:365px){
+  #entryGate .lang-gate-inner{padding:22px 16px}
+  #entryGate button{padding:10px;gap:8px;font-size:13px}
+  #entryGoogle small{font-size:10px}
+}

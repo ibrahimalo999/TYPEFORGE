@@ -8,7 +8,7 @@ const cardLooks = [
 function v5DrawCard(canvas, result, cardName = '', look = cardLooks[0]) {
   const c=canvas.getContext('2d'), {accent,glow,base}=look;
   const r=result.pace, score=r && paceScore(r);
-  const speed=r?paceNumber(score.net):String(result.wpm);
+  const speed=r?paceNumber(score.net):paceNumber(result.wpm);
   const accuracy=pacePercent(r?score.accuracy:result.acc);
   const raw=r?score.gross:result.rawWpm;
   const samples=r?r.splits:result.wpmSamples;

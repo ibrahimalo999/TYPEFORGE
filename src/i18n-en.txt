@@ -227,7 +227,7 @@ Gemini API anahtarı|||Gemini API key
 Geçmişi bir dosyaya kaydet|||Export history to a file
 Başka bir kopyadan geçmiş yükle|||Import history from another copy
 Geçmiş listesine dön|||Return to history
-Yalnızca hedefle birebir eşleşen, silinmemiş karakterler ve yazılan boşluklar sayılır. Yanlış tuş WPM kazandırmaz.|||Only retained characters matching the target and correctly typed spaces count. Incorrect keys do not increase WPM.
+Beş karakter bir kelime sayılır. Düzeltilmeden kalan her hata toplamdan bir kelime düşürür.|||Five characters count as one word. Each uncorrected error deducts one word from the total.
 Yanlış ve sonradan silinen girişler dahil tüm yazma denemeleri.|||All typing attempts, including incorrect and subsequently deleted input.
 Rengin ne bugün?|||What's your color today?
 Bir görünüm paketi seç. Yazma alanı, imleç ve tuş sesi birlikte değişsin. Sesin açık veya kapalı olması senin kontrolünde kalır.|||Choose a look. The writing canvas, caret and sound pack change together. Turning sound on or off is still up to you.

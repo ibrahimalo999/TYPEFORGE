@@ -48,8 +48,8 @@ function paceInfo(){
     <blockquote class="pace-sample">${sample}</blockquote>
     <p>${pt('Satırlar kendiliğinden ilerler. Duraklatma ve yapıştırma kapalıdır.','Lines wrap automatically. Pausing and pasting are disabled.')}</p>
     <p>${pt('Cümle başları ve özel adlar doğal biçimde yazılır. Kullanılan işaretler nokta, virgül, soru işareti ve düz kesmedir. Her süre, yazım ayarı ve dil için ayrı rekor tutulur.','Sentences and proper names use natural capitalization. Texts may contain periods, commas, question marks and straight apostrophes. Each duration, language and rule combination has its own record.')}</p>
-    <p>${pt('Boşluk ve noktalama dahil her beş karakter bir standart kelimedir. Brüt hız yazdığın tüm karakterleri, net hız yalnızca doğru karakterleri sayar. Son kelimenin yazdığın kısmı da sayılır.','Five characters, including spaces and punctuation, equal one standard word. Gross speed counts all remaining characters, net speed counts correct characters only. The part of the final word you typed counts too.')}</p>
-    <p>${pt('Doğruluk, doğru karakterlerin yazdığın karakterlere oranıdır. Düzelttiğin hatalar ayrıca gösterilir. Örneğin iki dakikada 600 karakter ve 4 hata, 59,6 net WPM ve %99,3 doğruluk verir.','Accuracy is the percentage of characters that match. Corrected errors are shown separately. For example, 600 characters with 4 errors in two minutes give 59.6 net WPM and 99.3% accuracy.')}</p></details>`);
+    <p>${pt('Boşluk ve noktalama dahil her beş karakter bir standart kelimedir. Yazdığın son kelimenin bir kısmı da sayılır. Net hız için düzeltilmemiş her hatada toplamdan bir kelime düşülür ve kalan sayı dakikaya bölünür.','Five characters, including spaces and punctuation, equal one standard word. A partial last word counts too. Deduct one word per uncorrected error and divide by the time in minutes to get net WPM.')}</p>
+    <p>${pt('Doğruluk, doğru karakterlerin yazdığın karakterlere oranıdır. Örneğin ş yerine s yazarsan bir hata sayılır. Düzeltirsen ceza kalkar. Bir dakikada 250 karakter ve 10 hatayla brüt hız 50 WPM, net hız 40 WPM ve doğruluk %96 olur.','Accuracy is the percentage of characters that match. Typing s for ş counts as an error until corrected. With 250 characters and 10 errors in one minute you get 50 gross WPM, 40 net WPM and 96% accuracy.')}</p></details>`);
 }
 function paceHistory(){
   const rows=v5State.tests.slice().reverse();
@@ -57,7 +57,7 @@ function paceHistory(){
     <p>${pt('Her süre, dil ve yazım ayarı için son 40 test ve kişisel rekor saklanır. Eski puanlamayla alınan sonuçlar ayrı tutulur. Bir sonucu seçerek ayrıntılarını görebilirsin.','The last 40 tests and best score are kept for each duration, language and rule set. Legacy scores are kept separately. Select a result to inspect it.')}</p>
     <div class="v5-list">${rows.map((r,i)=>{
       const s=paceScore(r);
-      return `<button class="v5-pick" data-pace-row="${i}"><span>${paceLabel(r)}<small>${r.day?pt('Günün testi · ','Daily test · '):''}${fmtHistDate(r.date)}${r.v===1?pt(' · Eski puanlama',' · Legacy score'):''}</small></span><span class="pace-history-score">${paceNumber(s.net)} WPM<small>${pacePercent(s.accuracy)}</small></span></button>`;
+      return `<button class="v5-pick" data-pace-row="${i}"><span>${paceLabel(r)}<small>${r.day?pt('Günün testi · ','Daily test · '):''}${fmtHistDate(r.date)}${r.v!==PACE_VERSION?pt(' · Eski puanlama',' · Legacy score'):''}</small></span><span class="pace-history-score">${paceNumber(s.net)} WPM<small>${pacePercent(s.accuracy)}</small></span></button>`;
     }).join('') || pt('Henüz bir hız testi tamamlamadın.','No completed speed tests yet.')}</div>`);
   for(const el of v5El('v5DialogBody').querySelectorAll('[data-pace-row]')){
     el.onclick=()=>{v5Close();paceResult(rows[+el.dataset.paceRow],null);};
@@ -91,9 +91,9 @@ function paceShareCode(r){
 }
 function paceJoin(code){
   const opponent=raceDecode(code);
-  if(opponent.v===1){
+  if(opponent.v!==PACE_VERSION){
     v5Open(pt('Eski yarış kodu','Legacy challenge code'),`
-      <p>${pt('Bu kod kelime başına ceza uygulayan eski bir testten geliyor. Aynı metni yeni kurallarla yazıp yeni bir kod paylaşabilirsin. İki farklı puan karşılaştırılmayacak.','This code uses the old word penalty. You can type the same text under the new rules and share a new code. The two scoring methods are kept separate.')}</p>
+      <p>${pt('Bu kod önceki puanlama yöntemiyle oluşturuldu. Aynı metni yeni kurallarla yazıp yeni bir kod paylaşabilirsin. İki farklı puan karşılaştırılmayacak.','This code uses an older scoring method. You can type the same text under the new rules and share a new code. The two scoring methods are kept separate.')}</p>
       <button class="v5-button primary" id="paceLegacyPlay">${pt('Aynı metni yaz','Type the same text')}</button>`);
     v5El('paceLegacyPlay').onclick=()=>paceStart(null,opponent);
     return;
@@ -134,7 +134,7 @@ function paceContainer(){
 // Show one locked test. Copy all options at the start, including the duration from an incoming code.
 function paceStart(opponent=null,config=paceConfig(),personal=false){
   const {lang,flags}=opponent||config;
-  const seed=opponent?.seed??(config.v===1||config.day?config.seed:undefined)??crypto.getRandomValues(new Uint32Array(1))[0];
+  const seed=opponent?.seed??(config.v!==PACE_VERSION||config.day?config.seed:undefined)??crypto.getRandomValues(new Uint32Array(1))[0];
   const duration=paceSeconds(opponent||config);
   if(!PACE_DURATIONS.includes(duration))return;
   const spec={v:PACE_VERSION,lang,flags,seed,duration};
@@ -278,6 +278,7 @@ function paceKey(key){
   }
   paceType(r,key);
   pacePaint();
+  paceTick();
 }
 window.addEventListener('resize',()=>{if(paceRun)pacePaint();});
 window.visualViewport?.addEventListener('resize',()=>{
@@ -289,7 +290,7 @@ document.addEventListener('visibilitychange',paceTick);
 
 function paceResult(row,opponent,record=false,personal=false,saved=true){
   const body=paceContainer();
-  const legacy=row.v===1, s=paceScore(row), best=paceBest(paceGroupRows(row));
+  const legacy=row.v!==PACE_VERSION, s=paceScore(row), best=paceBest(paceGroupRows(row));
   const metric=(name,unit='')=>`<div><small>${name}</small><strong><span class="pace-value"></span><em>${unit}</em></strong></div>`;
   const other=opponent&&paceScore(opponent);
   let compare='';
@@ -302,14 +303,14 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
   body.innerHTML=`<section class="pace-report">
     <div class="pace-eyebrow">${row.day?pt('Günün testi · ','Daily test · '):''}${paceLabel(row)}</div>
     <div class="tf-row"><h1>${pt('Test sonucu','Test result')}</h1>${record?`<span class="pace-new">${tfIcon('cup')} ${pt('Kişisel rekor','Personal best')}</span>`:fmtHistDate(row.date)}</div>
-    <p>${paceRules(row)}${legacy?pt(' · Eski puanlama (hatalı kelime başına 5 karakter)',' · Legacy score (5 characters per incorrect word)'):''}</p>
+    <p>${paceRules(row)}${legacy?pt(' · Eski puanlama',' · Legacy score'):''}</p>
     ${saved?'':`<p class="miss">${pt('Depolama alanı dolu. Bu sonucu kaydetmek için kartını indir.','Storage full. Download a card to keep this result.')}</p>`}
     ${compare}
     <div class="pace-numbers">
       ${metric(pt('Net hız','Net speed'),'WPM')}
       ${metric(pt('Doğruluk','Accuracy'))}
       ${metric(pt('Brüt hız','Gross speed'),'WPM')}
-      ${metric(legacy?pt('Hatalı kelime','Incorrect words'):pt('Hatalı karakter','Incorrect characters'))}
+      ${metric(row.v===1?pt('Hatalı kelime','Incorrect words'):pt('Hatalı karakter','Incorrect characters'))}
     </div>
     <div class="pace-plot">
      <div class="tf-row"><h2>${tfIcon('trend')} ${pt('Net hız','Net speed')} · WPM</h2><span>${pt('En yüksek','Peak')} ${paceNumber(Math.max(...row.splits))}</span></div>
@@ -322,7 +323,7 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
     </div>
     <div class="pace-details">
       <span>${paceNumber(row.chars*60/paceSeconds(row))} ${pt('karakter/dk','chars/min')}</span>
-      ${legacy?'':`<span>${row.chars-row.bad} / ${row.chars} ${pt('doğru karakter','correct characters')}</span>
+      ${row.v===1?'':`<span>${row.chars-row.bad} / ${row.chars} ${pt('doğru karakter','correct characters')}</span>
       <span>${row.fixed} ${pt('düzeltilen hata','corrected errors')}</span>`}
       <span>${row.edits} ${pt('silme','deletions')}</span>
       <span>${pt('Rekor','Best')} ${paceNumber(paceScore(best||row).net)} WPM</span>

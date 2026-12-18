@@ -173,6 +173,7 @@ function v5ValidateRun(r) {
     mode: r.mode,
     timeVal: r.timeVal,
     hardMode: r.hardMode,
+    metricsVersion: r.metricsVersion === PRACTICE_VERSION ? PRACTICE_VERSION : 3,
     wpm: r.wpm,
     acc: r.acc,
     elapsed: r.elapsed,
@@ -401,10 +402,10 @@ function v5RefreshHome() {
     )
     .join('');
   const best = p.runs
-    .filter((r) => r.trace.length > 1)
+    .filter((r) => r.trace.length > 1 && r.metricsVersion === PRACTICE_VERSION)
     .sort((a, b) => b.wpm - a.wpm)[0];
   v5El('v5GhostHint').textContent = best
-    ? `${best.wpm} WPM · %${best.acc} doğruluk. Sıradaki hamle senin.`
+    ? `${paceNumber(best.wpm)} WPM · %${best.acc} doğruluk. Sıradaki hamle senin.`
     : '';
 }
 function v5Open(title, body) {
@@ -795,12 +796,12 @@ function v5Tick() {
 }
 function v5Ghosts() {
   const runs = v5State.runs
-    .filter((r) => r.trace.length > 1)
+    .filter((r) => r.trace.length > 1 && r.metricsVersion === PRACTICE_VERSION)
     .sort((a, b) => b.wpm - a.wpm);
   v5Open(
     'Yarıştığın kişi: eski sen.',
     runs.length
-      ? `<p>Önceki turundaki gerçek ilerleme iziyle yarış. Metin, süre ve zor mod aynı kalır. Hızın yanında doğruluğunu da karşılaştır.</p><div class="v5-list">${runs.map((r, i) => `<button class="v5-pick" data-race="${i}"><span>↯</span><div><strong>${r.wpm} WPM · %${r.acc} doğruluk</strong><small>${r.lang.toUpperCase()} · ${r.mode === 'time' && r.timeVal ? r.timeVal + ' saniye' : r.words.length + ' kelime'} · ${r.hardMode ? 'zor mod' : 'normal'} · ${v5Safe(r.words.slice(0, 7).join(' '))}…</small></div><b>↗</b></button>`).join('')}</div>`
+      ? `<p>Önceki turundaki gerçek ilerleme iziyle yarış. Metin, süre ve zor mod aynı kalır. Hızın yanında doğruluğunu da karşılaştır.</p><div class="v5-list">${runs.map((r, i) => `<button class="v5-pick" data-race="${i}"><span>↯</span><div><strong>${paceNumber(r.wpm)} WPM · %${r.acc} doğruluk</strong><small>${r.lang.toUpperCase()} · ${r.mode === 'time' && r.timeVal ? r.timeVal + ' saniye' : r.words.length + ' kelime'} · ${r.hardMode ? 'zor mod' : 'normal'} · ${v5Safe(r.words.slice(0, 7).join(' '))}…</small></div><b>↗</b></button>`).join('')}</div>`
       : '<p>Henüz bir yarış izin yok. En az 25 doğru karakterle bir tur bitir; son 12 farklı metnindeki en iyi iz burada saklansın.</p><button class="v5-button primary" id="v5FirstRun">İlk turumu başlat</button>'
   );
   if (v5El('v5FirstRun'))
@@ -973,6 +974,7 @@ function v5OnFinish(r) {
         mode: cfg.mode,
         timeVal: cfg.timeVal,
         hardMode: state.hardModeActive === true,
+        metricsVersion: PRACTICE_VERSION,
         wpm: r.wpm,
         acc: r.acc,
         elapsed: r.elapsed,
@@ -986,7 +988,7 @@ function v5OnFinish(r) {
   const day = v5Day(),
     d = v5State.days[day] || { done: [] };
   if (run && completed && !state.replay) {
-    const old = v5State.runs.find((x) => x.id === run.id);
+    const old = v5State.runs.find((x) => x.id === run.id && x.metricsVersion === PRACTICE_VERSION);
     newBest = !!old && run.wpm > old.wpm && run.acc >= old.acc;
     if (!old || newBest) {
       v5State.runs = v5State.runs
@@ -1051,7 +1053,9 @@ function v5RenderResult(info) {
       : 'XP ve bölüm ilerlemesi için turu tamamla.';
   if (v5Run?.opponent) {
     const o = v5Run.opponent;
-    note = `Sen: ${r.wpm} WPM · %${r.acc} doğruluk. ${v5Run.kind === 'ghost' ? 'Önceki turun' : o.name || 'Arkadaşın'}: ${o.wpm} WPM · %${o.acc} doğruluk. ${info.completed ? '' : 'Bu tur erken bitirildi; süreler farklı olabilir.'}`;
+    note = o.metricsVersion!==PRACTICE_VERSION
+      ? pt("Bu tur yeni puanlamayla ölçüldü. Eski hızla karşılaştırılmadı.","This round uses the new scoring method. Previous scores are kept separate.")
+      : `Sen: ${paceNumber(r.wpm)} WPM · %${r.acc} doğruluk. ${v5Run.kind === 'ghost' ? 'Önceki turun' : o.name || 'Arkadaşın'}: ${paceNumber(o.wpm)} WPM · %${o.acc} doğruluk. ${info.completed ? '' : 'Bu tur erken bitirildi; süreler farklı olabilir.'}`;
   }
   v5El('v5ResultNote').textContent = note;
   v5El('v5ResultActions').innerHTML =

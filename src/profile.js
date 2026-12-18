@@ -45,10 +45,10 @@ function pfScore(r){
   return r;
 }
 function pfMeta(){
-  const all=tfTimeline(),tests=all.filter(r=>r.kind==='test'&&r.v===2);
+  const all=tfTimeline(),tests=all.filter(r=>r.kind==='test'&&r.v===PACE_VERSION);
   const best=rows=>rows.length?paceNumber(Math.max(...rows.map(r=>pfScore(r).wpm))):'—';
   const stats=[[best(tests),pt('En iyi test','Best test'),' WPM'],
-    [best(all.filter(r=>r.kind!=='test')),pt('En iyi pratik','Best practice'),' WPM'],
+    [best(all.filter(r=>r.kind!=='test'&&r.metricsVersion===PRACTICE_VERSION)),pt('En iyi pratik','Best practice'),' WPM'],
     [all.length,pt('Kayıtlı tur','Saved rounds'),'']];
   return `<div class="pf-stats">${stats.map(([n,label,unit])=>`<div><small>${label}</small><strong>${n}<small>${n==='—'?'':unit}</small></strong></div>`).join('')}</div>`;
 }
@@ -57,7 +57,7 @@ function pfPrompt(){
   if(tfCommunity.offline)return `<section class="pf-note">${pt('Çevrimdışısın. Hesap özellikleri internete bağlanınca açılır.','Offline. Account features require a connection.')} <button class="pf-link" data-retry>${pt('Tekrar dene','Retry')}</button></section>`;
   if(tfCommunity.signed)return '';
   return `<div class="pf-note pf-connect"><div><b>${pt('Kullanıcı adını al','Claim your username')}</b>
-    <small>${pt('OpenAI ile giriş yap. E-posta ve Google seçeneklerini giriş ekranında görebilirsin.','Sign in with OpenAI. Look for email and Google options on the sign-in screen.')}</small></div>
+    <small>${pt('Çevrimiçi profil için OpenAI hesabınla giriş yapabilirsin. Misafir olarak da çalışabilirsin.','Use your OpenAI account for an online profile or keep practicing as a guest.')}</small></div>
     <a class="tf-btn" href="/signin-with-chatgpt?return_to=%2F%3Ftf%3Dprofile" target="_top">${pt('Giriş yap','Sign in')}</a></div>`;
 }
 function pfNotice(node,text,error=false){
@@ -228,9 +228,10 @@ function pfHistory(root,filter='all',count=12){
   root.innerHTML=`${pfGroup(labels,filter,'kind')}${sync}
     <div class="pf-list">${rows.slice(0,count).map((r,i)=>{
       const s=pfScore(r),unit=pt(' sn',' s');
+      const legacy=r.kind==='test'?r.v!==PACE_VERSION:r.metricsVersion!==PRACTICE_VERSION;
       return `<button class="pf-item" data-result="${i}"><i>${tfIcon(({training:'keyboard',test:'clock',story:'book'})[r.kind])}</i>
        <span><b>${pfCaption(r.kind)} · ${r.kind==='test'?paceSeconds(r):Math.round(r.elapsed)}${unit}</b>
-       <small>${pfWhen(r.date)} · ${r.lang==='en'?'EN':'TR'}${r.local?'':pt(' · Hesap',' · Account')}</small></span>
+       <small>${pfWhen(r.date)}${legacy?pt(' · Eski puanlama',' · Legacy score'):''} · ${r.lang==='en'?'EN':'TR'}${r.local?'':pt(' · Hesap',' · Account')}</small></span>
        <span class="pf-score">${paceNumber(s.wpm)} WPM<small>${pacePercent(s.acc)}</small></span></button>`;
     }).join('')||pfEmpty('history',pt('Henüz sonuç yok','No results yet'),pt('Tamamladığın turları burada görebilirsin.','Completed rounds appear here.'))}</div>
     ${rows.length>count?`<button id="pfMore" class="tf-btn">${pt('Daha fazla','Show more')}</button>`:''}`;
@@ -269,7 +270,7 @@ function pfPeople(rows,rank=false){
   return rows.map((p,i)=>`<button class="pf-item" data-visit="${pfText(p.handle)}">
     ${rank?`<b class="pf-rank">${i+1}</b>`:''}<div class="pf-mini" data-ring="${p.frame}">${pfFace(p)}</div>
     <span><b dir="auto">${pfText(pfName(p))}</b><small>@${pfText(p.handle)}</small></span>
-    ${rank?`<span class="pf-score">${paceNumber(p.correct/5)} WPM<small>${pacePercent(p.correct*100/p.total)}</small></span>`:`<small>${pfXP(p.xp)}</small>`}</button>`).join('');
+    ${rank?`<span class="pf-score">${paceNumber(netTypingRate(p.total,p.total-p.correct,60))} WPM<small>${pacePercent(p.correct*100/p.total)}</small></span>`:`<small>${pfXP(p.xp)}</small>`}</button>`).join('');
 }
 function pfCopy(handle,b){
   const url=tfSite+'#@'+handle;

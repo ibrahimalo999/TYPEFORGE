@@ -19,6 +19,14 @@ const server=http.createServer((req,res)=>{
     p.setDefaultTimeout(15000);
     p.on('pageerror',e=>errors.push(e.message));
     await p.goto(base);
+    assert(await p.isVisible('#entryGate'));
+    assert(!await p.isVisible('#langGate'));
+    assert(await p.isDisabled('#entryGoogle'));
+    assert.equal(await p.evaluate(()=>localStorage.getItem('tf_lang')),null);
+    await p.keyboard.press('Escape');
+    assert(await p.isVisible('#entryGate'));
+    await p.tap('#entryGuest');
+    assert(await p.isVisible('#langGate'));
     await p.click('[data-lang=tr]');
     await p.locator('#langGate').waitFor({state:'hidden'});
     await p.waitForFunction(()=>!!navigator.serviceWorker?.controller);

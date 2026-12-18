@@ -1,7 +1,16 @@
 // A downloaded copy stays entirely local. Only the web build declares this gateway.
 const tfGateway=document.querySelector('meta[name="typeforge-api"]')?.content;
+// A guest choice is confined to this tab. A slow account response or a
+// reconnection must never attach the visitor's new results to another account.
+let tfGuestOnly=false;
+try{
+  if(tfGateway){
+    if(new URLSearchParams(location.search).get('tf')==='profile')sessionStorage.removeItem('tf_guest');
+    else tfGuestOnly=sessionStorage.getItem('tf_guest')==='1';
+  }
+}catch{}
 const tfCommunity={
-  signed:false,profile:null,rows:[],ready:!tfGateway,offline:false,historyError:false
+  signed:false,profile:null,rows:[],ready:!tfGateway||tfGuestOnly,offline:false,historyError:false
 };
 const tfSite='https://typeforge.kendi-m-3436.chatgpt.site/';
 const tfHandle=s=>s.trim().replace(/^@/,'').replaceAll('ı','i').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
@@ -36,7 +45,7 @@ async function tfRequest(path,data){
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),9000);
   try{
-    const options={cache:'no-store',credentials:'same-origin',signal:controller.signal,redirect:'error'};
+    const options={cache:'no-store',credentials:tfGuestOnly?'omit':'same-origin',signal:controller.signal,redirect:'error'};
     if(data)Object.assign(options,{method:'POST',headers:{'Content-Type':'application/json','X-TF-Client':'profile'},
       body:JSON.stringify({account:tfCommunity.profile?.account||null,...data})});
     const response=await fetch(tfGateway+path,options);
@@ -50,7 +59,7 @@ function tfSummary(r,test){
   if(test)return {id:'t-'+r.date+'-'+r.seed,kind:'test',v:r.v,date:r.date,lang:r.lang,seed:r.seed,
     flags:r.flags,duration:paceSeconds(r),chars:r.chars,bad:r.bad,fixed:r.fixed,edits:r.edits,splits:r.splits};
   return {id:'p-'+r.id,kind:r.section==='training'?'training':'story',date:Date.parse(r.date),
-    lang:r.language||LANG,wpm:r.wpm,acc:r.acc,elapsed:r.elapsed||0};
+    lang:r.language||LANG,metricsVersion:r.metricsVersion,wpm:r.wpm,acc:r.acc,elapsed:r.elapsed||0};
 }
 function tfDeviceRows(){
   return [...loadHistory().filter(h=>!h.replay).map(h=>({...tfSummary(h,false),local:h})),
@@ -110,9 +119,10 @@ function tfResult(r,test){
   }catch{tfCommunity.historyError=true;}
 }
 async function tfLoadAccount(){
-  if(!tfGateway)return;
+  if(!tfGateway||tfGuestOnly)return;
   try{
     const data=await tfRequest('me');
+    if(tfGuestOnly)return;
     if(data.profile?.account!==tfCommunity.profile?.account){
       tfCommunity.rows=[];tfCommunity.historyError=false;
       if(v5El('pfForm')&&v5El('v5Dialog').open)v5Close();
@@ -120,7 +130,7 @@ async function tfLoadAccount(){
     Object.assign(tfCommunity,data,{offline:false});
     tfProfileNav();
     if(data.profile)await tfFlush().catch(()=>{});
-  }catch{tfCommunity.offline=true;}
+  }catch{tfCommunity.offline=!tfGuestOnly;}
   finally{tfCommunity.ready=true;}
 }
 const tfFirstLoad=tfLoadAccount();

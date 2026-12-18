@@ -625,7 +625,7 @@ body.workspace-training{overflow-y:auto;}
 
 <div class="stage" id="stage">
   <div class="live-stats" id="liveStats">
-    <div><span id="lwpm" title="Yalnızca hedefle birebir eşleşen, silinmemiş karakterler ve yazılan boşluklar sayılır. Yanlış tuş WPM kazandırmaz.">0</span><span class="u">wpm</span></div>
+    <div><span id="lwpm" title="Beş karakter bir kelime sayılır. Düzeltilmeden kalan her hata toplamdan bir kelime düşürür.">0</span><span class="u">wpm</span></div>
     <div><span id="lacc">100</span><span class="u">%</span></div>
   </div>
   <div class="timerbar" id="timerbar"></div>
@@ -872,7 +872,7 @@ let state = {};
 function resetState(){
   state = { words:[], typedWords:[], currentInput:'', currentIndex:0, status:'waiting',
     startTime:0, timerInterval:null, zenTimerInterval:null, timeLeft:cfg.timeVal,
-    correctKS:0, totalKS:0, netCorrect:0, separators:[], replay:false, coverageLetters:[], wpmSamples:[], lastSampleCorrect:0, letterStats:{}, characterStats:{}, characterSeen:{}, hardModeActive:cfg.hardMode };
+    correctKS:0, totalKS:0, netCorrect:0, netIncorrect:0, separators:[], replay:false, coverageLetters:[], wpmSamples:[], lastSampleCorrect:0, letterStats:{}, characterStats:{}, characterSeen:{}, hardModeActive:cfg.hardMode };
 }
 
 // ---------- audio ----------
@@ -1510,7 +1510,7 @@ function popWord(i){                 // doğru yazılan kelime küçük bir "pop
 }
 function aiFinishPraise(){           // test sonu: sesli ve yazılı küçük kutlama
   const h = loadHistory(), last = h[h.length-1]; if(!last) return;
-  const prevBest = Math.max(0, ...h.slice(0,-1).filter(x=>x.metricsVersion===3).map(x=>x.wpm||0));
+  const prevBest = Math.max(0, ...h.slice(0,-1).filter(x=>x.metricsVersion===PRACTICE_VERSION).map(x=>x.wpm||0));
   playFinish();
   if(h.length>=4 && last.wpm>prevBest){ aiToast('Yeni kişisel rekor: '+Math.round(last.wpm)+' wpm! 🏆'); aiConfetti(); }
   else if(last.acc>=99 && last.wpm>=20) aiToast('Kusursuz doğruluk ✨');
@@ -1887,10 +1887,10 @@ function sampleWpm(){
 }
 function currentWpm(){
   if(!state.startTime) return 0;
-  const elapsed = (Date.now()-state.startTime)/1000/60;
-  if(elapsed<=0) return 0;
-  // Only retained characters that exactly match the target, including typed spaces.
-  return Math.round((state.netCorrect/5)/elapsed);
+  return practiceWpm(state.netCorrect,state.netIncorrect,(Date.now()-state.startTime)/1000);
+}
+function practiceWpm(correct,bad,seconds){
+  return Math.round(netTypingRate(correct+bad,bad,seconds)*10)/10;
 }
 function updateLive(){
   const lwpmEl = document.getElementById('lwpm');
@@ -1899,7 +1899,7 @@ function updateLive(){
     lwpmEl.textContent = '–';
     lwpmEl.classList.add('warming');
   } else {
-    lwpmEl.textContent = currentWpm();
+    lwpmEl.textContent = paceNumber(currentWpm());
     lwpmEl.classList.remove('warming');
   }
   document.getElementById('lacc').textContent = state.totalKS? Math.round(state.correctKS/state.totalKS*100):100;
@@ -1918,8 +1918,10 @@ function handleChar(ch){
     // moving on to the next word.
     trackKeystroke(undefined, ch);
     playError(); flashKey(ch);
-    if(cfg.hardMode) return; // hard mode: rejected outright, can't skip the space
-    state.currentInput += ch;   // becomes the red trailing extra char
+    if(cfg.hardMode){updateLive();return;}
+    state.currentInput += ch;
+    state.netIncorrect++;
+    updateLive();
     updateVisual();
     commitWord();
     updateVisual(); highlightNextKey();
@@ -1939,11 +1941,14 @@ function appendCharToCurrentWord(ch){
   if(cfg.hardMode && !isCorrect){
     // Hard mode: wrong keystrokes are rejected outright -- the mistake is
     // already logged above, but nothing is entered and the word can't advance.
+    updateLive();
     updateVisual(); highlightNextKey();
     return;
   }
   state.currentInput += ch;
   if(isCorrect) state.netCorrect++;
+  else state.netIncorrect++;
+  updateLive();
   updateCoverage();
   updateVisual(); highlightNextKey();
   if(limitedWords() && state.currentIndex===state.words.length-1 && state.currentInput===word){
@@ -1968,6 +1973,8 @@ function handleBackspace(){
   }
   const i=state.currentInput.length-1;
   if(state.currentInput[i]===state.words[state.currentIndex]?.[i]) state.netCorrect--;
+  else state.netIncorrect--;
+  updateLive();
   state.currentInput = state.currentInput.slice(0,-1);
   updateCoverage();
   updateVisual(); highlightNextKey();
@@ -1995,6 +2002,7 @@ function handleSpace(){
   }
   playClick();
   trackKeystroke(' ',' '); state.netCorrect++;
+  updateLive();
   commitWord(true);
   try{ popWord(state.currentIndex-1); }catch(e){}
   updateVisual(); highlightNextKey();
@@ -2024,8 +2032,8 @@ function finishTest(){
   const elapsed = Math.max(0.3,(Date.now()-state.startTime)/1000);
   const metrics=textMetrics();
   let correctChars=metrics.correct, incorrectChars=metrics.incorrect, extraChars=metrics.extra, missedChars=metrics.missed;
-  const wpm = Math.round((metrics.correct/5)/(elapsed/60));
-  const rawWpm = Math.round((state.totalKS/5)/(elapsed/60));
+  const wpm = practiceWpm(metrics.correct,metrics.incorrect+metrics.extra,elapsed);
+  const rawWpm = Math.round(state.totalKS*120/elapsed)/10;
   const acc = state.totalKS? Math.round(state.correctKS/state.totalKS*100):100;
   const mean = state.wpmSamples.length? state.wpmSamples.reduce((a,b)=>a+b,0)/state.wpmSamples.length : wpm;
   const variance = state.wpmSamples.length? state.wpmSamples.reduce((a,b)=>a+(b-mean)*(b-mean),0)/state.wpmSamples.length : 0;
@@ -2075,9 +2083,9 @@ function showResults(r){
   const res = document.getElementById('results'); res.classList.add('show');
   document.getElementById('resultDetails').open=false;
   document.getElementById('storyActions').hidden=true;
-  animateNumber(document.getElementById('rWpm'), r.wpm, '', 650);
+  animateNumber(document.getElementById('rWpm'), r.wpm, '', 650, paceNumber);
   animateNumber(document.getElementById('rAcc'), r.acc, '%', 650);
-  document.getElementById('rRaw').textContent=r.rawWpm;
+  document.getElementById('rRaw').textContent=paceNumber(r.rawWpm);
   document.getElementById('rCons').textContent=r.consistency+'%';
   document.getElementById('rTime').textContent=r.elapsed.toFixed(1)+'s';
   document.getElementById('rChars').textContent=`${r.correctChars}/${r.incorrectChars}/${r.extraChars}/${r.missedChars}`;
@@ -2137,7 +2145,7 @@ function addHistoryEntry(r){
   const arr = loadHistory();
   arr.push({
     id: Date.now()+'-'+Math.random().toString(36).slice(2,7),
-    section:cfg.section, date: new Date().toISOString(), metricsVersion:3, language:LANG, replay:state.replay, settings:JSON.parse(JSON.stringify(cfg)),
+    section:cfg.section, date: new Date().toISOString(), metricsVersion:PRACTICE_VERSION, language:LANG, replay:state.replay, settings:JSON.parse(JSON.stringify(cfg)),
     wpm: r.wpm, acc: r.acc, raw: r.rawWpm, cons: r.consistency,
     elapsed: Math.round(r.elapsed*10)/10,
     mode: modeLabel(), completed:typeof v5LastResult==='object'?v5LastResult?.completed:null,
@@ -2166,8 +2174,8 @@ function renderHistory(){
       const row=document.createElement('div'); row.className='hist-row'; row.style.cursor='pointer';
       row.innerHTML =
         '<div class="hist-date">'+fmtHistDate(e.date)+'</div>'+
-        '<div class="hist-mode">'+escapeHTML(e.mode)+(e.metricsVersion===3?'':' · önceki hız hesabı')+'</div>'+
-        '<div class="hist-wpm">'+e.wpm+'<span class="u">wpm</span></div>'+
+        '<div class="hist-mode">'+escapeHTML(e.mode)+(e.metricsVersion===PRACTICE_VERSION?'':' · önceki hız hesabı')+'</div>'+
+        '<div class="hist-wpm">'+paceNumber(e.wpm)+'<span class="u">wpm</span></div>'+
         '<div class="hist-acc">'+e.acc+'%</div>'+
         '<div class="hist-time">'+e.elapsed+'s</div>';
       row.addEventListener('click', ()=> openHistoryDetail(e));
@@ -2350,9 +2358,9 @@ function openHistoryDetail(entry){
   document.getElementById('histDetailTitle').textContent = fmtHistDate(entry.date)+' · '+entry.mode;
   document.getElementById('hdWpm').textContent = 0;
   document.getElementById('hdAcc').textContent = '0%';
-  animateNumber(document.getElementById('hdWpm'), entry.wpm, '', 650);
+  animateNumber(document.getElementById('hdWpm'), entry.wpm, '', 650, paceNumber);
   animateNumber(document.getElementById('hdAcc'), entry.acc, '%', 650);
-  document.getElementById('hdRaw').textContent = entry.raw;
+  document.getElementById('hdRaw').textContent = Number.isFinite(entry.raw)?paceNumber(entry.raw):'—';
   document.getElementById('hdCons').textContent = entry.cons+'%';
   document.getElementById('hdTime').textContent = entry.elapsed+'s';
   document.getElementById('hdChars').textContent = (entry.correctChars||0)+'/'+(entry.incorrectChars||0)+'/'+(entry.extraChars||0)+'/'+(entry.missedChars||0);

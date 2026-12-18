@@ -1,6 +1,6 @@
 [**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site/) · Herkese açık · Hesap veya kurulum gerekmez.
 
-# TypeForge 8.0.1
+# TypeForge 8.1.0
 
 [HTML dosyasını indir](https://github.com/ibrahimalo999/TYPEFORGE/raw/refs/heads/main/TypeForge.html) · [Sürüm paketleri](https://github.com/ibrahimalo999/TYPEFORGE/releases) · [Kullanım lisansı](LICENSE)
 
@@ -19,6 +19,14 @@ Dosyaları inceleyebilir, resmî sitede uygulamayı deneyebilir ve değiştirilm
 Yazılı izin olmadan değiştirme, dağıtma ve yeniden yayımlama yasaktır. Uygulamayı kendi adınızla veya başka bir adla Google Play’e, App Store’a, bir web sitesine ya da başka bir platforma yükleyemezsiniz. Ücretsiz sunmak veya kaynak göstermek bu kuralları değiştirmez.
 
 Kanuni istisnalar, [GitHub Hizmet Koşulları](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) kapsamındaki platform hakları ve [Inter yazı tipinin lisansı](src/fonts/OFL.txt) saklıdır.
+
+## 8.1.0 — Net hız ve ilk açılış
+
+- **Net WPM** artık tüm modlarda düzeltilmemiş hataları hesaba katar. Telefonda ve bilgisayarda `ş` yerine `s`, `ç` yerine `c` veya `ğ` yerine `g` yazmak birer hatadır. İngilizce metinler, boşluklar ve noktalama işaretleri için de aynı kural geçerlidir.
+- **Hesaplama** için yazılı kalan karakter sayısını beşe bölün. Her düzeltilmemiş hata için bir kelime çıkarın ve kalan sayıyı dakika cinsinden süreye bölün. Net hız sıfırın altına inmez. Silip düzelttiğiniz hatanın cezası kalkar. Zor modda reddedilen tuş metne eklenmez.
+- **Örnek** olarak bir dakikada 250 karakter yazıp 10 hata bıraktığınızda brüt hızınız **50 WPM**, net hızınız **40 WPM**, doğruluğunuz **%96** olur. İki dakikada tek hatanın etkisi 0,5 WPM, 30 saniyede 2 WPM’dir. Antrenman ve hikâyelerde ham hız ve doğruluk, düzeltmeden önceki tuş vuruşlarını da içerir.
+- **Geçmiş ve yarışlar** eski puanlarınızı korur. Yeni rekorlar, yarışlar ve sıralama yeni hesapla ölçülür. TF6.1 ve TF6.2 yarış bağlantılarını açarak aynı metni yeni kurallarla yazabilirsiniz.
+- **Web’de ilk açılış** sırasında önce **Misafir olarak devam et** seçeneğini, sonra dilinizi seçin. Misafir sonuçlarınız bu tarayıcıda kalır. Aynı sekmede sayfayı yenilediğinizde seçiminiz korunur. Doğrudan Google girişi henüz etkin değil. Mevcut çevrimiçi profilinize profil menüsünden OpenAI ile erişebilirsiniz. İndirilen HTML dosyası çevrimdışı çalışmaya devam eder.
 
 ## 8.0.1 — Telefonda turu bitirme
 
@@ -86,7 +94,7 @@ Ana sayfanın sağ üstündeki **profil simgesini** açın. Profil, Geçmiş, Ar
 - **Tek dosyalık dağıtım** artık gömülü Inter yazı tipinin telif bildirimini ve SIL Open Font License 1.1 metnini de içerir. Bu lisans yazı tipini kapsar.
 - **Eski kayıtlar korundu.** Önceki sonuçlar geçmişte “Eski puanlama” etiketiyle açılır. Yeni rekorlar ve yarışlar karakter bazlı **TF6.2** kurallarını kullanır. Eski bir TF6.1 kodu aynı metni açar. Arkadaşınızla yeni puanları karşılaştırmak için tur sonunda yeni kodu paylaşın.
 
-### Hız testinde puanlama
+### 6.2 sürümündeki eski puanlama
 
 Boşluk ve noktalama dahil beş karakter bir standart kelimedir. WPM dakikadaki standart kelime sayısını gösterir. Hesapta 30 saniye 0,5 dakika, 60 saniye 1 dakika, 90 saniye 1,5 dakika ve 120 saniye 2 dakika olarak kullanılır. Örneğin iki dakikada 600 karakter yazıp dört hata bıraktığınızda 596 doğru karakteriniz olur.
 
