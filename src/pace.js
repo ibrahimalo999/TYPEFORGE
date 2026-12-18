@@ -155,19 +155,20 @@ function paceContainer(){
   return v5El('paceBody');
 }
 // Show one locked test. Copy all options at the start, including the duration from an incoming code.
-function paceStart(opponent=null,config=paceConfig(),personal=false){
+function paceStart(opponent=null,config=paceConfig(),personal=false,exercise=null){
   const {lang,flags}=opponent||config;
   const seed=opponent?.seed??(config.v!==PACE_VERSION||config.day?config.seed:undefined)??crypto.getRandomValues(new Uint32Array(1))[0];
   const duration=paceSeconds(opponent||config);
   if(!PACE_DURATIONS.includes(duration))return;
   const spec={v:PACE_VERSION,lang,flags,seed,duration};
   if(!opponent&&config.day)spec.day=config.day;
-  const r=paceRun={spec,opponent,personal,start:0,splits:[],...paceBuffer(paceWords(spec))};
+  const r=paceRun={spec,opponent,personal,start:0,splits:[],...paceBuffer(exercise?[...exercise.words]:paceWords(spec))};
+  if(exercise)Object.assign(r,{task:exercise.task,repeatWords:exercise.words,title:exercise.title,plan:exercise.plan});
   const body=paceContainer();
   body.innerHTML=`<section class="pace-round">
-    <div class="pace-eyebrow">${spec.day?pt('GÜNÜN TESTİ','DAILY TEST'):opponent?personal?pt('KİŞİSEL REKOR','PERSONAL BEST'):pt('ARKADAŞ YARIŞI','FRIEND CHALLENGE'):pt('HIZ TESTİ','SPEED TEST')}</div>
-    <h1>${paceLabel(spec)}</h1>
-    <p>${paceRules(spec)}${opponent?' · '+pt('Ayarlar kilitli','Rules locked'):''}</p>
+    <div class="pace-eyebrow">${exercise?practiceLanguage(lang):spec.day?pt('GÜNÜN TESTİ','DAILY TEST'):opponent?personal?pt('KİŞİSEL REKOR','PERSONAL BEST'):pt('ARKADAŞ YARIŞI','FRIEND CHALLENGE'):pt('HIZ TESTİ','SPEED TEST')}</div>
+    <h1>${exercise?exercise.title:paceLabel(spec)}</h1>
+    <p>${exercise?pt("Özel çalışma · Sıralama dışı","Private practice · Unranked"):paceRules(spec)}${opponent?' · '+pt('Ayarlar kilitli','Rules locked'):''}</p>
     <div class="pace-monitor"><b id="paceTime" role="timer">${paceClock(duration)}</b>
      <span><b id="paceLive">0</b> WPM</span>
      <span><b id="paceAcc">—</b> ${pt('doğruluk','accuracy')}</span>
@@ -271,7 +272,8 @@ function paceTick(){
     paceRun=null;
     const row={...r.spec,...counts,date:Date.now(),edits:r.edits,splits:r.splits,keys:paceKeys(r)};
     if(!row.chars){paceHome();v5Toast(pt('Yazılan karakter kalmadı. Test kaydedilmedi.','No characters left. Test not saved.'));return;}
-    storeTiming(r);
+    if(r.task!=='own')storeTiming(r);
+    if(r.task)return practiceFinish(r,row);
     const best=paceBest(paceGroupRows(row)),record=!best||paceCompare(row,best)>0;
     const saved=paceStore(row);
     paceResult(row,r.opponent,record,r.personal,saved);
@@ -301,7 +303,7 @@ function paceKey(key){
     v5El('paceHelp').textContent=pt('Backspace ile düzeltebilirsin.','Use Backspace to correct mistakes.');
   }
   if(key==='Backspace')timingBreak(r.timing);
-  else observeTyping(r,r.spec.lang,r.task||'speed',r.target[r.typed.length],key,r.typed.length);
+  else if(r.task!=='own')observeTyping(r,r.spec.lang,r.task||'speed',r.target[r.typed.length],key,r.typed.length);
   paceType(r,key);
   pacePaint();
   paceTick();
@@ -340,6 +342,7 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
       ${legacy?pt('Bu kayıt özgün puanlamasını korur.','This record retains its original scoring.'):scoreExplanation(row)}</details>
       ${metric(row.v===1?pt('Hatalı kelime','Incorrect words'):pt('Hatalı karakter','Incorrect characters'))}
     </div>
+    <div id="resultCoach"></div>
     <div class="pace-plot">
      <div class="tf-row"><h2>${tfIcon('trend')} ${pt('Net hız','Net speed')} · WPM</h2><span>${pt('En yüksek','Peak')} ${paceNumber(Math.max(...row.splits))}</span></div>
      ${racePlot(row,opponent)}
@@ -375,6 +378,7 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
     values[i].parentElement.setAttribute('aria-label',format(n)+(i===0||i===2?' WPM':''));
     animateNumber(values[i],n,'',720,format);
   });
+  if(!legacy)suggestPractice(v5El('resultCoach'),row.lang,'speed',row.inputKind,row);
   if(record)v5Celebrate();
   v5El('paceAgain').onclick=()=>paceStart(opponent,row.day?dailyConfig(row.lang):row,personal);
   v5El('paceCard').onclick=()=>v5ShareCard({pace:row});
@@ -385,6 +389,7 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
   heading.tabIndex=-1;
   heading.focus({preventScroll:true});
 }
+v5El('practiceMenu').onclick=showPracticeMenu;
 v5El('enterTest').onclick=()=>paceStart();
 v5El('testHistory').onclick=paceHistory;
 v5El('historyTests').onclick=()=>{

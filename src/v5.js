@@ -956,6 +956,11 @@ function v5OnFinish(r) {
     sourceFinished,
     date: new Date().toISOString(),
   };
+  if(completed)storeTiming(state);
+  const coach=v5El('trainingCoach');coach.replaceChildren();
+  if(completed&&!state.replay&&timingEnabled()){
+    suggestPractice(coach,LANG,isTraining()?'training':'story',state.inputKind);
+  }
   v5CommitNarrative();
   if (lastTestReplay && v5IsNarrative())
     lastTestReplay.narrative = JSON.parse(JSON.stringify(v5Run));

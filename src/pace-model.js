@@ -141,7 +141,7 @@ function paceType(r,key) {
     r.index++;
     r.offset=pos+1;
     if(r.index===r.words.length){
-      const more=paceWords(r.spec);
+      const more=r.repeatWords||paceWords(r.spec);
       r.words.push(...more);
       r.target+=more.join(' ')+' ';
     }

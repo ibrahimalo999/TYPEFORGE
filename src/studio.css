@@ -592,3 +592,15 @@ body[data-v5-motion=lively] .tf-print:after{content:'';position:absolute;inset:0
 .tf-local input{accent-color:var(--hot)}
 .tf-local small{line-height:1.5;color:var(--dim)}
 .tf-local button{justify-self:start}
+
+.tf-suggest{display:flex;margin:16px 0 0;align-items:center;gap:10px}
+.tf-suggest::before{content:'↗';color:var(--hot);font-size:17px}
+.tf-coach{padding:clamp(15px,3vw,24px);border:1px solid var(--edge);border-radius:16px;background:linear-gradient(115deg,color-mix(in srgb,var(--hot) 7%,var(--panel)),var(--panel));text-align:left;margin:14px 0}
+.tf-coach small{font-size:12px;letter-spacing:.06em;color:var(--hot);font-weight:650}
+.tf-coach strong{display:block;font-size:clamp(18px,3vw,23px);margin-top:7px;line-height:1.3}
+.tf-coach p,.tf-coach label{font-size:14px;line-height:1.5;color:var(--dim);margin:8px 0 14px}
+.tf-coach .tf-actions{margin:0;flex-wrap:wrap;gap:16px}
+.tf-coach label{display:block;margin:12px 0 0}
+.tf-local input[type=text],.tf-local textarea{min-width:0;width:100%;font:inherit;border-radius:10px;background:var(--panel);color:var(--fg);padding:12px;border:1px solid var(--edge)}
+.tf-local textarea{resize:vertical}
+#previewText{overflow-wrap:anywhere;max-height:10rem;overflow:auto}

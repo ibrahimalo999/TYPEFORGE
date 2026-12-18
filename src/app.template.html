@@ -655,6 +655,7 @@ body.workspace-training{overflow-y:auto;}
       <div>karakterler<span id="rChars">0/0/0/0</span></div>
     </div>
   </div>
+  <div id="trainingCoach"></div>
   <details id="resultDetails"><summary>Grafik ve karakter ayrıntıları</summary>
   <svg id="graph" viewBox="0 0 700 160" width="700" height="160"></svg>
   <div class="breakdown">
@@ -2100,7 +2101,6 @@ function finishTest(){
   const stddev = Math.sqrt(variance);
   const consistency = mean>0 ? Math.max(0,Math.min(100,Math.round(100-(stddev/mean*100)))) : 100;
 
-  storeTiming(state);
   if(!state.replay) aiStoryCommit(state.currentIndex);
   lastTestReplay={replay:true,targeted:!!practiceReturn,words:state.words.slice(),cfg:JSON.parse(JSON.stringify(cfg)),manual:exportManual(),lang:LANG,
     story:JSON.parse(JSON.stringify(aiSQ)),stream:JSON.parse(JSON.stringify(aiStream)),trainer:JSON.parse(JSON.stringify(aiTrainer)),trainerQ:JSON.parse(JSON.stringify(aiTrainerQ)),coverage:state.coverageLetters.slice(),training:{trainingGenerated:state.trainingGenerated,trainingEnds:state.trainingEnds?.slice(),trainingSignature:state.trainingSignature,trainingSynthetic:state.trainingSynthetic,trainingSyntheticCount:state.trainingSyntheticCount,exerciseWeights:JSON.parse(JSON.stringify(state.exerciseWeights||{}))}};
