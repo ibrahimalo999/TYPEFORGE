@@ -30,6 +30,8 @@ function paceStats(){
   const score=last&&paceScore(last);
   syncTextLanguage();
   dailyRefresh();
+  const line=v5El('goalLine');
+  line.textContent=goalMessage(config);line.hidden=!line.textContent;
   const metric=(label,n,unit='')=>`<div>${label}<strong>${n??'—'} <small>${unit}</small></strong></div>`;
   const recent=rows.slice(-12).map(r=>paceScore(r).net);
   const spark=paceLine(recent,pt('Son testlerde net hız','Recent net speeds'));
@@ -125,6 +127,7 @@ function paceJoin(code){
 }
 function paceHome(){
   if(paceRun)clearInterval(paceRun.timer);
+  if(v5El('updateApp'))v5El('goalLine').after(v5El('updateApp'));
   paceRun=null;
   const node=v5El('pace');
   node.hidden=true;
@@ -133,7 +136,7 @@ function paceHome(){
   if(location.hash.startsWith('#race='))history.replaceState(history.state,'',location.pathname+location.search);
   const gate=v5El('langGate');
   if(gate.dataset.afterRace){delete gate.dataset.afterRace;gate.style.display='';}
-  paceStats();
+  paceStats();showAppUpdate();
   v5El('enterTest').focus({preventScroll:true});
 }
 function paceLeave(){
@@ -142,6 +145,7 @@ function paceLeave(){
   else{paceTick();v5El('paceInput')?.focus();}
 }
 function paceContainer(){
+  if(v5El('updateApp'))v5El('goalLine').after(v5El('updateApp'));
   const node=v5El('pace');
   if(v5El('v5Dialog').open)v5Close();
   v5El('welcome').hidden=true;
@@ -270,9 +274,10 @@ function paceTick(){
   if(elapsed>=r.spec.duration){
     clearInterval(r.timer);
     paceRun=null;
-    const row={...r.spec,...counts,date:Date.now(),edits:r.edits,splits:r.splits,keys:paceKeys(r)};
+    const row={...r.spec,...counts,inputKind:r.inputKind||'unknown',date:Date.now(),edits:r.edits,splits:r.splits,keys:paceKeys(r)};
     if(!row.chars){paceHome();v5Toast(pt('Yazılan karakter kalmadı. Test kaydedilmedi.','No characters left. Test not saved.'));return;}
-    if(r.task!=='own')storeTiming(r);
+    if(r.opponent||v5State.tests.some(t=>t.lang===row.lang&&t.seed===row.seed))row.repeated=true;
+    if(r.task!=='own'&&!row.repeated)storeTiming(r);
     if(r.task)return practiceFinish(r,row);
     const best=paceBest(paceGroupRows(row)),record=!best||paceCompare(row,best)>0;
     const saved=paceStore(row);
@@ -343,6 +348,7 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
       ${metric(row.v===1?pt('Hatalı kelime','Incorrect words'):pt('Hatalı karakter','Incorrect characters'))}
     </div>
     <div id="resultCoach"></div>
+    <p class="tf-goal">${goalMessage(row,true)}</p>
     <div class="pace-plot">
      <div class="tf-row"><h2>${tfIcon('trend')} ${pt('Net hız','Net speed')} · WPM</h2><span>${pt('En yüksek','Peak')} ${paceNumber(Math.max(...row.splits))}</span></div>
      ${racePlot(row,opponent)}
@@ -378,6 +384,7 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
     values[i].parentElement.setAttribute('aria-label',format(n)+(i===0||i===2?' WPM':''));
     animateNumber(values[i],n,'',720,format);
   });
+  showAppUpdate();
   if(!legacy)suggestPractice(v5El('resultCoach'),row.lang,'speed',row.inputKind,row);
   if(record)v5Celebrate();
   v5El('paceAgain').onclick=()=>paceStart(opponent,row.day?dailyConfig(row.lang):row,personal);
@@ -397,9 +404,18 @@ v5El('historyTests').onclick=()=>{
   v5El('testHistory').focus({preventScroll:true});
   paceHistory();
 };
-for(const input of document.querySelectorAll('[name="testDuration"]'))input.onchange=paceStats;
-for(const id of ['testCase','testPunctuation']){
-  v5El(id).checked=true;
-  v5El(id).onchange=paceStats;
+function rememberTest(){
+  const {duration,flags}=paceConfig();
+  try{localStorage.setItem('tf_test_options',JSON.stringify({duration,flags}));}catch{}
+  paceStats();
 }
+try{
+  const saved=JSON.parse(localStorage.getItem('tf_test_options'));
+  if(PACE_DURATIONS.includes(saved?.duration)&&[0,1,2,3].includes(saved.flags)){
+    document.querySelector(`[name="testDuration"][value="${saved.duration}"]`).checked=true;
+    v5El('testCase').checked=!!(saved.flags&2);
+    v5El('testPunctuation').checked=!!(saved.flags&1);
+  }
+}catch{}
+for(const input of document.querySelectorAll('[name="testDuration"],#testCase,#testPunctuation'))input.onchange=rememberTest;
 paceStats();

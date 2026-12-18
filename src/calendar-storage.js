@@ -38,6 +38,7 @@ function calendarSafe(){
   catch{calendarNotice();return calendarMerge([],v5State.tests);}
 }
 function calendarReset(){
+  localStorage.removeItem('tf_goal_v1');
   deleteTiming();
   for(const lang of ['tr','en'])localStorage.removeItem('tf_course_v1_'+lang);
   for(const key of Object.keys(localStorage))if(key.startsWith(CAL_PREFIX))localStorage.removeItem(key);

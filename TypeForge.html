@@ -821,7 +821,7 @@ body.v5-narrative #genreGrp{display:none!important}
 [data-heat=clear]{--tone:#48d5b1;--strength:16%}
 [data-heat=mid]{--tone:#ffbe54;--strength:24%}
 [data-heat=hot]{--tone:#ff6177;--strength:46%}
-.heatboard button{border-radius:8px;border:1px solid color-mix(in srgb,var(--tone) 38%,transparent);width:7.25%;padding:0;aspect-ratio:1/1;min-height:34px;background:color-mix(in srgb,var(--tone) var(--strength),var(--surface));color:var(--fg);font:600 clamp(11px,2.5vw,15px) Inter,system-ui;cursor:pointer}
+.heatboard :is(button,span){border-radius:8px;border:1px solid color-mix(in srgb,var(--tone) 38%,transparent);width:7.25%;padding:0;aspect-ratio:1/1;min-height:34px;background:color-mix(in srgb,var(--tone) var(--strength),var(--surface));color:var(--fg);font:600 clamp(11px,2.5vw,15px) Inter,system-ui;cursor:pointer}
 .heatboard button[aria-pressed=true]{outline:2px solid var(--fg);outline-offset:1px}
 .heatboard button:hover{border-color:var(--fg)}
 .heat-legend{flex-wrap:wrap;gap:6px 14px;font:500 12px Inter,system-ui;color:var(--dim)}
@@ -1475,6 +1475,23 @@ body[data-v5-motion=lively] .tf-print:after{content:'';position:absolute;inset:0
 .tf-local textarea{resize:vertical}
 #previewText{overflow-wrap:anywhere;max-height:10rem;overflow:auto}
 
+.insights table{width:100%;font-size:13px;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+.insights caption{text-align:left;color:var(--dim);padding-block:10px}
+.insights td,.insights th{border-bottom:1px solid var(--edge);padding:8px 3px}
+.insights select,.tf-local input[type=number]{color:var(--fg);background:var(--panel);border:1px solid var(--edge);border-radius:8px;max-width:100%;min-width:0;padding:8px;font:inherit}
+.insights .tf-local label{justify-content:space-between;flex-wrap:wrap}
+.insights input[type=number]{width:90px}
+.insights #mapTypes{margin:20px 0}
+.insights #timeMap{font-size:14px;line-height:1.6}
+.insights .heatboard span{display:grid;place-items:center}
+#goalLine,.tf-goal{color:var(--dim);line-height:1.6;font-size:14px}
+#fingerHint{font:500 14px/1.6 system-ui;text-align:center;padding:7px;color:var(--main)}
+#fingerHint b{display:inline-grid;place-items:center;margin-inline:5px;min-width:2em;border-radius:6px;background:var(--main);color:var(--bg)}
+.finger-toggle{font-size:14px;display:flex;align-items:center;gap:10px}
+.finger-toggle input,.tf-coach input{accent-color:var(--hot)}
+.tf-local :focus-visible,.tf-coach :focus-visible,.tf-explain summary:focus-visible,.tf-suggest:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+#updateApp[hidden],#timeMap[hidden],#errorMap[hidden],#fingerHint[hidden],#keepPractice[hidden]{display:none!important}
+
 /* END V5 STYLE */
 </style>
 </head>
@@ -1567,7 +1584,8 @@ body[data-v5-motion=lively] .tf-print:after{content:'';position:absolute;inset:0
    </div>
    <section class="tf-track">
     <div class="tf-row"><div class="tf-help-inline"><h2><i data-icon="trend"></i>Test performansı</h2><button type="button" data-help="stats"></button></div><button id="testHistory">Tüm testler<i data-icon="arrow"></i></button></div>
-    <div id="testStats"></div>
+    <div id="testStats"></div><p id="goalLine" hidden></p>
+    <button type="button" class="tf-link" id="updateApp" hidden></button>
    </section>
    <div class="tf-shortcuts">
     <div class="tf-help-inline">
@@ -1869,6 +1887,7 @@ body[data-v5-motion=lively] .tf-print:after{content:'';position:absolute;inset:0
   <textarea id="practiceInput" rows="1" tabindex="-1" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Yazma alanı"></textarea>
   <div id="phoneControls"><button type="button" id="openKeyboard" class="tf-btn"><i data-icon="keyboard"></i>Klavyeyi aç</button><button type="button" id="stopPractice" class="tf-btn">Turu bitir</button></div>
   <div id="coverageStatus" class="coverage-status" hidden></div>
+  <div id="fingerHint" hidden></div>
   <div id="trainingStatus" class="training-status" role="status" aria-live="polite" hidden></div>
   <div class="hint">Yeniden başlat <kbd>Tab</kbd> &nbsp; Bitir <kbd>Esc</kbd></div>
   <div class="keymap show" id="keymap"></div>
@@ -3649,6 +3668,7 @@ function keyElFor(ch){
   return keymapEl.querySelector('.key[data-key="'+CSS.escape(c)+'"]');
 }
 function highlightNextKey(){
+  showFingerHint();
   keymapEl.querySelectorAll('.key.next').forEach(k=>k.classList.remove('next'));
   if(!cfg.showKeymap || state.status==='finished') return;
   const w = state.words[state.currentIndex];
@@ -5140,6 +5160,7 @@ function openHome(){
   const app=document.getElementById('appWorkspace');app.hidden=true;app.inert=true;
   document.body.classList.remove('workspace-training');
   document.getElementById('welcome').hidden=false;
+  showAppUpdate();
   document.getElementById(isTraining()?'enterTraining':'enterStory').focus();
 }
 document.getElementById('enterStory').addEventListener('click',()=>openStoryLibrary());
@@ -5528,6 +5549,7 @@ function practiceFinish(run,row){
   <h1 tabindex="-1">${paceNumber(score.net)} WPM · ${pacePercent(score.accuracy)}</h1>
   <p>${pt('Özel çalışma · Sıralama dışı','Private practice · Unranked')}</p><p>${note}</p>
   <div class="tf-actions">${next}${finish}</div></section>`;
+  showAppUpdate();
   if(next)v5El('courseNext').onclick=()=>beginPracticeStep(plan);
   v5El('courseHome').onclick=paceHome;body.querySelector('h1').focus();
 }
@@ -5622,6 +5644,137 @@ function showPracticeMenu(){
   suggestPractice(v5El('menuCoach'),LANG);
 }
 
+/** Most recent comparable scores, never a mixture of practice, replays or keyboards. */
+function goalProgress(tests,g){
+  const eligible=tests.filter(t=>!t.repeated&&paceGroup(t)===g.group&&(t.inputKind||'unknown')===g.input);
+  const rows=eligible.slice(-5),count=rows.length;
+  if(count<5)return {count};
+  const net=rows.map(r=>paceScore(r).net).sort((a,b)=>a-b)[2];
+  const chars=rows.reduce((s,r)=>s+r.chars,0);
+  const accuracy=100*rows.reduce((s,r)=>s+r.chars-r.bad,0)/chars;
+  return {count,net,accuracy,speedGap:Math.max(0,g.net-net),accGap:Math.max(0,g.acc-accuracy)};
+}
+function inputLabel(input){
+  if(input==='keyboard')return pt('Fiziksel klavye','Physical keyboard');
+  if(input==='touch')return pt('Dokunmatik','Touch');
+  return pt('Belirsiz','Unknown');
+}
+function localGoal(config){
+  try{
+    const g=JSON.parse(localStorage.getItem('tf_goal_v1'));
+    if(g?.group===paceGroup(config)&&['keyboard','touch','unknown'].includes(g.input)&&
+       Number.isFinite(g.net)&&Number.isFinite(g.acc))return g;
+  }catch{}
+  return null;
+}
+function goalMessage(config,remember=false){
+  const g=localGoal(config);if(!g)return '';
+  const prefix=`${inputLabel(g.input)} · ${g.net} WPM / ${pacePercent(g.acc)} · `;
+  const s=goalProgress(v5State.tests,g);
+  if(s.count<5)return prefix+s.count+pt('/5 uygun test','/5 comparable tests');
+  if(remember&&!Number.isFinite(g.first)){
+    g.first=s.net;
+    try{localStorage.setItem('tf_goal_v1',JSON.stringify(g));}catch{}
+  }
+  const diff=s.net-g.first;
+  const change=Number.isFinite(diff)&&diff?' ('+(diff>0?'+':'')+paceNumber(diff)+')':'';
+  const next=[];
+  if(s.accGap)next.push(pt(`Önce doğruluğu ${paceNumber(s.accGap)} yüzde puan artır.`,`Improve accuracy by ${paceNumber(s.accGap)} percentage points first.`));
+  if(s.speedGap)next.push(pt(`${paceNumber(s.speedGap)} WPM kaldı.`,`${paceNumber(s.speedGap)} WPM to go.`));
+  if(!next.length)next.push(pt('İki hedefe de ulaştın.','Both targets met.'));
+  return prefix+pt('Son 5 testin ortancası ','Median of last 5 tests ')+paceNumber(s.net)+' WPM'+change+' · '+pacePercent(s.accuracy)+' · '+next.join(' ');
+}
+function goalEditor(){
+  const config=paceConfig(),g=localGoal(config);
+  const initial=g?.input||paceGroupRows(config).at(-1)?.inputKind||'keyboard';
+  const inputs=['keyboard','touch','unknown'];
+  return `<details class="tf-explain"><summary>${pt('Hız ve doğruluk hedefim','Speed and accuracy goal')}</summary>
+  <form class="tf-local" id="goalForm">
+    <small>${paceLabel(config)} · ${pt('Ana ekrandaki ayarlarla tek bir cihaz hedefi saklanır. Son beş uygun testin ortanca hızı ve karakter ağırlıklı doğruluğu izlenir.','One local goal uses the home screen settings. Track median speed and character-weighted accuracy in the last five eligible tests.')}</small>
+    <label>${pt('Giriş','Input')}<select id="goalInput">${inputs.map(v=>`<option value="${v}" ${v===initial?'selected':''}>${inputLabel(v)}</option>`).join('')}</select></label>
+    <label>Net WPM <input type="number" required min="1" max="500" id="goalNet" value="${g?.net??60}"></label>
+    <label>${pt('Doğruluk (%)','Accuracy (%)')}<input type="number" required min="1" max="100" step="0.1" id="goalAcc" value="${g?.acc??97}"></label>
+    <button type="submit" class="tf-btn action">${pt('Hedefi kaydet','Save goal')}</button>
+    <button type="button" class="tf-link" id="goalDelete">${pt('Hedefi kaldır','Remove goal')}</button>
+    <small role="status" id="goalStatus">${goalMessage(config)}</small>
+  </form></details>`;
+}
+function bindGoal(){
+  v5El('goalForm').onsubmit=e=>{
+    e.preventDefault();
+    const cfg=paceConfig();
+    try{
+      localStorage.setItem('tf_goal_v1',JSON.stringify({group:paceGroup(cfg),input:v5El('goalInput').value,
+        net:v5El('goalNet').valueAsNumber,acc:v5El('goalAcc').valueAsNumber}));
+      v5El('goalStatus').textContent=goalMessage(cfg,true);paceStats();
+    }catch{v5El('goalStatus').textContent=pt('Hedef kaydedilemedi.','Could not save goal.');}
+  };
+  v5El('goalDelete').onclick=()=>{
+    localStorage.removeItem('tf_goal_v1');
+    v5El('goalStatus').textContent=pt('Hedef kaldırıldı.','Goal removed.');paceStats();
+  };
+}
+function fingerEnabled(){try{return localStorage.getItem('tf_finger')==='1';}catch{return false;}}
+function showFingerHint(){
+  const hint=document.getElementById('fingerHint');
+  if(!hint)return;
+  hint.hidden=true;
+  if(!fingerEnabled()||!isTraining()||state.status==='finished'||!v5El('pace').hidden)return;
+  const ch=state.words[state.currentIndex]?.[state.currentInput.length];
+  if(!ch)return;
+  const c=keyLower(ch,LANG),row=insightRows(LANG).find(line=>line.includes(c));
+  if(!row)return;
+  const idx=fingerIndex(row.indexOf(c));
+  hint.innerHTML=`${pt('Önerilen parmak','Suggested finger')} <b>${c.toLocaleUpperCase(LANG)}</b> ${fingerNames()[idx]}`;
+  hint.hidden=false;
+}
+function fingerIndex(i){return [0,1,2,3,3,4,4,5,6][i]??7;}
+function fingerNames(){
+  return pt(['Sol serçe','Sol yüzük','Sol orta','Sol işaret','Sağ işaret','Sağ orta','Sağ yüzük','Sağ serçe'],
+    ['Left pinky','Left ring','Left middle','Left index','Right index','Right middle','Right ring','Right pinky']);
+}
+function timingMap(){
+  const rows=timingRows().filter(d=>d.lang===LANG);
+  const groups=rows.slice().reverse().filter((d,i,a)=>a.findIndex(x=>sameTimingGroup(d,x))===i);
+  const labels={speed:pt('Hız testi','Speed test'),story:pt('Hikâye','Story'),training:pt('Antrenman','Training'),drill:pt('Hedefli çalışma','Focused practice'),control:pt('Ölçüm','Control')};
+  const root=v5El('timeMap');
+  if(!groups.length){root.textContent=pt('Süre analizi açıkken üç tur tamamla. En az 60 temiz geçiş gerekiyor.','Complete three rounds with timing enabled. At least 60 clean transitions are needed.');return;}
+  root.innerHTML=`<label>${pt('Ölçüm grubu','Measurement group')} <select id="timeGroup">${groups.map((g,i)=>`<option value="${i}">${labels[g.task]} · ${inputLabel(g.input)}</option>`).join('')}</select></label><div id="timeData"></div>`;
+  const picker=v5El('timeGroup');
+  picker.onchange=()=>{
+    const s=timingSummary(rows,groups[picker.value]);
+    const cells=s.cells.filter(k=>k.ms!==null).sort((a,b)=>b.ms-a.ms);
+    const status=k=>!s.ready||!k.enough?pt('Az veri','Limited'):k.slow?pt('Yavaş','Slow'):pt('Olağan','Typical');
+    const heat=k=>!k||!s.ready||!k.enough?'off':k.slow?'hot':'clear';
+    v5El('timeData').innerHTML=`<p>${s.rounds} ${pt('tur','rounds')} · ${s.count} ${pt('geçiş','transitions')} · ${s.base??'—'} ms · ${s.excluded} ${pt('hariç','excluded')}</p>
+      <small>${s.capped?pt('Örnek sınırına ulaşıldı. ','Sample limit reached. '):''}${s.low?pt('Çok sayıda kesinti var. Güven düşük.','Many interruptions. Low confidence.'):s.ready?pt('Süreler ortancayı gösterir.','Times show medians.'):pt('En az 3 tur ve 60 temiz geçiş gerekiyor.','At least 3 rounds and 60 clean transitions needed.')}</small>
+      <div class="heatboard">${insightRows(LANG).map(line=>`<div>${[...line].map(c=>{
+        const k=cells.find(v=>v.key===c);
+        return `<span data-heat="${heat(k)}" title="${k?status(k):'—'}">${c.toLocaleUpperCase(LANG)}</span>`;
+      }).join('')}</div>`).join('')}</div>
+      <table><caption>${pt('Harf ve çift süreleri','Letter and pair timing')}</caption>
+      <thead><tr><th>${pt('Tuş','Key')}</th><th>ms</th><th>${pt('Örnek','Samples')}</th><th>${pt('Durum','Status')}</th></tr></thead>
+      <tbody>${cells.map(k=>`<tr><th>${practiceTarget(k.key)}</th><td>${k.ms}</td><td>${k.samples}</td><td>${status(k)}</td></tr>`).join('')}</tbody></table>`;
+  };
+  picker.onchange();
+}
+function bindMaps(){
+  bindGoal();
+  const show=time=>{
+    v5El('errorMap').hidden=time;v5El('timeMap').hidden=!time;
+    v5El('errorTab').setAttribute('aria-pressed',String(!time));
+    v5El('timeTab').setAttribute('aria-pressed',String(time));
+    if(time)timingMap();
+  };
+  v5El('timeTab').onclick=()=>show(true);
+  v5El('errorTab').onclick=()=>show(false);
+  v5El('fingerOpt').onchange=e=>{
+    try{localStorage.setItem('tf_finger',e.target.checked?'1':'0');}
+    catch{e.target.checked=fingerEnabled();}
+    showFingerHint();
+  };
+}
+
 // TF6.1 recorded incorrect words, TF6.2 records incorrect characters.
 // Never reinterpret or rank a historical score against a new scoring method.
 const PACE_VERSION = 3;
@@ -5679,6 +5832,8 @@ function paceValidateHistory(rows=[]) {
     const {v,lang,flags,seed,chars,bad,date,edits,splits}=r;
     const row={v,lang,flags,seed,chars,bad,date,edits,splits:[...splits]};
     if(v>=2)row.fixed=r.fixed;
+    if(['keyboard','touch','unknown'].includes(r.inputKind))row.inputKind=r.inputKind;
+    if(r.repeated===true)row.repeated=true;
     if(r.duration!==undefined)row.duration=r.duration;
     if(r.keys!==undefined)row.keys=validatePaceKeys(r.keys,r.chars);
     if(r.day!==undefined){
@@ -5901,6 +6056,7 @@ function calendarSafe(){
   catch{calendarNotice();return calendarMerge([],v5State.tests);}
 }
 function calendarReset(){
+  localStorage.removeItem('tf_goal_v1');
   deleteTiming();
   for(const lang of ['tr','en'])localStorage.removeItem('tf_course_v1_'+lang);
   for(const key of Object.keys(localStorage))if(key.startsWith(CAL_PREFIX))localStorage.removeItem(key);
@@ -6896,6 +7052,7 @@ function v5OnFinish(r) {
     sourceFinished,
     date: new Date().toISOString(),
   };
+  showAppUpdate();
   if(completed)storeTiming(state);
   const coach=v5El('trainingCoach');coach.replaceChildren();
   if(completed&&!state.replay&&timingEnabled()){
@@ -7886,6 +8043,8 @@ function paceStats(){
   const score=last&&paceScore(last);
   syncTextLanguage();
   dailyRefresh();
+  const line=v5El('goalLine');
+  line.textContent=goalMessage(config);line.hidden=!line.textContent;
   const metric=(label,n,unit='')=>`<div>${label}<strong>${n??'—'} <small>${unit}</small></strong></div>`;
   const recent=rows.slice(-12).map(r=>paceScore(r).net);
   const spark=paceLine(recent,pt('Son testlerde net hız','Recent net speeds'));
@@ -7981,6 +8140,7 @@ function paceJoin(code){
 }
 function paceHome(){
   if(paceRun)clearInterval(paceRun.timer);
+  if(v5El('updateApp'))v5El('goalLine').after(v5El('updateApp'));
   paceRun=null;
   const node=v5El('pace');
   node.hidden=true;
@@ -7989,7 +8149,7 @@ function paceHome(){
   if(location.hash.startsWith('#race='))history.replaceState(history.state,'',location.pathname+location.search);
   const gate=v5El('langGate');
   if(gate.dataset.afterRace){delete gate.dataset.afterRace;gate.style.display='';}
-  paceStats();
+  paceStats();showAppUpdate();
   v5El('enterTest').focus({preventScroll:true});
 }
 function paceLeave(){
@@ -7998,6 +8158,7 @@ function paceLeave(){
   else{paceTick();v5El('paceInput')?.focus();}
 }
 function paceContainer(){
+  if(v5El('updateApp'))v5El('goalLine').after(v5El('updateApp'));
   const node=v5El('pace');
   if(v5El('v5Dialog').open)v5Close();
   v5El('welcome').hidden=true;
@@ -8126,9 +8287,10 @@ function paceTick(){
   if(elapsed>=r.spec.duration){
     clearInterval(r.timer);
     paceRun=null;
-    const row={...r.spec,...counts,date:Date.now(),edits:r.edits,splits:r.splits,keys:paceKeys(r)};
+    const row={...r.spec,...counts,inputKind:r.inputKind||'unknown',date:Date.now(),edits:r.edits,splits:r.splits,keys:paceKeys(r)};
     if(!row.chars){paceHome();v5Toast(pt('Yazılan karakter kalmadı. Test kaydedilmedi.','No characters left. Test not saved.'));return;}
-    if(r.task!=='own')storeTiming(r);
+    if(r.opponent||v5State.tests.some(t=>t.lang===row.lang&&t.seed===row.seed))row.repeated=true;
+    if(r.task!=='own'&&!row.repeated)storeTiming(r);
     if(r.task)return practiceFinish(r,row);
     const best=paceBest(paceGroupRows(row)),record=!best||paceCompare(row,best)>0;
     const saved=paceStore(row);
@@ -8199,6 +8361,7 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
       ${metric(row.v===1?pt('Hatalı kelime','Incorrect words'):pt('Hatalı karakter','Incorrect characters'))}
     </div>
     <div id="resultCoach"></div>
+    <p class="tf-goal">${goalMessage(row,true)}</p>
     <div class="pace-plot">
      <div class="tf-row"><h2>${tfIcon('trend')} ${pt('Net hız','Net speed')} · WPM</h2><span>${pt('En yüksek','Peak')} ${paceNumber(Math.max(...row.splits))}</span></div>
      ${racePlot(row,opponent)}
@@ -8234,6 +8397,7 @@ function paceResult(row,opponent,record=false,personal=false,saved=true){
     values[i].parentElement.setAttribute('aria-label',format(n)+(i===0||i===2?' WPM':''));
     animateNumber(values[i],n,'',720,format);
   });
+  showAppUpdate();
   if(!legacy)suggestPractice(v5El('resultCoach'),row.lang,'speed',row.inputKind,row);
   if(record)v5Celebrate();
   v5El('paceAgain').onclick=()=>paceStart(opponent,row.day?dailyConfig(row.lang):row,personal);
@@ -8253,11 +8417,20 @@ v5El('historyTests').onclick=()=>{
   v5El('testHistory').focus({preventScroll:true});
   paceHistory();
 };
-for(const input of document.querySelectorAll('[name="testDuration"]'))input.onchange=paceStats;
-for(const id of ['testCase','testPunctuation']){
-  v5El(id).checked=true;
-  v5El(id).onchange=paceStats;
+function rememberTest(){
+  const {duration,flags}=paceConfig();
+  try{localStorage.setItem('tf_test_options',JSON.stringify({duration,flags}));}catch{}
+  paceStats();
 }
+try{
+  const saved=JSON.parse(localStorage.getItem('tf_test_options'));
+  if(PACE_DURATIONS.includes(saved?.duration)&&[0,1,2,3].includes(saved.flags)){
+    document.querySelector(`[name="testDuration"][value="${saved.duration}"]`).checked=true;
+    v5El('testCase').checked=!!(saved.flags&2);
+    v5El('testPunctuation').checked=!!(saved.flags&1);
+  }
+}catch{}
+for(const input of document.querySelectorAll('[name="testDuration"],#testCase,#testPunctuation'))input.onchange=rememberTest;
 paceStats();
 
 // Help triggers are siblings of the actions they describe. Opening a tip must
@@ -8500,13 +8673,12 @@ function insightRows(lang){
 }
 function keyInsights(lang=LANG){
   const {keys,weak,samples}=summarizeKeys(loadHistory(),v5State.tests,{lang,allowed:insightRows(lang).join('')});
-  const names=pt(['Sol serçe','Sol yüzük','Sol orta','Sol işaret','Sağ işaret','Sağ orta','Sağ yüzük','Sağ serçe'],
-    ['Left pinky','Left ring','Left middle','Left index','Right index','Right middle','Right ring','Right pinky']);
+  const names=fingerNames();
   const fingers=names.map(name=>({name,n:0,err:0}));
   for(const row of insightRows(lang)){
     [...row].forEach((c,i)=>{
       const k=keys.get(c);
-      k.finger=fingers[[0,1,2,3,3,4,4,5,6][i]??7];
+      k.finger=fingers[fingerIndex(i)];
       k.finger.n+=k.n;k.finger.err+=k.err;
     });
   }
@@ -8558,7 +8730,15 @@ function openInsights(){
     <div class="insight-panel"><small>${pt('Hız testi','Speed test')} · ${paceLabel(paceConfig())}</small>
       <strong id="insightSummary"></strong><div id="insightChart"></div><small id="insightDay" role="status"></small>
     </div>
+    ${goalEditor()}
     ${timingControls()}
+    <label class="finger-toggle"><input id="fingerOpt" type="checkbox" ${fingerEnabled()?'checked':''}> ${pt('Antrenmanda önerilen parmağı göster · Q','Show suggested finger in training · Q')}</label>
+    <div class="insight-tabs" id="mapTypes">
+      <button id="errorTab" aria-pressed="true">${pt('Hata','Errors')}</button>
+      <button id="timeTab" aria-pressed="false">${pt('Süre','Timing')}</button>
+    </div>
+    <div id="timeMap" hidden></div>
+    <div id="errorMap">
     <h3>${pt('Tuş haritası','Key map')}</h3>
     <small>${pt('Tüm turlar','All rounds')} · ${pt('Bu dilde harf verisi olan son','Recent rounds with letter data in this language ·')} ${samples} ${pt('tur. Düzeltilen hatalar da sayılır.','rounds. Corrected errors count too.')}</small>
     <div class="heatboard">${insightRows(LANG).map(row=>`<div>${[...row].map(keyButton).join('')}</div>`).join('')}</div>
@@ -8567,12 +8747,16 @@ function openInsights(){
     <small>${pt('Bir tuşa dokun. Parmak önerileri standart on parmak Q düzenine dayanır. Hangi parmağı kullandığını ölçmüyoruz.','Tap a key. Finger assignments follow touch typing on a Q keyboard. Your actual fingers are not tracked.')}</small>
     ${weak.length?`<button class="tf-btn action" id="autoPractice">${tfIcon('keyboard')}${pt('Çalış','Practice')} · ${weak.map(k=>upper(k.c)).join(' / ')} · 30 ${pt('sn','s')}</button>
     <small>${pt('Tuş antrenmanını bu harflere ağırlık verecek şekilde ayarlar.','Sets up key training to emphasize these letters.')}</small>`:`<small class="heat-empty">${pt('Harf hatası yaptığında burada sana özel bir çalışma açılacak.','A focused practice round will appear here after your first letter error.')}</small>`}
+    <details class="tf-explain"><summary>${pt('Hata sayıları','Error counts')}</summary>
+    <table><thead><tr><th>${pt('Tuş','Key')}</th><th>${pt('Hata / Toplam','Errors / Total')}</th></tr></thead>
+    <tbody>${[...keys.values()].map(k=>`<tr><th>${upper(k.c)}</th><td>${errorText(k)}</td></tr>`).join('')}</tbody></table></details>
+    </div>
   </div>`);
-  bindTimingControls();
+  bindTimingControls();bindMaps();
   let days=7,metric='net';
   const root=v5El('v5DialogBody');
   drawInsights(days,metric);
-  for(const b of root.querySelectorAll('.insight-tabs button')){
+  for(const b of root.querySelectorAll('.insight-tools button')){
     b.onclick=()=>{
       for(const other of b.parentNode.children)other.setAttribute('aria-pressed',String(other===b));
       if(b.dataset.range)days=Number(b.dataset.range);else metric=b.dataset.metric;
@@ -8701,6 +8885,24 @@ function bindTypingInput(field,send,escape){
   });
   window.visualViewport?.addEventListener('resize',align);
 })();
+let pendingWorker=null;
+function showAppUpdate(){
+  const b=v5El('updateApp');
+  if(!b||!pendingWorker)return;
+  const busy=paceRun||state.status==='running';
+  b.hidden=!!busy;
+  if(busy)return;
+  b.textContent=pt('Yeni sürüm hazır · Şimdi yenile','Update ready · Reload now');
+  b.onclick=()=>{
+    if(paceRun||state.status==='running')return;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{
+      if(!paceRun&&state.status!=='running')location.reload();
+    },{once:true});
+    pendingWorker.postMessage('ACTIVATE_UPDATE');
+  };
+  const host=!v5El('pace').hidden?v5El('paceBody'):v5El('welcome').hidden?v5El('results'):v5El('goalLine').parentElement;
+  host.append(b);
+}
 (function installTypeForge(){
   const manifest=document.querySelector('link[rel="manifest"]');
   if(!manifest||!location.protocol.startsWith('http'))return;
@@ -8734,7 +8936,15 @@ function bindTypingInput(field,send,escape){
   }
   if('serviceWorker' in navigator && isSecureContext){
     navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
-      .then(()=>navigator.serviceWorker.ready).then(()=>{ready=true;showState();})
+      .then(reg=>{
+        const notify=()=>{
+          if(!navigator.serviceWorker.controller||!reg.waiting)return;
+          pendingWorker=reg.waiting;showAppUpdate();
+        };
+        notify();
+        reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',notify));
+        return navigator.serviceWorker.ready;
+      }).then(()=>{ready=true;showState();})
       .catch(()=>{ready=false;showState();});
   }
 })();

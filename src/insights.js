@@ -34,13 +34,12 @@ function insightRows(lang){
 }
 function keyInsights(lang=LANG){
   const {keys,weak,samples}=summarizeKeys(loadHistory(),v5State.tests,{lang,allowed:insightRows(lang).join('')});
-  const names=pt(['Sol serçe','Sol yüzük','Sol orta','Sol işaret','Sağ işaret','Sağ orta','Sağ yüzük','Sağ serçe'],
-    ['Left pinky','Left ring','Left middle','Left index','Right index','Right middle','Right ring','Right pinky']);
+  const names=fingerNames();
   const fingers=names.map(name=>({name,n:0,err:0}));
   for(const row of insightRows(lang)){
     [...row].forEach((c,i)=>{
       const k=keys.get(c);
-      k.finger=fingers[[0,1,2,3,3,4,4,5,6][i]??7];
+      k.finger=fingers[fingerIndex(i)];
       k.finger.n+=k.n;k.finger.err+=k.err;
     });
   }
@@ -92,7 +91,15 @@ function openInsights(){
     <div class="insight-panel"><small>${pt('Hız testi','Speed test')} · ${paceLabel(paceConfig())}</small>
       <strong id="insightSummary"></strong><div id="insightChart"></div><small id="insightDay" role="status"></small>
     </div>
+    ${goalEditor()}
     ${timingControls()}
+    <label class="finger-toggle"><input id="fingerOpt" type="checkbox" ${fingerEnabled()?'checked':''}> ${pt('Antrenmanda önerilen parmağı göster · Q','Show suggested finger in training · Q')}</label>
+    <div class="insight-tabs" id="mapTypes">
+      <button id="errorTab" aria-pressed="true">${pt('Hata','Errors')}</button>
+      <button id="timeTab" aria-pressed="false">${pt('Süre','Timing')}</button>
+    </div>
+    <div id="timeMap" hidden></div>
+    <div id="errorMap">
     <h3>${pt('Tuş haritası','Key map')}</h3>
     <small>${pt('Tüm turlar','All rounds')} · ${pt('Bu dilde harf verisi olan son','Recent rounds with letter data in this language ·')} ${samples} ${pt('tur. Düzeltilen hatalar da sayılır.','rounds. Corrected errors count too.')}</small>
     <div class="heatboard">${insightRows(LANG).map(row=>`<div>${[...row].map(keyButton).join('')}</div>`).join('')}</div>
@@ -101,12 +108,16 @@ function openInsights(){
     <small>${pt('Bir tuşa dokun. Parmak önerileri standart on parmak Q düzenine dayanır. Hangi parmağı kullandığını ölçmüyoruz.','Tap a key. Finger assignments follow touch typing on a Q keyboard. Your actual fingers are not tracked.')}</small>
     ${weak.length?`<button class="tf-btn action" id="autoPractice">${tfIcon('keyboard')}${pt('Çalış','Practice')} · ${weak.map(k=>upper(k.c)).join(' / ')} · 30 ${pt('sn','s')}</button>
     <small>${pt('Tuş antrenmanını bu harflere ağırlık verecek şekilde ayarlar.','Sets up key training to emphasize these letters.')}</small>`:`<small class="heat-empty">${pt('Harf hatası yaptığında burada sana özel bir çalışma açılacak.','A focused practice round will appear here after your first letter error.')}</small>`}
+    <details class="tf-explain"><summary>${pt('Hata sayıları','Error counts')}</summary>
+    <table><thead><tr><th>${pt('Tuş','Key')}</th><th>${pt('Hata / Toplam','Errors / Total')}</th></tr></thead>
+    <tbody>${[...keys.values()].map(k=>`<tr><th>${upper(k.c)}</th><td>${errorText(k)}</td></tr>`).join('')}</tbody></table></details>
+    </div>
   </div>`);
-  bindTimingControls();
+  bindTimingControls();bindMaps();
   let days=7,metric='net';
   const root=v5El('v5DialogBody');
   drawInsights(days,metric);
-  for(const b of root.querySelectorAll('.insight-tabs button')){
+  for(const b of root.querySelectorAll('.insight-tools button')){
     b.onclick=()=>{
       for(const other of b.parentNode.children)other.setAttribute('aria-pressed',String(other===b));
       if(b.dataset.range)days=Number(b.dataset.range);else metric=b.dataset.metric;

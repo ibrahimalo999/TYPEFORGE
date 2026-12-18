@@ -13,8 +13,11 @@ self.addEventListener('install',event=>{
     const page=await responses[0].clone().text();
     if(!page.includes('id="enterTest"')||!page.includes('TypeForge __VERSION__'))throw Error('Unexpected application');
     await Promise.all(responses.map((r,i)=>cache.put(assets[i],r)));
-    await self.skipWaiting();
+    // Wait for explicit acceptance while an older version is in use.
   })());
+});
+self.addEventListener('message',event=>{
+  if(event.data==='ACTIVATE_UPDATE')event.waitUntil(self.skipWaiting());
 });
 self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{

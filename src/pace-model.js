@@ -55,6 +55,8 @@ function paceValidateHistory(rows=[]) {
     const {v,lang,flags,seed,chars,bad,date,edits,splits}=r;
     const row={v,lang,flags,seed,chars,bad,date,edits,splits:[...splits]};
     if(v>=2)row.fixed=r.fixed;
+    if(['keyboard','touch','unknown'].includes(r.inputKind))row.inputKind=r.inputKind;
+    if(r.repeated===true)row.repeated=true;
     if(r.duration!==undefined)row.duration=r.duration;
     if(r.keys!==undefined)row.keys=validatePaceKeys(r.keys,r.chars);
     if(r.day!==undefined){

@@ -604,3 +604,20 @@ body[data-v5-motion=lively] .tf-print:after{content:'';position:absolute;inset:0
 .tf-local input[type=text],.tf-local textarea{min-width:0;width:100%;font:inherit;border-radius:10px;background:var(--panel);color:var(--fg);padding:12px;border:1px solid var(--edge)}
 .tf-local textarea{resize:vertical}
 #previewText{overflow-wrap:anywhere;max-height:10rem;overflow:auto}
+
+.insights table{width:100%;font-size:13px;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+.insights caption{text-align:left;color:var(--dim);padding-block:10px}
+.insights td,.insights th{border-bottom:1px solid var(--edge);padding:8px 3px}
+.insights select,.tf-local input[type=number]{color:var(--fg);background:var(--panel);border:1px solid var(--edge);border-radius:8px;max-width:100%;min-width:0;padding:8px;font:inherit}
+.insights .tf-local label{justify-content:space-between;flex-wrap:wrap}
+.insights input[type=number]{width:90px}
+.insights #mapTypes{margin:20px 0}
+.insights #timeMap{font-size:14px;line-height:1.6}
+.insights .heatboard span{display:grid;place-items:center}
+#goalLine,.tf-goal{color:var(--dim);line-height:1.6;font-size:14px}
+#fingerHint{font:500 14px/1.6 system-ui;text-align:center;padding:7px;color:var(--main)}
+#fingerHint b{display:inline-grid;place-items:center;margin-inline:5px;min-width:2em;border-radius:6px;background:var(--main);color:var(--bg)}
+.finger-toggle{font-size:14px;display:flex;align-items:center;gap:10px}
+.finger-toggle input,.tf-coach input{accent-color:var(--hot)}
+.tf-local :focus-visible,.tf-coach :focus-visible,.tf-explain summary:focus-visible,.tf-suggest:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+#updateApp[hidden],#timeMap[hidden],#errorMap[hidden],#fingerHint[hidden],#keepPractice[hidden]{display:none!important}

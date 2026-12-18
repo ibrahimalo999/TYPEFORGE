@@ -638,6 +638,7 @@ body.workspace-training{overflow-y:auto;}
   <textarea id="practiceInput" rows="1" tabindex="-1" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Yazma alanı"></textarea>
   <div id="phoneControls"><button type="button" id="openKeyboard" class="tf-btn"><i data-icon="keyboard"></i>Klavyeyi aç</button><button type="button" id="stopPractice" class="tf-btn">Turu bitir</button></div>
   <div id="coverageStatus" class="coverage-status" hidden></div>
+  <div id="fingerHint" hidden></div>
   <div id="trainingStatus" class="training-status" role="status" aria-live="polite" hidden></div>
   <div class="hint">Yeniden başlat <kbd>Tab</kbd> &nbsp; Bitir <kbd>Esc</kbd></div>
   <div class="keymap show" id="keymap"></div>
@@ -1881,6 +1882,7 @@ function keyElFor(ch){
   return keymapEl.querySelector('.key[data-key="'+CSS.escape(c)+'"]');
 }
 function highlightNextKey(){
+  showFingerHint();
   keymapEl.querySelectorAll('.key.next').forEach(k=>k.classList.remove('next'));
   if(!cfg.showKeymap || state.status==='finished') return;
   const w = state.words[state.currentIndex];
@@ -3343,6 +3345,7 @@ function openHome(){
   const app=document.getElementById('appWorkspace');app.hidden=true;app.inert=true;
   document.body.classList.remove('workspace-training');
   document.getElementById('welcome').hidden=false;
+  showAppUpdate();
   document.getElementById(isTraining()?'enterTraining':'enterStory').focus();
 }
 document.getElementById('enterStory').addEventListener('click',()=>openStoryLibrary());

@@ -956,6 +956,7 @@ function v5OnFinish(r) {
     sourceFinished,
     date: new Date().toISOString(),
   };
+  showAppUpdate();
   if(completed)storeTiming(state);
   const coach=v5El('trainingCoach');coach.replaceChildren();
   if(completed&&!state.replay&&timingEnabled()){

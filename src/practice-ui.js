@@ -52,6 +52,7 @@ function practiceFinish(run,row){
   <h1 tabindex="-1">${paceNumber(score.net)} WPM · ${pacePercent(score.accuracy)}</h1>
   <p>${pt('Özel çalışma · Sıralama dışı','Private practice · Unranked')}</p><p>${note}</p>
   <div class="tf-actions">${next}${finish}</div></section>`;
+  showAppUpdate();
   if(next)v5El('courseNext').onclick=()=>beginPracticeStep(plan);
   v5El('courseHome').onclick=paceHome;body.querySelector('h1').focus();
 }

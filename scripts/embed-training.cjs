@@ -42,7 +42,7 @@ const sections = {
     "const V5_CONTENT = new Proxy(V5_CONTENT_TR,{get(target,key){return (LANG==='en'?V5_CONTENT_EN:target)[key];}});",
     'const PACE_BANK = ' + json('src/passages.json') + ';',
     read('src/key-model.js'), read('src/timing-model.js'), read('src/timing.js'),
-    read('src/practice-plan.js'), read('src/practice-ui.js'), read('src/pace-model.js'), read('src/calendar-model.js'), read('src/calendar-storage.js'),
+    read('src/practice-plan.js'), read('src/practice-ui.js'), read('src/coaching.js'), read('src/pace-model.js'), read('src/calendar-model.js'), read('src/calendar-storage.js'),
     read('src/v5.js'),
     read('src/share-card.js'),read('src/preferences.js'),read('src/practice-stories.js'),
   ].join('\n'),

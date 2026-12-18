@@ -101,6 +101,24 @@ function bindTypingInput(field,send,escape){
   });
   window.visualViewport?.addEventListener('resize',align);
 })();
+let pendingWorker=null;
+function showAppUpdate(){
+  const b=v5El('updateApp');
+  if(!b||!pendingWorker)return;
+  const busy=paceRun||state.status==='running';
+  b.hidden=!!busy;
+  if(busy)return;
+  b.textContent=pt('Yeni sürüm hazır · Şimdi yenile','Update ready · Reload now');
+  b.onclick=()=>{
+    if(paceRun||state.status==='running')return;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{
+      if(!paceRun&&state.status!=='running')location.reload();
+    },{once:true});
+    pendingWorker.postMessage('ACTIVATE_UPDATE');
+  };
+  const host=!v5El('pace').hidden?v5El('paceBody'):v5El('welcome').hidden?v5El('results'):v5El('goalLine').parentElement;
+  host.append(b);
+}
 (function installTypeForge(){
   const manifest=document.querySelector('link[rel="manifest"]');
   if(!manifest||!location.protocol.startsWith('http'))return;
@@ -134,7 +152,15 @@ function bindTypingInput(field,send,escape){
   }
   if('serviceWorker' in navigator && isSecureContext){
     navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
-      .then(()=>navigator.serviceWorker.ready).then(()=>{ready=true;showState();})
+      .then(reg=>{
+        const notify=()=>{
+          if(!navigator.serviceWorker.controller||!reg.waiting)return;
+          pendingWorker=reg.waiting;showAppUpdate();
+        };
+        notify();
+        reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',notify));
+        return navigator.serviceWorker.ready;
+      }).then(()=>{ready=true;showState();})
       .catch(()=>{ready=false;showState();});
   }
 })();

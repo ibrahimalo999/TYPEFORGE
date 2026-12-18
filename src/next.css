@@ -54,7 +54,7 @@
 [data-heat=clear]{--tone:#48d5b1;--strength:16%}
 [data-heat=mid]{--tone:#ffbe54;--strength:24%}
 [data-heat=hot]{--tone:#ff6177;--strength:46%}
-.heatboard button{border-radius:8px;border:1px solid color-mix(in srgb,var(--tone) 38%,transparent);width:7.25%;padding:0;aspect-ratio:1/1;min-height:34px;background:color-mix(in srgb,var(--tone) var(--strength),var(--surface));color:var(--fg);font:600 clamp(11px,2.5vw,15px) Inter,system-ui;cursor:pointer}
+.heatboard :is(button,span){border-radius:8px;border:1px solid color-mix(in srgb,var(--tone) 38%,transparent);width:7.25%;padding:0;aspect-ratio:1/1;min-height:34px;background:color-mix(in srgb,var(--tone) var(--strength),var(--surface));color:var(--fg);font:600 clamp(11px,2.5vw,15px) Inter,system-ui;cursor:pointer}
 .heatboard button[aria-pressed=true]{outline:2px solid var(--fg);outline-offset:1px}
 .heatboard button:hover{border-color:var(--fg)}
 .heat-legend{flex-wrap:wrap;gap:6px 14px;font:500 12px Inter,system-ui;color:var(--dim)}

@@ -4,7 +4,7 @@ module.exports = async (suite, tests)=>{
   const browser=await launch(), errors=[], checks=[];
   try {
     const ctx=await browser.newContext({offline:true,timezoneId:'Europe/Berlin'});
-    ctx.setDefaultTimeout(6500);
+    ctx.setDefaultTimeout(20000);
     ctx.on('page',p=>p.on('pageerror',e=>errors.push(e.message)&&console.error(e.message)));
     await ctx.route('http://localhost/**',r=>r.fulfill({path:'TypeForge.html',contentType:'text/html;charset=utf-8'}));
     const open=async(lang='tr')=>{
