@@ -51,4 +51,7 @@ jobs:
           version=$(jq -r .release dist/verification.json)
           test "$GITHUB_REF_NAME" = "v$version"
           (cd dist && sha256sum --check SHA256SUMS.txt)
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes dist/*
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "TypeForge $version" --notes-file dist/RELEASE.md \
+            "dist/TypeForge-$version.html" "dist/TypeForge-$version.zip" \
+            dist/SHA256SUMS.txt dist/verification.json

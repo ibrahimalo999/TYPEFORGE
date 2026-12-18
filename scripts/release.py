@@ -3,6 +3,7 @@ import argparse
 from hashlib import sha256
 from io import BytesIO
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -13,13 +14,31 @@ import zipfile
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def release_notes(work, version):
+    """Only the newest changelog entry belongs on the release page."""
+    changelog = (work / "CHANGELOG.md").read_text(encoding="utf-8")
+    entries = re.split(r"^## ", changelog, flags=re.MULTILINE)[1:]
+    prefix = f"{version} — "
+    if not entries or not entries[0].startswith(prefix):
+        raise ValueError(f"Start CHANGELOG.md with '## {version} — …' for the current version.")
+    heading, _, body = entries[0].partition("\n")
+    if not heading[len(prefix):].strip() or not body.strip():
+        raise ValueError(f"Missing title or release notes for {version}.")
+    if any(entry.startswith(prefix) for entry in entries[1:]):
+        raise ValueError(f"Duplicate changelog entry for {version}.")
+    return (
+        f"## {heading[len(prefix):].strip()}\n\n{body.strip()}\n\n"
+        "[TypeForge’u tarayıcıda dene](https://typeforge.kendi-m-3436.chatgpt.site/) · "
+        f"[Tüm sürüm notları](https://github.com/ibrahimalo999/TYPEFORGE/blob/v{version}/CHANGELOG.md)\n"
+    )
+
+
 def verify(work, check_file):
     html = work / "TypeForge.html"
     expected = html.read_bytes()
     readme = (work / "README.md").read_bytes()
     version = json.loads((work / "package.json").read_text())["version"]
-    if not any(line.startswith(f"## {version} — ") for line in readme.decode().splitlines()):
-        raise ValueError(f"Add release notes under '## {version} — …' in README.md.")
+    notes = release_notes(work, version)
     html.unlink()
     for command in [
         ["npm", "ci", "--no-fund", "--no-audit"],
@@ -36,6 +55,7 @@ def verify(work, check_file):
         raise ValueError("Built HTML differs from the committed TypeForge.html. Run npm run build and commit the result.")
     if check_file:
         subprocess.run(["node", "tests/standalone.cjs"], cwd=work, check=True)
+    return notes
 
 
 def package(work, source_paths, commit, check_file, output):
@@ -99,7 +119,8 @@ def main():
         with tarfile.open(fileobj=BytesIO(data)) as archive:
             archive.extractall(work, filter="data")
             source_paths = [work / entry.name for entry in archive if entry.isfile()]
-        verify(work, args.check_file)
+        notes = verify(work, args.check_file)
+        (Path(stage) / "RELEASE.md").write_text(notes, encoding="utf-8")
         package(work, source_paths, commit, args.check_file, Path(stage))
         for path in Path(stage).iterdir():
             path.replace(dist / path.name)

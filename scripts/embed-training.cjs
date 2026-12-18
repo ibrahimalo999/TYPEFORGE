@@ -7,7 +7,13 @@ const json = (path) => embedded(JSON.parse(read(path)));
 
 const { version } = JSON.parse(read('package.json'));
 assert.match(version, /^\d+\.\d+\.\d+$/);
-const tryLink = '[**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site/) · Herkese açık · Hesap veya kurulum gerekmez.';
+const download = `https://github.com/ibrahimalo999/TYPEFORGE/releases/download/v${version}/TypeForge-${version}.html`;
+const navigation = [
+  '[**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site/)',
+  `[HTML dosyasını indir (v${version})](${download})`,
+  '[Kullanım kılavuzu](docs/README.md)',
+  '[Sürüm notları](CHANGELOG.md)',
+].join(' · ');
 
 const translations = Object.fromEntries(
   read('src/i18n-en.txt').trim().split('\n').map((line) => {
@@ -52,9 +58,8 @@ const html = read('src/app.template.html').replace(/@@TYPEFORGE:(\w+)@@/g, (_, k
 assert.equal(remaining.size, 0, 'Missing template sections: ' + [...remaining].join(', '));
 fs.writeFileSync('TypeForge.html', html);
 
-// Keep the entry point stable across releases. Only replace our own link and heading.
+// The first line is generated. Keep user-facing copy independent of the version.
 const previous = read('README.md');
-const body = previous.replace(/^\[\*\*TypeForge’u tarayıcıda dene ↗\*\*\]\(.*?\).*\r?\n(?:\r?\n)?/, '')
-  .replace(/^# TypeForge [\d.]+$/m, '# TypeForge ' + version);
-const readme = tryLink + '\n\n' + body;
+const body = previous.replace(/^\[\*\*TypeForge’u tarayıcıda dene ↗\*\*\].*\r?\n\s*/, '');
+const readme = navigation + '\n\n' + body;
 if (previous !== readme) fs.writeFileSync('README.md', readme);
