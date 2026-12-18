@@ -1,12 +1,24 @@
 [**TypeForge’u tarayıcıda dene ↗**](https://typeforge.kendi-m-3436.chatgpt.site/) · [HTML dosyasını indir (v8.1.0)](https://github.com/ibrahimalo999/TYPEFORGE/releases/download/v8.1.0/TypeForge-8.1.0.html) · [Kullanım kılavuzu](docs/README.md) · [Sürüm notları](CHANGELOG.md)
 
-# TypeForge
+# TypeForge 8.1.0
 
 TypeForge, Türkçe ve İngilizce klavye pratiği yapabileceğiniz bir web uygulaması. Yazma hızınızı ölçün, en sık hata yaptığınız tuşları çalışın veya bir hikâyenin sonunu seçimlerinizle belirleyin.
 
 **İlk testiniz için** [uygulamayı açın](https://typeforge.kendi-m-3436.chatgpt.site/), **Misafir olarak devam et** seçeneğini ve dilinizi seçin. Süreyi ayarlayıp **Teste başla** düğmesine basın. Sayaç ilk karakteri yazdığınızda başlar.
 
 [![TypeForge ana ekranında Türkçe hız testi, süre seçenekleri, tuş antrenmanı ve hikâye kütüphanesi](docs/screenshots/typeforge-home.png)](https://typeforge.kendi-m-3436.chatgpt.site/)
+
+## 8.1.0 — Net hız ve ilk açılış
+
+- **Net hız hesabı tüm yazma modlarında ortaklaştırıldı.** Düzeltilmemiş her hata, dakika hesabından önce toplamdan bir standart kelime düşürüyor. Örneğin bir dakikada 250 karakter ve 10 hata; 50 WPM ham hız, 40 WPM net hız ve %96 doğruluk sonucunu veriyor.
+- Hız testi, günün testi, yarışlar, tuş antrenmanı, klasik hikâye, Yol ayrımı ve Yazışmalar aynı hesaplamayı kullanıyor. Yazarken düzeltilen hatanın hız cezası kalkıyor.
+- Geçmiş sonuçların puanları korunuyor. Yeni rekorlar ve sıralama sonuçları güncel hesaplama ile ölçülüyor; eski yarış bağlantıları aynı metni yeni kurallarla açıyor.
+- Web sürümünde ilk açılışta dil seçiminden önce **Misafir olarak devam et** seçeneği geliyor. Misafir sonuçları yalnızca kullanılan tarayıcıda saklanıyor; doğrudan Google girişi henüz etkin değil.
+- Kurulum gerektirmeyen çevrimdışı sürüm [TypeForge-8.1.0.html](https://github.com/ibrahimalo999/TYPEFORGE/releases/download/v8.1.0/TypeForge-8.1.0.html) dosyasıyla kullanılabilir. Önceki sürümlerin notları [Sürüm notları](CHANGELOG.md) sayfasında korunuyor.
+
+### Geliştirme dalında kişisel çalışma
+
+Bu dalda [kişisel çalışma kılavuzu ve test raporu](docs/PERSONAL-PRACTICE.md) bulunuyor. Denemek için [bu dalın HTML dosyasını](TypeForge.html) indirin. Üstteki site ve sürüm bağlantıları yayımlanmış uygulamayı açar.
 
 ## Neyi çalışmak istersiniz?
 

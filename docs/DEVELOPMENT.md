@@ -19,6 +19,10 @@ Bu belge kaynakları inceleyenler ve sürüm hazırlayan proje sorumluları içi
 | [docs/archive/](archive/) | Eski ilerleme kayıtları, içerik raporları, ekran görüntüleri ve test çıktıları. Bu dosyalardaki sürüm ve yollar kayıt tarihine aittir. |
 | [originals/](../originals/) ve [releases/](https://github.com/ibrahimalo999/TYPEFORGE/tree/main/releases) | İlk HTML dosyaları ve 5.1.0’a kadarki ZIP arşivleri. Yeni paketler [GitHub Releases](https://github.com/ibrahimalo999/TYPEFORGE/releases) sayfasında bulunur. |
 
+### Kişisel çalışma modülleri
+
+[Uygulama ve kabul raporu](PERSONAL-PRACTICE.md) takvim geçişini, yedek birleşimini, ölçüm eşiklerini ve geri dönüş yolunu açıklar. `calendar-model.js` ve `calendar-storage.js` takvim hesaplarını tarayıcı erişiminden ayırır. `key-model.js` iki hata görünümünü besler. `timing-model.js` süreleri işler, `timing.js` yalnızca izin verilen yerel özetleri saklar. `practice-plan.js` ile `practice-ui.js` kelime ve cümle oturumlarını yönetir. `coaching.js` hedefi, tabloyu ve Q ipucunu çizer. Derleme sırasını [şablon oluşturucu](../scripts/embed-training.cjs) belirler.
+
 ## Yerel doğrulama
 
 Node.js 22.16 veya üzeri, npm ve Python 3.12 kullanın. Tarayıcı testleri önce `CHROMIUM_PATH` değerine, ardından Linux’ta `/usr/bin/chromium` yoluna bakar. İkisi de yoksa Playwright tarayıcısı gerekir. Gerekirse bağımlılıkları kurduktan sonra `npx playwright install chromium` çalıştırın.
