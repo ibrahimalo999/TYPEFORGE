@@ -38,6 +38,7 @@ function calendarSafe(){
   catch{calendarNotice();return calendarMerge([],v5State.tests);}
 }
 function calendarReset(){
+  deleteTiming();
   for(const key of Object.keys(localStorage))if(key.startsWith(CAL_PREFIX))localStorage.removeItem(key);
   localStorage.removeItem(CAL_SINCE);
   lastCompletedTest=null;v5State.tests=[];v5Save();

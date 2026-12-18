@@ -7,14 +7,16 @@ function bindTypingInput(field,send,escape){
     field.setSelectionRange(1,1);
   };
   reset();
-  field.onpaste=field.ondrop=e=>e.preventDefault();
+  const textInput=(key,clean)=>withTypingSource(navigator.maxTouchPoints?'touch':'unknown',clean,()=>send(key));
+  field.onpaste=field.ondrop=e=>{e.preventDefault();breakTiming();};
   field.onkeydown=e=>{
     if(e.isComposing||e.keyCode===229)return;
     if(e.key==='Escape'){e.stopPropagation();e.preventDefault();escape();return;}
     if(e.ctrlKey||e.metaKey||e.altKey)return;
     if(e.key.length===1||e.key==='Backspace'){
       e.preventDefault();
-      if(!e.repeat||e.key==='Backspace')send(e.key);
+      if(!e.repeat||e.key==='Backspace')withTypingSource(e.code?'keyboard':'unknown',!e.repeat,()=>send(e.key));
+      else breakTiming();
     }
   };
   field.onbeforeinput=e=>{
@@ -26,28 +28,25 @@ function bindTypingInput(field,send,escape){
     }
   };
   let composing=false;
-  let preview='';
-  function updateComposition(value){
-    let prefix=0;
-    while(prefix<value.length && preview[prefix]===value[prefix])prefix++;
-    for(let i=prefix;i<preview.length;i++)send('Backspace');
-    for(const ch of value.slice(prefix))if(ch.length===1)send(ch);
-    preview=value;
-  }
-  field.addEventListener('compositionstart',()=>{composing=true;preview='';});
-  field.addEventListener('compositionend',()=>{
-    if(composing)updateComposition(field.value.replace(anchor,'').normalize('NFC'));
-    preview='';composing=false;reset();
+  // Composition updates are drafts. Commit once, never emulate corrections for IME.
+  let committed=null;
+  field.addEventListener('compositionstart',()=>{composing=true;committed=null;breakTiming();});
+  field.addEventListener('compositionend',e=>{
+    if(!composing)return;
+    const value=(e.data??field.value.replace(anchor,'')).normalize('NFC');
+    composing=false;committed=value;reset();
+    for(const ch of value)if(ch.length===1)textInput(ch,false);
+    setTimeout(()=>{committed=null;},0);
   });
   field.oninput=e=>{
+    if(composing||e.isComposing){breakTiming();return;}
     const data=field.value.replace(anchor,'').normalize('NFC');
-    if(composing||e.isComposing){
-      if(composing&&data.length<=preview.length+1)updateComposition(data);
-      return;
-    }
     reset();
+    if(committed!==null&&data===committed){committed=null;return;}
     if(e.inputType==='deleteContentBackward')send('Backspace');
-    else if(data.length===1 && ['insertText','insertCompositionText','insertFromComposition'].includes(e.inputType))send(data);
+    else if(data.length===1&&['insertText','insertCompositionText','insertFromComposition'].includes(e.inputType))
+      textInput(data,e.inputType==='insertText');
+    else breakTiming();
   };
 }
 (function mobilePractice(){

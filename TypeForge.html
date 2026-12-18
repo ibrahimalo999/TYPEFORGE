@@ -1457,6 +1457,12 @@ body[data-v5-motion=lively] .tf-print:after{content:'';position:absolute;inset:0
  .pace-report .pace-numbers>div:last-child strong{font-size:20px;margin:0;letter-spacing:0}
 }
 
+.tf-local{display:grid;gap:10px;padding:16px;border:1px solid var(--edge);border-radius:14px;text-align:left;margin-block:16px}
+.tf-local label{display:flex;gap:8px;align-items:center;font-weight:600}
+.tf-local input{accent-color:var(--hot)}
+.tf-local small{line-height:1.5;color:var(--dim)}
+.tf-local button{justify-self:start}
+
 /* END V5 STYLE */
 </style>
 </head>
@@ -3644,6 +3650,7 @@ function flashKey(ch){
 
 // ---------- letter stats ----------
 function trackKeystroke(expected, actual){
+  observeTyping(state,LANG,isTraining()?'training':'story',expected,actual,state.currentIndex+':'+state.currentInput.length);
   if(expected!==undefined&&!/\s/.test(expected)){
     const position=state.currentIndex+':'+state.currentInput.length;
     const entry=state.characterStats[expected]||(state.characterStats[expected]={encounters:0,errors:0});
@@ -3770,6 +3777,7 @@ function appendCharToCurrentWord(ch){
   extendBufferIfNeeded();
 }
 function handleBackspace(){
+  timingBreak(state.timing);
   checkTrainingResize();if(state.trainingBlocked)return;
   if(state.status==='finished') return;
   if(state.currentInput.length===0){
@@ -3847,6 +3855,7 @@ function finishTest(){
   const stddev = Math.sqrt(variance);
   const consistency = mean>0 ? Math.max(0,Math.min(100,Math.round(100-(stddev/mean*100)))) : 100;
 
+  storeTiming(state);
   if(!state.replay) aiStoryCommit(state.currentIndex);
   lastTestReplay={replay:true,targeted:!!practiceReturn,words:state.words.slice(),cfg:JSON.parse(JSON.stringify(cfg)),manual:exportManual(),lang:LANG,
     story:JSON.parse(JSON.stringify(aiSQ)),stream:JSON.parse(JSON.stringify(aiStream)),trainer:JSON.parse(JSON.stringify(aiTrainer)),trainerQ:JSON.parse(JSON.stringify(aiTrainerQ)),coverage:state.coverageLetters.slice(),training:{trainingGenerated:state.trainingGenerated,trainingEnds:state.trainingEnds?.slice(),trainingSignature:state.trainingSignature,trainingSynthetic:state.trainingSynthetic,trainingSyntheticCount:state.trainingSyntheticCount,exerciseWeights:JSON.parse(JSON.stringify(state.exerciseWeights||{}))}};
@@ -4292,11 +4301,13 @@ document.addEventListener('keydown', e=>{
   if(e.key==='Tab'){ e.preventDefault(); newTextAction(); return; }
   if(state.status==='finished') return;
   if(e.key==='Escape'){ if(state.status==='running' && state.startTime) finishTest(); return; }
-  if(e.key===' '){ e.preventDefault(); handleSpace(); return; }
+  if(e.isComposing||e.keyCode===229){breakTiming();return;}
+  const physical=fn=>withTypingSource(e.code?'keyboard':'unknown',!e.repeat,fn);
+  if(e.key===' '){ e.preventDefault();physical(handleSpace);return; }
   if(e.key==='Backspace'){ e.preventDefault(); handleBackspace(); return; }
   const np = numpadChar(e);
-  if(np!==null && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); handleChar(np); return; }
-  if(e.key.length===1 && !e.metaKey && ((!e.ctrlKey && !e.altKey) || e.getModifierState('AltGraph'))){ handleChar(e.key); }
+  if(np!==null && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault();physical(()=>handleChar(np)); return; }
+  if(e.key.length===1 && !e.metaKey && ((!e.ctrlKey && !e.altKey) || e.getModifierState('AltGraph'))){ physical(()=>handleChar(e.key)); }
 });
 
 // ---------- UI wiring ----------
@@ -5192,6 +5203,165 @@ function summarizeKeys(history,tests,{lang,mode='all',limit=40,allowed}){
   return {keys,weak,samples:recent.length};
 }
 
+// Milliseconds. These are pilot thresholds, independent of the scoring clock.
+const TIMING={min:30,max:2000,step:5,cap:1200,rows:40,bytes:800000,
+  minimum:60,rounds:3,letter:12,pair:8,ratio:1.35,gap:60};
+/** Only data crosses the storage boundary. The previous position lives for one run. */
+function timingRun(lang,task,input){
+  return {data:{lang,task,input,cells:{},excluded:0,count:0,capped:false},seen:new Map(),prev:null};
+}
+function timingBreak(m){if(m)m.prev=null;}
+/** @param {number} now Monotonic time supplied at the accepted character, in ms. */
+function timingMark(m,expected,actual,position,now,clean=true){
+  if(!m)return;
+  const d=m.data,p=m.prev;
+  timingBreak(m);
+  if(!clean){d.excluded++;return;}
+  if(!expected||!/^\p{L}$/u.test(expected))return;
+  if(m.seen.size>=TIMING.cap){d.capped=true;return;}
+  const c=keyLower(expected,d.lang);
+  if(!/^[a-zçğıöşü]$/.test(c))return;
+  const cell=k=>d.cells[k]??={hist:{},n:0,err:0};
+  const old=m.seen.get(position);
+  const wrong=expected!==actual;
+  if(old){
+    if(wrong&&!old.wrong){for(const k of old.keys)cell(k).err++;old.wrong=true;}
+    return;
+  }
+  const keys=p?[c,p.c+c]:[c];
+  for(const k of keys){cell(k).n++;if(wrong)cell(k).err++;}
+  m.seen.set(position,{keys,wrong});
+  if(wrong)return;
+  m.prev={c,now};
+  if(!p)return;
+  const dt=now-p.now;
+  if(dt<TIMING.min||dt>TIMING.max){d.excluded++;return;}
+  d.count++;
+  const bucket=TIMING.step*Math.round(dt/TIMING.step);
+  for(const k of keys){
+    const h=cell(k).hist;
+    h[bucket]=(h[bucket]||0)+1;
+  }
+}
+function histMedian(hist={}){
+  const bins=Object.keys(hist).map(Number).sort((a,b)=>a-b);
+  const n=bins.reduce((s,b)=>s+hist[b],0);
+  if(!n)return null;
+  function at(index){for(const b of bins){index-=hist[b];if(index<0)return b;}}
+  return (at(Math.floor((n-1)/2))+at(Math.floor(n/2)))/2;
+}
+function sameTimingGroup(a,b){
+  return a.lang===b.lang&&a.task===b.task&&a.input===b.input;
+}
+/** Summarize like-for-like rounds. Count each transition once in the baseline. */
+function timingSummary(rows,group){
+  const pool=rows.filter(d=>sameTimingGroup(d,group));
+  const totals={},all={};
+  let count=0,excluded=0,rounds=0;
+  for(const d of pool){
+    excluded+=d.excluded;
+    let used=false;
+    for(const [key,v] of Object.entries(d.cells)){
+      const item=totals[key]??={key,hist:{},samples:0,n:0,err:0,runs:0,observed:0};
+      item.n+=v.n||0;item.err+=v.err||0;if(v.n)item.observed++;
+      if(Object.keys(v.hist).length)item.runs++;
+      for(const [ms,n] of Object.entries(v.hist)){
+        item.hist[ms]=(item.hist[ms]||0)+n;item.samples+=n;
+        if(key.length===2){all[ms]=(all[ms]||0)+n;count+=n;used=true;}
+      }
+    }
+    if(used)rounds++;
+  }
+  const base=histMedian(all);
+  const low=excluded>count/2;
+  const ready=count>=TIMING.minimum&&rounds>=TIMING.rounds&&!low;
+  const cells=Object.values(totals);
+  for(const k of cells){
+    k.ms=histMedian(k.hist);
+    k.enough=k.runs>=2&&k.samples>=(k.key.length===1?TIMING.letter:TIMING.pair);
+    k.error=k.n>=20&&k.err>=3&&k.err/k.n>=.1&&k.observed>=2;
+    k.slow=k.enough&&k.ms>=TIMING.ratio*base&&k.ms-base>=TIMING.gap;
+  }
+  const candidates=[];
+  for(const k of cells){
+    if(!ready)continue;
+    if(k.error)candidates.push({...k,reason:'error',weight:k.n});
+    else if(k.slow){
+      const end=totals[k.key.at(-1)];
+      if(k.key.length===2&&end?.slow&&k.ms-end.ms<TIMING.gap)continue;
+      if(k.key.length===1&&cells.some(t=>t.key.length===2&&t.key.endsWith(k.key)&&t.slow&&t.ms-k.ms>=TIMING.gap))continue;
+      candidates.push({...k,reason:'rhythm',weight:k.samples});
+    }
+  }
+  candidates.sort((a,b)=>(b.reason==='error')-(a.reason==='error')||b.weight-a.weight||a.key.localeCompare(b.key,group.lang));
+  return {ready,count,excluded,rounds,base,low,candidates,cells,capped:pool.some(d=>d.capped)};
+}
+
+const TIMING_KEY='tf_timing_v1';
+function timingEnabled(){try{return localStorage.getItem('tf_time_opt')==='1';}catch{return false;}}
+function timingRows(){
+  try{
+    const data=JSON.parse(localStorage.getItem(TIMING_KEY)||'[]');
+    if(!Array.isArray(data)||data.length>TIMING.rows)throw Error();
+    for(const d of data){
+      if(!['tr','en'].includes(d.lang)||!['keyboard','touch','unknown'].includes(d.input)||
+         !['speed','story','training','drill','control'].includes(d.task)||!Number.isInteger(d.excluded))throw Error();
+      for(const [key,c] of Object.entries(d.cells)){
+        if(!/^[a-zçğıöşü]{1,2}$/.test(key)||!Number.isInteger(c.n)||!Number.isInteger(c.err)||c.err<0||c.err>c.n||c.n>TIMING.cap)throw Error();
+        for(const [n,v] of Object.entries(c.hist))if(!/^\d{1,4}$/.test(n)||+n<30||+n>2000||!Number.isInteger(v)||v<1||v> TIMING.cap)throw Error();
+      }
+    }
+    return data;
+  }catch{return [];}
+}
+function setTiming(on){
+  try{localStorage.setItem('tf_time_opt',on?'1':'0');}
+  catch{v5Toast(pt('Tercih kaydedilemedi.','Preference could not be saved.'));}
+}
+function deleteTiming(){localStorage.removeItem(TIMING_KEY);}
+function storeTiming(run){
+  if(!timingEnabled()||!run.timing||run.replay)return;
+  const d=run.timing.data;
+  if(!Object.keys(d.cells).length)return;
+  // Canonical order avoids recording the order in which keys first appeared.
+  d.cells=Object.fromEntries(Object.entries(d.cells).sort(([a],[b])=>a.localeCompare(b)));
+  const rows=timingRows();rows.push(d);
+  while(rows.length>TIMING.rows||JSON.stringify(rows).length>TIMING.bytes){rows.shift();d.capped=true;}
+  try{localStorage.setItem(TIMING_KEY,JSON.stringify(rows));}
+  catch{v5Toast(pt('Süre analizi için cihazda alan kalmadı.','No room for timing data.'));}
+}
+let typingSource={input:'unknown',clean:true};
+function withTypingSource(input,clean,fn){
+  const previous=typingSource;typingSource={input,clean};
+  try{return fn();}finally{typingSource=previous;}
+}
+function observeTyping(run,lang,task,expected,actual,pos){
+  const {input,clean}=typingSource;
+  if(!run.inputKind)run.inputKind=input;
+  if(input!==run.inputKind){run.inputKind='unknown';run.mixed=true;run.timing=null;}
+  if(run.replay||run.mixed||!timingEnabled())return;
+  run.timing??=timingRun(lang,task,input);
+  timingMark(run.timing,expected,actual,pos,performance.now(),clean);
+}
+function breakTiming(){
+  timingBreak(paceRun?.timing);timingBreak(state.timing);
+}
+window.addEventListener('blur',breakTiming,true);
+window.addEventListener('focus',breakTiming,true);
+document.addEventListener('visibilitychange',breakTiming);
+function timingControls(){
+  return `<section class="tf-local"><label><input type="checkbox" id="timingOpt" ${timingEnabled()?'checked':''}> ${pt('Tuş geçişlerini analiz et','Analyze key transitions')}</label>
+  <small>${pt('Yalnız bu cihazda, son 40 turda tur başına en fazla 1.200 konum. Süre dağılımları ve sayılar saklanır. Metnin ve tuş sıran kaydedilmez. Kapatmak eski veriyi silmez.','Only on this device, up to 1,200 positions per round in the last 40 rounds. Stores counts and time distributions, never text or key order. Turning off keeps earlier data.')}</small>
+  <button type="button" class="tf-link" id="timingClear">${pt('Süre verilerini sil','Delete timing data')}</button></section>`;
+}
+function bindTimingControls(){
+  v5El('timingOpt').onchange=e=>{setTiming(e.target.checked);e.target.checked=timingEnabled();};
+  v5El('timingClear').onclick=()=>{
+    deleteTiming();openInsights();v5El('timingClear').focus();
+    v5Toast(pt('Yerel süre verileri silindi.','Local timing data deleted.'));
+  };
+}
+
 // TF6.1 recorded incorrect words, TF6.2 records incorrect characters.
 // Never reinterpret or rank a historical score against a new scoring method.
 const PACE_VERSION = 3;
@@ -5471,6 +5641,7 @@ function calendarSafe(){
   catch{calendarNotice();return calendarMerge([],v5State.tests);}
 }
 function calendarReset(){
+  deleteTiming();
   for(const key of Object.keys(localStorage))if(key.startsWith(CAL_PREFIX))localStorage.removeItem(key);
   localStorage.removeItem(CAL_SINCE);
   lastCompletedTest=null;v5State.tests=[];v5Save();
@@ -7690,6 +7861,7 @@ function paceTick(){
     paceRun=null;
     const row={...r.spec,...counts,date:Date.now(),edits:r.edits,splits:r.splits,keys:paceKeys(r)};
     if(!row.chars){paceHome();v5Toast(pt('Yazılan karakter kalmadı. Test kaydedilmedi.','No characters left. Test not saved.'));return;}
+    storeTiming(r);
     const best=paceBest(paceGroupRows(row)),record=!best||paceCompare(row,best)>0;
     const saved=paceStore(row);
     paceResult(row,r.opponent,record,r.personal,saved);
@@ -7718,6 +7890,8 @@ function paceKey(key){
     v5El('paceBody').classList.add('typing');
     v5El('paceHelp').textContent=pt('Backspace ile düzeltebilirsin.','Use Backspace to correct mistakes.');
   }
+  if(key==='Backspace')timingBreak(r.timing);
+  else observeTyping(r,r.spec.lang,r.task||'speed',r.target[r.typed.length],key,r.typed.length);
   paceType(r,key);
   pacePaint();
   paceTick();
@@ -8113,6 +8287,7 @@ function openInsights(){
     <div class="insight-panel"><small>${pt('Hız testi','Speed test')} · ${paceLabel(paceConfig())}</small>
       <strong id="insightSummary"></strong><div id="insightChart"></div><small id="insightDay" role="status"></small>
     </div>
+    ${timingControls()}
     <h3>${pt('Tuş haritası','Key map')}</h3>
     <small>${pt('Tüm turlar','All rounds')} · ${pt('Bu dilde harf verisi olan son','Recent rounds with letter data in this language ·')} ${samples} ${pt('tur. Düzeltilen hatalar da sayılır.','rounds. Corrected errors count too.')}</small>
     <div class="heatboard">${insightRows(LANG).map(row=>`<div>${[...row].map(keyButton).join('')}</div>`).join('')}</div>
@@ -8122,6 +8297,7 @@ function openInsights(){
     ${weak.length?`<button class="tf-btn action" id="autoPractice">${tfIcon('keyboard')}${pt('Çalış','Practice')} · ${weak.map(k=>upper(k.c)).join(' / ')} · 30 ${pt('sn','s')}</button>
     <small>${pt('Tuş antrenmanını bu harflere ağırlık verecek şekilde ayarlar.','Sets up key training to emphasize these letters.')}</small>`:`<small class="heat-empty">${pt('Harf hatası yaptığında burada sana özel bir çalışma açılacak.','A focused practice round will appear here after your first letter error.')}</small>`}
   </div>`);
+  bindTimingControls();
   let days=7,metric='net';
   const root=v5El('v5DialogBody');
   drawInsights(days,metric);
@@ -8160,14 +8336,16 @@ function bindTypingInput(field,send,escape){
     field.setSelectionRange(1,1);
   };
   reset();
-  field.onpaste=field.ondrop=e=>e.preventDefault();
+  const textInput=(key,clean)=>withTypingSource(navigator.maxTouchPoints?'touch':'unknown',clean,()=>send(key));
+  field.onpaste=field.ondrop=e=>{e.preventDefault();breakTiming();};
   field.onkeydown=e=>{
     if(e.isComposing||e.keyCode===229)return;
     if(e.key==='Escape'){e.stopPropagation();e.preventDefault();escape();return;}
     if(e.ctrlKey||e.metaKey||e.altKey)return;
     if(e.key.length===1||e.key==='Backspace'){
       e.preventDefault();
-      if(!e.repeat||e.key==='Backspace')send(e.key);
+      if(!e.repeat||e.key==='Backspace')withTypingSource(e.code?'keyboard':'unknown',!e.repeat,()=>send(e.key));
+      else breakTiming();
     }
   };
   field.onbeforeinput=e=>{
@@ -8179,28 +8357,25 @@ function bindTypingInput(field,send,escape){
     }
   };
   let composing=false;
-  let preview='';
-  function updateComposition(value){
-    let prefix=0;
-    while(prefix<value.length && preview[prefix]===value[prefix])prefix++;
-    for(let i=prefix;i<preview.length;i++)send('Backspace');
-    for(const ch of value.slice(prefix))if(ch.length===1)send(ch);
-    preview=value;
-  }
-  field.addEventListener('compositionstart',()=>{composing=true;preview='';});
-  field.addEventListener('compositionend',()=>{
-    if(composing)updateComposition(field.value.replace(anchor,'').normalize('NFC'));
-    preview='';composing=false;reset();
+  // Composition updates are drafts. Commit once, never emulate corrections for IME.
+  let committed=null;
+  field.addEventListener('compositionstart',()=>{composing=true;committed=null;breakTiming();});
+  field.addEventListener('compositionend',e=>{
+    if(!composing)return;
+    const value=(e.data??field.value.replace(anchor,'')).normalize('NFC');
+    composing=false;committed=value;reset();
+    for(const ch of value)if(ch.length===1)textInput(ch,false);
+    setTimeout(()=>{committed=null;},0);
   });
   field.oninput=e=>{
+    if(composing||e.isComposing){breakTiming();return;}
     const data=field.value.replace(anchor,'').normalize('NFC');
-    if(composing||e.isComposing){
-      if(composing&&data.length<=preview.length+1)updateComposition(data);
-      return;
-    }
     reset();
+    if(committed!==null&&data===committed){committed=null;return;}
     if(e.inputType==='deleteContentBackward')send('Backspace');
-    else if(data.length===1 && ['insertText','insertCompositionText','insertFromComposition'].includes(e.inputType))send(data);
+    else if(data.length===1&&['insertText','insertCompositionText','insertFromComposition'].includes(e.inputType))
+      textInput(data,e.inputType==='insertText');
+    else breakTiming();
   };
 }
 (function mobilePractice(){

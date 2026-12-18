@@ -1895,6 +1895,7 @@ function flashKey(ch){
 
 // ---------- letter stats ----------
 function trackKeystroke(expected, actual){
+  observeTyping(state,LANG,isTraining()?'training':'story',expected,actual,state.currentIndex+':'+state.currentInput.length);
   if(expected!==undefined&&!/\s/.test(expected)){
     const position=state.currentIndex+':'+state.currentInput.length;
     const entry=state.characterStats[expected]||(state.characterStats[expected]={encounters:0,errors:0});
@@ -2021,6 +2022,7 @@ function appendCharToCurrentWord(ch){
   extendBufferIfNeeded();
 }
 function handleBackspace(){
+  timingBreak(state.timing);
   checkTrainingResize();if(state.trainingBlocked)return;
   if(state.status==='finished') return;
   if(state.currentInput.length===0){
@@ -2098,6 +2100,7 @@ function finishTest(){
   const stddev = Math.sqrt(variance);
   const consistency = mean>0 ? Math.max(0,Math.min(100,Math.round(100-(stddev/mean*100)))) : 100;
 
+  storeTiming(state);
   if(!state.replay) aiStoryCommit(state.currentIndex);
   lastTestReplay={replay:true,targeted:!!practiceReturn,words:state.words.slice(),cfg:JSON.parse(JSON.stringify(cfg)),manual:exportManual(),lang:LANG,
     story:JSON.parse(JSON.stringify(aiSQ)),stream:JSON.parse(JSON.stringify(aiStream)),trainer:JSON.parse(JSON.stringify(aiTrainer)),trainerQ:JSON.parse(JSON.stringify(aiTrainerQ)),coverage:state.coverageLetters.slice(),training:{trainingGenerated:state.trainingGenerated,trainingEnds:state.trainingEnds?.slice(),trainingSignature:state.trainingSignature,trainingSynthetic:state.trainingSynthetic,trainingSyntheticCount:state.trainingSyntheticCount,exerciseWeights:JSON.parse(JSON.stringify(state.exerciseWeights||{}))}};
@@ -2543,11 +2546,13 @@ document.addEventListener('keydown', e=>{
   if(e.key==='Tab'){ e.preventDefault(); newTextAction(); return; }
   if(state.status==='finished') return;
   if(e.key==='Escape'){ if(state.status==='running' && state.startTime) finishTest(); return; }
-  if(e.key===' '){ e.preventDefault(); handleSpace(); return; }
+  if(e.isComposing||e.keyCode===229){breakTiming();return;}
+  const physical=fn=>withTypingSource(e.code?'keyboard':'unknown',!e.repeat,fn);
+  if(e.key===' '){ e.preventDefault();physical(handleSpace);return; }
   if(e.key==='Backspace'){ e.preventDefault(); handleBackspace(); return; }
   const np = numpadChar(e);
-  if(np!==null && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); handleChar(np); return; }
-  if(e.key.length===1 && !e.metaKey && ((!e.ctrlKey && !e.altKey) || e.getModifierState('AltGraph'))){ handleChar(e.key); }
+  if(np!==null && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault();physical(()=>handleChar(np)); return; }
+  if(e.key.length===1 && !e.metaKey && ((!e.ctrlKey && !e.altKey) || e.getModifierState('AltGraph'))){ physical(()=>handleChar(e.key)); }
 });
 
 // ---------- UI wiring ----------

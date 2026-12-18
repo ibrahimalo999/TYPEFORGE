@@ -586,3 +586,9 @@ body[data-v5-motion=lively] .tf-print:after{content:'';position:absolute;inset:0
  .pace-report .pace-numbers>div:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding-block:8px}
  .pace-report .pace-numbers>div:last-child strong{font-size:20px;margin:0;letter-spacing:0}
 }
+
+.tf-local{display:grid;gap:10px;padding:16px;border:1px solid var(--edge);border-radius:14px;text-align:left;margin-block:16px}
+.tf-local label{display:flex;gap:8px;align-items:center;font-weight:600}
+.tf-local input{accent-color:var(--hot)}
+.tf-local small{line-height:1.5;color:var(--dim)}
+.tf-local button{justify-self:start}

@@ -92,6 +92,7 @@ function openInsights(){
     <div class="insight-panel"><small>${pt('Hız testi','Speed test')} · ${paceLabel(paceConfig())}</small>
       <strong id="insightSummary"></strong><div id="insightChart"></div><small id="insightDay" role="status"></small>
     </div>
+    ${timingControls()}
     <h3>${pt('Tuş haritası','Key map')}</h3>
     <small>${pt('Tüm turlar','All rounds')} · ${pt('Bu dilde harf verisi olan son','Recent rounds with letter data in this language ·')} ${samples} ${pt('tur. Düzeltilen hatalar da sayılır.','rounds. Corrected errors count too.')}</small>
     <div class="heatboard">${insightRows(LANG).map(row=>`<div>${[...row].map(keyButton).join('')}</div>`).join('')}</div>
@@ -101,6 +102,7 @@ function openInsights(){
     ${weak.length?`<button class="tf-btn action" id="autoPractice">${tfIcon('keyboard')}${pt('Çalış','Practice')} · ${weak.map(k=>upper(k.c)).join(' / ')} · 30 ${pt('sn','s')}</button>
     <small>${pt('Tuş antrenmanını bu harflere ağırlık verecek şekilde ayarlar.','Sets up key training to emphasize these letters.')}</small>`:`<small class="heat-empty">${pt('Harf hatası yaptığında burada sana özel bir çalışma açılacak.','A focused practice round will appear here after your first letter error.')}</small>`}
   </div>`);
+  bindTimingControls();
   let days=7,metric='net';
   const root=v5El('v5DialogBody');
   drawInsights(days,metric);

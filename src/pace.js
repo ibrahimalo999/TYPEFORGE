@@ -271,6 +271,7 @@ function paceTick(){
     paceRun=null;
     const row={...r.spec,...counts,date:Date.now(),edits:r.edits,splits:r.splits,keys:paceKeys(r)};
     if(!row.chars){paceHome();v5Toast(pt('Yazılan karakter kalmadı. Test kaydedilmedi.','No characters left. Test not saved.'));return;}
+    storeTiming(r);
     const best=paceBest(paceGroupRows(row)),record=!best||paceCompare(row,best)>0;
     const saved=paceStore(row);
     paceResult(row,r.opponent,record,r.personal,saved);
@@ -299,6 +300,8 @@ function paceKey(key){
     v5El('paceBody').classList.add('typing');
     v5El('paceHelp').textContent=pt('Backspace ile düzeltebilirsin.','Use Backspace to correct mistakes.');
   }
+  if(key==='Backspace')timingBreak(r.timing);
+  else observeTyping(r,r.spec.lang,r.task||'speed',r.target[r.typed.length],key,r.typed.length);
   paceType(r,key);
   pacePaint();
   paceTick();
