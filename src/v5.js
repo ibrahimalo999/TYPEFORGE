@@ -487,6 +487,7 @@ function cancelSettings() {
   const a = aiCfg();
   v5El('aiEp').value = a.ep || AI_DEF_EP;
   v5El('aiKey').value = a.key || '';
+  v5El('aiSession').checked = a.session;
   v5El('aiModel').value = a.model || AI_DEF_MODEL;
   setSaveBadge('saved');
   v5El('settingsPanel').classList.remove('show');

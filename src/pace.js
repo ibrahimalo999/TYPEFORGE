@@ -274,10 +274,15 @@ function paceTick(){
   if(elapsed>=r.spec.duration){
     clearInterval(r.timer);
     paceRun=null;
-    const row={...r.spec,...counts,inputKind:r.inputKind||'unknown',date:Date.now(),edits:r.edits,splits:r.splits,keys:paceKeys(r)};
+    const row={...r.spec,...counts,inputKind:r.inputKind||'unknown',date:Date.now(),edits:r.edits,splits:r.splits};
+    if(r.task==='own'){
+      if(!row.chars)return paceHome();
+      return practiceFinish(r,row);
+    }
+    row.keys=paceKeys(r);
     if(!row.chars){paceHome();v5Toast(pt('Yazılan karakter kalmadı. Test kaydedilmedi.','No characters left. Test not saved.'));return;}
     if(r.opponent||v5State.tests.some(t=>t.lang===row.lang&&t.seed===row.seed))row.repeated=true;
-    if(r.task!=='own'&&!row.repeated)storeTiming(r);
+    if(!row.repeated)storeTiming(r);
     if(r.task)return practiceFinish(r,row);
     const best=paceBest(paceGroupRows(row)),record=!best||paceCompare(row,best)>0;
     const saved=paceStore(row);

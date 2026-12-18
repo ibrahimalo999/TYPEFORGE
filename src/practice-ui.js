@@ -1,7 +1,7 @@
 function practiceLimits(plan){
-  const all=plan.lang==='tr'?ALPHA_SET_TR:ALPHA_SET_EN;
+  if(plan.lang!==LANG)return null;
   const letters=manualState.letters;
-  return letters.size&&[...all].some(c=>!letters.has(c))?letters:null;
+  return letters.size?letters:null;
 }
 function beginPracticeStep(plan,allowFull=false){
   const limits=practiceLimits(plan);
@@ -100,24 +100,28 @@ function ownPassage(lang){
 // A suggestion is passive. Only a deliberate start creates a course.
 function suggestPractice(root,lang,task='speed',input,row){
   const saved=readPracticePlan(lang),pending=saved&&saved.step<4?saved:null;
-  const k=practiceRecommendation(lang,task,input);
+  const analysis=practiceAnalysis(lang,task,input);
+  const k=practiceRecommendation(lang,task,input,analysis);
   const selected=pending?.key||k?.key;
-  const step=pending?.step??(k?1:0);
+  const useResult=k&&row?.v===3&&paceSeconds(row)===60&&row.flags===3&&!pending&&!row.repeated;
+  const step=pending?.step??(useResult?1:0);
   const start=selected?practiceStep(step)+' · '+practiceTarget(selected):pt('Ölçüm testi','Measurement test');
   const time=[60,90,90,60][step];
   let why=timingEnabled()?pt('Daha fazla örnek gerekiyor. Aynı giriş türünde en az 3 tur ve 60 temiz geçiş topla.','More data needed. Collect at least 3 rounds and 60 clean transitions with the same input method.'):
     pt('Kişisel öneriler için Gelişimim bölümünde süre analizini açabilirsin.','Enable timing in My progress for personal suggestions.');
+  if(analysis?.ready&&!k)why=pt('Belirgin bir zorluk görünmüyor. Yeni metinle ölçebilir veya hedefini seçebilirsin.','No clear difficulty yet. Measure on a new passage or choose a focus.');
   if(pending)why=pt('Tamamlanan adımlar bu cihazda. Kaldığın yerden devam et.','Completed steps are saved on this device. Continue where you stopped.');
   else if(k)why=k.reason==='error'?
     pt(`${k.n} konumda ${k.err} hata. Hızı artırmadan doğru yazmayı çalış.`,`${k.err} mistakes in ${k.n} positions. Focus on accuracy before speed.`):
     pt(`${k.rounds} turda ${k.samples} örnek. Ortanca ${k.ms} ms, genel ortancan ${k.base} ms.`,`${k.samples} samples in ${k.rounds} rounds. Median ${k.ms} ms, overall median ${k.base} ms.`);
-  const useResult=k&&row?.v===3&&paceSeconds(row)===60&&row.flags===3&&!pending;
+
   root.innerHTML=`<div class="tf-coach">
     <small>${pt('Önerilen çalışma','Suggested practice')} · ${practiceLanguage(lang)}</small>
-    <strong>${start} · ${time} ${pt('sn','s')}</strong><p>${why}</p>
+    <strong data-step>${start} · ${time} ${pt('sn','s')}</strong><p>${why}</p>
     <div class="tf-actions">
       <button class="tf-btn action" data-begin>${pending?pt('Devam et','Resume'):pt('Çalışmaya başla','Start practice')}</button>
       <button class="tf-link" data-choose>${pt('Başka hedef seç','Choose another target')}</button>
+      ${row?`<button class="tf-link" data-retry>${pt('Tekrar dene','Try again')}</button>`:''}
       <button class="tf-link" data-skip>${pt('Şimdi geç','Skip for now')}</button>
     </div>${k&&!pending?`<label><input type="checkbox" data-baseline ${useResult?'':'checked'}> ${pt('Önce 60 sn eşleştirilmiş ölçüm','Include a matched 60 s baseline')}</label>`:''}</div>`;
   if(saved?.step===4&&saved.key===k?.key)root.querySelector('[data-choose]').className='tf-btn';
@@ -140,7 +144,16 @@ function suggestPractice(root,lang,task='speed',input,row){
     }
     beginPracticeStep(plan);
   };
-  if(!useResult&&root.querySelector('[data-baseline]'))root.querySelector('[data-baseline]').disabled=true;
+  const retry=root.querySelector('[data-retry]');
+  if(retry)retry.onclick=()=>v5El('paceAgain').click();
+  const baseline=root.querySelector('[data-baseline]');
+  if(baseline){
+    if(!useResult)baseline.parentElement.remove();
+    else baseline.onchange=()=>{
+      const i=baseline.checked?0:1;
+      root.querySelector('[data-step]').textContent=practiceStep(i)+' · '+practiceTarget(selected)+' · '+(i?90:60)+pt(' sn',' s');
+    };
+  }
 }
 function showPracticeMenu(){
   v5Open(pt('Önerilen çalışma','Suggested practice'),'<div id="menuCoach"></div>');

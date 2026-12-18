@@ -16,7 +16,7 @@ const practiceExtra={
 /** Build disjoint comparison passages with matched target frequency, length and punctuation.
  * Shuffle copies only. No changes to the speed bank, stories or saved manual settings.
  */
-function practiceMaterial({lang,key,seed},allowed=null){
+function practiceMaterial({lang,key,seed,emphasis=1},allowed=null){
   const allowedWord=w=>!allowed||[...keyLower(w,lang)].every(c=>!/\p{L}/u.test(c)||allowed.has(c));
   const texts=lang==='tr'?TF_STORY_EXPANSION.map(e=>e.text):TF_EN_STORIES.map(e=>e.t);
   const sentences=[...new Set([practiceExtra[lang],...texts].flatMap(t=>
@@ -51,7 +51,8 @@ function practiceMaterial({lang,key,seed},allowed=null){
   if(targets.length<5||vocabulary.length<20)return null;
   const words=[];
   for(let i=0;i<30;i++){
-    const focus=practiceShuffle(targets,seed+i).slice(0,5);
+    const weight=key.length===1?Math.max(1,Math.min(10,Number(emphasis)||1)):1;
+    const focus=practiceShuffle(targets,seed+i).slice(0,Math.max(5,weight));
     const fill=practiceShuffle(vocabulary,seed+i+13).filter(w=>!focus.includes(w)).slice(0,15);
     const block=practiceShuffle([...focus,...fill],seed+i+43);
     if(words.at(-1)===block[0])block.reverse();
@@ -75,7 +76,7 @@ function practiceStep(i){
 function newPracticePlan(lang,key,reason,n){
   const last=readPracticePlan(lang);
   const random=crypto.getRandomValues(new Uint32Array(1))[0];
-  return {lang,key,reason,n,seed:last?((random&0xfffffffe)|((last.seed&1)^1))>>>0:random,
+  return {lang,key,reason,n,emphasis:cfg.weights?.[key]||1,seed:last?((random&0xfffffffe)|((last.seed&1)^1))>>>0:random,
     step:0,durations:[60,90,90,60],results:[]};
 }
 function readPracticePlan(lang){
@@ -88,11 +89,14 @@ function readPracticePlan(lang){
   }catch{}
   return null;
 }
-function practiceRecommendation(lang,task='speed',input){
+function practiceAnalysis(lang,task='speed',input){
   const rows=timingEnabled()?timingRows():[];
   const last=rows.filter(d=>d.lang===lang&&d.task===task&&(!input||d.input===input)).at(-1);
   if(!last)return null;
-  const s=timingSummary(rows,last),best=s.candidates[0];
+  return timingSummary(rows,last);
+}
+function practiceRecommendation(lang,task='speed',input,s=practiceAnalysis(lang,task,input)){
+  const best=s?.candidates[0];
   if(!best)return null;
   return {...best,base:s.base,rounds:s.rounds};
 }

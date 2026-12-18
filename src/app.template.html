@@ -2260,12 +2260,13 @@ let clearArmed=false, clearArmedTimer=null;
 function clearAllHistory(){
   const btn=document.getElementById('histClearBtn');
   if(!clearArmed){
-    clearArmed=true; btn.textContent='Emin misin? (tekrar tıkla)';
+    clearArmed=true;
+    btn.textContent=pt('Yerel geçmişi, testleri ve analizleri silmek için tekrar tıkla','Click again to delete local history, tests and analysis');
     clearArmedTimer=setTimeout(()=>{ clearArmed=false; btn.textContent='Tümünü temizle'; }, 3000);
     return;
   }
   clearTimeout(clearArmedTimer); clearArmed=false; btn.textContent='Tümünü temizle';
-  calendarReset();
+  try{calendarReset();}catch{calendarNotice();return;}
   saveHistoryArr([]);
   renderHistory();
 }

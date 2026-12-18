@@ -38,12 +38,15 @@ function calendarSafe(){
   catch{calendarNotice();return calendarMerge([],v5State.tests);}
 }
 function calendarReset(){
+  const old=v5State.tests;
+  v5State.tests=[];
+  if(!v5Save()){v5State.tests=old;throw Error('storage');}
   localStorage.removeItem('tf_goal_v1');
   deleteTiming();
   for(const lang of ['tr','en'])localStorage.removeItem('tf_course_v1_'+lang);
   for(const key of Object.keys(localStorage))if(key.startsWith(CAL_PREFIX))localStorage.removeItem(key);
   localStorage.removeItem(CAL_SINCE);
-  lastCompletedTest=null;v5State.tests=[];v5Save();
+  lastCompletedTest=null;
 }
 function diskTests(){
   return paceValidateHistory(JSON.parse(localStorage.getItem(V5_KEY))?.tests);
@@ -60,8 +63,9 @@ function reconcileTests(row){
     if(!play.tests.some(r=>testId(r)===testId(row))&&merged.includes(row)){
       play.tests=merged;
       localStorage.setItem(V5_KEY,JSON.stringify(play));
+      v5State.tests=merged;
     }
-    v5State.tests=merged;
+    // A no-op lock must not put back an entry removed since the synchronous save.
   }).catch(calendarNotice);
 }
 window.addEventListener('storage',e=>{
