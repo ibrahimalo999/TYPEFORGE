@@ -1231,6 +1231,7 @@ const v5OriginalApply = applySnapshot;
 applySnapshot = function (raw) {
   const s = validateSnapshot(raw);
   v5LeaveRun();
+  endTargetedPractice();
   v5OriginalApply(raw);
   if (s.play) v5Restore(s.play);
   v5RefreshHome();

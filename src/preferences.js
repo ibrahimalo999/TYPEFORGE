@@ -77,6 +77,7 @@ function changeTextLanguage(lang) {
   if (!['tr','en'].includes(lang) || !v5El('pace').hidden ||
       (inPractice && (state.status !== 'waiting' || v5Return || state.replay))) return false;
   if (lang === LANG) return true;
+  endTargetedPractice();
   const base = languagePreferences(settingsBaseline || settingsValues(), lang);
   if (!saveLanguage({
     tf_text_lang: lang,

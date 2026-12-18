@@ -1583,6 +1583,7 @@ body[data-v5-motion=lively] .tf-print:after{content:'';position:absolute;inset:0
 <main id="appWorkspace" hidden inert>
 
 <div class="top">
+  <button hidden type="button" class="cfg-btn" id="keepPractice"></button>
   <div class="workspace-nav"><button class="cfg-btn" id="homeBtn" title="Çalışmayı bitir ve bölüm seçimine dön">← Bölümler</button><div class="tf-brand"><i data-icon="brand"></i>TypeForge</div><span class="section-badge" id="sectionBadge">Hikâye</span></div>
   <div class="streak" id="streakBadge" title="Günlük hikâye hedefi ve seri"></div>
   <div class="top-btns">
@@ -1959,7 +1960,9 @@ const CFG_KEYS = ['section','mode','timeVal','wordVal','punctuation','numbers','
 function isTraining(){ return cfg.section==='training'; }
 let restoringSnapshot = false, userTouched = false;
 let settingsBaseline=null, settingsDirty=false, settingsDraftBg={};
+let practiceReturn=null;
 function settingsValues(){
+  if(practiceReturn)return JSON.parse(JSON.stringify(practiceReturn));
   const config={};CFG_KEYS.forEach(k=>config[k]=cfg[k]);
   return JSON.parse(JSON.stringify({cfg:config,manual:exportManual(),lang:LANG,bgDim:getBg('tf_bg_dim'),backgrounds:{main:getBg('tf_bg_main'),history:getBg('tf_bg_hist')}}));
 }
@@ -1973,6 +1976,10 @@ function setBackgroundValue(key,value){
 }
 function commitSettings(){
   const writes={tf_cfg:JSON.stringify(Object.fromEntries(CFG_KEYS.map(k=>[k,cfg[k]]))),tf_manual:JSON.stringify(exportManual()),tf_text_lang:LANG,tf_saved_at:String(Date.now()),...(typeof v5Snapshot==='function'?{tf_v5:JSON.stringify(v5Snapshot())}:{}),...settingsDraftBg};
+  if(practiceReturn){
+    writes.tf_cfg=JSON.stringify(practiceReturn.cfg);
+    writes.tf_manual=JSON.stringify(practiceReturn.manual);
+  }
   if(aiDirty){const o=aiCfg();o.ep=document.getElementById('aiEp').value.trim()||AI_DEF_EP;o.key=document.getElementById('aiKey').value.trim();o.model=document.getElementById('aiModel').value.trim()||AI_DEF_MODEL;writes.tf_ai=JSON.stringify(o);}
   let old={};
   try{
@@ -1993,6 +2000,7 @@ function commitSettings(){
 const WIPED_AT_BOOT = (function(){ try{ return !localStorage.getItem('tf_lang') && !localStorage.getItem('tf_cfg'); }catch(e){ return true; } })();
 function touchSaved(){ try{ localStorage.setItem('tf_saved_at', String(Date.now())); }catch(e){} }
 function saveCfg(){
+  if(practiceReturn&&!restoringSnapshot)return true;
   if(settingsDirty&&!restoringSnapshot){setSaveBadge('dirty');return false;}
   try{
     const save={};CFG_KEYS.forEach(k=>save[k]=cfg[k]);
@@ -2721,13 +2729,36 @@ function aiToggleTrainer(){
   const selected=aiWeakLetters().map(x=>x.c).filter(c=>weakSelection.has(c));if(!selected.length)return false;
   return startTargetedTraining(selected);
 }
+// A suggestion owns its arrays, weights and letter Set for just one attempt.
+function beginTargetedPractice(){
+  endTargetedPractice();
+  practiceReturn=settingsValues();
+  cfg=JSON.parse(JSON.stringify(cfg));
+  importManual(practiceReturn.manual);
+  const button=document.getElementById('keepPractice');
+  button.textContent=pt('Ayarlarım olarak kaydet','Save as my settings');
+  button.hidden=false;
+  button.onclick=()=>{
+    const old=practiceReturn;practiceReturn=null;
+    if(saveCfg()){button.hidden=true;v5Toast(pt('Ayarların kaydedildi.','Settings saved.'));}
+    else{practiceReturn=old;v5Toast(pt('Önce bekleyen ayarları kaydet.','Save pending settings first.'));}
+  };
+}
+function endTargetedPractice(){
+  if(!practiceReturn)return;
+  Object.assign(cfg,practiceReturn.cfg);importManual(practiceReturn.manual);
+  practiceReturn=null;
+  document.getElementById('keepPractice').hidden=true;
+  syncUIFromCfg();
+}
 function startTargetedTraining(selected){
+  beginTargetedPractice();
   manualState.letters=new Set([...ALPHA_SET,...selected.filter(c=>LETTER_RE.test(c))]);
   manualState.symbols=selected.filter(c=>SYMBOLS_LIST.includes(c));
   manualState.digits=selected.filter(c=>/^\d$/.test(c));manualState.numberMode=manualState.digits.length?'selected':'off';manualState.numbers=!!manualState.digits.length;
   manualState.lenMin=3;manualState.lenMax=7;manualState.caseMode='lower';
   cfg.weights=Object.fromEntries(selected.map(c=>[c,2]));cfg.mode='time';cfg.timeVal=30;
-  saveManual();renderWeights();enterSection('training');return true;
+  syncManualUI();renderWeights();enterSection('training');return true;
 }
 function popWord(i){                 // doğru yazılan kelime küçük bir "pop" yapar
   if(i<0 || state.typedWords[i]!==state.words[i]) return;
@@ -3778,7 +3809,7 @@ function finishTest(){
   const consistency = mean>0 ? Math.max(0,Math.min(100,Math.round(100-(stddev/mean*100)))) : 100;
 
   if(!state.replay) aiStoryCommit(state.currentIndex);
-  lastTestReplay={replay:true,words:state.words.slice(),cfg:JSON.parse(JSON.stringify(cfg)),manual:exportManual(),lang:LANG,
+  lastTestReplay={replay:true,targeted:!!practiceReturn,words:state.words.slice(),cfg:JSON.parse(JSON.stringify(cfg)),manual:exportManual(),lang:LANG,
     story:JSON.parse(JSON.stringify(aiSQ)),stream:JSON.parse(JSON.stringify(aiStream)),trainer:JSON.parse(JSON.stringify(aiTrainer)),trainerQ:JSON.parse(JSON.stringify(aiTrainerQ)),coverage:state.coverageLetters.slice(),training:{trainingGenerated:state.trainingGenerated,trainingEnds:state.trainingEnds?.slice(),trainingSignature:state.trainingSignature,trainingSynthetic:state.trainingSynthetic,trainingSyntheticCount:state.trainingSyntheticCount,exerciseWeights:JSON.parse(JSON.stringify(state.exerciseWeights||{}))}};
   showResults({wpm, rawWpm, acc, consistency, elapsed, correctChars, incorrectChars, extraChars, missedChars});
   addHistoryEntry({
@@ -3788,6 +3819,7 @@ function finishTest(){
     letterStats: JSON.parse(JSON.stringify(state.letterStats)),
     wpmSamples: state.wpmSamples.slice()
   });
+  endTargetedPractice();
   try{ aiFinishPraise(); }catch(e){}
 }
 
@@ -4137,6 +4169,7 @@ function startNewTest(replay){
   if(!isTraining())storyAnchorEntry=aiSQ.segs.find(s=>state.currentIndex>=s.q&&state.currentIndex<s.q+s.len)?.e||aiSQ.lastEntry;
   if(!replay || replay.replay!==true) replay=null;
   clearInterval(state.timerInterval);
+  if(replay?.targeted)beginTargetedPractice();
   if(replay){ applyLanguage(replay.lang,true,false); Object.assign(cfg,JSON.parse(JSON.stringify(replay.cfg))); if(!replay.cfg.storyCase)cfg.storyCase='lower'; importManual(replay.manual); aiTrainer=JSON.parse(JSON.stringify(replay.trainer)); syncUIFromCfg(); }
   syncSectionUI();
   resetState(); lastSampleT=0;
@@ -5038,6 +5071,7 @@ function enterSection(section){
 }
 function openHome(){
   if(state.status==='running')finishTest();
+  endTargetedPractice();
   clearInterval(state.timerInterval);
   for(const id of ['settingsPanel','historyPanel','historyDetailPanel','overlay'])document.getElementById(id).classList.remove('show');
   const app=document.getElementById('appWorkspace');app.hidden=true;app.inert=true;
@@ -6642,6 +6676,7 @@ const v5OriginalApply = applySnapshot;
 applySnapshot = function (raw) {
   const s = validateSnapshot(raw);
   v5LeaveRun();
+  endTargetedPractice();
   v5OriginalApply(raw);
   if (s.play) v5Restore(s.play);
   v5RefreshHome();
@@ -7051,6 +7086,7 @@ function changeTextLanguage(lang) {
   if (!['tr','en'].includes(lang) || !v5El('pace').hidden ||
       (inPractice && (state.status !== 'waiting' || v5Return || state.replay))) return false;
   if (lang === LANG) return true;
+  endTargetedPractice();
   const base = languagePreferences(settingsBaseline || settingsValues(), lang);
   if (!saveLanguage({
     tf_text_lang: lang,
