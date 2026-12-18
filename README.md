@@ -16,6 +16,10 @@ TypeForge, Türkçe ve İngilizce klavye pratiği yapabileceğiniz bir web uygul
 - **Zorlandığınız harf çiftlerini bulun.** İsteğe bağlı süre analizi, hangi iki tuş arasında yavaşladığınızı gösterir. Ölçümler cihazınızda kalır.
 - **Beş dakikalık bir çalışma yapın.** Örneğin `aş` geçişini önce ölçün, ardından kelime ve cümlelerde çalışın. Sonunda farklı bir metinle gelişiminizi karşılaştırın. Ara verirseniz son tamamladığınız adımdan devam edebilirsiniz.
 - **Hız ve doğruluk hedefi belirleyin.** Aynı koşullarda yaptığınız son beş uygun testin ortanca net hızını ve toplam doğruluğunu hedefinizle karşılaştırın.
+- Kendi metninizle çevrimdışı çalışabilirsiniz. Metin kaydedilmez; bu alıştırmalar sıralamaya girmez ve kalıcı antrenman ayarlarınızı değiştirmez.
+- 7 ve 30 günlük grafiklerde çok test yapıldığında eski günlerin kaybolmasına neden olan hata düzeltildi. Eski yedeklerde eksik günler varsa takvim bunu belirtiyor.
+- Sonuç ekranı düzeltilen konumları, silme sayısını ve kalan hataları ayrı gösteriyor. Yerel rekor ile genel sıralamaya katılma koşulları açıklandı. Puanlama değişmedi.
+- Tuş haritasına standart Q klavye için parmak önerileri eklendi. Telefonda yazarken ve uygulama güncellenirken çalışma adımlarının korunması iyileştirildi.
 <!-- latest-release:end -->
 
 ## Neyi çalışmak istersiniz?
