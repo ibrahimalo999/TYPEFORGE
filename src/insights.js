@@ -53,22 +53,9 @@ function keyInsights(lang=LANG){
     .sort((a,b)=>(b.n>=10)-(a.n>=10)||b.err/(b.n+5)-a.err/(a.n+5)||b.err-a.err).slice(0,3);
   return {keys,weak,fingers,samples:samples.length};
 }
+try{calendarWrite(calendarSnapshot());}catch{calendarNotice();}
 function insightCalendar(config,days,today=new Date()){
-  const start=new Date(today);
-  start.setHours(0,0,0,0);
-  start.setDate(start.getDate()-days+1);
-  const bins=Array.from({length:days},(_,i)=>{
-    const d=new Date(start);d.setDate(d.getDate()+i);
-    return {stamp:d.getTime(),date:d,count:0,speed:0,total:0,correct:0};
-  });
-  const buckets=new Map(bins.map(day=>[day.stamp,day]));
-  for(const row of paceGroupRows(config)){
-    const bucket=buckets.get(new Date(row.date).setHours(0,0,0,0));
-    if(!bucket||row.date>today.getTime())continue;
-    bucket.count++;bucket.speed+=paceScore(row).net;
-    bucket.total+=row.chars;bucket.correct+=row.chars-row.bad;
-  }
-  return bins.map(b=>({...b,net:b.count?b.speed/b.count:null,acc:b.total?100*b.correct/b.total:null}));
+  return calendarBins(config,days,today,calendarSafe().records);
 }
 function drawInsights(days,metric){
   const cfg=paceConfig();
@@ -81,6 +68,7 @@ function drawInsights(days,metric){
     used.reduce((n,d)=>n+d.correct,0)*100/used.reduce((n,d)=>n+d.total,0);
   const high=metric==='acc'?100:Math.max(1,...used.map(d=>d.net));
   v5El('insightSummary').textContent=sum?fmt(average)+' · '+sum+pt(' test',' tests'):pt('Henüz test yok','No tests yet');
+  if(calendarSafe().since>localDay(bins[0].date))v5El('insightSummary').textContent+=pt(' · Kısmi geçmiş',' · Partial history');
   v5El('insightChart').innerHTML=`<div class="insight-bars">${bins.map((b,i)=>{
     const label=date(b)+' · '+(b.count?fmt(b[metric]):pt('Test yok','No tests'));
     return `<button type="button" data-bin="${i}" aria-label="${label}" title="${label}" ${b.count?'':'disabled'}><i style="height:${b.count?Math.max(3,100*b[metric]/high):2}%"></i></button>`;

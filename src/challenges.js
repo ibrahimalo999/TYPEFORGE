@@ -6,7 +6,7 @@ function dailyConfig(lang=LANG, time=Date.now()) {
 }
 function dailyRefresh(){
   const spec=dailyConfig();
-  const rows=paceGroupRows(spec).filter(r=>r.day===spec.day && r.seed===spec.seed);
+  const rows=Object.values(calendarSafe().records).filter(r=>r.dailyTag===spec.day&&r.group===paceGroup(spec)).map(r=>({...spec,...r}));
   const best=paceBest(rows);
   const meta=v5El('dailyDetail');
   meta.textContent=paceLabel(spec);

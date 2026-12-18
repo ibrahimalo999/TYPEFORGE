@@ -29,15 +29,14 @@ function paceBest(rows) {
   return rows.reduce((a,b)=>!a || paceCompare(a,b)<0?b:a, null);
 }
 function paceStore(r) {
-  const rows = v5State.tests;
-  rows.push(r);
-  const matches=rows.filter(row=>paceGroup(row)===paceGroup(r));
-  if(matches.length>PACE_LIMIT){
-    const keep=new Set(matches.slice(-PACE_LIMIT));
-    keep.add(paceBest(matches));
-    v5State.tests=rows.filter(row=>paceGroup(row)!==paceGroup(r)||keep.has(row));
-  }
-  const saved=v5Save();
+  let saved=false;
+  try{
+    const rows=recentTests([...diskTests(),...v5State.tests,r]);
+    calendarWrite(calendarSnapshot([r]));
+    v5State.tests=rows;
+    saved=v5Save();
+    if(saved)reconcileTests(r);
+  }catch{calendarNotice();}
   window.tfResult?.(r,true);
   return saved;
 }

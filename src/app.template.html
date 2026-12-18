@@ -2201,6 +2201,7 @@ function clearAllHistory(){
     return;
   }
   clearTimeout(clearArmedTimer); clearArmed=false; btn.textContent='Tümünü temizle';
+  calendarReset();
   saveHistoryArr([]);
   renderHistory();
 }
@@ -3054,6 +3055,7 @@ function applySnapshot(input){
     if(s.story){aiProgCache=JSON.parse(JSON.stringify(s.story));localStorage.setItem('tf_story',JSON.stringify(aiProgCache));}
     if(s.play)localStorage.setItem('tf_v5',JSON.stringify(s.play));
     localStorage.setItem('tf_saved_at',String(s.savedAt||Date.now()));
+    calendarWrite(s.calendarV1);
   }catch(e){
     // Remove the new values first to make room for the originals.
     for(const k of keys)localStorage.removeItem(k);
@@ -3169,7 +3171,13 @@ async function saveTextFile(filename, text){
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+function backupSizeOK(size){
+  if(size<=16*1024*1024)return true;
+  setMemBoth(pt('Yedek 16 MB sınırını aşıyor. Daha küçük bir dosya seç.','Backup exceeds 16 MB. Choose a smaller file.'),true);
+  return false;
+}
 function restoreFromText(text){
+  if(!backupSizeOK(text.length))return false;
   try{ applySnapshot(JSON.parse(text)); setMemBoth('Yedekten geri yüklendi.'); return true; }
   catch(e){ setMemBoth(e.name==='QuotaExceededError'?'Yedek için tarayıcıda yeterli alan yok. Mevcut veriler korundu.':'Yedek yüklenemedi: '+e.message,true); return false; }
 }
@@ -3178,7 +3186,7 @@ async function startRestore(){
     try{
       const [h]=await window.showOpenFilePicker({types:[{description:'TypeForge yedeği', accept:{'application/json':['.json']}}]});
       const f=await h.getFile();
-      if(restoreFromText(await f.text())){
+      if(backupSizeOK(f.size)&&restoreFromText(await f.text())){
         backupHandle=h; try{ await kvSet('backupHandle',h); }catch(e){}
         setMemUi('autoBackupState','bağlı: '+(h.name||'dosya')); armPermissionRequest();
       }
@@ -3189,6 +3197,7 @@ async function startRestore(){
 }
 document.getElementById('restoreFile').addEventListener('change', e=>{
   const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  if(!backupSizeOK(f.size))return;
   const r=new FileReader(); r.onload=()=>restoreFromText(String(r.result)); r.readAsText(f);
 });
 document.getElementById('gateRestore').addEventListener('click', startRestore);

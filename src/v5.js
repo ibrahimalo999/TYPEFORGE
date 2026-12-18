@@ -1207,6 +1207,7 @@ const v5OriginalSnapshot = buildSnapshot;
 buildSnapshot = function () {
   const s = v5OriginalSnapshot();
   s.play = v5Snapshot();
+  s.calendarV1=calendarSnapshot();
   if (v5Return) {
     s.cfg = JSON.parse(JSON.stringify(v5Return.cfg));
     s.lang = v5Return.lang;
@@ -1217,6 +1218,8 @@ const v5OriginalValidate = validateSnapshot;
 validateSnapshot = function (raw) {
   const s = v5OriginalValidate(raw);
   if (s.play !== undefined) s.play = v5Validate(s.play,s.textLang||s.lang);
+  s.calendarV1=calendarSnapshot(s.play?.tests||[],s.calendarV1);
+  if(s.play)s.play.tests=recentTests(v5State.tests.concat(s.play.tests));
   return s;
 };
 const v5OriginalShow = showResults;
