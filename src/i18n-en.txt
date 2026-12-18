@@ -572,3 +572,7 @@ Hız grafiği ve tuş analizi|||Speed chart and key analysis
 Klavyeyi aç|||Open keyboard
 Turu bitir|||Finish round
 Uygulamayı yükle|||Install app
+Yalnız antrenman|||Training only
+Yalnız bu sekmede sakla|||Keep only in this tab
+Anahtarı sil|||Delete key
+Bu seçimi kapatırsan anahtar cihazdaki tarayıcıda kalır. Yedeğe eklenmez. Yalnız API ile ekle dediğinde kayıtlı adrese gönderilir.|||If unchecked, the key stays in this browser on your device. Backups exclude it. Only Add via API sends it to the saved address.

@@ -500,6 +500,9 @@ body.workspace-training{overflow-y:auto;}
   <h3>Yapay zekâ · isteğe bağlı</h3>
   <div class="set-row" style="flex-direction:column;align-items:stretch;gap:4px;">API adresi<input class="ai-in" id="aiEp" type="text" spellcheck="false" autocomplete="off"></div>
   <div class="set-row" style="flex-direction:column;align-items:stretch;gap:4px;">API anahtarı<input class="ai-in" id="aiKey" type="password" autocomplete="off" placeholder="Gemini API anahtarı"></div>
+  <div class="set-row"><label><input id="aiSession" type="checkbox" checked> Yalnız bu sekmede sakla</label>
+    <button type="button" class="cfg-btn" id="aiForget">Anahtarı sil</button></div>
+  <small>Bu seçimi kapatırsan anahtar cihazdaki tarayıcıda kalır. Yedeğe eklenmez. Yalnız API ile ekle dediğinde kayıtlı adrese gönderilir.</small>
   <div class="set-row" style="flex-direction:column;align-items:stretch;gap:4px;">Model<input class="ai-in" id="aiModel" type="text" spellcheck="false" autocomplete="off"></div>
   <div class="set-row">Metin kütüphanesi <button class="cfg-btn" id="aiTestBtn">API ile ekle</button></div>
   <div id="aiStatus" style="font-size:11px; min-height:14px; color:var(--main);"></div>
@@ -614,7 +617,7 @@ body.workspace-training{overflow-y:auto;}
     <div class="cp-row" id="mkModeInfo"><span style="color:#54565a;font-size:12px;">0 harf seçili — anlamlı kelime modu için birden fazla harf (özellikle sesli harf) seç</span></div>
     <details class="v52-weak"><summary>Zorlandığım karakterler</summary><div class="cp-row weak-row" id="weakRow">
       <span class="tf-help-inline">En çok zorlandığın 5 karakter<button type="button" data-help="weak"></button></span>
-      <span id="weakList" class="weak-list">—</span>
+      <small>Yalnız antrenman</small><span id="weakList" class="weak-list">—</span>
       <button class="cfg-btn" id="weakBtn">seçili karakterleri çalış</button><span class="practice-note">Son 40 antrenman · 10’dan az karşılaşma: az veri. Düzeltmek, ilk yanlışı silmez.</span>
     </div>
     </details><div id="trainingPlan" class="practice-note"></div>
@@ -780,11 +783,25 @@ function commitSettings(){
     writes.tf_cfg=JSON.stringify(practiceReturn.cfg);
     writes.tf_manual=JSON.stringify(practiceReturn.manual);
   }
-  if(aiDirty){const o=aiCfg();o.ep=document.getElementById('aiEp').value.trim()||AI_DEF_EP;o.key=document.getElementById('aiKey').value.trim();o.model=document.getElementById('aiModel').value.trim()||AI_DEF_MODEL;writes.tf_ai=JSON.stringify(o);}
+  let temporaryKey=null;
+  if(aiDirty){
+    const o=aiCfg(),ep=document.getElementById('aiEp').value.trim()||AI_DEF_EP;
+    const key=document.getElementById('aiKey').value.trim();
+    if(key&&ep!==o.ep&&!confirm(pt('Bu anahtarı yeni adrese göndermeye izin veriyor musun? ','Allow sending this key to the new endpoint? ')+ep))return false;
+    o.ep=ep;o.model=document.getElementById('aiModel').value.trim()||AI_DEF_MODEL;
+    o.session=document.getElementById('aiSession').checked;
+    o.key=o.session?'':key;
+    temporaryKey=o.session&&key?JSON.stringify({ep,key}):'';
+    writes.tf_ai=JSON.stringify(o);
+  }
   let old={};
   try{
     for(const key of Object.keys(writes))old[key]=localStorage.getItem(key);
     for(const [key,value] of Object.entries(writes)){if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}
+    if(temporaryKey!==null){
+      if(temporaryKey)sessionStorage.setItem('tf_ai_session',temporaryKey);
+      else sessionStorage.removeItem('tf_ai_session');
+    }
   }catch(e){
     // Free the changed keys before restoring the previous values after quota errors.
     try{for(const key of Object.keys(old))localStorage.removeItem(key);for(const [key,value] of Object.entries(old))if(value!==null)localStorage.setItem(key,value);}catch(_){}
@@ -1235,9 +1252,15 @@ function aiLib(){
 function aiSaveLib(){try{localStorage.setItem('tf_ailib',JSON.stringify(aiLibCache));if(!restoringSnapshot){touchSaved();scheduleBackups();}}catch(e){}}
 function aiCfg(){
   let o={}; try{ o = JSON.parse(localStorage.getItem('tf_ai')||'{}')||{}; }catch(e){}
-  return {ep:o.ep||AI_DEF_EP, key:o.key||'', model:o.model||AI_DEF_MODEL, day:o.day||'', n:o.n||0};
+  const session=o.session??!o.key;
+  let key=o.key||'';
+  if(session){
+    key='';
+    try{const cached=JSON.parse(sessionStorage.getItem('tf_ai_session'));if(cached?.ep===o.ep&&cached)key=cached.key;}catch{}
+  }
+  return {ep:o.ep||AI_DEF_EP, key, session, model:o.model||AI_DEF_MODEL, day:o.day||'', n:o.n||0};
 }
-function aiSaveCfg(o){ try{ localStorage.setItem('tf_ai', JSON.stringify(o)); }catch(e){} }
+function aiSaveCfg(o){ try{ localStorage.setItem('tf_ai', JSON.stringify({...o,key:o.session?'':o.key})); }catch(e){} }
 // metnin tüm seçili harfleri kaç karakterde tamamladığı (tamamlamıyorsa çok büyük sayı)
 function aiReach(t, base, ex){
   const need = new Set(base); let ch=0; ex = ex||0;
@@ -1456,16 +1479,9 @@ function aiDailyAdd(k){
 let aiTrainer = {on:false, letters:[]}, aiTrainerQ = {w:[], last:null};
 let weakSelection=new Set(), weakSignature='';
 function aiWeakLetters(){
-  const stats={};
-  loadHistory().filter(h=>h.section?h.section==='training':h.settings?.section?h.settings.section==='training':h.settings?.mode==='custom').slice(-40).forEach(h=>{
-    if(h.characterStatsVersion!==1||h.language!==LANG)return;
-    for(const [ch,v] of Object.entries(h.characterStats||{})){
-      const c=charLower(ch);if(!LETTER_RE.test(c)&&!SYMBOLS_LIST.includes(c)&&!/^\d$/.test(c))continue;
-      const t=stats[c]||(stats[c]={n:0,err:0});t.n+=v.encounters||0;t.err+=v.errors||0;
-    }
-  });
-  return Object.entries(stats).map(([c,v])=>({c,...v,rate:v.err/Math.max(1,v.n)})).filter(x=>x.err>0)
-    .sort((a,b)=>(b.n>=10)-(a.n>=10)||b.rate-a.rate||b.err-a.err||a.c.localeCompare(b.c)).slice(0,5);
+  const allowed=new Set([...ALPHA_SET,...SYMBOLS_LIST,...'0123456789']);
+  return summarizeKeys(loadHistory(),[],{lang:LANG,mode:'training',allowed}).weak
+    .slice(0,5).map(k=>({...k,rate:k.err/k.n}));
 }
 function aiTrainerPick(letters){
   const m=state.exerciseManual||exportManual(),base=new Set(m.letters.length?m.letters:[...ALPHA_SET_TR]);
@@ -1568,7 +1584,7 @@ async function aiFetchTexts(c){
   const ctl = new AbortController(), to = setTimeout(()=>ctl.abort(), 90000);
   let res;
   try{
-    res = await fetch(url, {method:'POST', signal:ctl.signal, headers:{'Content-Type':'application/json','x-goog-api-key':c.key},
+    res = await fetch(url, {method:'POST', redirect:'error', signal:ctl.signal, headers:{'Content-Type':'application/json','x-goog-api-key':c.key},
                             body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
   } finally { clearTimeout(to); }
   if(!res.ok){ const e = new Error('HTTP '+res.status); e.status = res.status; throw e; }
@@ -1675,6 +1691,17 @@ function aiPickGenre(g){
 }
 (function aiInit(){
   const g = id => document.getElementById(id), c = aiCfg();
+  g('aiSession').checked=c.session;
+  g('aiSession').onchange=()=>{beginSettingsEdit();aiDirty=true;};
+  g('aiForget').onclick=()=>{
+    const old=aiCfg();old.key='';
+    try{
+      sessionStorage.removeItem('tf_ai_session');
+      localStorage.setItem('tf_ai',JSON.stringify(old));
+      g('aiKey').value='';
+      v5Toast(pt('API anahtarı silindi.','API key deleted.'));
+    }catch{v5Toast(pt('Anahtar silinemedi. Tarayıcı izinlerini kontrol et.','Could not delete the key. Check browser permissions.'));}
+  };
   g('aiEp').value = c.ep; g('aiKey').value = c.key; g('aiModel').value = c.model;
   // Changing focus must not silently save API fields.
   ['aiEp','aiKey','aiModel'].forEach(id=>g(id).addEventListener('input',()=>{aiDirty=true;setSaveBadge('dirty');}));

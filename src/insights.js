@@ -33,25 +33,18 @@ function insightRows(lang){
     : ['qwertyuiop','asdfghjkl','zxcvbnm'];
 }
 function keyInsights(lang=LANG){
-  const keys=new Map();
+  const {keys,weak,samples}=summarizeKeys(loadHistory(),v5State.tests,{lang,allowed:insightRows(lang).join('')});
   const names=pt(['Sol serçe','Sol yüzük','Sol orta','Sol işaret','Sağ işaret','Sağ orta','Sağ yüzük','Sağ serçe'],
     ['Left pinky','Left ring','Left middle','Left index','Right index','Right middle','Right ring','Right pinky']);
   const fingers=names.map(name=>({name,n:0,err:0}));
   for(const row of insightRows(lang)){
-    [...row].forEach((c,i)=>keys.set(c,{c,n:0,err:0,finger:fingers[[0,1,2,3,3,4,4,5,6][i]??7]}));
+    [...row].forEach((c,i)=>{
+      const k=keys.get(c);
+      k.finger=fingers[[0,1,2,3,3,4,4,5,6][i]??7];
+      k.finger.n+=k.n;k.finger.err+=k.err;
+    });
   }
-  const samples=loadHistory().filter(h=>!h.replay&&h.language===lang&&h.characterStatsVersion===1&&h.characterStats)
-    .map(h=>({date:Date.parse(h.date),keys:Object.entries(h.characterStats).map(([c,v])=>[c,v.encounters,v.errors])}))
-    .concat(v5State.tests.filter(t=>t.lang===lang&&t.keys)).sort((a,b)=>a.date-b.date).slice(-40);
-  for(const sample of samples){
-    for(const [c,n,err] of sample.keys){
-      const k=keys.get(c.toLocaleLowerCase(lang));if(!k)continue;
-      k.n+=n;k.err+=err;k.finger.n+=n;k.finger.err+=err;
-    }
-  }
-  const weak=[...keys.values()].filter(k=>k.err>0)
-    .sort((a,b)=>(b.n>=10)-(a.n>=10)||b.err/(b.n+5)-a.err/(a.n+5)||b.err-a.err).slice(0,3);
-  return {keys,weak,fingers,samples:samples.length};
+  return {keys,weak:weak.slice(0,3),fingers,samples};
 }
 try{calendarWrite(calendarSnapshot());}catch{calendarNotice();}
 function insightCalendar(config,days,today=new Date()){
@@ -100,7 +93,7 @@ function openInsights(){
       <strong id="insightSummary"></strong><div id="insightChart"></div><small id="insightDay" role="status"></small>
     </div>
     <h3>${pt('Tuş haritası','Key map')}</h3>
-    <small>${pt('Bu dilde harf verisi olan son','Recent rounds with letter data in this language ·')} ${samples} ${pt('tur. Düzeltilen hatalar da sayılır.','rounds. Corrected errors count too.')}</small>
+    <small>${pt('Tüm turlar','All rounds')} · ${pt('Bu dilde harf verisi olan son','Recent rounds with letter data in this language ·')} ${samples} ${pt('tur. Düzeltilen hatalar da sayılır.','rounds. Corrected errors count too.')}</small>
     <div class="heatboard">${insightRows(LANG).map(row=>`<div>${[...row].map(keyButton).join('')}</div>`).join('')}</div>
     <div class="heat-legend"><span data-heat="off">${pt('Veri yok','No data')}</span><span data-heat="clear">${pt('Hatasız','No errors')}</span><span data-heat="mid">${pt('%10 altı','Below 10%')}</span><span data-heat="hot">${pt('%10 ve üstü','10% or more')}</span></div>
     <div id="fingerDetail" role="status"></div>
